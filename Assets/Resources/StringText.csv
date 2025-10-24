@@ -1,0 +1,138 @@
+﻿Index|Enum|EN|JP|KR
+1001|NAME_ENOCH|Enoch|エノク|에녹
+1002|NAME_REBECCA|Rebbeca|レベッカ|레베카
+1003|NAME_ELIGOS|Dorakomiru|ドラコミル|드라코미르
+1004|NAME_ANGEL|Katarina|カタリナ|카타리나
+1005|NAME_ASSASSIN|Ja’far|ジャファル|자파르
+1006|NAME_SABER|Darius|ダリウス|다리우스
+1007|NAME_LILITH|Lilith|リリス|릴리스
+1090|NAME_BENKA|Venka|ベンカ|벤카
+1091|NAME_SERENE|Serene|セレーネ|세레네
+1092|NAME_DOCDOR|Rashid|ラシード|라시드
+1093|NAME_NIGHTKING|Radu Bathory|ラドゥ バトリー|라두 바토리
+2001|TXT_LEVEL_UP_RESULT|The souls purified in his sleep grant Enoch power.\n<color=yellow>You've leveled up!</color>|眠っている間に浄化された霊魂がエノクに力を与えます.\n<color=yellow>レベルが上昇しました！</color>|잠자는 동안 정화된 영혼들이 에녹에게 힘을 부여합니다.\n<color=yellow>레벨이 상승했습니다!</color>
+2002|TXT_PURIFICATION_QUESTION|Should I call Rebecca to purify the chapel? \n<color=Red>If Enoch or Rebecca dies during the purification ritual, it's game over.</color>|礼拝堂を浄化するためにレベッカを呼びますか？ \n<color=Red> 浄化の儀式の途中でエノクまたはレベッカが死亡するとゲームオーバーになります。|예배당을 정화하기 위해 레베카를 부를까요? \n<color=Red>정화 의식 도중에 에녹이나 레베카가 사망하면 게임오버가 됩니다.</color>
+2003|TXT_PURIFICATION_FAIL|If it's after midnight, you can't start the purification ritual until the next morning.|真夜中を過ぎると、次の日の朝まで浄化の儀式を始めることができません。|자정이 지나면 다음 날 아침까지 정화 의식을 시작할 수 없습니다.
+2004|TXT_QUITGAME_QUESTION|Are you sure you want to quit the game?\nYour unsaved content will be lost.|ゲームを終了しますか？\n保存されていない内容は消えます。|게임을 종료하시겠어요?\n저장되지 않은 내용은 사라집니다.
+2005|TXT_INN_QUESTION|Should I sleep until the next morning? \n<color=yellow>If your HP and SP are restored and your Soul is at MAX, your level will increase.</color>|次の日の朝まで寝ますか？\n<color=yellow>HPとSPが回復し、ソウルがMAXの状態であれば、レベルが上昇します。</color>|다음 날 아침까지 잠을 잘까요? \n<color=yellow>HP와 SP가 회복되고 소울이 MAX 상태라면 레벨이 상승합니다.</color>
+2006|TXT_INN_QUESTION_STAY|Want to take a break? \n<color=yellow>You can save your game without time elapsing. </color>|しばらく休憩しましょうか？\n<color=yellow>HPとSPが回復し、時間が経過せずにゲームを保存することができます。</color>|잠시동안 휴식을 취할까요? \n<color=yellow>HP와 SP가 회복되고 시간이 경과되지 않고 게임을 저장할 수 있습니다. </color>
+2007|TXT_INN_SAVED|Your game has been saved.|ゲームが保存されました。|게임이 저장되었습니다.
+2008|TXT_MENU_NAME_EQUIP|EQUIP|装備|장비
+2009|TXT_MENU_NAME_INVENTOTRY|INVENTORY|星座石|성석
+2010|TXT_MENU_NAME_BIBLE|BIBLE|バイブル|바이블
+2011|TXT_MENU_NAME_SYSTEM|SYSTEM|システム|시스템
+2012|TXT_MENU_DESC_EQUIP|You can change your equipped weapon.|装備武器を変更することができます。|장착 무기를 변경할 수 있습니다.
+2013|TXT_MENU_DESC_INVENTOTRY|You can see the effects of the constellation stones you've collected.|集めた星座石の効果を確認することができます。|수집한 성석의 효과를 확인할 수 있습니다.
+2014|TXT_MENU_DESC_BIBLE|You can check the effectiveness of the bible and change the hotkey slot.|バイブルの効果を確認し、装着スロットを変更することができます。|바이블의 효과를 확인하고 장착 슬롯을 변경할 수 있습니다.
+2015|TXT_MENU_DESC_SYSTEM|Open the system menu.|システムメニューを開きます。|시스템 메뉴를 엽니다.
+2016|TXT_MENU_BIBLE_HELP|Attach the Bible to a directional key slot.|バイブルを方向キースロットに装着してください。|바이블을 방향키 슬롯에 장착하세요.
+2017|TXT_OPTION_QUESTION|Would you like to change the language?|言語を変更しますか？|언어를 변경하시겠습니까?
+2018|TXT_TUTO_BASIC|Attack: <sprite name="pad_a"> or <sprite name="key_z">\nJump: <sprite name="pad_b"> or <sprite name="key_spc">\nSit: <sprite name="key_down"> |攻撃：<sprite name="pad_a"> または <sprite name="key_z">\nジャンプ：<sprite name="pad_b"> または <sprite name="key_spc">\n座る：<sprite name="key_down">|공격 : <sprite name="pad_a"> 또는 <sprite name="key_z">\n점프 : <sprite name="pad_b"> 또는 <sprite name="key_spc">\n앉기 : <sprite name="key_down">
+2019|TXT_TUTO_MENU|Press <sprite name="pad_y"> or <sprite name="key_i"> to open the <color=Red>menu</color> and equip the <color=Red>Bible</color> in the slot.\nWhile equipped with a Bible, holding down <sprite name="pad_x"> or <sprite name="key_c"> will initiate <color=yellow>Eternal Prosperity</color>. Once the gauge is full, press <sprite name="pad_dir"> or <sprite name="key_dir"> to activate the Bible for that slot.|<sprite name="pad_y">または<sprite name="key_i">を押して<color=Red>メニュー</color>を開き、<color=Red>バイブル</color>をスロットに装備してください。\nバイブルを装備した状態で<sprite name="pad_x">または<sprite name="key_c">を押していると<color=yellow>永昌</color>が始まります。ゲージがいっぱいになったら<sprite name="pad_dir">または<sprite name="key_dir">を押して該当スロットのバイブルを発動することができます。|<sprite name="pad_y"> 또는 <sprite name="key_i">를 눌러서 <color=Red>메뉴</color>를 열고 <color=Red>바이블</color>을 슬롯에 장비하세요.\n바이블 장비 후 <sprite name="pad_x"> 또는 <sprite name="key_c">를 누르고있으면 <color=Red>영창</color>이 시작됩니다. 영창 게이지가 가득 차면 <sprite name="pad_dir"> 또는 <sprite name="key_dir">를 눌러서 해당 슬롯의 바이블을 발동할 수 있습니다.
+2020|TXT_TUTO_BIBLE|While equipped with a Bible, holding down <sprite name="pad_x"> or <sprite name="key_c"> will initiate <color=yellow>Eternal Prosperity</color>. Once the gauge is full, press <sprite name="pad_dir"> or <sprite name="key_dir"> to activate the Bible for that slot.||
+2021|TXT_SMITH_LEVEL_FAIL|You cannot upgrade beyond Enoch's current level.|エノクの現在のレベル以上に強化することはできません。|에녹의 현재 레벨 이상으로 강화할 수 없습니다.
+2022|TXT_SMITH_LEVEL_QUESTION|Do you want to upgrade?\nRequired Souls: {0}|強化しますか？\n必要なソウル：{0}|강화하시겠습니까?\n필요 소울: {0}
+2023|TXT_SMITH_RESULT_FAIL|Not enough Souls.|ソウルが足りません。|소울이 부족합니다.
+2024|TXT_SMITH_RESULT_SUCCESS|Upgrade complete.|強化が完了しました。|강화가 완료되었습니다.
+2025|TXT_LAB_LEVEL_FAIL|You cannot upgrade beyond Enoch's current level.|エノクの現在のレベル以上に強化することはできません。|에녹의 현재 레벨 이상으로 강화할 수 없습니다.
+2026|TXT_LAB_LEVEL_QUESTION|Do you want to upgrade?\nRequired Souls: {0}|強化しますか？\n必要なソウル：{0}|강화하시겠습니까?\n필요 소울: {0}
+2027|TXT_LAB_RESULT_FAIL|Not enough Souls.|ソウルが足りません。|소울이 부족합니다.
+2028|TXT_LAB_RESULT_SUCCESS|Upgrade complete.|強化が完了しました。|강화가 완료되었습니다.
+2029|TXT_INN_TOP|Inn|旅館|숙소
+2030|TXT_SMITH_TOP|Weapons Refinery|武器精錬所|무기제련소
+2031|TXT_LAB_TOP|Bible Institute|聖書研究所|성서연구소
+2032|TXT_TIMEOVER_1|Enoch and Rebecca’s investigation had finally come to an end.\nThey searched every corner of the castle, uncovering the fate of the missing knights.|エノクとレベッカの調査は、ついに終わりを迎えた。\n二人は城の中を探索し、失われた騎士たちの行方を突き止めた。|에녹과 레베카의 조사는 마침내 끝을 맺었다.\n그들은 성의 구석구석을 탐색하며, 사라진 기사들의 행방을 하나하나 찾아냈다.
+2033|TXT_TIMEOVER_2|Though the knights could not return alive,\ntheir names and honor were preserved to the very end.|騎士たちは無事に帰還することは叶わなかったが、\nその名誉だけは最後まで守り抜かれた。|비록 기사들은 무사히 돌아오지 못했으나,\n그들의 명예만은 끝까지 지켜낼 수 있었다.
+2034|TXT_TIMEOVER_3|It seemed as if all had been concluded.\nAnd yet… was this truly enough?|すべてが終わったかのように思えた。\nしかし……本当にこれで良いのだろうか。|모든 것이 지난 일이다.\n그러나… 과연 이것으로 충분한 것일까?
+2035|TXT_TIMEOVER_4|What was the true source of this corruption?\nThe truth behind what transpired within these walls still lay hidden in darkness.|この堕落の源は、一体何だったのか。\n城で起こったすべての真実は、いまだ闇の中に隠されたままだ。|이 타락의 근원은 과연 무엇이었단 말인가.\n이 성에서 벌어진 모든 진실은 아직도 어둠 속에 묻혀 있었다.
+2036|TXT_TIMEOVER_5|But now… it was already too late.\nThe time had come to return to their posts.|だが今となっては……すでに遅すぎた。\nそれぞれの持ち場へ戻る時が来たのである。|하지만 이제는… 너무 늦어버렸다.\n다시 제 자리로 돌아가야 할 시간이었다.
+2037|TXT_TIMEOVER_6|The castle cast its vast, silent shadow,\noffering no answer until the very end.|城はただ黙して巨大な影を落とし、\n最後まで何ひとつ答えを返さなかった。|성은 묵묵히 거대한 그림자만을 드리운 채\n끝내 아무런 대답도 하지 않았다.
+2038|TXT_ENDING_1|Planning & Scenario: Septimus|企画 シナリオ：Septimus|기획&시나리오 : Septimus
+2039|TXT_ENDING_2|Graphics: 刹那|グラフィック：刹那|그래픽 : 刹那
+2040|TXT_ENDING_3|Programming: agla78|プログラミング：agla78|프로그래밍 : agla78
+2041|TXT_ENDING_4|Music: Septimus|音楽：Septimus|음악 : Septimus
+2042|TXT_ENDING_5|THANK YOU FOR PLAYING!|THANK YOU FOR PLAYING!|THANK YOU FOR PLAYING!
+2043|TXT_QUESTION_SAVE|Would you like to save your game?|ゲームを保存しますか？|게임을 저장하시겠습니까?
+2044|TXT_QUESTION_TELEPORT|Beyond the mysterious door, <color=Red>the chapel</color> appears faintly. \nWould you like to proceed to <color=Red>the chapel</color> immediately?|神秘の扉の向こうに <color=Red>礼拝堂</color>がかすかに見えます。\nすぐに<color=Red>礼拝堂</color>へ移動されますか？|신비한 문 너머로 <color=Red>예배당</color>이 흐릿하게 보입니다. \n즉시  <color=Red>예배당</color>으로 이동하시겠습니까?
+2045|TXT_DEMO_END|The demo version can be experienced for 3 days in-game time.\n\nThank you for playing!|デモ版はゲーム内時間で3日間体験いただけます。\n\nプレイいただきありがとうございます！|데모 버전은 게임 내 시간으로 3일동안 체험하실 수 있습니다.\n\n플레이해주셔서 감사합니다!
+2046|TXT_KEY_SAVED|Key settings have been saved.\nWhen using a controller, <color=Red>disable STEAM INPUT</color>.|キー設定が保存されました。\nコントローラー使用時は<color=Red>STEAM INPUTを解除して</color>ください。|키 세팅이 저장되었습니다.\n컨트롤러 사용 시 <color=Red>STEAM INPUT을 비활성화</color> 해주세요.
+2047|TXT_TUTO_DAY1|<color=Red>Darkness is approaching.</color> Prepare to return to the base. \nGather souls and get ready for tomorrow.|<color=Red>闇が近づいています。</color>拠点へ戻る準備をしてください。\nソウルを集め、明日に備えましょう。|<color=Red>어둠이 다가옵니다.</color> 거점으로 돌아갈 준비를 하세요. \n소울을 모아서 내일을 대비하세요.
+2048|TXT_TUTO_DAY2|Enemies in the castle respawn twice a day at <color=Red>7:00 and 18:00.\n</color> From <color=Red>0:00 until the next morning,</color> no one remains in the castle except wraiths.|城の敵は毎日<color=Red>7:00と18:00</color>の2回リスポーンします。\n<color=Red>0:00から翌朝</color>までは、悪霊を除いて誰も城に残っていません。|성의 적들은 <color=Red>7시, 18시</color> 두번에 걸쳐 리스폰됩니다. /n그리고 <color=Red>0시부터 다음 날</color>까지는 악령들을 제외하곤 아무도 성에 남아있지 않게 됩니다.
+2049|TXT_TUTO_DAY3|Begin each day by checking the <color=yellow>map</color> and planning your exploration. \nWhen venturing into new areas, proceed with the expectation of <color=Red>unlocking shortcuts</color> or <color=Red>purifying chapels.</color>|1日の始まりは<color=yellow>マップ</color>を確認し、探索計画を立てることから。\n新しい地域を進むときは、<color=Red>ショートカットの解放</color>や<color=Red>礼拝堂の浄化</color>を想定して進めると良いでしょう。|<color=yellow>맵</color>을 확인하고 탐색 계획을 세우는 것으로 하루를 시작하세요. \n새로운 지역을 탐험할 때에는 <color=Red>숏컷 해금</color>이나 <color=Red>예배당을 정화</color>할 것을 예상하며 진행하는 것이 좋습니다.
+2050|TXT_TUTO_DAY4|Some enemy projectiles can be avoided by <color=yellow>crouching</color>, and some can be <color=Red>destroyed with melee attacks.</color>|一部の敵の飛び道具は <color=yellow>しゃがむ</color>ことで回避でき、近接攻撃で<color=Red>破壊</color>できるものもあります。|적의 발사체는 <color=yellow>앉기</color>로 피할 수 있거나, 근접 공격으로 <color=Red>파괴</color>할 수 있는 것들도 존재합니다.
+2051|TXT_TUTO_DAY5|<color=Red>Every 5 days the castle’s enemies grow stronger. </color>Some even change their attack patterns, so on the day after <color=Red>each 5-day mark</color>, be especially cautious and avoid pushing too far.|<color=Red>5日ごとに城の敵は強くなります。\n</color>攻撃パターンが変化する敵もいるため、<color=Red>各5日目の翌日</color>は特に注意し、無理に遠くまで探索しないようにしましょう。|<color=Red>매 5일마다 성의 적들이 강해집니다!</color> \n공격 패턴이 바뀌는 적들도 있으니 <color=Red>5일의 다음 날</color>에는 충분히 주의를 기울여서 너무 멀리 탐색을 나가지않도록 합시다.
+2052|TXT_POPUP_VENKA|The <color=yellow>inn</color> at the base is now unlocked.\nAt the inn, you can recover and <color=Red>save your game.</color>Please manage your time well so you can <color=yellow>safely return</color> before nightfall.|拠点の<color=yellow>宿屋</color>が解放されました。\n宿屋では回復はもちろん、<color=Red>ゲームをセーブ</color>できます。夜になる前に<color=yellow>安全に帰還</color>できるよう時間配分を心がけてください。|이제 거점에 <color=yellow>숙소</color>가 해금되었습니다! \n숙소에서는 회복은 물론 <color=Red>게임을 저장</color>할 수 있습니다. 밤이 되기 전에 <color=yellow>안전하게 귀환</color>할 수 있도록 시간을 잘 배분해보세요.
+3001|BTN_YES|YES|YES|YES
+3002|BTN_NO|NO|NO|NO
+3003|BTN_OK|OK|OK|OK
+3004|BTN_INN_REST|Stay|泊まる|숙박
+3005|BTN_INN_STAY|Rest|休息|휴식
+3006|BTN_LEAVE|Leave|去る|나가기
+3007|BTN_TALK|Talk|会話|대화
+3008|BTN_LAB_ENHANCE|Bible Upgrade|バイブル強化|바이블 강화
+3009|BTN_SMITH_ENHANCE|Weapon Upgrade|武器強化|무기 강화
+3010|BTN_REBECCA_TRANS|Transmission|転送|전송
+4001|LABEL_LEVEL|Level|レベル|레벨
+4002|LABEL_HP|Hit Points|生命力|생명력
+4003|LABEL_SP|Spirit Points|精神力|정신력
+4004|LABEL_ATK|Attack Power|攻撃力|공격력
+4005|LABEL_DEF|Defense|防御力|방어력
+4006|LABEL_DAY|DAY|日目|일차
+4007|LABEL_HOUR|HOUR|時|시
+9001|INTRO_SCRIPT_1|The Holy Empire of Yurationus.\nthe land of resplendent glory...|神聖帝国ユラティオヌス。\nその燦然たる栄光の地...|신성제국 유라티오누스. \n그 찬란한 영광의 땅...
+9002|INTRO_SCRIPT_2|Though it had entered an era of peace,\nstrange happenings began in a border stronghold.|平和の時代を迎えていたが、\n辺境の一つの要塞で奇妙な出来事が起こり始めた。|평화로운 시대를 맞이하고 있었지만, \n변방의 한 성채에서 기묘한 일들이 일어나기 시작했다.
+9003|INTRO_SCRIPT_3|The God-King Renas dispatched elite knights from the Holy Capital,\nyet their reports ceased as well.|神王レナスは聖都から精鋭の騎士たちを派遣したが、\n彼らもまた消息を絶った。|신왕 레나스는 성도에서 정예 기사들을 파견하였으나, \n그들 또한 소식이 끊어졌다.
+9004|INTRO_SCRIPT_4|At last, the final knight Enoch Lestard and the nun Rebecca\nset forth to uncover the truth.|やがて最後の騎士エノク レスタードと修道女レベッカが、\n真相を解き明かすために立ち上がる。|마침내 마지막 기사 에녹 레스타드와 수녀 레베카가 \n진상을 파헤치기 위해 나선다.
+9005|INTRO_SCRIPT_5|The time granted to them is a mere <color=Red>30 days</color>...|彼らに与えられた時間は、わずか<color=Red>30日</color>...|이들에게 주어진 시간은 단 <color=Red>30일</color>...
+5001|ITEM_NAME_1|Aries|アリエス|에리스
+5002|ITEM_NAME_2|Taurus|タウラス|토러스
+5003|ITEM_NAME_3|Gemini|ジェミニ|제미나이
+5004|ITEM_NAME_4|Cancer|キャンサー|캔서
+5005|ITEM_NAME_5|Leo|レオ|레오
+5006|ITEM_NAME_6|Virgo|ヴァルゴ|비르고
+5007|ITEM_NAME_7|Libra|ライブラ|리브라
+5008|ITEM_NAME_8|Scorpius|スコーピウス|스콜피우스
+5009|ITEM_NAME_9|Sagittarius|サジタリウス|사지타리우스
+5010|ITEM_NAME_10|Capricorn|カプリコーン|카프리콘
+5011|ITEM_NAME_11|Aquarius|アクエリアス|아쿠아리우스
+5012|ITEM_NAME_12|Pisces|ピスケス|피시즈
+5013|ITEM_NAME_13|Sword of Faith|信仰の剣|신앙의 검
+5014|ITEM_NAME_14|Spear of Ideals|理想の槍|이상의 창
+5015|ITEM_NAME_15|Sword of Ambition|野心の大剣|야심의 대검
+5016|ITEM_NAME_16|Dagger of Liberty|自由の短剣|자유의 단검
+5017|ITEM_NAME_17|Bow of Equality|平等の弓|평등의 활
+5020|ITEM_NAME_20|Red Herb|レッドハーブ|레드 허브
+5021|ITEM_NAME_21|Blue Herb|ブルーハーブ|블루 허브
+5022|ITEM_NAME_22|Golden Elixir|黄金の霊薬|황금의 영약
+5025|ITEM_NAME_25|Divine Ray|神聖な光線|신성한 광선
+5026|ITEM_NAME_26|Healing Prayer|癒しの祈り|치유의 기도
+5027|ITEM_NAME_27|Sphere of Darkness|闇の球体|어둠의 구체
+5028|ITEM_NAME_28|Crown of Radiance|輝きの冠|광채의 왕관
+5029|ITEM_NAME_29|Fourfold Sacred Path|四つの聖なる道|네 갈래의 신성한 길
+5030|ITEM_NAME_30|Immolation|犠牲|희생
+6001|ITEM_DESC_1| When the <color=Yellow>Stamina Gauge</color> is fully charged at least once, press <sprite name="pad_rb"> or <sprite name="key_x"> to use the <color=Red>Dash</color>.\nYou take no damage while performing the <color=Red>Dash</color>.| <color=Yellow>スタミナゲージ</color>が1つ以上満タンになっているとき、<sprite name="pad_rb">または<sprite name="key_x">を押すと\n<color=Red>ダッシュ</color>を使用できます。\n<color=Red>ダッシュ</color>中はダメージを受けません。|<color=Yellow>스테미너 게이지</color>가 1개이상 가득차 있을때 <sprite name="pad_rb"> 또는 <sprite name="key_x">를 눌러서 <color=Red>대쉬</color>를 사용할 수 있습니다.\n<color=Red>대쉬</color> 중에는 피해를 받지 않습니다.
+6002|ITEM_DESC_2|<color=Red>SP</color> recovery speed increases.|<color=Red>SP</color>回復速度が上昇します。|<color=Red>SP</color> 회복 속도가 상승합니다.
+6003|ITEM_DESC_3|After jumping, you can use <color=Red>a second jump</color>.|ジャンプ後、<color=Red>もう一度ジャンプ</color>が使用できます。|점프 후 <color=Red>한번 더 점프</color>를 사용할 수 있습니다.
+6004|ITEM_DESC_4|<color=Red>Bible</color> incantation speed increases.|<color=Red>バイブル</color>詠唱速度が上昇します。|<color=Red>바이블</color> 영창 속도가 상승합니다.
+6005|ITEM_DESC_5|<color=Red>Stamina</color> recovery speed increases.|<color=Red>スタミナ</color>回復速度が上昇します。|<color=Red>스태미너</color> 회복 속도가 상승합니다.
+6006|ITEM_DESC_6|<color=Red>Dash</color> can be used only once in mid-air.|空中から一度だけ<color=Red>ダッシュ</color>を使用できます。|공중에서 단 한번만 <color=Red>대쉬</color>를 사용할 수 있습니다.
+6007|ITEM_DESC_7|<color=Red>Night</color> illuminates the surroundings.|<color=Red>夜</color>になると周囲を照らします。|<color=Red>밤</color>이 되면 주변을 밝혀줍니다.
+6008|ITEM_DESC_8|Attacks can destroy <color=Red>specific walls</color>.|攻撃で<color=Red>特定の壁</color>を破壊できます。|공격으로 <color=Red>특정한 벽</color>을 부술 수 있습니다.
+6009|ITEM_DESC_9|You can also deal damage to enemies that appear at <color=Red>midnight</color>.|<color=Red>真夜中に現れる敵</color>にもダメージを与えることができます。|<color=Red>자정에 등장하는 적</color>들에게도 피해를 입힐 수 있습니다.
+6010|ITEM_DESC_10|When <color=Red>HP</color> reaches 0, survives with <color=Red>1</color>. This effect activates <color=Red>only once per day</color>.|<color=Red>HP</color>が0になった時、<color=Red>1</color>で生き残ります。この効果は1日に<color=Red>1回のみ</color>発動します。|<color=Red>HP</color>가 0이 될때 <color=Red>1</color>로 살아남습니다. 이 효과는 하루에 <color=Red>한번만</color> 발동합니다.
+6011|ITEM_DESC_11|When using <color=Red>dash</color>, you can move through <color=Red>air</color>.|<color=Red>ダッシュ</color>中に <color=Red>空中</color>を移動できます。|<color=Red>대쉬</color> 중에  <color=Red>공중</color>을 이동할 수 있습니다.
+6012|ITEM_DESC_12|Press <sprite name="pad_lb"> or <sprite name="key_m"> to view the <color=Red>map</color>.|<sprite name="pad_lb"> または <sprite name="key_m">を押すと\n<color=Red>マップ</color>を確認できます。|<sprite name="pad_lb"> 또는 <sprite name="key_m">을 눌러서\n<color=Red>지도</color>를 확인할 수 있습니다.
+6013|ITEM_DESC_13|A light one-handed sword capable of continuous attacks.|素早い攻撃を繰り出せる軽量の片手剣。|연속 공격이 가능한 가벼운 한손 검.
+6014|ITEM_DESC_14|A spear with a long reach and moderate speed, designed for thrusting.|攻撃距離が長く速度も適度な突き用の槍。|공격 거리가 길고 속도도 적당한 찌르기용 창.
+6015|ITEM_DESC_15|A powerful greatsword that is slow but has a large attack range.|遅いが攻撃範囲が広い強力な大剣。|느리지만 공격 범위가 넓은 강력한 대검.
+6016|ITEM_DESC_16|A throwing dagger with low attack power but capable of rapid attacks from a distance|攻撃力は低いが遠距離から素早く攻撃できる投擲短剣。|공격력이 낮지만 원거리에서 빠르게 공격할 수 있는 투척 단검.
+6017|ITEM_DESC_17|A bow that can attack in any desired direction. Adjust distance by holding the attack button longer, and adjust angle using the directional keys.|望む方向に攻撃できる弓。攻撃ボタンを押す時間で距離調節、方向キーで角度調節が可能。|원하는 방향으로 공격할 수 있는 활 공격 버튼을 누르는 시간으로 거리 조절, 방향키로 각도 조절이 가능.
+6020|ITEM_DESC_20|Maximum Hit Points increases by 10.|最大生命力が10増加します。|최대 생명력이 10만큼 증가합니다.
+6021|ITEM_DESC_21|Maximum Spirit Points increases by 10.|最大精神力が10増加します。|최대 정신력이 10만큼 증가합니다.
+6022|ITEM_DESC_22|The Stamina gauge gains one additional segment.|スタミナゲージが追加されます。|스테미너 게이지가 1칸 추가됩니다.
+6025|ITEM_DESC_25|A vertical pillar of holy light that pierces enemies and deals damage.|垂直方向に敵を貫通し、ダメージを与える聖なる光の柱。|수직으로 적을 관통하며 피해를 입히는 성스러운 빛의 기둥.
+6026|ITEM_DESC_26|Restores HP at regular intervals during the effect duration.|効果時間中、一定周期でHPを回復する。|효과 시간동안 일정 주기로 HP를 회복.
+6027|ITEM_DESC_27|Fires a black orb that pierces enemies in both directions, dealing damage.|左右方向に敵を貫通しながらダメージを与える黒い球体を発射する。|좌우 방향으로 적을 관통하며 피해를 입히는 검은 구체를 발사.
+6028|ITEM_DESC_28|Creates 4 protective shields around the user during the effect duration. Shields deal damage to enemies upon contact and then disappear.|効果時間中、周囲に4つの盾が生成される。盾は敵に接触するとダメージを与え消滅する。|효과 시간동안 주변에 4개의 방패가 생성된다. 방패는 적에게 닿으면 피해를 입히고 사라진다.
+6029|ITEM_DESC_29|Fires glowing orbs in 4 diagonal directions. Orbs reflect off walls and deal damage to enemies.|対角線上の4方向に輝く球体を発射する。球体は壁に接触すると反射し、敵にダメージを与える。|대각선 4방향으로 빛나는 구체를 발사. 구체는 벽에 닿으면 반사되며 적에게 피해를 입힌다.
+6030|ITEM_DESC_30|Attack power increases during the effect duration, but defense power decreases.|効果時間中、攻撃力が上昇するが、防御力が低下する。|효과 시간동안 공격력이 증가하지만, 방어력이 감소한다.

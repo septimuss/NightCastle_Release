@@ -1,0 +1,379 @@
+fileFormatVersion: 2
+guid: 6ca8d4dadb6733e46bf2bf6c72956268
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 9075518669753270807
+    second: Blast19(Green)_0
+  - first:
+      213: 6608019913372926123
+    second: Blast19(Green)_1
+  - first:
+      213: 2624326333581831132
+    second: Blast19(Green)_2
+  - first:
+      213: -9185326628008646508
+    second: Blast19(Green)_3
+  - first:
+      213: 6949850161190909614
+    second: Blast19(Green)_4
+  - first:
+      213: 317920052570635007
+    second: Blast19(Green)_5
+  - first:
+      213: -308360708182313367
+    second: Blast19(Green)_6
+  - first:
+      213: -6061303865200365849
+    second: Blast19(Green)_7
+  - first:
+      213: 4446322744840332489
+    second: Blast19(Green)_8
+  - first:
+      213: -6284849971884845812
+    second: Blast19(Green)_9
+  - first:
+      213: -21567386101278842
+    second: Blast19(Green)_10
+  - first:
+      213: 5660916793318375659
+    second: Blast19(Green)_11
+  - first:
+      213: 3199164742607146904
+    second: Blast19(Green)_12
+  - first:
+      213: 4237934521776156176
+    second: Blast19(Green)_13
+  - first:
+      213: 6621587439110749423
+    second: Blast19(Green)_14
+  - first:
+      213: 5643647424472634398
+    second: Blast19(Green)_15
+  - first:
+      213: 3384110194399235931
+    second: Blast19(Green)_16
+  - first:
+      213: 4663403938232976628
+    second: Blast19(Green)_17
+  - first:
+      213: 4942376189837891114
+    second: Blast19(Green)_18
+  - first:
+      213: -6459514637724093327
+    second: Blast19(Green)_19
+  - first:
+      213: -412790914046884307
+    second: Blast19(Green)_20
+  - first:
+      213: 3164233049768312813
+    second: Blast19(Green)_21
+  - first:
+      213: 3109034884722648164
+    second: Blast19(Green)_22
+  - first:
+      213: -3179160613384500911
+    second: Blast19(Green)_23
+  - first:
+      213: 1247435007276562045
+    second: Blast19(Green)_24
+  - first:
+      213: 7211996235342250990
+    second: Blast19(Green)_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Blast19(Green)_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 64
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 712c11f5528b2fd70800000000000000
+      internalID: 9075518669753270807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blast19(Green)_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 64
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba00d45b91764bb50800000000000000
+      internalID: 6608019913372926123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blast19(Green)_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdb29d765ea7b6420800000000000000
+      internalID: 2624326333581831132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blast19(Green)_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 498ab97091a278080800000000000000
+      internalID: -9185326628008646508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blast19(Green)_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea6b9f356e3d27060800000000000000
+      internalID: 6949850161190909614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blast19(Green)_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffa32787a9a796400800000000000000
+      internalID: 317920052570635007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blast19(Green)_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 64
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 966fa16d19b78bbf0800000000000000
+      internalID: -308360708182313367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blast19(Green)_7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 64
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7eea70faf3ce1eba0800000000000000
+      internalID: -6061303865200365849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ef48d80c630726844b923ca3f07a8e1c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Blast19(Green)_0: 9075518669753270807
+      Blast19(Green)_1: 6608019913372926123
+      Blast19(Green)_2: 2624326333581831132
+      Blast19(Green)_3: -9185326628008646508
+      Blast19(Green)_4: 6949850161190909614
+      Blast19(Green)_5: 317920052570635007
+      Blast19(Green)_6: -308360708182313367
+      Blast19(Green)_7: -6061303865200365849
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

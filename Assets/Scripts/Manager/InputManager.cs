@@ -1,0 +1,509 @@
+﻿using UnityEngine;
+using UnityEngine.InputSystem;
+
+[RequireComponent(typeof(PlayerInput))]
+public class InputManager : MonoBehaviour
+{
+    [HideInInspector] public PlayerController pc;
+    [HideInInspector] public Animator animator;
+    private Menu menu;
+    [HideInInspector] public PlayerInput playerInput;
+    [HideInInspector] public RebindUI rebindUI;
+    private InputActionMap savedActionMap;
+    private InputActionMap activeActionMap;
+    private ChapelSelectionUI chapelSelectionUI;
+    [HideInInspector] public bool upPressed = false;
+    [HideInInspector] public bool downPressed = false;
+    public float readyCount = 0.1f; // 씬 로드 후 조작 입력을 받을때까지 대기할 시간
+    [SerializeField, Range(0f, 1f)]
+    private float moveDeadzone = 0.35f; // 스틱 미세 흔들림 무시
+    [SerializeField] float mapToggleDebounce = 0.15f; // unscaled
+    float _lastMapToggleTime = -999f;
+    [Header("Map Hold Controls")]
+    [SerializeField] private float mapPanSpeed = 800f;   // px/sec (Unscaled)
+    [SerializeField] private float mapZoomSpeed = 1.5f;  // scale units/sec (Unscaled)
+    private Vector2 mapPanInput = Vector2.zero;          // -1..1 (기본 WASD/스틱)
+    private float mapZoomInput = 0f;                     // -1 = ZoomIn, +1 = ZoomOut
+
+    #region Singleton
+    private static InputManager instance;
+
+    public static InputManager Instance
+    {
+        get
+        {
+            if (instance == null)
+            {
+                InputManager inputManager = FindFirstObjectByType<InputManager>();
+                if (inputManager != null)
+                {
+                    instance = inputManager;
+                }
+                else
+                {
+                    instance = Create();
+                }
+            }
+            return instance;
+        }
+    }
+
+    #endregion
+    
+    private static InputManager Create()
+    {
+        return Instantiate(Resources.Load<InputManager>("Prefabs/System/InputManager"));
+    }
+    private void Awake()
+    {
+        if (Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        DontDestroyOnLoad(gameObject);
+        menu = FindFirstObjectByType<Menu>();
+        TryGetComponent(out playerInput);
+        TryGetComponent(out rebindUI);
+        var defaultMapName = playerInput.defaultActionMap;
+        if (string.IsNullOrEmpty(defaultMapName))
+        {
+            Debug.LogWarning("[Input] Default Action Map이 비어 있습니다.");
+            return;
+        }
+        // 1) 전체 끄기 (맵/액션 전부)
+        playerInput.actions.Disable();
+
+        // 2) 기본 맵만 켜기 (내장 스위치 사용)
+        //    내부적으로 현재 맵을 비활성/활성 처리하고 콜백까지 안전하게 다룹니다.
+        playerInput.SwitchCurrentActionMap(defaultMapName);
+        activeActionMap = playerInput.currentActionMap;
+
+        // 필요하면 현재 맵 참조
+        // var activeMap = playerInput.currentActionMap;
+    }
+
+    private void Update()
+    {
+        if (MapUI.Instance != null && MapUI.Instance.isMapVisible)
+        {
+            // 연속 패닝
+            if (mapPanInput.sqrMagnitude > 0.0001f)
+            {
+                // 입력(-1..1)을 픽셀/초로 환산
+                Vector2 deltaPx = mapPanInput * mapPanSpeed * Time.unscaledDeltaTime;
+                MapUI.Instance.PanMap(deltaPx);
+            }
+
+            // 연속 줌
+            if (Mathf.Abs(mapZoomInput) > 0.0001f)
+            {
+                float deltaScale = mapZoomInput * mapZoomSpeed * Time.unscaledDeltaTime;
+                MapUI.Instance.ZoomMap(deltaScale);
+            }
+        }
+    }
+
+    private void InitializeActionMaps()
+    {
+        activeActionMap = playerInput.actions.FindActionMap(playerInput.defaultActionMap);
+        foreach (var playerInputAction in playerInput.actions)
+        {
+            if (playerInputAction.actionMap.name != playerInput.defaultActionMap)
+            {
+                //Debug.Log(playerInputAction.actionMap.name);
+                playerInput.actions.FindActionMap(playerInputAction.actionMap.name).Disable();
+            }
+        }
+        SwitchActionMap(activeActionMap.name);
+    }
+    public void SaveKeyConfig(InputActionAsset actions)
+    {
+        var option = Serializer.Load<Option>("option");
+        if (option == null)
+        {
+            option = new Option(); // 기본값
+        }
+        // 현재 Asset의 모든 바인딩 오버라이드를 JSON으로 직렬화
+        option.bindingsJson = actions != null
+            ? InputActionRebindingExtensions.SaveBindingOverridesAsJson(actions)
+            : null;
+
+        Serializer.Save<Option>("option", option);
+    }
+    public Option LoadKeyConfig(InputActionAsset actions)
+    {
+        var option = Serializer.Load<Option>("option");
+        if (option == null)
+        {
+            option = new Option(); // 기본값
+        }
+
+        // 바인딩 JSON 복원
+        if (actions != null && !string.IsNullOrEmpty(option.bindingsJson))
+        {
+            // 기존 오버라이드 제거 후 JSON 적용(기본값: removeExisting=true)
+            InputActionRebindingExtensions.LoadBindingOverridesFromJson(actions, option.bindingsJson, true);
+        }
+
+        return option;
+    }
+    public void ToggleCurrentActionMap(bool _toggle)
+    {
+        if (_toggle)
+        {
+            playerInput.actions.Enable();
+        }
+        else
+        {
+            playerInput.actions.Disable();
+        }
+    }
+    public void SaveCurrentActionMap()
+    {
+        if (activeActionMap != null)
+        {
+            savedActionMap = activeActionMap;
+            Debug.Log(savedActionMap.ToString());
+        }
+    }
+    public void LoadCurrentActionMap()
+    {
+        if (savedActionMap != null)
+        {
+            activeActionMap.Disable();
+            activeActionMap = savedActionMap;
+            savedActionMap = null;
+            activeActionMap.Enable();
+        }
+    }
+    public void SwitchActionMap(string mapName)
+    {
+        activeActionMap.Disable();
+        activeActionMap = playerInput.actions.FindActionMap(mapName);
+        activeActionMap.Enable();
+        playerInput.SwitchCurrentActionMap(mapName);
+        if (mapName == "ChapelSelection")
+        {
+            chapelSelectionUI = FindFirstObjectByType<ChapelSelectionUI>();
+        }
+    }
+    // ChapelSelection 액션맵용 입력 처리
+    public void OnChapelNavigate(InputAction.CallbackContext context)
+    {
+        if (!chapelSelectionUI.IsChapelSelectionActive) return;
+
+        if (context.performed)
+        {
+            Vector2 input = context.ReadValue<Vector2>();
+
+            if (input.y > 0.5f) chapelSelectionUI.NavigateUp();
+            else if (input.y < -0.5f) chapelSelectionUI.NavigateDown();
+            else if (input.x < -0.5f) chapelSelectionUI.NavigateLeft();
+            else if (input.x > 0.5f) chapelSelectionUI.NavigateRight();
+        }
+    }
+
+    public void OnChapelConfirm(InputAction.CallbackContext context)
+    {
+        if (context.performed && chapelSelectionUI.IsChapelSelectionActive)
+        {
+            chapelSelectionUI.ConfirmSelection();
+        }
+    }
+
+    public void OnChapelCancel(InputAction.CallbackContext context)
+    {
+        if (context.performed && chapelSelectionUI != null && chapelSelectionUI.IsChapelSelectionActive)
+        {
+            chapelSelectionUI.HideChapelSelection();
+        }
+    }
+    public void OnMove(InputAction.CallbackContext context)
+    {
+        if (animator == null) return;
+
+        if (context.canceled)
+        {
+            pc.inputmove = 0f;
+            return;
+        }
+
+        if (context.started || context.performed)
+        {
+            // 수평만 취급, 수직은 완전히 무시
+            Vector2 input = context.ReadValue<Vector2>();
+            float x = input.x;
+
+            // 데드존 + 스냅 (-1, 0, 1)
+            if (Mathf.Abs(x) < moveDeadzone)
+                pc.inputmove = 0f;
+            else
+                pc.inputmove = Mathf.Sign(x); // -1 또는 +1
+        }
+    }
+
+    public void OnJump(InputAction.CallbackContext context)
+    {
+        if (animator == null) return;
+        if (context.performed)
+        {
+            if (animator.GetBool("sitdown") && pc.platform)
+            {
+                pc.inputplatform = true;
+            }
+            else if (pc.CheckJumpable() && animator != null)
+            {
+                pc.JumpStart();
+                animator.SetBool("jumpPress", true);
+            }
+        }
+        else
+        {
+            animator.SetBool("jumpPress", false);
+        }
+    }
+    public void OnUp(InputAction.CallbackContext context)
+    {
+        if (animator == null) return;
+        if (context.performed)
+        {
+            upPressed = true;
+
+            if (pc.castFinished && pc.castable[0])
+            {
+                animator.SetTrigger(DataBase.Instance.currentMagic[0].magicName);
+            }
+            else if (DataBase.Instance.interactionInputable)
+            {
+                DataBase.Instance.inputInteraction = true;
+            }
+        }
+        else if (context.canceled && animator != null)
+        {
+            upPressed = false;
+            DataBase.Instance.inputInteraction = false;
+        }
+    }
+    public void OnDown(InputAction.CallbackContext context)
+    {
+        if (animator == null) return;
+        if (context.performed)
+        {
+            downPressed = true;
+
+            if (pc.castFinished && pc.castable[2])
+            {
+                animator.SetTrigger(DataBase.Instance.currentMagic[2].magicName);
+            }
+            else
+            {
+                animator.SetBool("sitdown", true);
+            }
+        }
+        else if (context.canceled)
+        {
+            downPressed = false;
+            animator.SetBool("sitdown", false);
+        }
+    }
+    public void OnRight(InputAction.CallbackContext context)
+    {
+        if (animator == null) return;
+        if (context.performed)
+        {
+            if (pc.castFinished && pc.castable[1])
+            {
+                animator.SetTrigger(DataBase.Instance.currentMagic[1].magicName);
+            }
+        }
+    }
+    public void OnLeft(InputAction.CallbackContext context)
+    {
+        if (animator == null) return;
+        if (context.performed)
+        {
+            if (pc.castFinished && pc.castable[3])
+            {
+                animator.SetTrigger(DataBase.Instance.currentMagic[3].magicName);
+            }
+        }
+    }
+    public void OnAttack(InputAction.CallbackContext context)
+    {
+        if (animator == null) return;
+        if (context.performed)
+        {
+            if (!pc.dashing)
+            {
+                if (pc.isBowMode)
+                {
+                    pc.StartBowAiming();
+                }
+                else
+                {
+                    animator.SetTrigger("attack");
+                }
+            }
+        }
+        else if (context.canceled)
+        {
+            if (pc.isBowMode && pc.isAiming)
+            {
+                pc.FireBow();
+            }
+            else
+            {
+                animator.ResetTrigger("attack");
+            }
+        }
+    }
+
+    public void OnDash(InputAction.CallbackContext context)
+    {
+        if (animator == null) return;
+        if (context.performed)
+        {
+            if (pc.EnoughDashCost() && pc.CheckDashable())
+            {
+                animator.SetTrigger("dash");
+            }
+        }
+        else
+        {
+            animator.ResetTrigger("dash");
+        }
+    }
+    public void OnMagicUse(InputAction.CallbackContext context)
+    {
+        if (animator == null) return;
+        if (context.performed)
+        {
+            animator.SetBool("cast", true);
+        }
+        else
+        {
+            animator.SetBool("cast", false);
+        }
+    }
+    public void OnOpenMenu(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            menu.OpenMenu();
+        }
+    }
+    public void OnNavigateMap(InputAction.CallbackContext context)
+    {
+        if (!MapUI.Instance.isMapVisible) return;
+
+        if (context.started || context.performed)
+            mapPanInput = context.ReadValue<Vector2>();   // -1..1
+        else if (context.canceled)
+            mapPanInput = Vector2.zero;
+    }
+    public void OnToggleMap(InputAction.CallbackContext context)
+    {
+        if (!context.performed) return;
+        if (Time.unscaledTime - _lastMapToggleTime < mapToggleDebounce) return;
+        _lastMapToggleTime = Time.unscaledTime;
+
+        MapUI.Instance.ToggleMap();
+        if (MapUI.Instance.isMapVisible)
+        {
+            mapPanInput = Vector2.zero;
+            mapZoomInput = 0f;
+            MapUI.Instance.ResetZoomToDefault(centerOnPlayer: true);
+        }
+        MapUI.Instance.ShowMapControl();
+    }
+    public void OnMapZoomIn(InputAction.CallbackContext context)
+    {
+        if (!MapUI.Instance.isMapVisible) return;
+
+        if (context.started || context.performed)
+            mapZoomInput = -1f;       // Zoom In 방향
+        else if (context.canceled)
+            mapZoomInput = 0f;
+    }
+
+    public void OnMapZoomOut(InputAction.CallbackContext context)
+    {
+        if (!MapUI.Instance.isMapVisible) return;
+
+        if (context.started || context.performed)
+            mapZoomInput = +1f;       // Zoom Out 방향
+        else if (context.canceled)
+            mapZoomInput = 0f;
+    }
+    public void OnMapCenter(InputAction.CallbackContext context)
+    {
+        if (MapUI.Instance.isMapVisible && context.performed)
+        {
+            MapUI.Instance.CenterOnPlayer();
+        }
+    }
+
+
+    public void OnNavigate(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+
+        }
+    }
+    public void OnConfirm(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+
+        }
+        if (context.performed && DialogUI.Instance != null)
+        {
+            if (DialogUI.Instance.gameObject.activeSelf)
+            {
+                DialogUI.Instance.SkipByDialogId(DialogUI.Instance.currentDialogId, false);
+            }
+        }
+    }
+
+    public void OnCancle(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            // LaboratoryManager가 활성화되어 있고 enhanceUI가 열려있는 경우
+            LaboratoryManager labManager = FindFirstObjectByType<LaboratoryManager>();
+            if (labManager != null && labManager.IsEnhanceUIActive() && !labManager.IsPopupActive())
+            {
+                labManager.CloseEnhanceUI();
+                return;
+            }
+            // SmithManager가 활성화되어 있고 enhanceUI가 열려있는 경우
+            SmithManager smithManager = FindFirstObjectByType<SmithManager>();
+            if (smithManager != null && smithManager.IsEnhanceUIActive() && !smithManager.IsPopupActive())
+            {
+                smithManager.CloseEnhanceUI();
+                return;
+            }
+            // 기존 메뉴 cancel 로직
+            if (menu.inSubMenu)
+            {
+                menu.OutSubMenu();
+            }
+            else if (menu.inMenu)
+            {
+                menu.CloseMenu();
+            }
+        }
+    }
+    public void OnSkip(InputAction.CallbackContext context)
+    {
+        if (context.performed && DialogUI.Instance != null)
+        {
+            if (DialogUI.Instance.gameObject.activeSelf)
+            {
+                DialogUI.Instance.SkipByDialogId(DialogUI.Instance.currentDialogId, false);
+            }
+        }
+    }
+}

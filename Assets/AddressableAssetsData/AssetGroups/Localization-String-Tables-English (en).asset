@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Localization-String-Tables-English (en)
+  m_EditorClassIdentifier: 
+  m_GroupName: Localization-String-Tables-English (en)
+  m_Data:
+    m_SerializedData: []
+  m_GUID: 9feb71fdc7cd8fc47a4be1e381709539
+  m_SerializeEntries: []
+  m_ReadOnly: 1
+  m_Settings: {fileID: 11400000, guid: 0051a6a283b88c146afc7a07d8156082, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: fb8a35c11ed95df45bf5a40875cdb22c, type: 2}
+    - {fileID: 11400000, guid: 3419f2f141c5ba340a31444c88701d1d, type: 2}
+  m_FolderEntryCache: []
+  m_AssetCollectionEntryCache: []
+  <FlaggedDuringContentUpdateRestriction>k__BackingField: 0
+  m_CurrentHash:
+    bytes[0]: 56
+    bytes[1]: 201
+    bytes[2]: 71
+    bytes[3]: 254
+    bytes[4]: 21
+    bytes[5]: 52
+    bytes[6]: 58
+    bytes[7]: 58
+    bytes[8]: 27
+    bytes[9]: 45
+    bytes[10]: 33
+    bytes[11]: 74
+    bytes[12]: 129
+    bytes[13]: 37
+    bytes[14]: 142
+    bytes[15]: 27

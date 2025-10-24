@@ -1,0 +1,14 @@
+SceneName,SceneMoveId,MoveTo,NewMoveId
+EmptyChapel1001,1,Start,1
+EmptyChapel1001,2,Stage1_1,2
+EmptyChapel1001,34,Stage1_1,2
+EmptyChapel1002,5,Stage2_1,1
+EmptyChapel1002,6,Stage2_1,2
+EmptyChapel1003,10,Stage2_2,1
+EmptyChapel1003,11,Stage2_2,2
+EmptyChapel1004,14,Stage3_1,1
+EmptyChapel1004,15,Stage3_2,2
+EmptyChapel1005,20,Stage4_1,1
+EmptyChapel1005,21,Stage4_1,2
+EmptyChapel1006,23,Stage4_2,1
+EmptyChapel1006,24,Stage4_2,2

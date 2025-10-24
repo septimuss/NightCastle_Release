@@ -1,0 +1,6 @@
+Type,Days,NightBossName,NightMinionsName,SpawnTimer,SpawnRateMin,SpawnRateMax,SpawnRandomPosX,SpawnRandomPosY
+1,0,NightBoss,Baby,5,0,80,6,6
+1,5,NightBoss,Baby,5,0,70,5,5
+1,10,NightBoss,Baby,5,0,60,4,4
+1,15,NightBoss,Baby,5,0,50,3,3
+1,20,NightBoss,Baby,5,0,50,3,3

@@ -1,0 +1,15 @@
+Id,StringEnum,Prefab,Normal,Pleasure,Anger,Sad,Surprise
+101,NAME_ENOCH,Prefabs/Enoch,ui_portrait_0,ui_portrait_0,ui_portrait_0,ui_portrait_0,ui_portrait_0
+102,NAME_REBECCA,Prefabs/Npc/Rebecca,ui_portrait_1,ui_portrait_1,ui_portrait_1,ui_portrait_1,ui_portrait_1
+302,NAME_ELIGOS,Prefabs/Boss/Eligos,ui_portrait_2,ui_portrait_2,ui_portrait_2,ui_portrait_2,ui_portrait_2
+304,NAME_ANGEL,Prefabs/Boss/Angel,ui_portrait_3,ui_portrait_3,ui_portrait_3,ui_portrait_3,ui_portrait_3
+303,NAME_ASSASSIN,Prefabs/Boss/Assassin,ui_portrait_4,ui_portrait_4,ui_portrait_4,ui_portrait_4,ui_portrait_4
+301,NAME_SABER,Prefabs/Boss/Saber,ui_portrait_5,ui_portrait_5,ui_portrait_5,ui_portrait_5,ui_portrait_5
+305,NAME_LILITH,Prefabs/Boss/Lilith,ui_portrait_9,ui_portrait_9,ui_portrait_9,ui_portrait_9,ui_portrait_9
+306,NAME_NIGHTKING,Prefabs/Boss/NightBoss,ui_portrait_10,ui_portrait_10,ui_portrait_10,ui_portrait_10,ui_portrait_10
+111,NAME_ENOCH,Prefabs/Enoch,ui_portrait_0,ui_portrait_0,ui_portrait_0,ui_portrait_0,ui_portrait_0
+999,NAME_ENOCH,Prefabs/Enoch,ui_portrait_0,ui_portrait_0,ui_portrait_0,ui_portrait_0,ui_portrait_0
+112,NAME_REBECCA,Prefabs/Npc/Rebecca,ui_portrait_1,ui_portrait_1,ui_portrait_2,ui_portrait_2,ui_portrait_1
+901,NAME_BENKA,Prefabs/Npc/Venka,ui_portrait_6,ui_portrait_shop_0,ui_portrait_shop_0,ui_portrait_shop_0,ui_portrait_shop_0
+902,NAME_SERENE,Prefabs/Npc/Serene,ui_portrait_7,ui_portrait_shop_1,ui_portrait_shop_1,ui_portrait_shop_1,ui_portrait_shop_1
+903,NAME_DOCDOR,Prefabs/Npc/Rashid,ui_portrait_8,ui_portrait_shop_2,ui_portrait_shop_2,ui_portrait_shop_2,ui_portrait_shop_2

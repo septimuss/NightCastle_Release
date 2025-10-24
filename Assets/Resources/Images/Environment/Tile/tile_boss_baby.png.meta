@@ -1,0 +1,378 @@
+fileFormatVersion: 2
+guid: e7228c752e3264148ae4e0121f51d840
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -259258053621785861
+    second: tile_boss_baby_0
+  - first:
+      213: -2806546515143762977
+    second: tile_boss_baby_1
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 256
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tile_boss_baby_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 31
+        width: 70
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 22, y: -19}
+        - {x: 20, y: -17}
+        - {x: 21, y: -16}
+        - {x: 23, y: -18}
+        - {x: 27, y: -18}
+        - {x: 28, y: -17}
+        - {x: 34, y: -17}
+        - {x: 35, y: -16}
+        - {x: 35, y: -11}
+        - {x: 31, y: -5}
+        - {x: 31, y: -3}
+        - {x: 33, y: -1}
+        - {x: 33, y: 2}
+        - {x: 32, y: 3}
+        - {x: 32, y: 6}
+        - {x: 30, y: 10}
+        - {x: 30, y: 15}
+        - {x: 27, y: 18}
+        - {x: 25, y: 18}
+        - {x: 20, y: 14}
+        - {x: 20, y: 10}
+        - {x: 19, y: 9}
+        - {x: 17, y: 6}
+        - {x: 16, y: 6}
+        - {x: 12, y: 3}
+        - {x: 9, y: 3}
+        - {x: 8, y: 4}
+        - {x: 8, y: 5}
+        - {x: 4, y: 9}
+        - {x: 4, y: 11}
+        - {x: 6, y: 13}
+        - {x: 6, y: 17}
+        - {x: 8, y: 21}
+        - {x: 7, y: 22}
+        - {x: 3, y: 22}
+        - {x: -2, y: 17}
+        - {x: -3, y: 13}
+        - {x: -4, y: 12}
+        - {x: -4, y: 10}
+        - {x: -5, y: 9}
+        - {x: -5, y: 7}
+        - {x: -2, y: 3}
+        - {x: -1, y: 2}
+        - {x: -5, y: 3}
+        - {x: -7, y: 6}
+        - {x: -9, y: 7}
+        - {x: -9, y: 10}
+        - {x: -7, y: 11}
+        - {x: -5, y: 17}
+        - {x: -7, y: 19}
+        - {x: -9, y: 19}
+        - {x: -12, y: 18}
+        - {x: -16, y: 13}
+        - {x: -16, y: 11}
+        - {x: -18, y: 9}
+        - {x: -18, y: 7}
+        - {x: -17, y: 4}
+        - {x: -14, y: 1}
+        - {x: -16, y: 0}
+        - {x: -21, y: 0}
+        - {x: -23, y: 2}
+        - {x: -25, y: 2}
+        - {x: -26, y: 1}
+        - {x: -34, y: 1}
+        - {x: -35, y: 0}
+        - {x: -35, y: -3}
+        - {x: -34, y: -5}
+        - {x: -31, y: -6}
+        - {x: -27, y: -9}
+        - {x: -23, y: -9}
+        - {x: -22, y: -8}
+        - {x: -20, y: -8}
+        - {x: -19, y: -9}
+        - {x: -15, y: -9}
+        - {x: -14, y: -10}
+        - {x: -9, y: -10}
+        - {x: -8, y: -9}
+        - {x: -4, y: -9}
+        - {x: 3, y: -13}
+        - {x: 3, y: -15}
+        - {x: 6, y: -18}
+        - {x: 9, y: -18}
+        - {x: 11, y: -19}
+        - {x: 14, y: -15}
+        - {x: 18, y: -22}
+        - {x: 22, y: -22}
+      tessellationDetail: 1
+      bones: []
+      spriteID: bfad6b08c2ee66cf0800000000000000
+      internalID: -259258053621785861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tile_boss_baby_1
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 11
+        width: 122
+        height: 106
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 61, y: 53}
+        - {x: -61, y: 53}
+        - {x: -61, y: 37}
+        - {x: -60, y: 36}
+        - {x: -58, y: 36}
+        - {x: -55, y: 38}
+        - {x: -46, y: 38}
+        - {x: -45, y: 37}
+        - {x: -39, y: 37}
+        - {x: -38, y: 36}
+        - {x: -36, y: 36}
+        - {x: -35, y: 37}
+        - {x: -11, y: 37}
+        - {x: -10, y: 38}
+        - {x: -7, y: 38}
+        - {x: -5, y: 39}
+        - {x: -3, y: 38}
+        - {x: -3, y: 37}
+        - {x: 1, y: 34}
+        - {x: -1, y: 30}
+        - {x: -5, y: 29}
+        - {x: -6, y: 30}
+        - {x: -8, y: 30}
+        - {x: -11, y: 27}
+        - {x: -11, y: 26}
+        - {x: -14, y: 22}
+        - {x: -14, y: 17}
+        - {x: -12, y: 15}
+        - {x: -9, y: 16}
+        - {x: -9, y: 18}
+        - {x: -7, y: 20}
+        - {x: -4, y: 20}
+        - {x: 1, y: 23}
+        - {x: 2, y: 22}
+        - {x: 4, y: 22}
+        - {x: 7, y: 25}
+        - {x: 8, y: 29}
+        - {x: 10, y: 31}
+        - {x: 11, y: 30}
+        - {x: 13, y: 30}
+        - {x: 16, y: 33}
+        - {x: 17, y: 33}
+        - {x: 18, y: 32}
+        - {x: 21, y: 32}
+        - {x: 24, y: 35}
+        - {x: 30, y: 36}
+        - {x: 31, y: 37}
+        - {x: 34, y: 37}
+        - {x: 35, y: 36}
+        - {x: 39, y: 35}
+        - {x: 40, y: 34}
+        - {x: 40, y: 32}
+        - {x: 42, y: 29}
+        - {x: 45, y: 28}
+        - {x: 50, y: 23}
+        - {x: 50, y: 19}
+        - {x: 46, y: 24}
+        - {x: 43, y: 25}
+        - {x: 40, y: 25}
+        - {x: 39, y: 24}
+        - {x: 37, y: 24}
+        - {x: 36, y: 25}
+        - {x: 34, y: 25}
+        - {x: 33, y: 27}
+        - {x: 28, y: 29}
+        - {x: 24, y: 29}
+        - {x: 22, y: 27}
+        - {x: 23, y: 25}
+        - {x: 21, y: 24}
+        - {x: 17, y: 24}
+        - {x: 14, y: 21}
+        - {x: 14, y: 19}
+        - {x: 18, y: 14}
+        - {x: 19, y: 14}
+        - {x: 23, y: 18}
+        - {x: 24, y: 18}
+        - {x: 22, y: 16}
+        - {x: 22, y: 15}
+        - {x: 25, y: 13}
+        - {x: 23, y: 8}
+        - {x: 27, y: 5}
+        - {x: 27, y: 2}
+        - {x: 29, y: 0}
+        - {x: 29, y: -3}
+        - {x: 27, y: -5}
+        - {x: 27, y: -6}
+        - {x: 28, y: -8}
+        - {x: 25, y: -12}
+        - {x: 25, y: -15}
+        - {x: 27, y: -17}
+        - {x: 25, y: -19}
+        - {x: 25, y: -21}
+        - {x: 27, y: -23}
+        - {x: 26, y: -25}
+        - {x: 31, y: -31}
+        - {x: 29, y: -33}
+        - {x: 29, y: -36}
+        - {x: 32, y: -41}
+        - {x: 36, y: -40}
+        - {x: 40, y: -36}
+        - {x: 39, y: -34}
+        - {x: 39, y: -31}
+        - {x: 43, y: -24}
+        - {x: 45, y: -24}
+        - {x: 47, y: -26}
+        - {x: 47, y: -31}
+        - {x: 48, y: -32}
+        - {x: 49, y: -38}
+        - {x: 50, y: -39}
+        - {x: 48, y: -42}
+        - {x: 48, y: -46}
+        - {x: 52, y: -53}
+        - {x: 61, y: -53}
+      - - {x: 40, y: 9}
+        - {x: 41, y: 12}
+        - {x: 43, y: 11}
+        - {x: 47, y: 7}
+        - {x: 50, y: 6}
+        - {x: 49, y: 5}
+        - {x: 47, y: 5}
+        - {x: 46, y: 6}
+        - {x: 41, y: 6}
+        - {x: 39.199997, y: 4.199997}
+      tessellationDetail: 1
+      bones: []
+      spriteID: fdbde3f60d42d09d0800000000000000
+      internalID: -2806546515143762977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 7ffb292201456ce4ca13d26e262c3e28
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      tile_boss_baby_0: -259258053621785861
+      tile_boss_baby_1: -2806546515143762977
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

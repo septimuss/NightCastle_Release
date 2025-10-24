@@ -1,0 +1,1401 @@
+fileFormatVersion: 2
+guid: cffc626481bbfe646b6fae228d01cf88
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5381082409269373142
+    second: fx_ingame_0
+  - first:
+      213: 6317098140151893184
+    second: fx_ingame_1
+  - first:
+      213: 3941856302491659080
+    second: fx_ingame_2
+  - first:
+      213: -2188248772231727474
+    second: fx_ingame_3
+  - first:
+      213: -6636676834889475158
+    second: fx_ingame_4
+  - first:
+      213: -2849931805345731499
+    second: fx_ingame_5
+  - first:
+      213: -7649617598421233751
+    second: fx_ingame_6
+  - first:
+      213: -3981703950620964219
+    second: fx_ingame_7
+  - first:
+      213: -6745608369871042336
+    second: fx_ingame_8
+  - first:
+      213: 6005716380435859510
+    second: fx_ingame_9
+  - first:
+      213: 4182462527765621500
+    second: fx_ingame_10
+  - first:
+      213: 1717549367517640636
+    second: fx_ingame_11
+  - first:
+      213: 6472595595732347951
+    second: fx_ingame_12
+  - first:
+      213: -8296040434385871223
+    second: fx_ingame_13
+  - first:
+      213: 6285984011702443249
+    second: fx_ingame_14
+  - first:
+      213: 2296663260782996955
+    second: fx_ingame_15
+  - first:
+      213: -8511620898984841072
+    second: fx_ingame_16
+  - first:
+      213: 3101612013825725000
+    second: fx_ingame_17
+  - first:
+      213: 2996758564951854938
+    second: fx_ingame_18
+  - first:
+      213: 5429171431338884063
+    second: fx_ingame_19
+  - first:
+      213: 1239939596468301233
+    second: fx_ingame_20
+  - first:
+      213: 285258728817074664
+    second: fx_ingame_21
+  - first:
+      213: 3837282546132839299
+    second: fx_ingame_22
+  - first:
+      213: 3945637304114045303
+    second: fx_ingame_23
+  - first:
+      213: -5378590429221574803
+    second: fx_ingame_24
+  - first:
+      213: 6374888537604484090
+    second: fx_ingame_25
+  - first:
+      213: -2250768004800232419
+    second: fx_ingame_26
+  - first:
+      213: 5795571157394489801
+    second: fx_ingame_27
+  - first:
+      213: 3695323159242303320
+    second: fx_ingame_28
+  - first:
+      213: 9183627803494366485
+    second: fx_ingame_29
+  - first:
+      213: 7621869139893668046
+    second: fx_ingame_30
+  - first:
+      213: -1423169562881404173
+    second: fx_ingame_31
+  - first:
+      213: 6591251533180438978
+    second: fx_ingame_32
+  - first:
+      213: 6333151592190905741
+    second: fx_ingame_33
+  - first:
+      213: -4430726282925078303
+    second: fx_ingame_34
+  - first:
+      213: 162771034989230341
+    second: fx_ingame_35
+  - first:
+      213: 9105739205212626304
+    second: fx_ingame_36
+  - first:
+      213: -3405432742024217381
+    second: fx_ingame_37
+  - first:
+      213: -8142726530659088408
+    second: fx_ingame_38
+  - first:
+      213: 7472795063557225514
+    second: fx_ingame_39
+  - first:
+      213: 6609809321410202533
+    second: fx_ingame_40
+  - first:
+      213: -8716122914796829156
+    second: fx_ingame_41
+  - first:
+      213: 215991072750507072
+    second: fx_ingame_42
+  - first:
+      213: 1686466948918238697
+    second: fx_ingame_43
+  - first:
+      213: -2365542989143441573
+    second: fx_ingame_44
+  externalObjects: {}
+  serializedVersion: 12
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 1
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 256
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 256
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 256
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Server
+    maxTextureSize: 256
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fx_ingame_0
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 140
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d8aa97e0f17daa40800000000000000
+      internalID: 5381082409269373142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_1
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 140
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ccc80ff947daa750800000000000000
+      internalID: 6317098140151893184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_2
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 138
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84b66a91c6944b630800000000000000
+      internalID: 3941856302491659080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_3
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 136
+        width: 15
+        height: 8
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8671f2e557c1a1e0800000000000000
+      internalID: -2188248772231727474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_4
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 136
+        width: 15
+        height: 12
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aab595fc499c5e3a0800000000000000
+      internalID: -6636676834889475158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_5
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 136
+        width: 15
+        height: 16
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55ca7446f120378d0800000000000000
+      internalID: -2849931805345731499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_6
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 136
+        width: 14
+        height: 23
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9af868ad25917d590800000000000000
+      internalID: -7649617598421233751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_7
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 138
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58ac7765a552eb8c0800000000000000
+      internalID: -3981703950620964219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_8
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 138
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e84fe76de8c262a0800000000000000
+      internalID: -6745608369871042336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_12
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 127
+        width: 9
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2c626aa66743d950800000000000000
+      internalID: 6472595595732347951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_13
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 127
+        width: 10
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98e1722ed2b8edc80800000000000000
+      internalID: -8296040434385871223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_15
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 117
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdd29a341136fdf10800000000000000
+      internalID: 2296663260782996955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_16
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 117
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 090b73d83e5a0e980800000000000000
+      internalID: -8511620898984841072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_17
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 118
+        width: 10
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8429a2b81b32b0b20800000000000000
+      internalID: 3101612013825725000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_18
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 118
+        width: 9
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5f809d8900a69920800000000000000
+      internalID: 2996758564951854938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_19
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 107
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fdb37add6aa485b40800000000000000
+      internalID: 5429171431338884063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_20
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 106
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bd2f665e76253110800000000000000
+      internalID: 1239939596468301233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_21
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 105
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e1a8307d4175f300800000000000000
+      internalID: 285258728817074664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_26
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 103
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d14411abc6aa3c0e0800000000000000
+      internalID: -2250768004800232419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_27
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 103
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c18ffae2410e6050800000000000000
+      internalID: 5795571157394489801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_28
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 103
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85769eca5dc684330800000000000000
+      internalID: 3695323159242303320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_35
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 80
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5097148d467424200800000000000000
+      internalID: 162771034989230341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_36
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 81
+        width: 19
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08ddb0810951e5e70800000000000000
+      internalID: 9105739205212626304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_37
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 83
+        width: 19
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdc7921c6f87db0d0800000000000000
+      internalID: -3405432742024217381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_38
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 84
+        width: 13
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e78ae4cc593ffe80800000000000000
+      internalID: -8142726530659088408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_9
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 118
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 638cf957a37985350800000000000000
+      internalID: 6005716380435859510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_10
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 118
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfa2ad562871b0a30800000000000000
+      internalID: 4182462527765621500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_11
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 118
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb7f51fbc06f5d710800000000000000
+      internalID: 1717549367517640636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_14
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 103
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1fc1f41772d4c3750800000000000000
+      internalID: 6285984011702443249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_22
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 101
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38bed091524c04530800000000000000
+      internalID: 3837282546132839299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_23
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 100
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7716f342938b1c630800000000000000
+      internalID: 3945637304114045303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_24
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 42
+        width: 12
+        height: 34
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d67aee960886b55b0800000000000000
+      internalID: -5378590429221574803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_25
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 45
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afbef9e6957287850800000000000000
+      internalID: 6374888537604484090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_29
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 106
+        width: 13
+        height: 1
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51dbea094dcc27f70800000000000000
+      internalID: 9183627803494366485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_30
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 99
+        width: 10
+        height: 1
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec8cfdfa99156c960800000000000000
+      internalID: 7621869139893668046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_31
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 9
+        width: 27
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 111e823e7c7572c4fb0f852546c2391d
+      internalID: 1751877047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_32
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 7
+        width: 16
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6488464ea6f5b5b4ab818d2f093788d3
+      internalID: -743965498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_33
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 6
+        width: 16
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3137271c5924db4898def296540bd2f
+      internalID: 182029445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_34
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 5
+        width: 18
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b951158dc468a4429304251febaf0e4
+      internalID: -1934269728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_39
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 16
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0985c9c7b4f2f34a9db911bdac6c1b1
+      internalID: -601763209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_40
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 18
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ce3a47025f577a49889a2722b1bed43
+      internalID: 1241128147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_45
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 20
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b53cef36ab95d842922e60bf64be725
+      internalID: -1230677709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_46
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 4
+        width: 7
+        height: 5
+      alignment: 5
+      pivot: {x: 1, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17a1c1d509d5bfa499f9479a5822ab63
+      internalID: 861970197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_47
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 4
+        width: 11
+        height: 5
+      alignment: 5
+      pivot: {x: 1, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aea9f030311f2d94899ed905ddee1f26
+      internalID: 1298721468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_48
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 23
+        width: 6
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71ebd215cbc5435469486cd1b466285c
+      internalID: -221042478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_49
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 14
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf882b1bf4059ef4a82d6a51d27648e4
+      internalID: 117816031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_50
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 8
+        width: 4
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e7ee1a4cc292a642946d04aac6b4f53
+      internalID: -1961726052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_51
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 8
+        width: 4
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47c12ee32776ab445b477a8c5777693e
+      internalID: 2023903706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_52
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 14
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d468cc8a9b6f9b144a7f9de7bbe5741b
+      internalID: -1251280865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_53
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 23
+        width: 6
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 753f392b5177a1d40a5d21ae9322636f
+      internalID: 1228402871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ingame_54
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 83
+        width: 13
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d30b8abce6a397a43a3d25b6eafd05de
+      internalID: -1988351194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      fx_ingame_0: 5381082409269373142
+      fx_ingame_1: 6317098140151893184
+      fx_ingame_10: 4182462527765621500
+      fx_ingame_11: 1717549367517640636
+      fx_ingame_12: 6472595595732347951
+      fx_ingame_13: -8296040434385871223
+      fx_ingame_14: 6285984011702443249
+      fx_ingame_15: 2296663260782996955
+      fx_ingame_16: -8511620898984841072
+      fx_ingame_17: 3101612013825725000
+      fx_ingame_18: 2996758564951854938
+      fx_ingame_19: 5429171431338884063
+      fx_ingame_2: 3941856302491659080
+      fx_ingame_20: 1239939596468301233
+      fx_ingame_21: 285258728817074664
+      fx_ingame_22: 3837282546132839299
+      fx_ingame_23: 3945637304114045303
+      fx_ingame_24: -5378590429221574803
+      fx_ingame_25: 6374888537604484090
+      fx_ingame_26: -2250768004800232419
+      fx_ingame_27: 5795571157394489801
+      fx_ingame_28: 3695323159242303320
+      fx_ingame_29: 9183627803494366485
+      fx_ingame_3: -2188248772231727474
+      fx_ingame_30: 7621869139893668046
+      fx_ingame_31: 1751877047
+      fx_ingame_32: -743965498
+      fx_ingame_33: 182029445
+      fx_ingame_34: -1934269728
+      fx_ingame_35: 162771034989230341
+      fx_ingame_36: 9105739205212626304
+      fx_ingame_37: -3405432742024217381
+      fx_ingame_38: -8142726530659088408
+      fx_ingame_39: -601763209
+      fx_ingame_4: -6636676834889475158
+      fx_ingame_40: 1241128147
+      fx_ingame_41: -8716122914796829156
+      fx_ingame_42: 215991072750507072
+      fx_ingame_43: 1686466948918238697
+      fx_ingame_44: -2365542989143441573
+      fx_ingame_45: -1230677709
+      fx_ingame_46: 861970197
+      fx_ingame_47: 1298721468
+      fx_ingame_48: -221042478
+      fx_ingame_49: 117816031
+      fx_ingame_5: -2849931805345731499
+      fx_ingame_50: -1961726052
+      fx_ingame_51: 2023903706
+      fx_ingame_52: -1251280865
+      fx_ingame_53: 1228402871
+      fx_ingame_54: -1988351194
+      fx_ingame_6: -7649617598421233751
+      fx_ingame_7: -3981703950620964219
+      fx_ingame_8: -6745608369871042336
+      fx_ingame_9: 6005716380435859510
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 3
+  tags:
+  - Ground
+  - Enemy
+  - Item
+  - PlayerAttack
+  - FX
+  - StartPoint
+  - Projectile
+  - Wall
+  - BoundingBox
+  - Breakable
+  - Trap
+  - VRCamera
+  - BossHpBar
+  - Canvas
+  - TalkBox
+  - Npc
+  - Platform
+  - InGameUI
+  - Global Light
+  - RoomTrigger
+  - SceneMove
+  - PlayerBody
+  - PlayerNode
+  - NoneNpc
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - 
+  - Water
+  - UI
+  - Projectile
+  - 
+  - Ground
+  - Player
+  - Npc
+  - Enemy
+  - Item
+  - BoundingBox
+  - Map
+  - GhostEnemy
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  - name: BG_Depth3
+    uniqueID: 990527965
+    locked: 0
+  - name: BG_Depth2
+    uniqueID: 2651182209
+    locked: 0
+  - name: BG_Depth1
+    uniqueID: 920295661
+    locked: 0
+  - name: Platform
+    uniqueID: 2114588875
+    locked: 0
+  - name: SummonFX
+    uniqueID: 1012695261
+    locked: 0
+  - name: Enemy
+    uniqueID: 3545623107
+    locked: 0
+  - name: Player
+    uniqueID: 3346515233
+    locked: 0
+  - name: Item
+    uniqueID: 1604273311
+    locked: 0
+  - name: FX
+    uniqueID: 2614626377
+    locked: 0
+  - name: FrontGround
+    uniqueID: 494686523
+    locked: 0
+  - name: UI
+    uniqueID: 1056333819
+    locked: 0
+  - name: FadeAll
+    uniqueID: 676549651
+    locked: 0
+  m_RenderingLayers:
+  - Default

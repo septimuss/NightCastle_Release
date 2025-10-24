@@ -1,0 +1,13 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Projectile_Bullet_green
+  m_Controller: {fileID: 9100000, guid: f627b4219ffde964b9734cc6fe8201ec, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 34f0a1e786caf154780e11f884b0a9c2, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 78b2a6f4fa5849f45bee98488a76a3ec, type: 2}

@@ -1,0 +1,14 @@
+{
+  "sprites": [
+    { "name": "0", "unicode": 48 },
+    { "name": "1", "unicode": 49 },
+    { "name": "2", "unicode": 50 },
+    { "name": "3", "unicode": 51 },
+    { "name": "4", "unicode": 52 },
+    { "name": "5", "unicode": 53 },
+    { "name": "6", "unicode": 54 },
+    { "name": "7", "unicode": 55 },
+    { "name": "8", "unicode": 56 },
+    { "name": "9", "unicode": 57 }
+  ]
+}

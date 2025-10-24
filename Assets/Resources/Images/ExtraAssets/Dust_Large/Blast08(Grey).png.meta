@@ -1,0 +1,377 @@
+fileFormatVersion: 2
+guid: 5998800efe7f5334e860c3fe9080c14b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7846971573875975247
+    second: Blast08(Grey)_0
+  - first:
+      213: 4885456741823353988
+    second: Blast08(Grey)_1
+  - first:
+      213: -2985871953959086839
+    second: Blast08(Grey)_2
+  - first:
+      213: -3333351129596097610
+    second: Blast08(Grey)_3
+  - first:
+      213: -8039731686028732399
+    second: Blast08(Grey)_4
+  - first:
+      213: 13656088896492335
+    second: Blast08(Grey)_5
+  - first:
+      213: -1740882923001844939
+    second: Blast08(Grey)_6
+  - first:
+      213: -7673676207093539625
+    second: Blast08(Grey)_7
+  - first:
+      213: 3976524280543026688
+    second: Blast08(Grey)_8
+  - first:
+      213: -5382618662580863167
+    second: Blast08(Grey)_9
+  - first:
+      213: 660616495990248947
+    second: Blast08(Grey)_10
+  - first:
+      213: -3486743232851595962
+    second: Blast08(Grey)_11
+  - first:
+      213: 7266902981482580879
+    second: Blast08(Grey)_12
+  - first:
+      213: -38217288849387419
+    second: Blast08(Grey)_13
+  - first:
+      213: -9077484908013278582
+    second: Blast08(Grey)_14
+  - first:
+      213: -4590412445894486505
+    second: Blast08(Grey)_15
+  - first:
+      213: 4636727047379993208
+    second: Blast08(Grey)_16
+  - first:
+      213: 3865346976767277674
+    second: Blast08(Grey)_17
+  - first:
+      213: 5513033355341036912
+    second: Blast08(Grey)_18
+  - first:
+      213: -8420500578513716428
+    second: Blast08(Grey)_19
+  - first:
+      213: 56343451230912783
+    second: Blast08(Grey)_20
+  - first:
+      213: 4957813780259263091
+    second: Blast08(Grey)_21
+  - first:
+      213: -4447044005536352792
+    second: Blast08(Grey)_22
+  - first:
+      213: -5101843857843700574
+    second: Blast08(Grey)_23
+  - first:
+      213: -5533788076892497587
+    second: Blast08(Grey)_24
+  - first:
+      213: 8682263173620708321
+    second: Blast08(Grey)_25
+  - first:
+      213: -1457117573442973988
+    second: Blast08(Grey)_26
+  - first:
+      213: 2634413987519681568
+    second: Blast08(Grey)_27
+  - first:
+      213: -643115761893941631
+    second: Blast08(Grey)_28
+  - first:
+      213: -332966945252123283
+    second: Blast08(Grey)_29
+  - first:
+      213: 9195051899006582029
+    second: Blast08(Grey)_30
+  - first:
+      213: -7766465208159003206
+    second: Blast08(Grey)_31
+  - first:
+      213: -2624660231417956991
+    second: Blast08(Grey)_32
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Blast08(Grey)_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.203125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bbd888bde4f91390800000000000000
+      internalID: -7846971573875975247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blast08(Grey)_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.203125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4841bedb501acc340800000000000000
+      internalID: 4885456741823353988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blast08(Grey)_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.203125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9059777174d0096d0800000000000000
+      internalID: -2985871953959086839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blast08(Grey)_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.203125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bb07c8fece8db1d0800000000000000
+      internalID: -3333351129596097610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blast08(Grey)_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.203125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1181eccb0a22d6090800000000000000
+      internalID: -8039731686028732399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blast08(Grey)_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.203125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2352b7f324803000800000000000000
+      internalID: 13656088896492335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blast08(Grey)_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.203125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53b6ee2843427d7e0800000000000000
+      internalID: -1740882923001844939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4a2ed6cfbe8303d4ab9cc32302a0fe6b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Blast08(Grey)_0: -7846971573875975247
+      Blast08(Grey)_1: 4885456741823353988
+      Blast08(Grey)_2: -2985871953959086839
+      Blast08(Grey)_3: -3333351129596097610
+      Blast08(Grey)_4: -8039731686028732399
+      Blast08(Grey)_5: 13656088896492335
+      Blast08(Grey)_6: -1740882923001844939
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

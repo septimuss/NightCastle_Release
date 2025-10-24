@@ -1,0 +1,551 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using System.IO;
+using UnityEngine.InputSystem;
+public static class ExtensionMethods  // string을 Enum으로 변환해주는 확장 메소드. string.ToEnum<enum 타입> 으로 사용.
+{
+    public static T ToEnum<T>(this string value)
+    {
+        if (!System.Enum.IsDefined(typeof(T), value))
+            return default(T);
+
+        return (T)System.Enum.Parse(typeof(T), value, true);
+    }
+    public static bool IsNull(this Object obj)
+    {
+        return ReferenceEquals(obj, null);
+    }
+
+    public static bool IsFakeNull(this Object obj)
+    {
+        return !ReferenceEquals(obj, null) && obj;
+    }
+
+    public static bool IsAssigned(this Object obj)
+    {
+        return obj;
+    }
+}
+public class Parser : Singleton<Parser>
+{
+    //public static DataBase instance;
+    // 아이템 목록을 ltems에 배열로 저장
+    public List<Item> items = new List<Item>();
+    public Dictionary<int, Item> itemDict;
+    // 스탯 정보를 stats에 배열로 저장
+    public List<Stats> stats = new List<Stats>();
+    public Dictionary<(int, int), Stats> statsDict;
+
+    // 플레이어 캐릭터 레벨업 정보를 exps 배열로 저장
+    public List<RequiredExp> exps = new List<RequiredExp>();
+    public Dictionary<int, RequiredExp> expsDict;
+
+    // 적 캐릭터 처치 시 획득하는 exp 및 drop item 정보를 drops에 배열로 저장
+    public List<DropInfo> drops = new List<DropInfo>();
+    public Dictionary<(int, int), DropInfo> dropsDict;
+
+    // 성당에서의 씬무브 정보
+    public List<ChapelInfo> chapelInfos = new List<ChapelInfo>();
+
+    // 씬 이동 시 플레이어 생성 좌표 정보
+    public List<SceneMoveInfo> sceneMoves = new List<SceneMoveInfo>();
+    public Dictionary<(int, int), SceneMoveInfo> sceneMovesDict;
+
+    // 밤의 에너미들의 프리팹 이름 및 소환 관련 정보
+    public List<NightSpawn> nightSpawns = new List<NightSpawn>();
+
+    // 캐릭터 정보 (이름, 프리팹 및 얼굴 표정 썸네일 스프라이트 경로)
+    public List<CharacterInfo> characterInfos = new List<CharacterInfo>();
+    public Dictionary<int, CharacterInfo> characterInfosDict;
+
+    // 마법 목록을 magics에 배열로 저장
+    public List<Magic> magics = new List<Magic>();
+    public Dictionary<(int, int), Magic> magicsDict;
+
+    // 무기 목록을 weapons에 배열로 저장
+    public List<Weapon> weapons = new List<Weapon>();
+    public Dictionary<(int, int), Weapon> weaponDict;
+
+    // 텍스트 스트링을 strings에 배열로 저장
+    public List<StringText> strings = new List<StringText>();
+
+    // 대사창에 들어갈 대사을 dialogs에 배열로 저장
+    public List<DialogText> dialogs = new List<DialogText>();
+
+    // 게임 컨피그
+    public List<Config> configs = new List<Config>();
+
+    // Enum으로 텍스트 찾을때 결과값 리턴용
+    string findStringText;
+    // 인트로 캐릭터id
+    public int introCharacterId;
+    // 초기 캐릭터id
+    public int startCharacterId;
+    // 초기 SP 리젠값
+    public float initSPRegenInterval;
+    // intro 맵의 시작 지점
+    public Vector2 introPos;
+    // Intro 종료 후 첫 시작 지점
+    public Vector2 startPos;
+    // 게임을 로드했을때 chapel의 시작 지점 (세이브가 chapel밖에 안되므로 항상 동일)
+    public Vector2 loadPos;
+    // chapel 내의 시설인 여관의 좌표
+    public Vector2 innPos;
+    // chapel 내의 시설인 연구소의 좌표
+    public Vector2 labsPos;
+    // chapel 내의 시설인 무기강화의 좌표
+    public Vector2 smithPos;
+
+    // resource폴더 내의 item sprite를 배열로 저장
+    public string itemSpritePath;
+    public Sprite[] itemSprites;
+    // resource폴더 내의 face sprite를 배열로 저장
+    public string faceSpritePath;
+    public Sprite[] faceSprites;
+
+    private string m_Path;
+    private string config_Path;
+    private bool fileExists;
+    public int currentLanguage;
+
+    private void Awake()
+    {
+        m_Path = Application.persistentDataPath;
+        config_Path = m_Path + "/option.json";
+        fileExists = File.Exists(config_Path);
+        if (fileExists)
+        {
+            ApplyGameConfig();
+        }
+        else
+        {
+            Option option = new Option();
+            option.language = 0;
+            option.bgmVolume = 1.0f;
+            option.sfxVolume = 1.0f;
+            currentLanguage = option.language;
+            Serializer.Save<Option>("option", option);
+            StringTextParser(currentLanguage);
+        }
+
+        // 모든 캐릭터의 전투 능력치
+        TextAsset statsCSV = Resources.Load<TextAsset>("Stats");
+        string[] statsData = statsCSV.text.Split(new char[] { '\n' });
+        for (int i = 1; i < statsData.Length; i++)
+        {
+            string[] row = statsData[i].Split(new char[] { ',' });
+            if (row[0] != "")
+            {
+                Stats _stats = new Stats();
+                int.TryParse(row[0], out _stats.id);
+                int.TryParse(row[2], out _stats.level);
+                int.TryParse(row[3], out _stats.maxHp);
+                int.TryParse(row[4], out _stats.maxSp);
+                int.TryParse(row[5], out _stats.atk);
+                int.TryParse(row[6], out _stats.def);
+                int.TryParse(row[7], out _stats.mp);
+                stats.Add(_stats);
+            }
+        }
+        statsDict = DataUtils.ToDictionary(stats, s => (s.id, s.level));
+        // 플레이어 캐릭터 레벨업 시 필요한 경험치
+        TextAsset expCSV = Resources.Load<TextAsset>("RequiedExp");
+        string[] expData = expCSV.text.Split(new char[] { '\n' });
+        for (int i = 1; i < expData.Length; i++)
+        {
+            string[] row = expData[i].Split(new char[] { ',' });
+            if (row[0] != "")
+            {
+                RequiredExp _exps = new RequiredExp();
+                int.TryParse(row[0], out _exps.level);
+                int.TryParse(row[1], out _exps.requiredExp);
+
+                exps.Add(_exps);
+            }
+        }
+        expsDict = DataUtils.ToDictionary(exps, s => (s.level));
+        // 적 캐릭터 처치 시 획득하는 exp와 드롭 아이템
+        TextAsset dropCSV = Resources.Load<TextAsset>("Drop");
+        string[] dropData = dropCSV.text.Split(new char[] { '\n' });
+        for (int i = 1; i < dropData.Length; i++)
+        {
+            string[] row = dropData[i].Split(new char[] { ',' });
+            if (row[0] != "")
+            {
+                DropInfo _drop = new DropInfo();
+                int.TryParse(row[0], out _drop.id);
+                int.TryParse(row[1], out _drop.level);
+                int.TryParse(row[2], out _drop.dropMin);
+                int.TryParse(row[3], out _drop.dropMax);
+
+                drops.Add(_drop);
+            }
+        }
+        dropsDict = DataUtils.ToDictionary(drops, s => (s.id, s.level));
+        // 캐릭터 정보 (이름, 표정 스프라이트, 프리팹 경로 등등)
+        TextAsset characterInfoCSV = Resources.Load<TextAsset>("CharacterInfo");
+        string[] characterInfoData = characterInfoCSV.text.Split(new char[] { '\n' });
+        for (int i = 1; i < characterInfoData.Length; i++)
+        {
+            string[] row = characterInfoData[i].Split(new char[] { ',' });
+            if (row[0] != "")
+            {
+                CharacterInfo _info = new CharacterInfo();
+                int.TryParse(row[0], out _info.id);
+                _info.characterName = row[1];
+                _info.prefabPath = row[2];
+                _info.normalSprite = row[3];
+                _info.pleasureSprite = row[4];
+                _info.angerSprite = row[5];
+                _info.sadSprite = row[6];
+                _info.surpriseSprite = row[7];
+
+                characterInfos.Add(_info);
+            }
+        }
+        characterInfosDict = DataUtils.ToDictionary(characterInfos, s => (s.id));
+        // 모든 아이템 정보
+        TextAsset itemCSV = Resources.Load<TextAsset>("Item");
+        string[] ItemData = itemCSV.text.Split(new char[] { '\n' });
+        for (int i = 1; i < ItemData.Length; i++)
+        {
+            string[] row = ItemData[i].Split(new char[] { ',' });
+            if (row[0] != "")
+            {
+                Item _item = new Item();
+                int.TryParse(row[0], out _item.itemId);
+                _item.itemType = row[1].ToEnum<EItemType>();
+                _item.itemSubType = row[2].ToEnum<EItemSubType>();
+                _item.itemName = row[3].ToEnum<EStringType>();
+                _item.itemDesc = row[4].ToEnum<EStringType>();
+                int.TryParse(row[5], out _item.itemAtk);
+                int.TryParse(row[6], out _item.itemDef);
+                int.TryParse(row[7], out _item.itemMp);
+                int.TryParse(row[8], out _item.itemMaxHp);
+                int.TryParse(row[9], out _item.itemMaxSp);
+                int.TryParse(row[10], out _item.stamina);
+                int.TryParse(row[11], out _item.hpRecovery);
+                int.TryParse(row[12], out _item.spRecovery);
+                int.TryParse(row[13], out _item.soul);
+                _item.itemSprite = row[14];
+                int.TryParse(row[15], out _item.itemDefault);
+
+                items.Add(_item);
+            }
+        }
+        itemDict = DataUtils.ToDictionary(items, s => (s.itemId));
+
+        // 마법(바이블) 정보
+        TextAsset magicCsv = Resources.Load<TextAsset>("Magic");
+        string[] magicData = magicCsv.text.Split(new char[] { '\n' });
+        for (int i = 1; i < magicData.Length; i++)
+        {
+            string[] row = magicData[i].Split(new char[] { ',' });
+            if (row[0] != "")
+            {
+                Magic _magic = new Magic();
+                int.TryParse(row[0], out _magic.magicId);
+                _magic.magicName = row[1];
+                _magic.magicType = row[2].ToEnum<EMagicType>();
+                int.TryParse(row[3], out _magic.level);
+                int.TryParse(row[4], out _magic.cost);
+                float.TryParse(row[5], out _magic.damageRatio);
+                float.TryParse(row[6], out _magic.atkRatio);
+                float.TryParse(row[7], out _magic.defRatio);
+                int.TryParse(row[8], out _magic.hpRecovery);
+                int.TryParse(row[9], out _magic.spRecovery);
+                float.TryParse(row[10], out _magic.duration);
+                float.TryParse(row[11], out _magic.tick);
+
+                magics.Add(_magic);
+            }
+        }
+        magicsDict = DataUtils.ToDictionary(magics, s => (s.magicId, s.level));
+
+        // 무기 정보
+        TextAsset weaponCsv = Resources.Load<TextAsset>("Weapon");
+        string[] weaponData = weaponCsv.text.Split(new char[] { '\n' });
+        for (int i = 1; i < weaponData.Length; i++)
+        {
+            string[] row = weaponData[i].Split(new char[] { ',' });
+            if (row[0] != "")
+            {
+                Weapon _weapon = new Weapon();
+                int.TryParse(row[0], out _weapon.weaponID);
+                _weapon.weaponName = row[1];
+                _weapon.weaponType = row[2].ToEnum<EWeaponType>();
+                int.TryParse(row[3], out _weapon.level);
+                int.TryParse(row[4], out _weapon.atkValue);
+                int.TryParse(row[5], out _weapon.defValue);
+
+                weapons.Add(_weapon);
+            }
+        }
+        weaponDict = DataUtils.ToDictionary(weapons, s => (s.weaponID, s.level));
+
+        // chapel 씬 무브 정보 (empty chapel을 정화했을때 chapel의 sceneMove값이 어떻게 변하는지)
+        TextAsset chapelCsv = Resources.Load<TextAsset>("ChapelInfo");
+        string[] chapelData = chapelCsv.text.Split(new char[] { '\n' });
+        for (int i = 1; i < chapelData.Length; i++)
+        {
+            string[] row = chapelData[i].Split(new char[] { ',' });
+            if (row[0] != "")
+            {
+                ChapelInfo _chapel = new ChapelInfo();
+                _chapel.emptyChapelName = row[0];
+                int.TryParse(row[1], out _chapel.sceneMoveId);
+                _chapel.moveToSceneName = row[2];
+                int.TryParse(row[3], out _chapel.newMoveId);
+
+                chapelInfos.Add(_chapel);
+            }
+        }
+
+        TextAsset sceneMoveCsv = Resources.Load<TextAsset>("SceneMoveInfo");
+        string[] sceneMoveData = sceneMoveCsv.text.Split(new char[] { '\n' });
+        for (int i = 1; i < sceneMoveData.Length; i++)
+        {
+            string[] row = sceneMoveData[i].Split(new char[] { ',' });
+            if (row[0] != "")
+            {
+                SceneMoveInfo _sceneMove = new SceneMoveInfo();
+                int.TryParse(row[0], out _sceneMove.sceneMoveId);
+                int.TryParse(row[1], out _sceneMove.startPosId);
+                float.TryParse(row[2], out _sceneMove.positionX);
+                float.TryParse(row[3], out _sceneMove.positionY);
+                sceneMoves.Add(_sceneMove);
+            }
+        }
+        sceneMovesDict = DataUtils.ToDictionary(sceneMoves, s => (s.sceneMoveId, s.startPosId));
+
+        TextAsset nightSpawnCsv = Resources.Load<TextAsset>("NightInfo");
+        string[] nightSpawnData = nightSpawnCsv.text.Split(new char[] { '\n' });
+        for (int i = 1; i < nightSpawnData.Length; i++)
+        {
+            string[] row = nightSpawnData[i].Split(new char[] { ',' });
+            if (row[0] != "")
+            {
+                NightSpawn _nightInfo = new NightSpawn();
+                int.TryParse(row[0], out _nightInfo.nightSpawnType);
+                int.TryParse(row[1], out _nightInfo.untilDays);
+                _nightInfo.nightKingName = row[2];
+                _nightInfo.nightBabyName = row[3];
+                int.TryParse(row[4], out _nightInfo.spawnRateMin);
+                int.TryParse(row[5], out _nightInfo.spawnRateMax);
+                float.TryParse(row[6], out _nightInfo.spawnRandomPosX);
+                float.TryParse(row[7], out _nightInfo.spawnRandomPosY);
+                nightSpawns.Add(_nightInfo);
+            }
+        }
+
+        // 게임 컨피그
+        TextAsset configCSV = Resources.Load<TextAsset>("Config");
+        string[] configData = configCSV.text.Split(new char[] { '\n' });
+        for (int i = 1; i < configData.Length; i++)
+        {
+            string[] row = configData[i].Split(new char[] { ',' });
+            if (row[0] != "")
+            {
+                Config _config = new Config();
+                _config.key = row[0].ToEnum<Ekey>();
+                _config.value = row[1];
+                configs.Add(_config);
+            }
+        }
+        // 컨피그의 enum형 key값에 따라 처리해주는 내용
+        Config[] configArray = configs.ToArray();
+        for (int i = 0; i < configArray.Length; i++)
+        {
+            if (configArray[i].key == Ekey.INTRO_CHARACTER)
+            {
+                introCharacterId = int.Parse(configArray[i].value);
+            }
+            if (configArray[i].key == Ekey.START_CHARACTER)
+            {
+                startCharacterId = int.Parse(configArray[i].value);
+            }
+            if (configArray[i].key == Ekey.DEFAULT_SP_REGENE)
+            {
+                initSPRegenInterval = float.Parse(configArray[i].value);
+            }
+            if (configArray[i].key == Ekey.PATH_ITEM_SPRITE)
+            {
+                itemSpritePath = configArray[i].value;
+                itemSprites = Resources.LoadAll<Sprite>(itemSpritePath.Trim());
+            }
+            if (configArray[i].key == Ekey.PATH_FACE_SPRITE)
+            {
+                faceSpritePath = configArray[i].value;
+                faceSprites = Resources.LoadAll<Sprite>(faceSpritePath.Trim());
+            }
+            if (configArray[i].key == Ekey.INTRO_POSITION_X)
+            {
+                float x = float.Parse(configArray[i].value);
+                if (configArray[i + 1].key == Ekey.INTRO_POSITION_Y)
+                {
+                    float y = float.Parse(configArray[i + 1].value);
+                    introPos = new Vector2(x, y);
+                }
+            }
+            if (configArray[i].key == Ekey.START_POSITION_X)
+            {
+                float x = float.Parse(configArray[i].value);
+                if (configArray[i + 1].key == Ekey.START_POSITION_Y)
+                {
+                    float y = float.Parse(configArray[i + 1].value);
+                    startPos = new Vector2(x, y);
+                }
+            }
+            if (configArray[i].key == Ekey.LOAD_POSITION_X)
+            {
+                float x = float.Parse(configArray[i].value);
+                if (configArray[i + 1].key == Ekey.LOAD_POSITION_Y)
+                {
+                    float y = float.Parse(configArray[i + 1].value);
+                    loadPos = new Vector2(x, y);
+                }
+            }
+            if (configArray[i].key == Ekey.INN_POSITION_X)
+            {
+                float x = float.Parse(configArray[i].value);
+                if (configArray[i + 1].key == Ekey.INN_POSITION_Y)
+                {
+                    float y = float.Parse(configArray[i + 1].value);
+                    innPos = new Vector2(x, y);
+                }
+            }
+            if (configArray[i].key == Ekey.SMITH_POSITION_X)
+            {
+                float x = float.Parse(configArray[i].value);
+                if (configArray[i + 1].key == Ekey.SMITH_POSITION_Y)
+                {
+                    float y = float.Parse(configArray[i + 1].value);
+                    smithPos = new Vector2(x, y);
+                }
+            }
+            if (configArray[i].key == Ekey.LABS_POSITION_X)
+            {
+                float x = float.Parse(configArray[i].value);
+                if (configArray[i + 1].key == Ekey.LABS_POSITION_Y)
+                {
+                    float y = float.Parse(configArray[i + 1].value);
+                    labsPos = new Vector2(x, y);
+                }
+            }
+        }
+    }
+    public void StringTextParser(int _language)
+    {
+        strings.Clear();
+        dialogs.Clear();
+        //게임 내 UI에서 출력되는 텍스트 정보 (stringIndex로 매칭)
+        TextAsset stringTextCsv = Resources.Load<TextAsset>("StringText");
+        string[] stringTextData = stringTextCsv.text.Split(new char[] { '\n' });
+        for (int i = 1; i < stringTextData.Length; i++)
+        {
+            string[] row = stringTextData[i].Split(new char[] { '|' });
+            if (row[0] != "")
+            {
+                StringText _text = new StringText();
+                int.TryParse(row[0], out _text.stringId);
+                _text.stringType = row[1].ToEnum<EStringType>();
+                switch (_language)
+                {
+                    case 0:
+                        _text.stringText = row[2];
+                        break;
+                    case 1:
+                        _text.stringText = row[3];
+                        break;
+                    case 2:
+                        _text.stringText = row[4];
+                        break;
+                }
+                strings.Add(_text);
+            }
+        }
+
+        //대사창에 출력되는 텍스트 정보 (dialogGroupId로 매칭)
+        TextAsset dialogTextCsv = Resources.Load<TextAsset>("DialogText");
+        string[] dialogTextData = dialogTextCsv.text.Split(new char[] { '\n' });
+        for (int i = 1; i < dialogTextData.Length; i++)
+        {
+            string[] row = dialogTextData[i].Split(new char[] { '|' });
+            if (row[0] != "")
+            {
+                DialogText _dialog = new DialogText();
+                int.TryParse(row[0], out _dialog.dialogId);
+                int.TryParse(row[1], out _dialog.dialogGroupId);
+                int.TryParse(row[2], out _dialog.characterId);
+                _dialog.emotion = row[3].ToEnum<EEmotionType>();
+                switch (_language)
+                {
+                    case 0:
+                        _dialog.dialogTextEN = row[4];
+                        break;
+                    case 1:
+                        _dialog.dialogTextEN = row[5];
+                        break;
+                    case 2:
+                        _dialog.dialogTextEN = row[6];
+                        break;
+                }
+                dialogs.Add(_dialog);
+            }
+        }
+    }
+    public void SaveGameConfig(int _language, float _bgmVolume, float _sfxVolume)
+    {
+        Option option = new Option();
+        option.language = _language;
+        option.bgmVolume = _bgmVolume;
+        option.sfxVolume = _sfxVolume;
+        Serializer.Save<Option>("option", option);
+    }
+
+    public void ApplyGameConfig()
+    {
+        Option option = Serializer.Load<Option>("option");
+        currentLanguage = option.language;
+        // 볼륨 설정 적용
+        SoundManager.Instance.SetVolume(SoundType.BGM, option.bgmVolume);
+        SoundManager.Instance.SetVolume(SoundType.SFX, option.sfxVolume);
+        StringTextParser(currentLanguage);
+    }
+    // 스트링을 스프라이트 파일명으로 변환
+    public Sprite GetSprite(string _name, Sprite[] _sprites)
+    {
+        for (int i = 0; i < _sprites.Length; i++)
+        {
+            if (_name.Trim().Equals(_sprites[i].name))
+            {
+                return _sprites[i];
+            }
+        }
+        return null;
+    }
+
+    //Enum으로 스트링 찾기
+    public string FindStringByEnum(string enumTxt)
+    {
+        StringText _string;
+        if (System.Enum.TryParse<EStringType>(enumTxt, out EStringType enumValue))
+        {
+            _string = strings.Find(x => x.stringType == enumValue);
+            findStringText = _string.stringText;
+        }
+        return findStringText;
+    }
+    public bool TryGetItemById(int id, out Item item)
+    {
+        if (itemDict != null && itemDict.TryGetValue(id, out var found))
+        {
+            item = found;
+            return true;
+        }
+
+        item = null;   // 실패 경로에서 반드시 대입
+        return false;
+    }
+}
