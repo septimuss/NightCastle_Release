@@ -59,6 +59,7 @@ public class InGameUIManager : MonoBehaviour
     [SerializeField] private CanvasGroup[] mToggleObjects;
 
     [Header("튜토리얼 텍스트")]
+    [SerializeField] public TutorialTextManager tutorialTextManager;
     [SerializeField] public CanvasGroup tutorialCanvas;
     [SerializeField] public TextMeshProUGUI tutorialText;
 

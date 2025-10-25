@@ -46,6 +46,9 @@ public class TutorialTextManager : MonoBehaviour
     // “처음 로딩/여관 시작 등” 시간 점프 보완:
     // 당일-해당 시각의 튜토리얼이 ‘한 번이라도’ 표시되었는지 추적(세션 기준)
     private readonly HashSet<string> shownKeys = new HashSet<string>();
+    // ===== 새로 추가: 강제 준비/출력을 위한 버퍼 =====
+    private TutorialEntry _preparedEntry = null;
+    private string _preparedText = null;
 
     private void OnEnable()
     {
@@ -123,5 +126,94 @@ public class TutorialTextManager : MonoBehaviour
     {
         shownKeys.Clear();
         for (int i = 0; i < entries.Count; i++) entries[i].shownThisRun = false;
+    }
+    /// <summary>
+    /// (강제용) 특정 날자의 튜토리얼을 '준비'만 한다.
+    /// targetHour가 null이면 해당 날짜의 '아직 표시되지 않은' 엔트리들 중 가장 이른 hour를 택한다.
+    /// specificStringId가 지정되면 day/hour 조건과 함께 좁혀서 선택한다.
+    /// </summary>
+    public bool PrepareTutorial(int targetDay, int? targetHour = null, string specificStringId = null)
+    {
+        // 후보 집계
+        List<TutorialEntry> candidates = entries.FindAll(e =>
+            e.day == targetDay &&
+            (!targetHour.HasValue || e.hour == targetHour.Value) &&
+            (specificStringId == null || e.stringId == specificStringId)
+        );
+
+        if (candidates.Count == 0)
+        {
+            _preparedEntry = null;
+            _preparedText = null;
+            return false;
+        }
+
+        // 이미 출력된 것은 제외(세션 1회 보장)
+        candidates.RemoveAll(e => shownKeys.Contains(MakeKey(e.day, e.hour, e.stringId)) || e.shownThisRun);
+
+        if (candidates.Count == 0)
+        {
+            _preparedEntry = null;
+            _preparedText = null;
+            return false;
+        }
+
+        // 가장 이른 hour 선택
+        candidates.Sort((a, b) => a.hour.CompareTo(b.hour));
+        _preparedEntry = candidates[0];
+
+        // 미리 파싱해 텍스트 준비
+        _preparedText = Parser.Instance.FindStringByEnum(_preparedEntry.stringId);
+        return true;
+    }
+
+    /// <summary>
+    /// (강제용) '준비된' 튜토리얼을 즉시 출력한다.
+    /// 이벤트 트리거 경로를 통하지 않지만, 동일한 1회 보완장치에 의해 중복 방지된다.
+    /// </summary>
+    public bool ShowPreparedTutorialForced()
+    {
+        if (_preparedEntry == null || string.IsNullOrEmpty(_preparedEntry.stringId))
+            return false;
+
+        string key = MakeKey(_preparedEntry.day, _preparedEntry.hour, _preparedEntry.stringId);
+        if (shownKeys.Contains(key) || _preparedEntry.shownThisRun)
+        {
+            // 이미 세션에서 1회 출력됨
+            return false;
+        }
+
+        if (InGameUIManager.Instance != null && InGameUIManager.Instance.tutorialText != null)
+        {
+            // 준비된 텍스트 사용(없으면 안전하게 다시 조회)
+            string text = _preparedText ?? Parser.Instance.FindStringByEnum(_preparedEntry.stringId);
+            InGameUIManager.Instance.tutorialText.text = text;
+            InGameUIManager.Instance.ShowTutorialText(_preparedEntry.fadeDuration, _preparedEntry.holdSeconds);
+
+            // 1회 보장 기록
+            _preparedEntry.shownThisRun = true;
+            shownKeys.Add(key);
+
+            // 일회성 버퍼 비움
+            _preparedEntry = null;
+            _preparedText = null;
+            return true;
+        }
+        else
+        {
+            Debug.LogWarning($"[TutorialTextManager] 강제 출력 실패: InGameUIManager 준비 안됨 (id={_preparedEntry.stringId})");
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// (편의) 특정 날자의 튜토리얼을 강제로 준비 후 즉시 출력한다.
+    /// </summary>
+    public bool ForcePrepareAndShowForDay(int targetDay, int? targetHour = null, string specificStringId = null)
+    {
+        if (!PrepareTutorial(targetDay, targetHour, specificStringId))
+            return false;
+
+        return ShowPreparedTutorialForced();
     }
 }

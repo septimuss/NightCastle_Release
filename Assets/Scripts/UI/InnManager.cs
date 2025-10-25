@@ -200,6 +200,7 @@ public class InnManager : MonoBehaviour
     {
         menuCanvas.interactable = false;
         menuBox.SetActive(false);
+        InGameUIManager.Instance.tutorialTextManager.PrepareTutorial(WorldTime.WorldTime.Instance.currentTime.days);
         StartCoroutine(WaitForDialog(waitDuration, bye, Leave));
     }
     private void Leave()
@@ -214,6 +215,7 @@ public class InnManager : MonoBehaviour
         InGameUIManager.Instance.UISetActive(true);
         InputManager.Instance.LoadCurrentActionMap();
         InGameUIManager.Instance.dayDisplay.DayDisplay();
+        InGameUIManager.Instance.tutorialTextManager.ShowPreparedTutorialForced();
     }
     private void InitShop()
     {
