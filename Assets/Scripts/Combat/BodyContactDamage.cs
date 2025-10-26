@@ -93,8 +93,7 @@ public class BodyContactDamage : MonoBehaviour
         }
 
         // === 데미지/넉백 산출 ===
-        int atk = Mathf.RoundToInt(_attackCol.ownerStats.DamageCaculator(_attackCol.ownerStats.stats.atk, targetStats.stats.def, false) * 0.5f);
-
+        int atk = _attackCol.ownerStats.DamageCaculator(_attackCol.ownerStats.stats.atk, targetStats.stats.def, false, true);
         // 넉백 방향: 적 기준으로 플레이어에게 밀기(좌우)
         float dir = Mathf.Sign(targetStats.transform.position.x - transform.position.x);
         Vector2 knockDir = new Vector2(dir, 0f);

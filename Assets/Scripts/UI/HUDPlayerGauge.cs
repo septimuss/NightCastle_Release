@@ -10,7 +10,7 @@ public class HUDPlayerGauge : MonoBehaviour
     private float lerpSpeed = 0.05f;
     private float currentValue;
     private float maxValue;
-    [SerializeField] public bool spGauge, hpGauge, soulGauge, staminaGauge;
+    [SerializeField] public bool spGauge, hpGauge;
 
     private void Awake()
     {
@@ -35,20 +35,6 @@ public class HUDPlayerGauge : MonoBehaviour
                 currentValue = DataBase.Instance.statsManager.stats.currentSp;
                 maxValue = DataBase.Instance.statsManager.stats.maxSp;
                 gauge.fillAmount = currentValue / maxValue;
-            }
-            else if (soulGauge)
-            {
-                currentValue = DataBase.Instance.currentSoul;
-                maxValue = DataBase.Instance.maxSoul;
-                gauge.fillAmount = currentValue / maxValue;
-                if(currentValue == maxValue && !soulMax.activeSelf)
-                {
-                    soulMax.SetActive(true);
-                }
-                else
-                {
-                    soulMax.SetActive(false);
-                }
             }
             if(gauge.fillAmount != slowGauge.fillAmount)
             {

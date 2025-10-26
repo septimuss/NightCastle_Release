@@ -5,7 +5,7 @@ using UnityEngine;
 public class BehaviourEnochEntry : StateMachineBehaviour
 {
     [HideInInspector] public Rigidbody2D body;
-    [HideInInspector] public GroundCheck groundCheck;
+    [HideInInspector] public PlayerGroundCheck groundCheck;
     [HideInInspector] public StatsManager stats;
     [HideInInspector] public PlayerCombat combat;
     [HideInInspector] public PlayerController controller;
@@ -21,7 +21,7 @@ public class BehaviourEnochEntry : StateMachineBehaviour
         {
             body = _body;
         }
-        if(animator.transform.parent.TryGetComponent(out GroundCheck _groundCheck))
+        if(animator.transform.parent.TryGetComponent(out PlayerGroundCheck _groundCheck))
         {
             groundCheck = _groundCheck;
         }

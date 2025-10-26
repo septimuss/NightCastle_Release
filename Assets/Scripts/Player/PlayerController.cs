@@ -12,7 +12,7 @@ public class PlayerController : MonoBehaviour
 {
     private Animator animator;
     private Rigidbody2D body;
-    private GroundCheck groundCheck;
+    private PlayerGroundCheck groundCheck;
     private StatsManager statsManager;
     private FXManager fxManager;
     private PlayerCombat combat;
@@ -25,7 +25,10 @@ public class PlayerController : MonoBehaviour
     private float offsetY;
     private float sizeY;
 
+    [Header("Platform ref (auto-bound at runtime)")]
+    [SerializeField] private PlatformRef2D platformRef = new PlatformRef2D();
     public GameObject platform;
+    private PlatformVelocityProvider2D velocityProvider;
     public InteractionManager trigger;
     [HideInInspector] private bool groundCheckSkip;
     [HideInInspector] public bool inAir;
@@ -133,6 +136,8 @@ public class PlayerController : MonoBehaviour
         {
             DataBase.Instance.reviveController = _revive;
         }
+        // 인스펙터에서 안 넣어도 new로 초기화되어 안전
+        if (platformRef == null) platformRef = new PlatformRef2D();
     }
 
     private void Start()
@@ -199,6 +204,13 @@ public class PlayerController : MonoBehaviour
             inputplatform = false;
             StartCoroutine(DisableCollision());
         }
+        float platVy = platformRef.GetVy(); // Provider > RB > 0 순으로 반환
+        float relVSpeed = body.linearVelocity.y - platVy;
+
+        bool onPlatform = platformRef.HasAny;  // 아래 PlatformRef2D에 추가한 프로퍼티
+
+        animator.SetBool("onPlatform", onPlatform);
+        animator.SetFloat("relVSpeed", relVSpeed);
     }
 
     public void EquipBow(bool bowmode)
@@ -900,6 +912,7 @@ public class PlayerController : MonoBehaviour
         if (collision.gameObject.CompareTag("Platform"))
         {
             platform = collision.gameObject;
+            platformRef.BindFromCollider(collision.collider);
         }
     }
     private void OnCollisionExit2D(Collision2D collision)
@@ -907,8 +920,10 @@ public class PlayerController : MonoBehaviour
         if (collision.gameObject.CompareTag("Platform"))
         {
             platform = null;
+            platformRef.Clear();
         }
     }
+
     private IEnumerator DisableCollision()
     {
         BoxCollider2D platformCollider = platform.GetComponent<BoxCollider2D>();

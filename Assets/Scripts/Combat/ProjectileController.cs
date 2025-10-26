@@ -386,11 +386,11 @@ public class ProjectileController : PoolAble
             {
                 if (!magic)
                 {
-                    damage = _statsManager.DamageCaculator(power, _statsManager.stats.def, false);
+                    damage = _statsManager.DamageCaculator(power, _statsManager.stats.def, false, false);
                 }
                 else
                 {
-                    damage = _statsManager.DamageCaculator(power, _statsManager.stats.def, true);
+                    damage = _statsManager.DamageCaculator(power, _statsManager.stats.def, true, false);
                 }
             }
 

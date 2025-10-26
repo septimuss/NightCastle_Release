@@ -170,8 +170,8 @@ TextureImporter:
       name: ui_ingame_gauge_new_2
       rect:
         serializedVersion: 2
-        x: 25
-        y: 19
+        x: 37
+        y: 45
         width: 14
         height: 9
       alignment: 0
@@ -192,10 +192,10 @@ TextureImporter:
       name: ui_ingame_gauge_new_3
       rect:
         serializedVersion: 2
-        x: 14
-        y: 45
-        width: 21
-        height: 9
+        x: 1
+        y: 57
+        width: 19
+        height: 7
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -254,6 +254,50 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: ui_ingame_gauge_new_6
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 21
+        width: 50
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0fea0503b486f4c4e984417e5c06ed60
+      internalID: -180763672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui_ingame_gauge_new_7
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 45
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73d7526ea3d30164db414e4f0c758ea1
+      internalID: 2072184640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -274,6 +318,8 @@ TextureImporter:
       ui_ingame_gauge_new_3: -1067989632
       ui_ingame_gauge_new_4: -1231985824
       ui_ingame_gauge_new_5: 1749977561
+      ui_ingame_gauge_new_6: -180763672
+      ui_ingame_gauge_new_7: 2072184640
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -3,12 +3,14 @@ using TMPro;
 using UI.Popups;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 public class Menu : MonoBehaviour
 {
     [SerializeField] private TMP_Text characterName;
     [SerializeField] private TMP_Text levelText;
     [SerializeField] private TMP_Text levelValueText;
     [SerializeField] private TMP_Text soulValueText;
+    [SerializeField] private Image soulFillImage;
     [SerializeField] private TMP_Text atkText;
     [SerializeField] private TMP_Text atkValueText;
     [SerializeField] private TMP_Text defText;
@@ -137,6 +139,11 @@ public class Menu : MonoBehaviour
     public void DisplayInfo() // 메인 화면의 정보 표시용
     {
         DataBase.Instance.ForwardFromStats();
+        float currentSoul = DataBase.Instance.currentSoul;
+        float maxSoul = DataBase.Instance.maxSoul;
+        string currentSoulText = currentSoul.ToString();
+        string maxSoulText = maxSoul.ToString();
+        float soul = Mathf.Clamp01(currentSoul / maxSoul);
         characterName.text = enochName;
         levelText.text = level;
         hpText.text = hp;
@@ -144,9 +151,8 @@ public class Menu : MonoBehaviour
         atkText.text = atk;
         defText.text = def;
         levelValueText.text = DataBase.Instance.playerStats.level.ToString();
-        string currentSoul = DataBase.Instance.currentSoul.ToString();
-        string maxSoul = DataBase.Instance.maxSoul.ToString();
-        soulValueText.text = currentSoul + "/" + maxSoul;
+        soulValueText.text = currentSoulText + "/" + maxSoulText;
+        soulFillImage.fillAmount = soul;
         string chp = DataBase.Instance.playerStats.currentHp.ToString();
         string mhp = DataBase.Instance.playerStats.maxHp.ToString();
         hpValueText.text = chp + "/" + mhp;

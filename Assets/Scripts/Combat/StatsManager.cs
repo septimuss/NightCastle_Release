@@ -235,7 +235,7 @@ public class StatsManager : MonoBehaviour
 
     }
 
-    public int DamageCaculator(int _atk, int _def, bool _magic)
+    public int DamageCaculator(int _atk, int _def, bool _magic, bool _body)
     {
         int damage;
         if (_magic)
@@ -247,8 +247,14 @@ public class StatsManager : MonoBehaviour
         {
             damage = _atk - _def;
         }
+        if (_body)
+        {
+            // 몸에 닿은거면 데미지 절반 처리
+            Mathf.RoundToInt(damage);
+        }
         if (damage <= 0)
         {
+            // 데미지 0이하면 최소 1
             damage = 1;
         }
         return damage;
@@ -291,7 +297,6 @@ public class StatsManager : MonoBehaviour
         }
         if (ignoreMeleeDamage && blockDisplay && !_magic)
         {
-            Debug.Log("block");
             var damageDisplay = ObjectPoolManager.instance.GetGo("Blocked", damageNumPos.position);
             if (damageDisplay != null)
             {

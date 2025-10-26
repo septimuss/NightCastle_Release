@@ -44,12 +44,12 @@ public class LaserHitbox : PoolAble
                 {
                     if (magic)
                     {
-                        int damage = _statsManager.DamageCaculator(power, _statsManager.stats.def, true);
+                        int damage = _statsManager.DamageCaculator(power, _statsManager.stats.def, true, false);
                         _statsManager.TakeDamage(damage, transform.position, addForcePowerX, addForcePowerY, true);
                     }
                     else
                     {
-                        int damage = _statsManager.DamageCaculator(power, _statsManager.stats.def, false);
+                        int damage = _statsManager.DamageCaculator(power, _statsManager.stats.def, false, false);
                         _statsManager.TakeDamage(damage, transform.position, addForcePowerX, addForcePowerY, false);
                     }
                 }

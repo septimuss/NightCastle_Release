@@ -125,8 +125,8 @@ public class Combat : MonoBehaviour
         else if (statsManager.CompareTag("PlayerBody") && !ColliderDetected.CompareTag("Enemy")) return;
         else if (statsManager.CompareTag("Npc") && !ColliderDetected.CompareTag("Enemy")) return;
         else if (statsManager.CompareTag(ColliderDetected.tag)) return;
-        int bodyHitDamage = Mathf.RoundToInt(statsManager.DamageCaculator(statsManager.stats.atk, targetStats.stats.def, false) * 0.5f);
-        int damage = isBodyCollider ? bodyHitDamage : statsManager.DamageCaculator(statsManager.stats.atk, targetStats.stats.def, false);
+        int bodyHitDamage = statsManager.DamageCaculator(statsManager.stats.atk, targetStats.stats.def, false, true);
+        int damage = isBodyCollider ? bodyHitDamage : statsManager.DamageCaculator(statsManager.stats.atk, targetStats.stats.def, false, false);
         Vector2 direction = (targetStats.transform.position - transform.position).normalized;
         targetStats.TryEnterDamageGate(damage, direction, activeForceX, activeForceY, false);
     }
