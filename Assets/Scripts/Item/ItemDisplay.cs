@@ -19,6 +19,13 @@ public class ItemDisplay : MonoBehaviour
         TryGetComponent(out canvasGroup);
         canvasGroup.alpha = 0f;
     }
+    private void ResetItem()
+    {
+        itemIcon.sprite = null;
+        itemName.text = "";
+        itemDesc.text = "";
+    }
+
 #nullable enable
     Action? mItemGetEndAction;
     // ItemInfo에서 아이템 데이터를 인자로 받는다.
@@ -61,6 +68,7 @@ public class ItemDisplay : MonoBehaviour
         }
         if (!_enable)
         {
+            ResetItem();
             closeBtn.gameObject.SetActive(false);
             InGameUIManager.Instance.ToggleBox(false, true, 0f, 1f);
             InputManager.Instance.SwitchActionMap("Player");

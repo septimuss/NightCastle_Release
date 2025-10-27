@@ -104,7 +104,8 @@ public class BehaviourGroundEnemyTracking : StateMachineBehaviour
             return true;
 
         float distanceX = Mathf.Abs(targetTransform.position.x - entry.enemyController.transform.position.x);
-        return distanceX <= 1f;
+        float attackRange = entry.enemyController.enemyCombat.attackRange;
+        return distanceX <= attackRange;
     }
 
     private void StopMovement()

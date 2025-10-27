@@ -36,6 +36,7 @@ public class InnManager : MonoBehaviour
     }
     private void Start()
     {
+        DataBase.Instance.staminaManager.SwitchStaminaRegen(false);
         menuBox.SetActive(false);
         var interaction = DataBase.Instance.interactions.Find(x => x.id == first);
         if (interaction != null)
@@ -214,6 +215,7 @@ public class InnManager : MonoBehaviour
         WorldTime.WorldTime.Instance.StartWorldTime();
         InGameUIManager.Instance.UISetActive(true);
         InputManager.Instance.LoadCurrentActionMap();
+        DataBase.Instance.staminaManager.SwitchStaminaRegen(true);
         InGameUIManager.Instance.dayDisplay.DayDisplay();
         InGameUIManager.Instance.tutorialTextManager.ShowPreparedTutorialForced();
     }

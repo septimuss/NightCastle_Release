@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections.Specialized;
+using UnityEngine;
 
 public class ItemInfo : MonoBehaviour
 {
@@ -10,6 +11,7 @@ public class ItemInfo : MonoBehaviour
     private SpriteRenderer itemSprite;
     private ItemRespawnManager itemRespawnManager;
     private BodyItemId uniqueId;
+    private bool _consumed = false; // 트리거 중복 호출에 대한 가드용
 
     private void Awake()
     {
@@ -38,7 +40,13 @@ public class ItemInfo : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        if (_consumed) return;                // 1) 재진입 가드
         if (!collision.CompareTag("PlayerBody") || itemCollider == null || !itemCollider.enabled) return;
+        _consumed = true;                     // 2) 가드 즉시 세움
+                                              // 3) 필요한 값 캐시
+        string name = Parser.Instance.FindStringByEnum(thisItem.itemName.ToString());
+        string desc = Parser.Instance.FindStringByEnum(thisItem.itemDesc.ToString());
+        if (itemCollider != null) itemCollider.enabled = false; // 4) 즉시 비활성 (중복 Enter 차단 창구 축소)
 
         // 주의: soul 처리는 SoulInfo가 전담. 여기서는 soul을 다루지 않음.
         switch (thisItem.itemType)
@@ -72,7 +80,7 @@ public class ItemInfo : MonoBehaviour
                     if (SteamAchievementManager.I != null) SteamAchievementManager.I.AddStamina(1);
                     DataBase.Instance.staminaManager.AddMaxStaminaPoints(1);
                 }
-                BodyItemDisplayActive();
+                InGameUIManager.Instance.ItemUI.ItemDisplaySetting(itemSprite != null ? itemSprite.sprite : null, name, desc);
                 break;
 
             case EItemType.stone:
@@ -85,45 +93,33 @@ public class ItemInfo : MonoBehaviour
                         SteamAchievementManager.I.AddStamina(1);
                     }
                 }
-                ItemDisplayActive();
+                ItemDisplayActive(name, desc);
                 DataBase.Instance.EquipStone();
                 break;
 
             case EItemType.bible:
                 if (SteamAchievementManager.I != null) SteamAchievementManager.I.AddBible(1);
-                ItemDisplayActive();
+                ItemDisplayActive(name, desc);
                 break;
 
             case EItemType.weapon:
                 if (SteamAchievementManager.I != null) SteamAchievementManager.I.AddWeapon(1);
-                ItemDisplayActive();
+                ItemDisplayActive(name, desc);
                 break;
 
             default:
                 // 기타 타입 공통 처리
-                ItemDisplayActive();
+                ItemDisplayActive(name, desc);
                 break;
         }
-
-        // 풀을 쓰지 않으므로 단순 비활성화(필요 시 Destroy로 변경 가능)
-        if (itemCollider != null) itemCollider.enabled = false;
         gameObject.SetActive(false);
     }
 
-    public void BodyItemDisplayActive()
-    {
-        string name = Parser.Instance.FindStringByEnum(thisItem.itemName.ToString());
-        string desc = Parser.Instance.FindStringByEnum(thisItem.itemDesc.ToString());
-        InGameUIManager.Instance.ItemUI.ItemDisplaySetting(itemSprite != null ? itemSprite.sprite : null, name, desc);
-    }
-
-    public void ItemDisplayActive()
+    public void ItemDisplayActive(string name, string desc)
     {
         if (!DataBase.Instance.inventoryItems.ContainsKey(thisItem.itemId))
         {
             DataBase.Instance.inventoryItems.Add(thisItem.itemId, thisItem);
-            string name = Parser.Instance.FindStringByEnum(thisItem.itemName.ToString());
-            string desc = Parser.Instance.FindStringByEnum(thisItem.itemDesc.ToString());
             InGameUIManager.Instance.ItemUI.ItemDisplaySetting(itemSprite != null ? itemSprite.sprite : null, name, desc);
         }
         else

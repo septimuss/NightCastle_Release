@@ -26,7 +26,7 @@ public class DisablePlatform : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("PlayerBody"))
         {
-            if (collision.gameObject.TryGetComponent(out GroundCheck _groundcheck))
+            if (collision.gameObject.TryGetComponent(out PlayerGroundCheck _groundcheck))
             {
                 if (_groundcheck.grounded)
                 {

@@ -44,6 +44,7 @@ public class LaboratoryManager : MonoBehaviour
 
     private void Start()
     {
+        DataBase.Instance.staminaManager.SwitchStaminaRegen(false);
         menuBox.SetActive(false);
         var interaction = DataBase.Instance.interactions.Find(x => x.id == first);
         if (interaction != null)
@@ -418,6 +419,7 @@ public class LaboratoryManager : MonoBehaviour
         DataBase.Instance.CreatePlayerCharacter(playerPos);
         WorldTime.WorldTime.Instance.StartWorldTime();
         InGameUIManager.Instance.UISetActive(true);
+        DataBase.Instance.staminaManager.SwitchStaminaRegen(true);
         InputManager.Instance.LoadCurrentActionMap();
     }
     private void FocusBibleButton(int index = -1)
