@@ -2,10 +2,10 @@ using Asset.Scripts.Manager;
 using Asset.Scripts.Scene;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UI.Popups;
 using UnityEditor;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class SystemMenu : MonoBehaviour
@@ -21,12 +21,29 @@ public class SystemMenu : MonoBehaviour
     [SerializeField] private KeySettingManager gamepadManager;
     [SerializeField] private CanvasGroup menuCanvas; // 메뉴 캔버스 참조 추가
 
+    [Header("Labels")]
+    [SerializeField] private TMP_Text gameConfig;
+    [SerializeField] private TMP_Text keySetting;
+    [SerializeField] private TMP_Text padSetting;
+    [SerializeField] private TMP_Text returnTitle;
+
     private void OnEnable()
     {
         optionManager.Initialize(menuCanvas, configBtn);
         keyboardManager.Initialize(menuCanvas, configBtn);
         gamepadManager.Initialize(menuCanvas, configBtn);
         Inventory.Instance.TextBoxReset();
+    }
+    private void LabelTextSetting()
+    {
+        string config = Parser.Instance.FindStringByEnum("SYS_GAME_CONFIG");
+        string key = Parser.Instance.FindStringByEnum("SYS_KEYBOARD_SETTING");
+        string pad = Parser.Instance.FindStringByEnum("SYS_GAMEPAD_SETTING");
+        string title = Parser.Instance.FindStringByEnum("SYS_RETURN_TITLE");
+        gameConfig.text = config;
+        keySetting.text = key;
+        padSetting.text = pad;
+        returnTitle.text = title;
     }
     public void OptionBtnToggle(bool toggle)
     {
@@ -38,6 +55,7 @@ public class SystemMenu : MonoBehaviour
     public void OnSystemOpen()
     {
         OptionBtnToggle(true);
+        LabelTextSetting();
         configBtn.Select();
     }
     public void OnConfig()

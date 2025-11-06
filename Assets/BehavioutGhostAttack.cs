@@ -21,6 +21,7 @@ public class BehavioutGhostAttack : StateMachineBehaviour
         {
             entry = animator.GetBehaviour<BehaviourEnemyEntry>();
         }
+        Debug.Log(entry.statsManager.currentLevel);
         switch (entry.statsManager.currentLevel)
         {
             case 1:

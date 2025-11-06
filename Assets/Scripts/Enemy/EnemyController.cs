@@ -133,7 +133,7 @@ public class EnemyController : PoolAble
                 if(WorldTime.WorldTime.Instance.currentTime.days >= perDay * sprites.Length && i == sprites.Length -1)
                 {
                     activeSprite.SetActive(true);
-                    statsManager.currentLevel = i;
+                    statsManager.currentLevel = i + 1;
                     break;
                 }
                 activeSprite.SetActive(false);

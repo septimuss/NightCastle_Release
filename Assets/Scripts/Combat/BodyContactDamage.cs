@@ -15,6 +15,8 @@ public class BodyContactDamage : MonoBehaviour
     [Header("Options")]
     public bool magic = false;                // 컨텐츠 무적(IgnoreDamage) 무시할지
     public bool hitOnEnter = true;            // 진입 즉시 1회 타격
+    public bool useDamage = false;            // 공격력을 기반으로 하지 않고 고정 데미지값 사용
+    public int damage = 0;                    // useDamage = true일때 데미지값. 0이면 1로 고정.
 
     private readonly Dictionary<StatsManager, float> _nextTickAt = new();
     private AttackCollider _attackCol;        // 같은 오브젝트의 AttackCollider (force/ownerStats 참조)
@@ -93,9 +95,17 @@ public class BodyContactDamage : MonoBehaviour
         }
 
         // === 데미지/넉백 산출 ===
-        int atk = _attackCol.ownerStats.DamageCaculator(_attackCol.ownerStats.stats.atk, targetStats.stats.def, false, true);
-        // 넉백 방향: 적 기준으로 플레이어에게 밀기(좌우)
-        float dir = Mathf.Sign(targetStats.transform.position.x - transform.position.x);
+        int atk = 0;
+        if (!useDamage)
+        {
+            atk = _attackCol.ownerStats.DamageCaculator(_attackCol.ownerStats.stats.atk, targetStats.stats.def, false, true);
+        }
+        else
+        {
+            atk = _attackCol.ownerStats.DamageCaculator(damage, targetStats.stats.def, false, true);
+        }
+            // 넉백 방향: 적 기준으로 플레이어에게 밀기(좌우)
+            float dir = Mathf.Sign(targetStats.transform.position.x - transform.position.x);
         Vector2 knockDir = new Vector2(dir, 0f);
 
         // Force: AttackCollider에서 그대로 참조

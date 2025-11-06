@@ -70,18 +70,22 @@ public class AngelIdle : StateMachineBehaviour
                 {
                     animator.SetTrigger("darkray");
                 }
-                rand = Random.Range(0, 3);
+                rand = Random.Range(0, 4);
                 if (rand == 0)
                 {
-                    animator.SetTrigger("special");
+                    animator.SetTrigger("move");
                 }
                 else if (rand == 1)
                 {
                     animator.SetTrigger("bowReady");
                 }
+                else if (rand == 2)
+                {
+                    animator.SetTrigger("evade");
+                }
                 else
                 {
-                    animator.SetTrigger("move");
+                    animator.SetTrigger("special");
                 }
             }
         }

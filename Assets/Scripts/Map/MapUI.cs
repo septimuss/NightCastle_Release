@@ -58,6 +58,22 @@ public class MapUI : MonoBehaviour
     private const float GRID_CELL_HEIGHT = 11f;  // 단일 그리드 셀의 높이
     [Header("Map Zoom")]
     [SerializeField] private float defaultZoom = 1f; // 0.5f~2f 범위 권장
+    [Header("Labels")]
+    [SerializeField] private TMP_Text mapTitle;
+    [SerializeField] private TMP_Text navigationLabel;
+    [SerializeField] private TMP_Text zoomLabel;
+    [SerializeField] private TMP_Text closeLabel;
+    [SerializeField] private TMP_Text currentChapel;
+    [SerializeField] private TMP_Text abandonedChapel;
+    [SerializeField] private TMP_Text bossRoom;
+    [SerializeField] private TMP_Text deviceRoom;
+    [SerializeField] private TMP_Text healingRoom;
+    [SerializeField] private TMP_Text sunRoom;
+    [SerializeField] private TMP_Text moonRoom;
+    [SerializeField] private TMP_Text deviceDoor;
+    [SerializeField] private TMP_Text breakableDoor;
+    [SerializeField] private TMP_Text sunGate;
+    [SerializeField] private TMP_Text moonGate;
 
     private Dictionary<Vector2Int, GameObject> mapCells = new Dictionary<Vector2Int, GameObject>();
     private Coroutine refreshCoroutine;
@@ -96,6 +112,40 @@ public class MapUI : MonoBehaviour
             playerTransform = DataBase.Instance.playerController.transform;
         }
     }
+    private void LabelTextSetting()
+    {
+        string map = Parser.Instance.FindStringByEnum("MAP_MAP_INFO");
+        string navi = Parser.Instance.FindStringByEnum("MAP_NAVIGATION");
+        string zoom = Parser.Instance.FindStringByEnum("MAP_ZOOM");
+        string close = Parser.Instance.FindStringByEnum("MAP_CLOSE");
+        string chapel = Parser.Instance.FindStringByEnum("MAP_CHAPEL");
+        string hidden = Parser.Instance.FindStringByEnum("MAP_CHAPEL_HIDDEN");
+        string boss = Parser.Instance.FindStringByEnum("MAP_BOSS_ROOM");
+        string device = Parser.Instance.FindStringByEnum("MAP_DEVICE_ROOM");
+        string healing = Parser.Instance.FindStringByEnum("MAP_HEALING_ROOM");
+        string sun = Parser.Instance.FindStringByEnum("MAP_SUN_ROOM");
+        string moon = Parser.Instance.FindStringByEnum("MAP_MOON_ROOM");
+        string devi = Parser.Instance.FindStringByEnum("MAP_DEVICE_DOOR");
+        string breakable = Parser.Instance.FindStringByEnum("MAP_BREAKABLE_DOOR");
+        string sungate = Parser.Instance.FindStringByEnum("MAP_SUN_GATE");
+        string moongate = Parser.Instance.FindStringByEnum("MAP_MOON_GATE");
+        mapTitle.text = map;
+        navigationLabel.text = navi;
+        zoomLabel.text = zoom;
+        closeLabel.text = close;
+        currentChapel.text = chapel;
+        abandonedChapel.text = hidden;
+        bossRoom.text = boss;
+        deviceRoom.text = device;
+        healingRoom.text = healing;
+        sunRoom.text = sun;
+        moonRoom.text = moon;
+        deviceDoor.text = devi;
+        breakableDoor.text = breakable;
+        sunGate.text = sungate;
+        moonGate.text = moongate;
+    }
+
     public void ShowChapelSelectionMode()
     {
         if (chapelSelectionUI != null)
@@ -150,6 +200,7 @@ public class MapUI : MonoBehaviour
 
         if (isMapVisible)
         {
+            LabelTextSetting();
             mapUIPanel.SetActive(true);
             StartCoroutine(FadeIn());
             RefreshMap();

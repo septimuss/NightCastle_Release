@@ -12,6 +12,16 @@ public class KeySettingManager : MonoBehaviour
     [SerializeField] private GameObject keySettingBox;
     [SerializeField] private Button firstBtn;
     [SerializeField] private CanvasGroup canvasGroup;
+    [Header("Labels")]
+    [SerializeField] private TMP_Text attackLabel;
+    [SerializeField] private TMP_Text jumpLabel;
+    [SerializeField] private TMP_Text bibleLabel;
+    [SerializeField] private TMP_Text menuLabel;
+    [SerializeField] private TMP_Text dashLabel;
+    [SerializeField] private TMP_Text mapLabel;
+    [SerializeField] private TMP_Text resetLabel;
+    [SerializeField] private TMP_Text closeLabel;
+
     public RebindUI rebindUI;
 
     BindingButton[] _buttons;
@@ -29,10 +39,30 @@ public class KeySettingManager : MonoBehaviour
         menuCanvas = _menuCanvas;
         startBtn = _startBtn;
     }
+    private void LabelTextSetting()
+    {
+        string attack = Parser.Instance.FindStringByEnum("KEY_ATTACK");
+        string jump = Parser.Instance.FindStringByEnum("KEY_JUMP");
+        string bible = Parser.Instance.FindStringByEnum("KEY_BIBLE");
+        string menu = Parser.Instance.FindStringByEnum("KEY_MENU");
+        string dash = Parser.Instance.FindStringByEnum("KEY_DASH");
+        string map = Parser.Instance.FindStringByEnum("KEY_MAP");
+        string reset = Parser.Instance.FindStringByEnum("KEY_RESET");
+        string close = Parser.Instance.FindStringByEnum("MAP_CLOSE");
+        attackLabel.text = attack;
+        jumpLabel.text = jump;
+        bibleLabel.text = bible;
+        menuLabel.text = menu;
+        dashLabel.text = dash;
+        mapLabel.text = map;
+        resetLabel.text = reset;
+        closeLabel.text = close;
+    }
     public void Show()
     {
         rebindUI.RefreshAllUnder(rebindUI.autoRefreshRoot);
         keySettingBox.SetActive(true);
+        LabelTextSetting();
         firstBtn.Select();
         // 페이지가 보일 때 현재 값으로 라벨 전부 초기화
         RefreshAll();

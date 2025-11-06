@@ -24,7 +24,7 @@
 2012|TXT_MENU_DESC_EQUIP|You can change your equipped weapon.|装備武器を変更することができます。|장착 무기를 변경할 수 있습니다.
 2013|TXT_MENU_DESC_INVENTOTRY|You can see the effects of the constellation stones you've collected.|集めた星座石の効果を確認することができます。|수집한 성석의 효과를 확인할 수 있습니다.
 2014|TXT_MENU_DESC_BIBLE|You can check the effectiveness of the bible and change the hotkey slot.|バイブルの効果を確認し、装着スロットを変更することができます。|바이블의 효과를 확인하고 장착 슬롯을 변경할 수 있습니다.
-2015|TXT_MENU_DESC_SYSTEM|Open the system menu.|システムメニューを開きます。|시스템 메뉴를 엽니다.
+2015|TXT_MENU_DESC_SYSTEM|You can change the language, adjust the sound, and configure the key settings.|言語変更やサウンド調整、キー設定などを行うことができます。|언어 변경 및 사운드 조절, 키 세팅 등을 할 수 있습니다.
 2016|TXT_MENU_BIBLE_HELP|Attach the Bible to a directional key slot.|バイブルを方向キースロットに装着してください。|바이블을 방향키 슬롯에 장착하세요.
 2017|TXT_OPTION_QUESTION|Would you like to change the language?|言語を変更しますか？|언어를 변경하시겠습니까?
 2018|TXT_TUTO_BASIC|Attack: <sprite name="pad_a"> or <sprite name="key_z">\nJump: <sprite name="pad_b"> or <sprite name="key_spc">\nSit: <sprite name="key_down"> |攻撃：<sprite name="pad_a"> または <sprite name="key_z">\nジャンプ：<sprite name="pad_b"> または <sprite name="key_spc">\n座る：<sprite name="key_down">|공격 : <sprite name="pad_a"> 또는 <sprite name="key_z">\n점프 : <sprite name="pad_b"> 또는 <sprite name="key_spc">\n앉기 : <sprite name="key_down">
@@ -57,11 +57,11 @@
 2045|TXT_DEMO_END|The demo version can be experienced for 3 days in-game time.\n\nThank you for playing!|デモ版はゲーム内時間で3日間体験いただけます。\n\nプレイいただきありがとうございます！|데모 버전은 게임 내 시간으로 3일동안 체험하실 수 있습니다.\n\n플레이해주셔서 감사합니다!
 2046|TXT_KEY_SAVED|Key settings have been saved.\nWhen using a controller, <color=Red>disable STEAM INPUT</color>.|キー設定が保存されました。\nコントローラー使用時は<color=Red>STEAM INPUTを解除して</color>ください。|키 세팅이 저장되었습니다.\n컨트롤러 사용 시 <color=Red>STEAM INPUT을 비활성화</color> 해주세요.
 2047|TXT_TUTO_DAY1|<color=Red>Darkness is approaching.</color> Prepare to return to the base. \nGather souls and get ready for tomorrow.|<color=Red>闇が近づいています。</color>拠点へ戻る準備をしてください。\nソウルを集め、明日に備えましょう。|<color=Red>어둠이 다가옵니다.</color> 거점으로 돌아갈 준비를 하세요. \n소울을 모아서 내일을 대비하세요.
-2048|TXT_TUTO_DAY2|Enemies in the castle respawn twice a day at <color=Red>7:00 and 18:00.\n</color> From <color=Red>0:00 until the next morning,</color> no one remains in the castle except wraiths.|城の敵は毎日<color=Red>7:00と18:00</color>の2回リスポーンします。\n<color=Red>0:00から翌朝</color>までは、悪霊を除いて誰も城に残っていません。|성의 적들은 <color=Red>7시, 18시</color> 두번에 걸쳐 리스폰됩니다. \n그리고 <color=Red>0시부터 다음 날</color>까지는 악령들을 제외하곤 아무도 성에 남아있지 않게 됩니다.
+2048|TXT_TUTO_DAY2|Enemies in the castle respawn twice a day at <color=Red>7:00 and 18:00.\n</color> From <color=Red>0:00 until the next morning,</color> no one remains in the castle except wraiths.|城の敵は毎日<color=Red>7:00と18:00</color>の2回リスポーンします。\n<color=Red>0:00から翌朝</color>までは、悪霊を除いて誰も城に残っていません。|성의 적들은 <color=Red>7시, 18시</color> 두번에 걸쳐 리스폰됩니다. /n그리고 <color=Red>0시부터 다음 날</color>까지는 악령들을 제외하곤 아무도 성에 남아있지 않게 됩니다.
 2049|TXT_TUTO_DAY3|Begin each day by checking the <color=yellow>map</color> and planning your exploration. \nWhen venturing into new areas, proceed with the expectation of <color=Red>unlocking shortcuts</color> or <color=Red>purifying chapels.</color>|1日の始まりは<color=yellow>マップ</color>を確認し、探索計画を立てることから。\n新しい地域を進むときは、<color=Red>ショートカットの解放</color>や<color=Red>礼拝堂の浄化</color>を想定して進めると良いでしょう。|<color=yellow>맵</color>을 확인하고 탐색 계획을 세우는 것으로 하루를 시작하세요. \n새로운 지역을 탐험할 때에는 <color=Red>숏컷 해금</color>이나 <color=Red>예배당을 정화</color>할 것을 예상하며 진행하는 것이 좋습니다.
 2050|TXT_TUTO_DAY4|Some enemy projectiles can be avoided by <color=yellow>crouching</color>, and some can be <color=Red>destroyed with melee attacks.</color>|一部の敵の飛び道具は <color=yellow>しゃがむ</color>ことで回避でき、近接攻撃で<color=Red>破壊</color>できるものもあります。|적의 발사체는 <color=yellow>앉기</color>로 피할 수 있거나, 근접 공격으로 <color=Red>파괴</color>할 수 있는 것들도 존재합니다.
 2051|TXT_TUTO_DAY5|<color=Red>Every 5 days the castle’s enemies grow stronger. </color>Some even change their attack patterns, so on the day after <color=Red>each 5-day mark</color>, be especially cautious and avoid pushing too far.|<color=Red>5日ごとに城の敵は強くなります。\n</color>攻撃パターンが変化する敵もいるため、<color=Red>各5日目の翌日</color>は特に注意し、無理に遠くまで探索しないようにしましょう。|<color=Red>매 5일마다 성의 적들이 강해집니다!</color> \n공격 패턴이 바뀌는 적들도 있으니 <color=Red>5일의 다음 날</color>에는 충분히 주의를 기울여서 너무 멀리 탐색을 나가지않도록 합시다.
-2052|TXT_POPUP_VENKA|The <color=yellow>inn</color> at the base is now unlocked.\nAt the inn, you can recover and <color=Red>save your game.</color>Please manage your time well so you can <color=yellow>safely return</color> before nightfall.|拠点の<color=yellow>宿屋</color>が解放されました。\n宿屋では回復はもちろん、<color=Red>ゲームをセーブ</color>できます。夜になる前に<color=yellow>安全に帰還</color>できるよう時間配分を心がけてください。|이제 거점에 <color=yellow>숙소</color>가 해금되었습니다! \n숙소에서는 회복은 물론 <color=Red>게임을 저장</color>할 수 있습니다. 밤이 되기 전에 <color=yellow>안전하게 귀환</color>할 수 있도록 시간을 잘 배분해보세요.
+2052|TXT_POPUP_VENKA|The <color=yellow>inn</color> at the base is now unlocked.\nAt the inn, you can recover and <color=Red>save your game.</color>Please manage your time well so you can <color=yellow>safely return</color> before nightfall.|拠点の<color=yellow>宿屋</color>が解放されました。\n宿屋では回復はもちろん、<color=Red>ゲームをセーブ</color>できます。夜になる前に<color=yellow>安全に帰還</color>できるよう時間配分を心がけてください。|이제 거점에 <color=yellow>숙소</color>가 해금되었습니다! \n숙소에서는 회복은 물론 <color=Red>게임을 저장</color>할 수 있습니다. 밤이 되기 전에<color=yellow>안전하게 귀환</color>할 수 있도록 시간을 잘 배분해보세요.
 3001|BTN_YES|YES|YES|YES
 3002|BTN_NO|NO|NO|NO
 3003|BTN_OK|OK|OK|OK
@@ -72,6 +72,35 @@
 3008|BTN_LAB_ENHANCE|Bible Upgrade|バイブル強化|바이블 강화
 3009|BTN_SMITH_ENHANCE|Weapon Upgrade|武器強化|무기 강화
 3010|BTN_REBECCA_TRANS|Transmission|転送|전송
+3011|MAP_CHAPEL|Current Chapel|現在の礼拝堂|현재 예배당
+3012|MAP_CHAPEL_HIDDEN|Abandoned Chapel|廃墟の礼拝堂|버려진 예배당
+3013|MAP_BOSS_ROOM|Boss Room|ボス部屋|보스방
+3014|MAP_DEVICE_ROOM|Device Room|装置の部屋|장치의 방
+3015|MAP_HEALING_ROOM|Healing Room|回復の部屋|회복의 방
+3016|MAP_SUN_ROOM|Sun Room|太陽の部屋|태양의 방
+3017|MAP_MOON_ROOM|Moon Room|月の部屋|달의 방
+3018|MAP_DEVICE_DOOR|Device Door|装置で開く扉|장치로 열리는 문
+3019|MAP_BREAKABLE_DOOR|Breakable Door|破壊可能な扉|파괴가능 문
+3020|MAP_SUN_GATE|Sun Gate|太陽の扉|태양의 문
+3021|MAP_MOON_GATE|Moon Gate|月の扉|달의 문
+3022|MAP_NAVIGATION|Navigation|マップ移動|맵 이동
+3023|MAP_ZOOM|Zoom In / Zoom Out|拡大 / 縮小|확대 / 축소
+3024|MAP_CLOSE|Close|閉じる|닫기
+3025|MAP_MAP_INFO|MAP INFO|マップ情報|맵 정보
+3026|SYS_GAME_CONFIG|Game Config|ゲーム設定|게임 설정
+3027|SYS_KEYBOARD_SETTING|Keyboard Settings|キーボード設定|키보드 설정
+3028|SYS_GAMEPAD_SETTING|Gamepad Settings|ゲームパッド設定|게임패드 설정
+3029|SYS_RETURN_TITLE|Return to Title|タイトルに戻る|타이틀로 돌아가기
+3030|CONFIG_LANGUAGE|Language|言語|언어
+3031|CONFIG_BGM|BGM Volume|BGM|배경음악
+3032|CONFIG_SFX|SFX Volume|効果音|효과음
+3033|KEY_ATTACK|Attack|攻撃|공격
+3034|KEY_JUMP|Jump|ジャンプ|점프
+3035|KEY_BIBLE|Bible|バイブル|바이블
+3036|KEY_MENU|Menu|メニュー|메뉴
+3037|KEY_DASH|Dash|ダッシュ|대쉬
+3038|KEY_MAP|Map|マップ|맵
+3039|KEY_RESET|Reset|初期化|초기화
 4001|LABEL_LEVEL|Level|レベル|레벨
 4002|LABEL_HP|Hit Points|生命力|생명력
 4003|LABEL_SP|Spirit Points|精神力|정신력

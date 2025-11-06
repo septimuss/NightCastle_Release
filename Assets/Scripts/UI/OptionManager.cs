@@ -19,6 +19,11 @@ public class OptionManager : MonoBehaviour
     [Header("SOUND")]
     [SerializeField] private Slider mBGMSoundSlider;
     [SerializeField] private Slider mSFXSoundSlider;
+    [Header("Labels")]
+    [SerializeField] private TMP_Text languageLabel;
+    [SerializeField] private TMP_Text BGMLabel;
+    [SerializeField] private TMP_Text SFXLabel;
+    [SerializeField] private TMP_Text CloseLabel;
 
     private int dropdownValue;
     private CanvasGroup menuCanvas;
@@ -28,8 +33,20 @@ public class OptionManager : MonoBehaviour
     {
         menuCanvas = _menuCanvas;
         startBtn = _startBtn;
+        LabelTextSetting();
         CurrentLanguageDisplay();
         LoadVolumeSettings();
+    }
+    private void LabelTextSetting()
+    {
+        string language = Parser.Instance.FindStringByEnum("CONFIG_LANGUAGE");
+        string bgm = Parser.Instance.FindStringByEnum("CONFIG_BGM");
+        string sfx = Parser.Instance.FindStringByEnum("CONFIG_SFX");
+        string close = Parser.Instance.FindStringByEnum("MAP_CLOSE");
+        languageLabel.text = language;
+        BGMLabel.text = bgm;
+        SFXLabel.text = sfx;
+        CloseLabel.text = close;
     }
 
     private void CurrentLanguageDisplay()
@@ -98,6 +115,7 @@ public class OptionManager : MonoBehaviour
 
     private void CompleteOptionClose()
     {
+        LabelTextSetting();
         CurrentLanguageDisplay();
         menuCanvas.interactable = true;
         menuCanvas.alpha = 1f;

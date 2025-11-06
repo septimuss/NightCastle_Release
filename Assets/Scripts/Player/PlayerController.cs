@@ -748,6 +748,7 @@ public class PlayerController : MonoBehaviour
             statsManager.SwitchResenSP(false);
             body.linearVelocity = new Vector2(0f, 0f);
             DataBase.Instance.isPlayerDead = true;
+            DataBase.Instance.staminaManager.SwitchStaminaRegen(false);
             InGameUIManager.Instance.UISetActive(false);
             InGameUIManager.Instance.waveUI.Unbind(hide: true);
             WorldTime.WorldTime.Instance.TimeStop();
