@@ -10,6 +10,7 @@ public class BehaviourZombieHide : StateMachineBehaviour
         {
             entry = animator.GetBehaviour<BehaviourEnemyEntry>();
         }
+        entry.statsManager.IgnoreHitSwitch(true);
     }
 
     override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
@@ -19,12 +20,6 @@ public class BehaviourZombieHide : StateMachineBehaviour
             animator.SetTrigger("summon");
         }
     }
-
-    // OnStateExit is called when a transition ends and the state machine finishes evaluating this state
-    //override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
-    //{
-    //    
-    //}
 
     // OnStateMove is called right after Animator.OnAnimatorMove()
     //override public void OnStateMove(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)

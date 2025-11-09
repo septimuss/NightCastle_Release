@@ -289,7 +289,7 @@ public class LaboratoryManager : MonoBehaviour
             .PopupType(PopupType.select)
             .SetMessage(confirmMessage)
             .OnYes(ConfirmEnhancement)
-            .OnNo(CancelEnhancement)
+            .OnNo(ResetEnhanceUI)
             .Show();
     }
     private void UpdateBibleButtonSelection()
@@ -312,7 +312,7 @@ public class LaboratoryManager : MonoBehaviour
 
     private void ConfirmEnhancement()
     {
-        isPopupActive = false; // 팝업 비활성화
+        isPopupActive = true; // 팝업 활성화
         int enhanceCost = CalculateEnhanceCost(selectedBible);
 
         if (DataBase.Instance.currentSoul >= enhanceCost)
@@ -343,19 +343,6 @@ public class LaboratoryManager : MonoBehaviour
                 .OnClose(ResetEnhanceUI)
                 .Show();
         }
-    }
-
-    private void CancelEnhancement()
-    {
-        isPopupActive = false; // 팝업 비활성화
-        canvas.interactable = true;
-        PopupUI.Instance.ResetPopup();
-
-        // 선택 해제
-        selectedBible = new Item();
-        selectedBibleIndex = -1;
-        FocusBibleButton();
-        UpdateBibleButtonSelection();
     }
 
     private void ResetEnhanceUI()

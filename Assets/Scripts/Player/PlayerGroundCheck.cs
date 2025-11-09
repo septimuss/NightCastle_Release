@@ -45,7 +45,7 @@ public class PlayerGroundCheck : MonoBehaviour
         //    - grounded == false : 이미 공중(점프) 상태
         //    - Vy > upwardIgnoreVy : 상승 중
         // 2) 플랫폼 탑승으로 y가 변해도 grounded == true 이면 통과(체크 수행)
-        if (!grounded && ridBody != null && ridBody.linearVelocity.y > upwardIgnoreVy)
+        if (!grounded && ridBody != null && ridBody.linearVelocity.y > upwardIgnoreVy && !isSlope)
         {
             grounded = false;                // 확실히 공중으로 유지
             if (platformRef != null)

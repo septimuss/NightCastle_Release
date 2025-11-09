@@ -23,6 +23,7 @@ public class AssassinHide : StateMachineBehaviour
             specialMove = animator.transform.parent.GetComponent<EnemySpecialMove>();
         }
         moveStarted = false;
+        entry.statsManager.IgnoreHitSwitch(true);
         duration = Random.Range(minDuration, maxDuration);
         specialMove.StartHold(duration);
     }
@@ -35,6 +36,7 @@ public class AssassinHide : StateMachineBehaviour
         }
         else if (moveStarted) // 이동이 시작되었다가 끝난 경우에만
         {
+            entry.statsManager.IgnoreHitSwitch(false);
             if (entry.statsManager.stats.currentHp < entry.statsManager.stats.maxHp * phaseChangeHP)
             {
                 animator.SetTrigger(ragePhase);

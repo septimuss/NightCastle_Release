@@ -19,7 +19,8 @@ public class BehaviourZombieSummon : StateMachineBehaviour
 
     override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        entry.presetSwitcher.BodyColliderEnable(true);
         entry.statsManager.IgnoreDamageSwitch(false);
+        entry.statsManager.IgnoreHitSwitch(false);
+        entry.presetSwitcher.BodyColliderEnable(true);
     }
 }

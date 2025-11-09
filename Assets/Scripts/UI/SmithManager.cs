@@ -290,7 +290,7 @@ public class SmithManager : MonoBehaviour
             .PopupType(PopupType.select)
             .SetMessage(confirmMessage)
             .OnYes(ConfirmEnhancement)
-            .OnNo(CancelEnhancement)
+            .OnNo(ResetEnhanceUI)
             .Show();
     }
 
@@ -312,7 +312,7 @@ public class SmithManager : MonoBehaviour
 
     private void ConfirmEnhancement()
     {
-        isPopupActive = false; // 팝업 비활성화
+        isPopupActive = true; // 팝업 활성화
         int enhanceCost = CalculateEnhanceCost(selectedWeapon);
 
         if (DataBase.Instance.currentSoul >= enhanceCost)
@@ -349,19 +349,6 @@ public class SmithManager : MonoBehaviour
                 .OnClose(ResetEnhanceUI)
                 .Show();
         }
-    }
-
-    private void CancelEnhancement()
-    {
-        isPopupActive = false; // 팝업 비활성화
-        canvas.interactable = true;
-        PopupUI.Instance.ResetPopup();
-
-        // 선택 해제
-        selectedWeapon = new Item();
-        selectedWeaponIndex = -1;
-        FocusWeaponButton();
-        UpdateWeaponButtonSelection();
     }
 
     private void ResetEnhanceUI()
