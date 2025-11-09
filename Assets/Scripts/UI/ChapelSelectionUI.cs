@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
 using System.Linq;
 
 public class ChapelSelectionUI : MonoBehaviour
@@ -100,8 +99,8 @@ public class ChapelSelectionUI : MonoBehaviour
             bool isCleared = DataBase.Instance.clearedWaves != null
                              && DataBase.Instance.clearedWaves.TryGetValue(waveKey, out bool v)
                              && v;
-
-            if (!isCleared)
+            bool isCurrent = string.Equals(DataBase.Instance.chapelSceneName, waveKey); // 현재 샤펠인지
+            if (!isCleared || isCurrent)
                 continue;
 
             // room의 중심 좌표 계산
@@ -114,9 +113,42 @@ public class ChapelSelectionUI : MonoBehaviour
 
             CreateChapelButton(centerPosition, mapData.roomId);
             processedRooms.Add(mapData.roomId);
+            EnsurePlayerMarkerIsAtBottom();
         }
     }
 
+    private void EnsurePlayerMarkerIsAtBottom()
+    {
+        // 우선 MapUI에 직접 참조가 있다면 사용
+        Transform marker = null;
+        if (MapUI.Instance != null)
+        {
+            // 가장 일반적인 케이스: MapUI가 직접 참조 보유
+            var pi = MapUI.Instance.GetType().GetField("playerMarker",
+                        System.Reflection.BindingFlags.Public |
+                        System.Reflection.BindingFlags.NonPublic |
+                        System.Reflection.BindingFlags.Instance);
+            if (pi != null)
+            {
+                var val = pi.GetValue(MapUI.Instance) as GameObject;
+                if (val != null) marker = val.transform;
+            }
+
+            // 참조가 없다면 이름으로 탐색
+            if (marker == null && MapUI.Instance.mapContainer != null)
+            {
+                foreach (Transform child in MapUI.Instance.mapContainer)
+                {
+                    if (child.name.IndexOf("playerMarker", System.StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        marker = child;
+                        break;
+                    }
+                }
+            }
+            if (marker != null) marker.SetAsLastSibling();
+        }
+    }
     private void CreateChapelButton(Vector2 centerPosition, int roomId)
     {
         var buttonObj = Instantiate(chapelButtonPrefab, MapUI.Instance.mapContainer);

@@ -225,7 +225,7 @@ public class SteamAchievementManager : MonoBehaviour
     {
         if (!Ensure()) return;
         SetIntStat(SteamStatIds.DAY_COUNT, daysUsed, storeNow: false);
-        if (daysUsed <= config.dayLimit) Unlock(SteamAchievementIds.DOOMSDAY, storeNow: false);
+        if (daysUsed >= config.dayLimit) Unlock(SteamAchievementIds.DOOMSDAY, storeNow: false);
         Store();
     }
 

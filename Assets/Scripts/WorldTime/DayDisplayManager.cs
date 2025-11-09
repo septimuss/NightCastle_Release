@@ -62,7 +62,7 @@ public class DayDisplayManager : MonoBehaviour
     {
         while (canvas.alpha < 1f)
         {
-            canvas.alpha += Time.deltaTime / fadeTime;
+            canvas.alpha += Time.unscaledDeltaTime / fadeTime;
             if (canvas.alpha >= 1f) canvas.alpha = 1f;
             yield return null;
         }
@@ -73,7 +73,7 @@ public class DayDisplayManager : MonoBehaviour
     {
         while (canvas.alpha > 0f)
         {
-            canvas.alpha -= Time.deltaTime / fadeTime;
+            canvas.alpha -= Time.unscaledDeltaTime / fadeTime;
             if (canvas.alpha <= 0f) canvas.alpha = 0f;
             yield return null;
         }

@@ -87,6 +87,7 @@ public class MapManager : Singleton<MapManager>
             // SavedGridData로 변환할 때 실제 월드 좌표 저장
             var savedGrid = new SavedGridData(grid);
             savedGrid.position = worldGridPos;
+            savedGrid.cellType = CellTypeCompat.Sanitize(savedGrid.cellType); // 추가
             mapData.gridDataList.Add(savedGrid);
         }
         // PlayerPrefs에 즉시 저장
@@ -182,11 +183,26 @@ public class MapManager : Singleton<MapManager>
         // 맵 데이터 저장
         SaveMapData();
     }
+    private void MigrateCellTypesInMemory(Dictionary<int, MapData> dict)
+    {
+        if (dict == null) return;
+        foreach (var kv in dict)
+        {
+            var map = kv.Value;
+            if (map?.gridDataList == null) continue;
+            foreach (var g in map.gridDataList)
+            {
+                g.cellType = CellTypeCompat.Sanitize(g.cellType);
+            }
+        }
+    }
     // PlayerPrefs에 저장
     void SaveToPlayerPrefs()
     {
         try
         {
+            // 저장 직전 보정(옵션)
+            MigrateCellTypesInMemory(roomMapData);
             var allMapData = new List<MapData>(roomMapData.Values);
             string json = JsonUtility.ToJson(new Serialization<MapData>(allMapData), true);
             PlayerPrefs.SetString(PLAYERPREFS_MAP_KEY, json);
@@ -212,6 +228,10 @@ public class MapManager : Singleton<MapManager>
                 {
                     roomMapData[mapData.roomId] = mapData;
                 }
+                //로드 직후 보정
+                MigrateCellTypesInMemory(roomMapData);
+                // (선택) JSON 정화
+                SaveToPlayerPrefs();
             }
         }
         catch (System.Exception e)
@@ -225,6 +245,8 @@ public class MapManager : Singleton<MapManager>
         {
             // 먼저 PlayerPrefs의 최신 데이터를 로드
             LoadFromPlayerPrefs();
+            // 파일 저장 직전 보정(옵션)
+            MigrateCellTypesInMemory(roomMapData);
             var allMapData = new List<MapData>(roomMapData.Values);
             string json = JsonUtility.ToJson(new Serialization<MapData>(allMapData), true);
             System.IO.File.WriteAllText(Application.persistentDataPath + mapFilePath, json);
@@ -250,7 +272,10 @@ public class MapManager : Singleton<MapManager>
                 {
                     roomMapData[mapData.roomId] = mapData;
                 }
-                // PlayerPrefs에도 저장
+                // 파일 로드 직후 보정
+                MigrateCellTypesInMemory(roomMapData);
+                // 정화 저장(파일/PP 둘 다)
+                SaveMapData();
                 SaveToPlayerPrefs();
             }
         }

@@ -4,27 +4,27 @@ using System.Collections.Generic;
 
 public static class CellTypeCompat
 {
-    // TODO: 여기에서 "폐기 대상 → 대체 타입"을 1곳에서만 정의
-    // 예: Hospital(기존 값) → None 로 치환한다고 가정
+#pragma warning disable 618 // 사용 중단(Obsolete) 멤버 참조 경고 억제
     private static readonly Dictionary<CellType, CellType> Map = new()
     {
-        // { CellType.Hospital, CellType.None },   // ← 실제 폐기 대상/대체값으로 수정
-        // { CellType.SomeDeprecated, CellType.Normal },
+        { CellType.DayTime,   CellType.None },
+        { CellType.NightTime, CellType.None },
     };
+#pragma warning restore 618
 
     public static CellType Sanitize(CellType input)
     {
         if (Map.TryGetValue(input, out var replaced))
             return replaced;
 
-        // 혹시 모를 범위 밖 정수(손상/구버전) 방어:
+        // 방어 코드: 정의 밖 정수값이 들어오면 None으로 폴백
         if (!Enum.IsDefined(typeof(CellType), (int)input))
             return CellType.None;
 
         return input;
     }
 
-    // 인덱스 접근 전에 안전 범위 보정용 (아이콘/색상 배열 등)
+    // 배열 인덱싱(아이콘/색상 등) 전에 안전 인덱스로 변환
     public static int ToSafeIndex(CellType input, int maxLength, int fallbackIndex = 0)
     {
         var v = (int)Sanitize(input);

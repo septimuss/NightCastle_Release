@@ -68,8 +68,6 @@ public class MapUI : MonoBehaviour
     [SerializeField] private TMP_Text bossRoom;
     [SerializeField] private TMP_Text deviceRoom;
     [SerializeField] private TMP_Text healingRoom;
-    [SerializeField] private TMP_Text sunRoom;
-    [SerializeField] private TMP_Text moonRoom;
     [SerializeField] private TMP_Text deviceDoor;
     [SerializeField] private TMP_Text breakableDoor;
     [SerializeField] private TMP_Text sunGate;
@@ -123,8 +121,6 @@ public class MapUI : MonoBehaviour
         string boss = Parser.Instance.FindStringByEnum("MAP_BOSS_ROOM");
         string device = Parser.Instance.FindStringByEnum("MAP_DEVICE_ROOM");
         string healing = Parser.Instance.FindStringByEnum("MAP_HEALING_ROOM");
-        string sun = Parser.Instance.FindStringByEnum("MAP_SUN_ROOM");
-        string moon = Parser.Instance.FindStringByEnum("MAP_MOON_ROOM");
         string devi = Parser.Instance.FindStringByEnum("MAP_DEVICE_DOOR");
         string breakable = Parser.Instance.FindStringByEnum("MAP_BREAKABLE_DOOR");
         string sungate = Parser.Instance.FindStringByEnum("MAP_SUN_GATE");
@@ -138,8 +134,6 @@ public class MapUI : MonoBehaviour
         bossRoom.text = boss;
         deviceRoom.text = device;
         healingRoom.text = healing;
-        sunRoom.text = sun;
-        moonRoom.text = moon;
         deviceDoor.text = devi;
         breakableDoor.text = breakable;
         sunGate.text = sungate;
@@ -329,8 +323,9 @@ public class MapUI : MonoBehaviour
             }
         }
 
-        // 색상 설정
-        mapCell.cellImage.color = cellColors[(int)gridData.cellType];
+         // 색상 설정 (폐기 타입 → 대체 타입 보정)
+        var safeColorIndex = CellTypeCompat.ToSafeIndex(gridData.cellType, cellColors.Length, 0);
+        mapCell.cellImage.color = cellColors[safeColorIndex];
 
         // 사이드 설정
         SetupCellSides(mapCell, gridData);
@@ -376,8 +371,9 @@ public class MapUI : MonoBehaviour
 
     void SetupCellIcon(MapCell mapCell, SavedGridData gridData)
     {
-        // 현재 표시할 셀 타입 결정
-        CellType displayCellType = gridData.cellType;
+        // 현재 표시할 셀 타입 결정 (폐기 타입 보정)
+        CellType displayCellType = CellTypeCompat.Sanitize(gridData.cellType);
+
         if (gridData.cellType == CellType.EmptyChapel && !string.IsNullOrEmpty(DataBase.Instance.chapelSceneName))
         {
             string chapelRoomId = ExtractRoomIdFromChapelName(DataBase.Instance.chapelSceneName);
@@ -386,15 +382,15 @@ public class MapUI : MonoBehaviour
 
             if (mapData != null && chapelRoomId == mapData.roomId.ToString())
             {
-                displayCellType = CellType.Chapel;
+                displayCellType = CellTypeCompat.Sanitize(CellType.Chapel);
             }
         }
-
-        if (cellIcons.Length > (int)displayCellType && cellIcons[(int)displayCellType] != null)
+        // 아이콘 인덱싱도 안전하게
+        int safeIconIndex = CellTypeCompat.ToSafeIndex(displayCellType, cellIcons.Length, -1);
+        if (safeIconIndex >= 0 && cellIcons[safeIconIndex] != null)
         {
             mapCell.icon.gameObject.SetActive(true);
-            mapCell.icon.sprite = cellIcons[(int)displayCellType];
-            //mapCell.icon.transform.SetAsLastSibling();
+            mapCell.icon.sprite = cellIcons[safeIconIndex];
         }
     }
 

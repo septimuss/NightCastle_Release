@@ -1,7 +1,9 @@
-﻿using UnityEngine;
-using Cinemachine;
-using UnityEngine.SceneManagement;
+﻿using Cinemachine;
+using System;
+using System.Linq;
+using UnityEngine;
 using UnityEngine.Experimental.GlobalIllumination;
+using UnityEngine.SceneManagement;
 
 
 // 셀의 각 변에 대한 타입 정의
@@ -23,7 +25,9 @@ public enum CellType
     Boss,
     Device,
     Hospital,
+    [Obsolete("Deprecated. Remapped to None at runtime.")]
     DayTime,
+    [Obsolete("Deprecated. Remapped to None at runtime.")]
     NightTime,
     None
 }
@@ -50,6 +54,13 @@ public class CameraBoundaryManager : MonoBehaviour
     {
         vrCamera = vrCameraObj.GetComponent<CinemachineVirtualCamera>();
         listener = vrCamera.GetComponent<CinemachineImpulseListener>();
+        SanitizeGridCellTypes();
+    }
+    private void SanitizeGridCellTypes()
+    {
+        if (grid == null) return;
+        for (int i = 0; i < grid.Length; i++)
+            grid[i].cellType = CellTypeCompat.Sanitize(grid[i].cellType);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -103,7 +114,7 @@ public class CameraBoundaryManager : MonoBehaviour
             Mathf.RoundToInt(boxCollider.size.y / 11f)
         );
     }
-
+#if UNITY_EDITOR
     // 디버그용 - 인스펙터에서 그리드 크기 표시
     void OnValidate()
     {
@@ -112,8 +123,12 @@ public class CameraBoundaryManager : MonoBehaviour
         {
             name = $"Room{roomId}_{dimensions.x}x{dimensions.y}";
         }
+        // 기존 OnValidate 로직 뒤에 추가하여
+        // 인스펙터에서 잘못 설정된 값도 즉시 None으로 정리
+        SanitizeGridCellTypes();
     }
     // 디버그용 - Room의 그리드 정보 확인
+#endif
     void OnDrawGizmos()
     {
         var boxCollider = GetComponent<BoxCollider2D>();

@@ -70,7 +70,7 @@ public class ChapelSelectionButton : MonoBehaviour
             float alpha01 = (Mathf.Sin(_pulsePhase) + 1f) * 0.5f;
 
             var color = selectedColor;
-            color.a = 0.7f + alpha01 * 0.3f;
+            color.a = alpha01;
             buttonImage.color = color;
         }
     }
