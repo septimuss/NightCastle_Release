@@ -30,6 +30,7 @@ public class MovingPlatform : MonoBehaviour
     private float moveProgress; // 이동 진행도 (0~1)
     private Rigidbody2D rb; // 플랫폼의 Rigidbody2D
     private int playerContactCount = 0; // 플레이어 접촉 수
+    private bool playerDashingOnPlatform; // 플레이어가 이 플랫폼 위에서 대쉬 중인지
 
     private void Start()
     {
@@ -93,18 +94,16 @@ public class MovingPlatform : MonoBehaviour
                 break;
 
             case PlatformState.MovingToB:
-                // B 위치로 이동 중
-                if (playerOnPlatform)
+                // B 지점으로 이동
+                if (playerOnPlatform && !playerDashingOnPlatform)
                 {
-                    // 플레이어가 타고 있으면 이동
+                    // 플레이어가 타고 있고, 대쉬 중이 아닐 때만 이동
                     float distance = Vector3.Distance(startPosition, targetPosition);
                     moveProgress += Time.fixedDeltaTime * moveSpeed / Mathf.Max(0.1f, distance);
 
-                    // 부드러운 이동을 위해 SmoothStep 사용
                     float t = Mathf.SmoothStep(0f, 1f, moveProgress);
                     newPosition = Vector3.Lerp(startPosition, targetPosition, t);
 
-                    // B에 도착했으면 B에서 대기 상태로 전환
                     if (moveProgress >= 1f)
                     {
                         currentState = PlatformState.WaitingAtB;
@@ -113,30 +112,35 @@ public class MovingPlatform : MonoBehaviour
                 }
                 else
                 {
-                    // 플레이어가 없으면 일시 정지
+                    // (1) 플레이어가 플랫폼을 떠났거나
+                    // (2) 플레이어가 플랫폼 위에서 대쉬를 시작한 경우
                     currentState = PlatformState.Paused;
                     pauseTimer = 0f;
                 }
                 break;
 
+
             case PlatformState.Paused:
-                // 이동 중 일시 정지
+                // 일시정지
                 pauseTimer += Time.fixedDeltaTime;
 
-                if (playerOnPlatform)
+                if (playerOnPlatform && !playerDashingOnPlatform)
                 {
-                    // 플레이어가 다시 타면 이동 재개
+                    // 플레이어가 플랫폼 위에 있지만 대쉬 중이 아닐 때만
+                    // 다시 B 방향으로 이동 재개
                     currentState = PlatformState.MovingToB;
                 }
-                else if (pauseTimer >= pauseDuration)
+                else if (!playerOnPlatform && pauseTimer >= pauseDuration)
                 {
-                    // 일정 시간 후에도 플레이어가 없으면 A로 돌아감
+                    // 플레이어가 완전히 떠난 상태에서만
+                    // pauseDuration 경과 후 A 방향으로 복귀
                     currentState = PlatformState.MovingToA;
                     startPosition = transform.position;
                     targetPosition = pointA.position;
                     moveProgress = 0f;
                 }
                 break;
+
 
             case PlatformState.WaitingAtB:
                 // B 위치에서 대기 중
@@ -172,7 +176,13 @@ public class MovingPlatform : MonoBehaviour
         // 물리 기반 이동 적용
         rb.MovePosition(newPosition);
     }
-
+    /// <summary>
+    /// 플레이어가 이 플랫폼 위에서 대쉬를 시작/종료할 때 PlayerController에서 호출
+    /// </summary>
+    public void SetPlayerDashingOnPlatform(bool isDashing)
+    {
+        playerDashingOnPlatform = isDashing;
+    }
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("PlayerBody"))
@@ -189,13 +199,19 @@ public class MovingPlatform : MonoBehaviour
             }
         }
     }
-
     private void OnCollisionExit2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("PlayerBody"))
         {
             playerContactCount = Mathf.Max(0, playerContactCount - 1);
             playerOnPlatform = playerContactCount > 0;
+
+            // 더 이상 플레이어가 이 플랫폼에 없으면 대쉬 플래그도 초기화
+            if (!playerOnPlatform)
+            {
+                playerDashingOnPlatform = false;
+            }
         }
     }
+
 }

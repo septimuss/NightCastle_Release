@@ -560,7 +560,15 @@ public class PlayerController : MonoBehaviour
 
         dashing = true;
         airDashing = !groundCheck.grounded;
-
+        // 무빙플랫폼 위에서 대쉬를 시작하면, 해당 플랫폼의 상승을 멈추도록 플래그 설정
+        if (platform != null)
+        {
+            var movingPlatform = platform.GetComponent<MovingPlatform>();
+            if (movingPlatform != null)
+            {
+                movingPlatform.SetPlayerDashingOnPlatform(true);
+            }
+        }
         dashBlocked = false;
         dashEndTime = Time.time + dashDuration;
 
@@ -618,7 +626,15 @@ public class PlayerController : MonoBehaviour
     {
         dashing = false;
         airDashing = false;
-
+        // 대쉬 종료 시, 플랫폼에 대쉬 플래그 해제 통보
+        if (platform != null)
+        {
+            var movingPlatform = platform.GetComponent<MovingPlatform>();
+            if (movingPlatform != null)
+            {
+                movingPlatform.SetPlayerDashingOnPlatform(false);
+            }
+        }
         // FX/무적 복구(기존 DashEnd와 동일 동작)
         statsManager.IgnoreDamageSwitch(false);
         statsManager.IgnoreHitSwitch(false);
