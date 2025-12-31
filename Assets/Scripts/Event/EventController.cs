@@ -184,6 +184,7 @@ public class EventController : MonoBehaviour
     }
     private void EventEnd()
     {
+        DataBase.Instance.FullHeal();
         DataBase.Instance.PauseGame(false);
         PopupUI.Instance.ResetPopup();
         InputManager.Instance.SwitchActionMap("Player");

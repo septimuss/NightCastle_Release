@@ -35,7 +35,6 @@ public class EligosAssault : StateMachineBehaviour
         {
             playerPos = DataBase.Instance.playerController.transform;
         }
-        specialMove.enemyController.RotateToTarget();
         if (toPlayer)
         {
             Vector2 playerDir = new Vector2(playerPos.position.x, centerGround.y);
@@ -54,6 +53,7 @@ public class EligosAssault : StateMachineBehaviour
         // 이동이 시작되었고, 이제 끝났을 때만 트리거
         if (specialMove.IsMoving)
         {
+            specialMove.enemyController.RotateToMoveDirection();
             moveStarted = true;
         }
         else if (moveStarted) // 이동이 시작되었다가 끝난 경우에만

@@ -114,6 +114,8 @@ public enum EStringType
     KEY_DASH,
     KEY_MAP,
     KEY_RESET,
+    KEY_CONFIRM,
+    KEY_CANCEL,
     LABEL_LEVEL,
     LABEL_HP,
     LABEL_SP,

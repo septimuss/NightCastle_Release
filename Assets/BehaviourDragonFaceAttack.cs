@@ -53,7 +53,7 @@ public class BehaviourDragonFaceAttack : StateMachineBehaviour
         projectileName = enemyCombat.projectiles[0].prefab.name;
         fireNode = enemyCombat.projectiles[0].muzzle[0];
         timer = cooltime;
-        delay = 0.25f;
+        delay = 0.5f;
     }
 
     // OnStateUpdate is called on each Update frame between OnStateEnter and OnStateExit callbacks

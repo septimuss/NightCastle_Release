@@ -68,6 +68,8 @@ public class EnemyController : PoolAble
     [SerializeField] public float maxRotationAngle = 90f; // 최대 회전 각도
     [SerializeField] public bool clampRotation = false; // 회전 각도 제한 여부
     private float initialRotation; // 초기 회전값 저장
+    private Vector2 lastPosition;
+    private bool hasLastPosition;
 
     [Header("블랙홀 효과 사용 시 등록")]
     public BlackHole blackHole;
@@ -158,6 +160,8 @@ public class EnemyController : PoolAble
             }
             sightCheck = GetComponentInChildren<EnemySightCheck>();
         }
+        lastPosition = transform.position;
+        hasLastPosition = true;
         statsManager.SetBaseStats(statsManager.charaterId, statsManager.currentLevel);
         effect.Init();
         ResetCurrentSpeed();
@@ -189,6 +193,9 @@ public class EnemyController : PoolAble
                 Dead(playDeathFX, drop);
             }
         }
+        // 이동 방향(델타) 계산용 캐시
+        lastPosition = transform.position;
+        hasLastPosition = true;
     }
     public void Damaged()
     {
@@ -306,6 +313,49 @@ public class EnemyController : PoolAble
         }
 
         // 즉시 회전 또는 부드러운 회전
+        if (instantRotation)
+        {
+            transform.rotation = Quaternion.Euler(0, 0, targetAngle);
+        }
+        else
+        {
+            float currentAngle = transform.eulerAngles.z;
+            float newAngle = Mathf.MoveTowardsAngle(currentAngle, targetAngle, rotationSpeed * Time.deltaTime);
+            transform.rotation = Quaternion.Euler(0, 0, newAngle);
+        }
+    }
+    public void RotateToMoveDirection(float minMoveSqrMag = 0.0001f)
+    {
+        if (!enableRotation) return;
+
+        // 1) 물리 속도 우선 (AddForce 기반 이동)
+        Vector2 dir = (body != null) ? body.linearVelocity : Vector2.zero;
+
+        // 2) MovePosition 기반 이동 대비: 프레임간 위치 델타 fallback
+        if (dir.sqrMagnitude < minMoveSqrMag && hasLastPosition)
+        {
+            Vector2 delta = (Vector2)transform.position - lastPosition;
+            dir = delta;
+        }
+
+        if (dir.sqrMagnitude < minMoveSqrMag) return; // 거의 안 움직이면 회전 안 함
+
+        dir.Normalize();
+        float targetAngle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+
+        // RotateToTarget()과 동일하게 localScale.x 반전 고려 (:contentReference[oaicite:1]{index=1})
+        if (transform.localScale.x < 0)
+            targetAngle += 180f;
+
+        // 각도 제한(클램프) 로직 동일 (:contentReference[oaicite:2]{index=2})
+        if (clampRotation)
+        {
+            float angleDiff = Mathf.DeltaAngle(initialRotation, targetAngle);
+            if (Mathf.Abs(angleDiff) > maxRotationAngle)
+                targetAngle = initialRotation + Mathf.Sign(angleDiff) * maxRotationAngle;
+        }
+
+        // 즉시/부드러운 회전 로직 동일 (:contentReference[oaicite:3]{index=3})
         if (instantRotation)
         {
             transform.rotation = Quaternion.Euler(0, 0, targetAngle);

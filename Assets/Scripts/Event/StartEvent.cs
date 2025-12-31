@@ -29,9 +29,13 @@ public class StartEvent : MonoBehaviour
     private NpcController npcController;
     private bool introStarted = false;
     private Transform enochTr;
+    private bool _inited;
 
-    private void Start()
+    private void EnsureInitialized()
     {
+        if (_inited) return;
+        _inited = true;
+
         rebecca.TryGetComponent(out npcController);
         DialogUI.Instance.DialogDataGenerete(groupidA, false, ReadyToBattle);
         string tuto = Parser.Instance.FindStringByEnum("TXT_TUTO_BASIC");
@@ -39,25 +43,27 @@ public class StartEvent : MonoBehaviour
         InGameUIManager.Instance.tutorialText.text = tuto;
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
+    private void Start()
     {
-        if (collision.CompareTag("PlayerBody"))
-        {
-            if (!introStarted)
-            {
-                introStarted = true;
-                enoch = collision;
-                // 핵심: 루트 트랜스폼 확보
-                enochTr = collision.attachedRigidbody ? collision.attachedRigidbody.transform
-                                                      : collision.transform.root;
-                StartCoroutine(BoyMeetsGirl());
-            }
-            else
-            {
-                return;
-            }
-        }
+        EnsureInitialized();
     }
+
+    // NEW: 트리거 의존 없이 인트로 시작
+    public void Begin(Transform playerRoot)
+    {
+        if (introStarted) return;
+        introStarted = true;
+
+        EnsureInitialized();
+
+        enochTr = playerRoot;
+
+        // PlayerBody 콜라이더가 프리팹 최상단(루트)
+        enoch = playerRoot.GetComponent<Collider2D>();
+
+        StartCoroutine(BoyMeetsGirl());
+    }
+
     private IEnumerator BoyMeetsGirl()
     {
         currentCamera.gameObject.SetActive(true);

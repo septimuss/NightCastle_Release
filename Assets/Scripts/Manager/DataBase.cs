@@ -102,22 +102,25 @@ public class DataBase : Singleton<DataBase>
     [SerializeField] public bool nightBossActive;
     public bool nightBossMeet;
 
+    [Header("테스트용")]
+    [SerializeField] private bool testMode;
+
     //현재 샤펠의 SceneName
     public string chapelSceneName;
     // 현재 플레이어가 바라보는 방향 (씬 이동 시 사용)
     private float playerMoveDir;
     // 인트로 클리어 여부 (chapel에서의 1회성 이벤트 제어용)
     public bool introClear = false;
-    [Header("테스트용")]
-    [SerializeField] private bool testMode;
 
+    private Coroutine _moveDurationCo;
+    private GameObject _playerGo;
+    private Rigidbody2D _playerRb;
+    private Collider2D[] _playerCols;
 
     public void Start()
     {
         spRegeneInterval = Parser.Instance.initSPRegenInterval;
     }
-
-    // DataBase.cs
 
     public void ResetGameData()
     {
@@ -476,20 +479,28 @@ public class DataBase : Singleton<DataBase>
             }
         }
     }
+    public GameObject CreatePlayerCharacterReturn(Vector2 _startPos)
+    {
+        CreatePlayerCharacter(_startPos);
+        return _playerGo;
+    }
     // 캐릭터 생성 시 필요한 로직
-
     public void CreatePlayerCharacter(Vector2 _startPos)
     {
         CharacterInfo info;
         if (Parser.Instance.characterInfosDict.TryGetValue(playerStats.id, out info))
         {
             GameObject player = Instantiate(Resources.Load(info.prefabPath), _startPos, Quaternion.identity) as GameObject;
-            // 각종 컴포넌트 캐싱
+
+            _playerGo = player;
+            _playerRb = player.GetComponent<Rigidbody2D>();
+            _playerCols = player.GetComponentsInChildren<Collider2D>(true);
+
+            // 이하 기존 캐싱 로직 그대로
             if (player.TryGetComponent(out PlayerController _controller))
             {
                 playerController = _controller;
                 InputManager.Instance.pc = playerController;
-                // 캐스팅 타임 기본값 설정
                 playerController.castTime = castingTime;
             }
             if (player.TryGetComponent(out StatsManager _stats))
@@ -507,13 +518,36 @@ public class DataBase : Singleton<DataBase>
             {
                 reviveController = _revive;
             }
-            // 현재 캐릭터 이름 세팅
+
             currentCharacterName = info.characterName;
-            // 플레이어 캐릭터 스프라이트 세팅 (장착한 무기에 따라 달라짐)
             EquipWeapon(equippedWeapon);
             ChangeAnimationLayer();
             EquipStone();
         }
+    }
+    public void SetPlayerPhysicsEnabled(bool enabled, bool resetVelocity)
+    {
+        if (_playerGo == null) return;
+
+        // 콜라이더 먼저 끄고/켜서 트리거/충돌 이벤트 경합을 줄임
+        if (_playerCols != null)
+        {
+            foreach (var c in _playerCols)
+                if (c != null) c.enabled = enabled;
+        }
+
+        if (_playerRb != null)
+        {
+            _playerRb.simulated = enabled;
+            if (resetVelocity)
+            {
+                _playerRb.linearVelocity = Vector2.zero;
+                _playerRb.angularVelocity = 0f;
+            }
+        }
+
+        if (playerController != null && !enabled)
+            playerController.inputmove = 0f;
     }
     // playerStats.currentHp가 0보다 작으면 데이터가 생성되지 않은 첫번째라고 가정.
     public void PlayerStatsSetting()
@@ -1175,7 +1209,8 @@ public class DataBase : Singleton<DataBase>
     }
     public void PlayerMoveDuration(float _dir, float _duration)
     {
-        StartCoroutine(MoveWhileDuration(_dir, _duration));
+        if (_moveDurationCo != null) StopCoroutine(_moveDurationCo);
+        _moveDurationCo = StartCoroutine(MoveWhileDuration(_dir, _duration));
     }
 
     private IEnumerator MoveWhileDuration(float _dir, float _duration)

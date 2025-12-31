@@ -1,7 +1,7 @@
 using UnityEngine;
 using System;
 
-#if STEAMWORKS
+#if STEAMWORKS_NET
 using Steamworks;
 #endif
 
@@ -12,7 +12,7 @@ public class SteamAchievementManager : MonoBehaviour
     [Header("설정(총 갯수/임계치)")]
     public SteamAchievementConfig config;
 
-#if STEAMWORKS
+#if STEAMWORKS_NET
     bool _inited;
     private Callback<UserStatsStored_t> _cbStatsStored;
     private Callback<UserAchievementStored_t> _cbAchStored;
@@ -23,7 +23,7 @@ public class SteamAchievementManager : MonoBehaviour
         if (I != null && I != this) { Destroy(gameObject); return; }
         I = this; DontDestroyOnLoad(gameObject);
 
-#if STEAMWORKS
+#if STEAMWORKS_NET
         try
         {
             _inited = SteamAPI.Init();
@@ -50,14 +50,14 @@ public class SteamAchievementManager : MonoBehaviour
 
     void Update()
     {
-#if STEAMWORKS
+#if STEAMWORKS_NET
         if (_inited) SteamAPI.RunCallbacks();
 #endif
     }
 
     void OnDestroy()
     {
-#if STEAMWORKS
+#if STEAMWORKS_NET
         if (_inited) SteamAPI.Shutdown();
 #endif
     }
@@ -65,7 +65,7 @@ public class SteamAchievementManager : MonoBehaviour
     // --------- 내부 헬퍼 ---------
     bool Ensure()
     {
-#if STEAMWORKS
+#if STEAMWORKS_NET
         if (!_inited) { Debug.LogWarning("[Steam] Not initialized."); return false; }
         if (config == null) { Debug.LogWarning("[Steam] Config is null."); return false; }
         return true;
@@ -75,7 +75,7 @@ public class SteamAchievementManager : MonoBehaviour
 #endif
     }
 
-#if STEAMWORKS
+#if STEAMWORKS_NET
     void Store() { SteamUserStats.StoreStats(); }
 
     bool IsAchieved(string ach)
@@ -217,22 +217,169 @@ public class SteamAchievementManager : MonoBehaviour
         SetIntStat(SteamStatIds.LEVEL_COUNT, currentLevel, storeNow: false);
         if (currentLevel >= config.level10) Unlock(SteamAchievementIds.LEVEL_10, storeNow: false);
         if (currentLevel >= config.level20) Unlock(SteamAchievementIds.LEVEL_20, storeNow: false);
-        if (currentLevel >= config.level30) Unlock(SteamAchievementIds.LEVEL_30, storeNow: false);
         Store();
     }
-
-    public void CompleteGameWithDayCount(int daysUsed)
+    // [변경됨] 기존 CompleteGameWithDayCount 로직 대체
+    // 스팀 스탯(Stat) 저장을 제거하고, 입력된 날짜가 설정된 한계(dayLimit)에 도달했는지만 체크합니다.
+    public void CheckDoomsdayAchievement(int currentDay)
     {
         if (!Ensure()) return;
-        SetIntStat(SteamStatIds.DAY_COUNT, daysUsed, storeNow: false);
-        if (daysUsed >= config.dayLimit) Unlock(SteamAchievementIds.DOOMSDAY, storeNow: false);
+        // 조건 체크: 현재 날짜가 설정된 임계치 이상이면 즉시 언락
+        if (currentDay >= config.dayLimit)
+        {
+            Unlock(SteamAchievementIds.DOOMSDAY, storeNow: false);
+        }
+        Store();
+    }
+    public void RefreshItemCollectionStats()
+    {
+        if (!Ensure()) return;
+
+        var db = DataBase.Instance;
+        if (db == null)
+        {
+            Debug.LogWarning("[Steam] DataBase.Instance is null; cannot refresh item stats.");
+            return;
+        }
+
+        // ---------------------------
+        // 1) 인벤토리 기반: 무기 / 바이블 / 성좌석(stone)
+        // ---------------------------
+        int dbWeaponCount = 0;
+        int dbBibleCount = 0;
+        int dbStoneCount = 0;
+
+        foreach (var kv in db.inventoryItems)
+        {
+            Item item = kv.Value;
+            switch (item.itemType)
+            {
+                case EItemType.weapon:
+                    dbWeaponCount++;
+                    break;
+                case EItemType.bible:
+                    dbBibleCount++;
+                    break;
+                case EItemType.stone:
+                    dbStoneCount++;
+                    break;
+            }
+        }
+
+        // ---------------------------
+        // 2) bodyItemCounts 기반: MaxHP / MaxSP / Stamina
+        //    - itemId -> Item 데이터로 역참조해서 SubType 확인
+        // ---------------------------
+        int dbMaxHpCount = 0;
+        int dbMaxSpCount = 0;
+        int dbStaminaCount = 0;
+
+        // Parser가 아직 준비 안 된 타이밍 방지용
+        if (Parser.Instance != null)
+        {
+            foreach (var kv in db.bodyItemCounts)
+            {
+                int itemId = kv.Key;
+                int count = kv.Value;
+
+                if (!Parser.Instance.itemDict.TryGetValue(itemId, out Item item))
+                    continue;
+
+                switch (item.itemSubType)
+                {
+                    case EItemSubType.maxHP:
+                        dbMaxHpCount += count;
+                        break;
+                    case EItemSubType.maxSP:
+                        dbMaxSpCount += count;
+                        break;
+                    case EItemSubType.stamina:
+                        dbStaminaCount += count;
+                        break;
+                }
+            }
+        }
+
+        // ---------------------------
+        // 3) Steam Stat와 비교하여 "더 큰 값"으로 동기화
+        //    - NEW GAME / 옛 세이브 로드로 DB값이 줄어도
+        //      Steam stat는 과거 최대치를 유지하게 됨
+        // ---------------------------
+
+        // 무기
+        {
+            int steam = GetIntStat(SteamStatIds.WEAPON_COUNT);
+            int next = Mathf.Max(steam, dbWeaponCount);
+            if (next != steam)
+                SetIntStat(SteamStatIds.WEAPON_COUNT, next, storeNow: false);
+
+            if (next >= config.totalWeapons)
+                Unlock(SteamAchievementIds.GET_WEAPON, storeNow: false);
+        }
+
+        // 바이블
+        {
+            int steam = GetIntStat(SteamStatIds.BIBLE_COUNT);
+            int next = Mathf.Max(steam, dbBibleCount);
+            if (next != steam)
+                SetIntStat(SteamStatIds.BIBLE_COUNT, next, storeNow: false);
+
+            if (next >= config.totalBibles)
+                Unlock(SteamAchievementIds.GET_BIBLE, storeNow: false);
+        }
+
+        // 성좌석(stone)
+        {
+            int steam = GetIntStat(SteamStatIds.STONE_COUNT);
+            int next = Mathf.Max(steam, dbStoneCount);
+            if (next != steam)
+                SetIntStat(SteamStatIds.STONE_COUNT, next, storeNow: false);
+
+            if (next >= config.totalStones)
+                Unlock(SteamAchievementIds.GET_STONE, storeNow: false);
+        }
+
+        // MaxHP
+        {
+            int steam = GetIntStat(SteamStatIds.MAXHP_COUNT);
+            int next = Mathf.Max(steam, dbMaxHpCount);
+            if (next != steam)
+                SetIntStat(SteamStatIds.MAXHP_COUNT, next, storeNow: false);
+
+            if (next >= config.totalMHP)
+                Unlock(SteamAchievementIds.GET_MAXHP, storeNow: false);
+        }
+
+        // MaxSP
+        {
+            int steam = GetIntStat(SteamStatIds.MAXSP_COUNT);
+            int next = Mathf.Max(steam, dbMaxSpCount);
+            if (next != steam)
+                SetIntStat(SteamStatIds.MAXSP_COUNT, next, storeNow: false);
+
+            if (next >= config.totalMSP)
+                Unlock(SteamAchievementIds.GET_MAXSP, storeNow: false);
+        }
+
+        // Stamina
+        {
+            int steam = GetIntStat(SteamStatIds.STAMINA_COUNT);
+            int next = Mathf.Max(steam, dbStaminaCount);
+            if (next != steam)
+                SetIntStat(SteamStatIds.STAMINA_COUNT, next, storeNow: false);
+
+            if (next >= config.totalStamina)
+                Unlock(SteamAchievementIds.GET_STAMINA, storeNow: false);
+        }
+
+        // 한 번에 Store
         Store();
     }
 
     public void DevResetAll(bool includeAchievements = true)
     {
         if (!Ensure()) return;
-#if STEAMWORKS
+#if STEAMWORKS_NET
         SteamUserStats.ResetAllStats(includeAchievements);
         Store();
 #endif

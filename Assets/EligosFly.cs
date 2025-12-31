@@ -7,6 +7,7 @@ public class EligosFly : StateMachineBehaviour
     [Header("이동 좌표 결정")]
     [SerializeField] private bool farFromPlayerX;
     [SerializeField] private bool farFromPlayerY;
+    [SerializeField] private bool thunderBreak;
     [SerializeField] private string nextTrigger = "";
     [SerializeField] private Vector2 target;
     [SerializeField] private Vector2 offsetX;
@@ -21,12 +22,14 @@ public class EligosFly : StateMachineBehaviour
 
     private EnemySpecialMove specialMove;
     private FXManager effect;
+    private Vector2 selfPos;
     private Vector2 targetPos;
     private Transform playerPos;
     private bool moveStarted = false;
 
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
+        selfPos = animator.transform.parent.position;
         if (specialMove == null)
         {
             animator.transform.parent.TryGetComponent(out specialMove);
@@ -51,20 +54,15 @@ public class EligosFly : StateMachineBehaviour
         {
             targetPos = FarFromPlayerY();
         }
+        else if (thunderBreak)
+        {
+            Vector2 resultX = FarFromEligosX();
+            Vector2 resultY = CloseFromPlayerY();
+            targetPos = new Vector2(resultX.x, resultY.y);
+        }
         else
         {
-            if (target.x == 0)
-            {
-                targetPos = new Vector2(animator.transform.parent.position.x, target.y + offsetY.y);
-            }
-            else if (target.y == 0)
-            {
-                targetPos = new Vector2(target.x + offsetY.x, animator.transform.parent.position.y);
-            }
-            else
-            {
-                targetPos = target + offsetX + offsetY;
-            }
+            targetPos = target + offsetX + offsetY;
         }
         specialMove.enemyController.TrackingTarget(playerPos);
         specialMove.StartMoveToPosition(targetPos, moveType, accelerationType, moveSpeed, stopOnGround, arcHeight, false, false);
@@ -112,6 +110,22 @@ public class EligosFly : StateMachineBehaviour
         Vector2 up = new Vector2(910, 176);
         Vector2 down = new Vector2(910, 168);
         Vector2 result = VectorUtils.GetFurthest(playerPos.position, center, up, down);
+        return result;
+    }
+    public Vector2 CloseFromPlayerY()
+    {
+        Vector2 center = new Vector2(910, 172);
+        Vector2 up = new Vector2(910, 176);
+        Vector2 down = new Vector2(910, 168);
+        Vector2 result = VectorUtils.GetClosest(playerPos.position, center, up, down);
+        return result;
+    }
+    public Vector2 FarFromEligosX()
+    {
+        Vector2 center = new Vector2(910, 172);
+        Vector2 right = new Vector2(917, 172);
+        Vector2 left = new Vector2(903, 172);
+        Vector2 result = VectorUtils.GetFurthest(selfPos, center, right, left);
         return result;
     }
 }

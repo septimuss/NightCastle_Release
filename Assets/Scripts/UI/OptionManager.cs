@@ -66,6 +66,12 @@ public class OptionManager : MonoBehaviour
             case 2:
                 currentLan.text = "Korean(KR)";
                 break;
+            //case 3:
+                //currentLan.text = "Traditional Chinese(CHT)";
+                //break;
+            //case 4:
+                //currentLan.text = "Simplified Chinese(CHS)";
+                //break;
         }
     }
 
@@ -143,6 +149,8 @@ public class OptionManager : MonoBehaviour
         languageDropdown.options.Add(new TMP_Dropdown.OptionData("English(EN)"));
         languageDropdown.options.Add(new TMP_Dropdown.OptionData("Japanese(JP)"));
         languageDropdown.options.Add(new TMP_Dropdown.OptionData("Korean(KR)"));
+        //languageDropdown.options.Add(new TMP_Dropdown.OptionData("Traditional Chinese(CHT)"));
+        //languageDropdown.options.Add(new TMP_Dropdown.OptionData("Simplified Chinese(CHS)"));
         languageDropdown.value = Parser.Instance.currentLanguage;
         languageDropdown.RefreshShownValue();
         languageDropdown.Select();
