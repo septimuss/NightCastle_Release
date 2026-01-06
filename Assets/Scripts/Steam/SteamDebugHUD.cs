@@ -17,7 +17,7 @@ public class SteamAchievementsDebugger : MonoBehaviour
     [SerializeField] int defaultTotalMaxSP = 10;
     [SerializeField] int defaultTotalStamina = 3;
     [SerializeField] int defaultKill100 = 100;
-    [SerializeField] int defaultLv10 = 10, defaultLv20 = 20, defaultLv30 = 30;
+    [SerializeField] int defaultLv10 = 10, defaultLv20 = 20;
     [SerializeField] int defaultDayLimit = 30;
 
     // 비교 연산
@@ -81,7 +81,6 @@ public class SteamAchievementsDebugger : MonoBehaviour
     int K100 => config ? CFG(config.kill100Threshold, defaultKill100) : defaultKill100;
     int LV10 => config ? CFG(config.level10, defaultLv10) : defaultLv10;
     int LV20 => config ? CFG(config.level20, defaultLv20) : defaultLv20;
-    int LV30 => config ? CFG(config.level30, defaultLv30) : defaultLv30;
     int DayLimit => config ? CFG(config.dayLimit, defaultDayLimit) : defaultDayLimit;
 
     void BuildRowsFromTable()
@@ -113,10 +112,9 @@ public class SteamAchievementsDebugger : MonoBehaviour
         // 레벨 — 현재 레벨이 임계 이상
         rows.Add(new Row { displayKo = "초급성기사(Lv10)", ach = "LEVEL_10", stat = "LEVEL_COUNT", op = Op.GE, threshold = LV10 });
         rows.Add(new Row { displayKo = "숙련성기사(Lv20)", ach = "LEVEL_20", stat = "LEVEL_COUNT", op = Op.GE, threshold = LV20 });
-        rows.Add(new Row { displayKo = "정예성기사(Lv30)", ach = "LEVEL_30", stat = "LEVEL_COUNT", op = Op.GE, threshold = LV30 });
 
         // 일수 제한 — <= 30
-        rows.Add(new Row { displayKo = "마지막 날", ach = "DOOMSDAY", stat = "DAY_COUNT", op = Op.LE, threshold = DayLimit });
+        rows.Add(new Row { displayKo = "마지막 날", ach = "DOOMSDAY", stat = "DAY_COUNT", op = Op.GE, threshold = DayLimit });
     }
 
     void RefreshAll()

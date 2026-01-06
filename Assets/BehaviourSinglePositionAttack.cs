@@ -8,6 +8,7 @@ public class BehaviourSinglePositionAttack : StateMachineBehaviour
     [SerializeField] private bool useTarget; // 플레이어에게 발사되는 타입. x좌표만 플레이어 참조하고 y는 부모 참조
     [SerializeField] private bool useQuaternion; // 발사 시점의 부모 rotation을 발사체에 적용
     [SerializeField] private bool useMuzzle; // 사용 시 뮤즐 0번을 참조
+    [SerializeField] private bool useTracking = false; // 발사 전에 플레이어 추적 (eligos 전용)
     [SerializeField] private int projectileIndex = 0;
     [SerializeField] private float readyTime;
     [SerializeField] private float delayTime;
@@ -75,6 +76,20 @@ public class BehaviourSinglePositionAttack : StateMachineBehaviour
             readyTimer = 999f;
             if (player != null)
             {
+                if (useTracking)
+                {
+                    if (useMuzzle)
+                    {
+                        for (int i = 0; i < enemyController.enemyCombat.projectiles.Length; i++)
+                        {
+                            if (enemyController.enemyCombat.projectiles[i].id == projectileIndex)
+                            {
+                                targetPos = enemyController.enemyCombat.projectiles[i].muzzle[0].position;
+                                break;
+                            }
+                        }
+                    }
+                }
                 if (useQuaternion)
                 {
                     Quaternion quaternion = animator.transform.parent.rotation;
@@ -90,6 +105,10 @@ public class BehaviourSinglePositionAttack : StateMachineBehaviour
         else
         {
             readyTimer -= Time.deltaTime;
+            if (useTracking)
+            {
+                enemyController.TrackingTarget(player);
+            }
         }
         if (delayStart)
         {

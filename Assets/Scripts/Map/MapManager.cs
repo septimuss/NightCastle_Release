@@ -275,8 +275,8 @@ public class MapManager : Singleton<MapManager>
                 // 파일 로드 직후 보정
                 MigrateCellTypesInMemory(roomMapData);
                 // 정화 저장(파일/PP 둘 다)
-                SaveMapData();
                 SaveToPlayerPrefs();
+                SaveMapData();
             }
         }
         catch (System.Exception e)

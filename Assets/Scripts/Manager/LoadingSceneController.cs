@@ -112,7 +112,7 @@ public class LoadingSceneController : MonoBehaviour
     private IEnumerator FadeSceneLoad(bool isFadeIn)
     {
         float process = 0f;
-        float duration = 2.0f;
+        float duration = 1.0f;
         if (!isFadeIn)
         {
             StartCoroutine(CoLateStart());
@@ -130,9 +130,21 @@ public class LoadingSceneController : MonoBehaviour
     }
     private IEnumerator CoLateStart()
     {
-        yield return new WaitForEndOfFrame();
-        // 예약된 함수 실행
+        // 1) 씬 로드 직후 초기화(Awake/OnEnable/Start) 흐름에 한 박자 양보
+        yield return null;
+
+        // 2) 타일맵/컴포지트/트랜스폼 변경이 있다면 물리에 반영
+        Physics2D.SyncTransforms();
+
+        // 3) 핵심: 최소 1번 물리 스텝을 보장
+        yield return new WaitForFixedUpdate();
+
+        // 4) 한번 더 동기화(안전)
+        Physics2D.SyncTransforms();
+
+        // 예약된 함수 실행(플레이어 생성)
         mOnSceneLoadAction?.Invoke();
+
         yield return new WaitForEndOfFrame();
     }
     public void FadeIn(float fadeOutTime, Action? nextEvent = null)

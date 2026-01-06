@@ -1,283 +1,285 @@
-﻿Index|GroupID|CharacterID|Emotion|EN|JP|KR
-1001|1000|102|normal|I’ve been waiting. / Holy Knight Enoch Lestard.|お待ちしていました。/ 神聖騎士エノク レスタード。|기다리고 있었습니다. /신성기사 에녹 레스타드.
-1002|1000|101|normal|And you are?|あなたは？|당신은?
-1003|1000|102|normal|I am Rebecca, dispatched from the Order. / I’ll be accompanying this mission. Pleased to work with you.|教団から派遣されたレベッカです。/ 今回の任務に同行します。よろしくお願いします。|교단에서 파견된 레베카입니다./이번 임무에 동행하게 되었죠. 잘 부탁합니다.
-1004|1000|101|normal|Likewise. / …It seems we don’t have time for pleasantries.|こちらこそ。/ ……挨拶を交わしている暇はなさそうだ。|이쪽이야말로./...인사를 나눌 시간은 없을 것 같군.
-1005|1000|102|anger|Yes… they’ve already come this far. / I’ll assist as well.|ええ……すでにここまで来ていますね。/ 私も手伝います。|네... 이미 여기까지 와 있군요./저도 돕겠습니다.
-1101|1100|102|normal|That seems to be the last of them.|これで片付きましたね。|이걸로 끝난 것 같군요.
-1102|1100|101|normal|Let’s hurry. The sun will set soon.|急ぐぞ。まもなく日が沈む。|서두르자. 곧 해가 진다.
-1201|1200|102|normal|We’ll use this chapel as our base.|この礼拝堂を拠点にします。|이 예배당을 거점으로 삼을겁니다.
-1202|1200|102|anger|I’ll begin the purification now. / Please protect me from the demons.|これから浄化を始めます。/ 悪魔から私を守ってください。|이제부터 정화를 시작하겠습니다. /악마들로부터 저를 지켜주세요.
-1203|1200|101|normal|Leave it to me.|俺に任せろ。|맡겨줘.
-1301|1300|102|normal|It’s safe now. / Thank you for guarding me, Enoch.|もう安全ですね。/ 守ってくれてありがとう、エノク。|이제 안전하군요. /지켜줘서 고마워요. 에녹.
-1302|1300|101|normal|Think nothing of it. / What can we do at the base?|礼には及ばない。/ 拠点では何ができる？|천만에. /거점에서는 뭘 할 수 있지?
-1303|1300|102|normal|The sisters and supporters dispatched by the Order will aid our mission.|教団から派遣された修道女たちと協力者が、私たちの任務を助けてくれます。|교단에서 파견된 자매들과 조력자가 우리의 임무를 도울거예요.
-1304|1300|102|normal|But for now, rescuing them comes first.|ですが今は、彼女たちの救出が先です。|하지만 지금은 그들을 구출하는 것이 먼저입니다.
-1305|1300|101|normal|Is this our only base? / What do we do when we go deeper?|拠点はここだけか？/ さらに奥へ進むときはどうする？|거점은 이곳뿐인가?/더 깊은 곳으로 들어갈 때는 어떻게하지?
-1306|1300|102|normal|If we find an empty chapel while exploring the castle, we can move our base there.|城を探索中に空の礼拝堂を見つけたら、そこへ拠点を移せます。|성을 탐색하는 동안 빈 예배당을 발견하면 그곳으로 거점을 옮길 수 있습니다.
-1307|1300|102|anger|However, the purification rite must succeed. / The deeper chapels are more dangerous, so choose carefully.|ただし、浄化の儀式を成功させる必要があります。/ 奥の礼拝堂ほど危険ですから、よく判断して決めてください。|다만, 정화의 의식에 성공해야합니다. /깊은 곳의 예배당일수록 위험하니 잘 판단해서 결정하세요.
-1308|1300|102|normal|Before we begin the search, I have something for you.|探索を始める前に、あなたに渡すものがあります。|탐색을 시작하기 전에 당신에게 줄 것이 있습니다.
-1401|1400|101|normal|What’s this? A Bible and a Zodiac Stone?|これは？ バイブルと星座石か？|이것은? 바이블과 성좌석?
-1402|1400|102|normal|Yes. As a Holy Knight, you should be able to wield this Bible.|はい。神聖騎士のあなたなら、このバイブルを扱えるはずです。|네. 신성기사인 당신은 이 바이블을 다룰 수 있을겁니다.
-1403|1400|102|normal|And the Zodiac Stones manifest mysterious powers simply by being in your possession. / Collecting them will greatly aid your exploration.|それから星座石は、所持しているだけで神秘的な力を発揮します。/ 集めれば探索に大いに役立ちます。|그리고 성좌석은 소유하는 것만으로 신비한 능력을 발휘합니다./수집하면 탐색에 큰 도움이 될 거예요.
-1404|1400|102|normal|One last request. / You must keep this without fail.|最後にお願いがあります。/ 必ず守ってください。|마지막으로 당부드릴게 있습니다. /반드시 지켜주셔야 합니다.
-1405|1400|102|normal|Please return before midnight every day.|毎日、必ず真夜中になる前に戻ってきてください。|매일 자정을 넘기기 전에 돌아와주세요.
-1406|1400|102|normal|In your current state, the castle’s night is extremely dangerous.|今のあなたに、この城の夜は非常に危険です。|지금의 당신에게 이 성의 밤은 매우 위험합니다.
-1407|1400|101|normal|I’ll take caution. Then I’ll begin the exploration.|用心しよう。では探索を始める。|주의하지. 그럼 탐색을 시작하겠다.
-1501|1500|102|normal|It’s certainly an empty chapel. The purification rite is possible.|確かに空の礼拝堂ですね。浄化の儀式が行えます。|확실히 빈 예배당이네요. 정화 의식이 가능합니다.
-1502|1500|101|normal|Rest easy. I’ll protect you this time as well.|安心しろ。今回も必ず守り抜いてみせる。|안심하도록. 이번에도 반드시 지켜내 보이겠다.
-1503|1500|102|normal|Then I’ll begin. / I’m counting on you, Enoch.|それでは始めます。/ よろしくお願いします、エノク。|그럼 시작하겠습니다. /잘 부탁드립니다. 에녹.
-1601|1600|101|normal|Darius! Are you unharmed?|ダリウス！ 無事だったか？|다리우스!/무사했었나!
-1602|1600|301|normal|What the… Enoch Lestard. / You came too?|なんだ…エノク レスタードか。/ お前も来たのか？|뭐야... 에녹 레스타드./너도 왔냐?
-1603|1600|101|normal|Where are the knights who came to investigate?|調査に来た騎士団の連中はどこだ？|조사하러 온 기사단의 인원들은 어디있지?
-1604|1600|301|normal|Who knows… maybe they all died… / Well… what does it matter.|さあな…皆死んじまったかもな… / まあ…それが何だっていうんだ。|글쎄...다들 죽어버렸던가.../뭐... 그게 뭐가 중요하겠어.
-1605|1600|301|normal|Enoch. How long do we have to keep bowing to those damned nobles?|エノク。俺たちはいつまで腐った貴族どもに頭を下げて生きなきゃならない？|에녹. 우리는 언제까지 망할 귀족들에게 머리를 조아리며 살아야할까?
-1606|1600|101|normal|What? / What are you talking about?|なんだと？ / どういう意味だ？|뭐라고?/그게 무슨 소리냐?
-1607|1600|301|normal|You, being a fellow commoner, should know. / They treat us like mere chess pieces.|同じ平民出のお前なら分かるだろ？ / 奴らは俺たちをただの駒としか見ていない。|같은 평민 출신인 너는 알거아냐?/그놈들이 우리를 그저 장기말취급하는걸.
-1608|1600|301|normal|I’m sick of it.|もううんざりなんだ。|나는 이제 지긋지긋하다고.
-1609|1600|101|normal|Darius. Do you intend to insult His Majesty?|ダリウス。陛下を侮辱するつもりか？|다리우스./폐하를 모욕할 셈이냐?
-1610|1600|301|normal|Heh heh… / You really haven’t changed.|ククク… / 本当にお前は相変わらずだな。|크크큭.../정말 넌 여전하구나.
-1611|1600|301|normal|But I’m not the same. / Here, I gained real power.|だが俺は違う。/ ここで本物の力を手に入れた。|하지만 난 달라./여기서 나는 진짜 힘을 얻었어.
-1612|1600|301|normal|The power to change this rotten world!|この腐りきった世界を変える力をな！|이 썩어빠진 세상을 바꿀 힘을!
-1613|1600|101|normal|You’ve gone mad, Darius Pavenic. / Draw your sword.|正気を失ったな、ダリウス パヴェニク。/ 剣を抜け。|미쳤구나. 다리우스 파베니크./칼을 뽑아라.
-1614|1600|301|normal|Then I will. / I’ll purge you first, you hound of the God-King!|ならば抜いてやる。/ まずはお前から粛清だ。神王の猟犬め！|그럼 뽑고말고./너부터 숙청해주마. 신왕의 사냥개가!
-1701|1700|303|normal|…Holy Knight Enoch… / They sent you as well?|…神聖騎士エノク… / お前まで派遣されたのか。|...신성기사 에녹.../당신까지 파견되었나.
-1702|1700|101|normal|Ja’far. You’re alive. / What are you doing here?|ジャファル。生きていたか。/ ここで何をしている？|제파르. 살아있었군./여기서 뭘 하고 있지?
-1703|1700|303|normal|Of course—carrying out God-King Renas’s orders, as always.|もちろんだ――いつも通り神王レナスの命に従っている。|물론 언제나처럼 신왕 레나스의 명령을 수행 중이다.
-1704|1700|303|normal|Trusting the God-King’s promise to grant me freedom.|自由を与えるという神王の約束を信じて、だ。|내게 자유를 주겠다고 약속한 신왕의 말을 믿고서 말이다.
-1705|1700|101|normal|Be grateful for His Majesty’s mercy. / You and your clan were meant to die there.|陛下の慈悲に感謝しろ。/ お前と一族は本来あそこで死んでいたはずだ。|폐하의 자비에 감사해라./너와 일족들은 원래 거기서 죽었어야 했어.
-1706|1700|303|normal|… … / Hahahahaha!!|…… …… / ハハハハハハッ！！|... .../하하하하하하!!
-1707|1700|101|normal|Are you sane, Ja’far?|正気か、ジャファル？|제 정신이냐? 제파르?
-1708|1700|303|normal|That’s right, Enoch! You’re exactly right!|その通りだ、エノク！ お前の言う通りだ！|맞다! 에녹! 네 말대로다!
-1709|1700|303|normal|If I’m to live as a slave, stripped of freedom and pride by the God-King…!|もし神王に自由も誇りも奪われ、奴隷として生きるのなら……！|신왕에게 자유와 긍지를 빼앗기고 노예로 살아가게 될거라면!
-1710|1700|303|normal|I should have cut my own throat on the spot!|その場で自らの首を刎ねるべきだった！|그 자리에서 스스로 목을 베어 마땅했다!
-1711|1700|101|normal|But you chose to live. / His Majesty will keep his promise.|だが生きることを選んだのはお前だ。/ 陛下は約束を守られる。|하지만 생존을 택한 것은 너다./폐하께서는 약속을 지킬 것이다.
-1712|1700|303|normal|…Don’t make me laugh. / It’s already been over ten years.|……笑わせるな。/ もう十年以上だ。|...웃기지마라./이미 10년이 넘었다.
-1713|1700|303|normal|The God-King has no intention of releasing a convenient pawn.|神王が便利な駒を自ら手放すはずがない。|신왕은 편리한 장기말을 스스로 놓아줄 생각이 없겠지.
-1714|1700|303|normal|So I’ve decided to win freedom by my own power.|だから俺は自分の力で自由を掴むと決めた。|그래서 나는 자신의 힘으로 자유를 얻기로 결심했다.
-1715|1700|101|normal|Ja’far! / Have you become like Darius too!?|ジャファル！ / お前もダリウスのようになったのか！？|제파르!/너도 다리우스처럼 된거냐!?
-1716|1700|303|normal|Hahahahaha!! / True freedom awaits me!|ハハハハハハッ！！ / 真の自由が俺を待っている！|하하하하하하!!/진정한 자유가 나를 기다린다!
-1801|1800|304|normal|Welcome, Enoch Lestard. / You still look dependable.|いらっしゃい、エノク レスタード。/ 相変わらず頼もしい姿ですね。|어서오세요. 에녹 레스타드./여전히 믿음직한 모습이로군요.
-1802|1800|101|normal|Court Knight, Catarina Corvin… / Why have you not returned to the Holy Capital?|宮廷騎士カタリナ コルヴィン……/ なぜ聖都に戻らなかった？|궁정기사 카타리나 코르빈.../왜 성도로 복귀하지 않았소?
-1803|1800|304|normal|The Holy Capital? / You mean that gloomy den of narrow-minded nobles?|聖都？ / あの狭量な貴族どもの陰気な巣窟のこと？|성도?/그 편협한 귀족들의 음침한 소굴말인가요?
-1804|1800|101|normal|Watch your tongue. / Maintain the dignity of House Corvin.|口を慎め。/ コルヴィン王家の品位を守れ。|말을 삼가시오./코르빈 왕가의 체통을 지키시길.
-1805|1800|304|normal|Ahahaha! / As dull as ever.|アハハ！ / やっぱりつまらない人。|아하하!/역시 재미없는 사람.
-1806|1800|304|normal|Uncle… It seems His Majesty would find you to his liking.|叔父上……陛下もお気に召すでしょうね。|백부님... 폐하께서 마음에 들어하실만 하네요.
-1807|1800|304|normal|Here, I’ve found a new value that the Holy Capital lacks.|私はここで、聖都にはない新たな価値を見つけました。|저는 이곳에서 성도에는 없는 새로운 가치를 발견했어요.
-1808|1800|101|normal|A new value?|新たな価値だと？|새로운 가치?
-1809|1800|304|normal|It is equality.|それは平等です。|그것은 평등이랍니다.
-1810|1800|304|normal|Abolishing bloodlines and classes, making everyone equal regardless of sex.|血統も身分も廃して、男女を問わずすべての人が平等になることです。|혈통과 계급을 철폐하고, 남여할거없이 모든 사람이 동등해지는거죠.
-1811|1800|101|normal|What outrageous nonsense… / Not words for a royal who should lead the subjects.|何という暴言だ…… / 臣民を導く王族の言葉ではない。|무슨 망언을.../신민을 이끌어갈 왕족이 할 소리가 아니오.
-1812|1800|304|normal|Can’t you see that meaningless discrimination makes us all suffer?|意味のない差別が皆を苦しめていると分からないのですか？|무의미한 차별이 우리 모두를 고통스럽게 하고 있다는걸 모르시겠나요?
-1813|1800|304|normal|Even as it goes against the teachings of the Lord Gnosis.|主神グノーシスの教えに背いてまで、ね。|주신 그노시스의 가르침을 거스르면서 말이죠.
-1814|1800|101|normal|…Don’t tell me you’ve sold your soul to a demon as well?|……まさか、お前も悪魔に魂を売ったのか？|...설마 당신도 악마에게 영혼을 팔았소?
-1815|1800|304|normal|I’ve gained the power to liberate Yurationus, which my uncle now rules.|私はいま叔父上が支配するユラティオヌスを解放する力を手に入れました。|저는 지금의 백부님이 지배하는 유라티오누스를 해방할 힘을 얻었어요.
-1816|1800|304|normal|I’ll grant you an equal death as well.|あなたにも平等な死を授けてあげます。|당신에게도 평등한 죽음을 선사해드리지요.
-1901|1900|101|normal|…Mircea Dracomir. / Is that you?|……ミルチャ ドラコミル。/ あなたなのか？|...미르체 드라코미르./당신인가?
-1902|1900|302|normal|Yes, that’s right, Enoch. / It’s been a while.|ああ、そうだ、エノク。/ 久しぶりだな。|그래. 맞네. 에녹./오랫만이군.
-1903|1900|101|normal|Mircea, in this castle I’ve encountered Darius, Ja’far, and Catarina so far.|ミルチャ。この城で今までにダリウス、ジャファル、カタリナに会った|미르체. 지금까지 이 성에서 다리우스, 제파르, 카타리나를 만났다.
-1904|1900|101|normal|And I cut them all down with these hands.|そして奴らは皆、この手で斬り捨てた。|그리고 그들 모두를 이 손으로 베었다.
-1905|1900|302|normal|… …|… …|... ...
-1906|1900|101|normal|You, called His Majesty’s right hand—surely you’re different?|陛下の右腕と呼ばれるあなたは、違うのだろうな？|폐하의 오른팔이라 불리우는 당신은 다르겠지?
-1907|1900|302|normal|…In my younger days… before Yurationus was unified…|……若き日……まだユラティオヌスが統一される前……|...젊은 시절... 아직 유라티오누스가 통일되기 전...
-1908|1900|302|normal|I can still see His Majesty’s gallant figure, always standing personally on the battlefield.|自ら戦場に立たれた凛々しい陛下のお姿が、今も目に焼き付いている。|항상 몸소 전장에 서시던 늠름한 폐하의 모습은 아직도 눈에 선하다.
-1909|1900|302|normal|The resolve of this spear, which swore fealty to that figure, has never wavered.|そのお姿に忠誠を誓ったこの槍の決意は、いささかも揺らいではおらん。|그 모습에 충성을 맹세한 이 창의 결의에 흐트러짐은 없나니.
-1910|1900|101|normal|As expected of the Knight of the Sacred Lance. / His Majesty is concerned—return to the Holy Capital.|さすがは聖槍の騎士だ。/ 陛下も案じておられる、聖都へ戻られよ。|과연 성창의 기사답군./폐하도 걱정하고 계시니 성도로 돌아가세.
-1911|1900|302|normal|…With that same loyalty, I dare to declare…|……その忠誠ゆえに、あえて断言しよう……|...그 충정으로 감히 단언하건대...
-1912|1900|302|normal|Yurationus must perish.|ユラティオヌスは滅びねばならん。|유라티오누스는 멸망해야만 하네.
-1913|1900|101|normal|Mircea!?|ミルチャ！？|미르체!?
-1914|1900|302|normal|The ideals we dreamed of in our youth have vanished without a trace…|若き日に共に夢見た理想は、跡形もなく消え……|젊은 시절 함께 꿈꾸었던 이상은 흔적도 없이 사라지고...
-1915|1900|302|normal|His Majesty’s eyes have grown clouded, and the Holy Capital is rife with decadence and corruption.|陛下の目は曇り、聖都には頽廃と腐敗がはびこっている。|폐하의 눈은 흐려졌으며 성도에는 타락과 부패가 만연하지.
-1916|1900|101|normal|Do you mean to insult His Majesty!|陛下を侮辱するつもりか！|폐하를 모욕할 셈인가!
-1917|1900|302|normal|Enoch, open your eyes. / You must see more broadly.|エノク、目を開け。/ もっと広く見るのだ。|에녹. 눈을 뜨게나./자네는 더 넓게 보아야만 하네.
-1918|1900|302|normal|How long will you live a life of blindly following orders?|いつまで命令に盲目的に従う人生を続けるつもりだ？|언제까지 맹목적으로 명령에만 따르는 삶을 살텐가?
-1919|1900|101|normal|I’ve no time to heed a traitor’s words. / Raise your spear.|裏切り者の言葉に耳を貸す暇はない。/ 槍を取れ。|배신자의 말에 귀기울일 여유는 없다./창을 들어라.
-1920|1900|302|normal|If that is your conclusion, / then I, too, cannot abandon my ideals.|それが君の結論だというのなら、/ 私もまた理想を捨てるわけにはいかん。|그것이 그대의 결론이라면./이 몸 또한 이상을 포기할수는 없다.
-2001|2000|102|normal|First, we must rescue the denomination's collaborators.|まずは教団の協力者を救出しなければなりません。|우선은 교단의 조력자들을 구출해야 합니다.
-2002|2000|102|normal|Of course, the whereabouts of the knights are important, but without their help, it will be difficult to complete the mission.|もちろん騎士たちの行方も重要ですが、彼らの助けなしでは任務を完遂するのは難しいでしょう。|물론 기사들의 행방도 중요하지만, 이들의 도움없이는 임무를 완수하기 어려울 거예요.
-2011|2010|102|normal|The knight who was investigating near the castle entrance is Darius Pavenic.|城の入口付近を調べていた騎士はダリウス パヴェニクです。|성 입구 근처를 조사하던 기사는 다리우스 파베니크입니다.
-2012|2010|102|normal|I believe he’s still alive, as he is an exceptional swordsman.|卓越した剣士でもありますから、ご存命だと信じています。|탁월한 검사이기도 하시니 살아계시리라 믿어요.
-2021|2020|102|normal|You can now use transmission|転送が使えるようになりました。|전송을 사용할 수 있게 되었습니다.
-2022|2020|102|normal|Whenever you need, you can instantly return to the previous chapel.|必要な時は、いつでも以前の礼拝堂へ即座に移動できますよ。|언제든 필요하다면 기존의 예배당으로 즉시 이동할 수 있어요.
-2101|2100|101|normal|Rebecca! / What on earth is this castle?!|レベッカ！ / この城はいったい何なんだ！？|레베카!/이 성은 대체 뭐야!?
-2102|2100|101|normal|Little white ghosts rushed me, statues were glaring, and then suddenly a lord wearing a crown and wielding a great sword…|白く小さな幽霊が飛びかかってきて、石像は睨みつけ、突然、王冠をかぶって大剣を持った君主が……|하얗고 작은 유령들이 달려들고 석상이 노려보고 갑자기 왕관을 쓰고 큰 칼을 든 군주가..
-2103|2100|102|normal|Honestly… I told you not to wander around at night…|まったく……夜は出歩かないでって、あれほど申し上げたのに……|정말... 밤에는 돌아다니지 말라고 그렇게 말씀드렸는데...
-2104|2100|101|normal|No… it’s just…|いや……その……|아니... 그게...
-2105|2100|102|normal|It can’t be helped. / As far as I know…|仕方ありません。/ 私の知っている範囲なら……|할 수 없죠./제가 알고있는 정도라면...
-2106|2100|102|normal|…You already know about this castle’s lord, Radu Batory, don’t you?|…この城の主、ラドゥ バトリについては、すでにご存じですよね？|...이 성의 군주, 라두 바토리에 대해서는 이미 알고 계시지요?
-2107|2100|101|normal|I’ve heard the rumors about the accursed Batory.|呪われたバトリの噂なら聞いたことがある。|저주받은 바토리의 소문은 들은 적 있다.
-2108|2100|102|normal|There is a legend that a descendant of House Batory is born with a demon’s soul once every hundred years.|バトリ家の子孫は百年に一度、悪魔の魂をもって生まれる――という伝承です。|바토리가의 자손은 100년에 한번 악마의 영혼으로 태어난다는 전설.
-2109|2100|101|normal|That crowned specter that appears at night—is that Radu Batory?|夜に現れる、あの王冠をかぶった亡霊がラドゥ バトリだというのか？|밤에 나타나는 그 왕관을 쓴 유령이 라두 바토리라고?
-2110|2100|102|normal|According to the Order’s investigation, the onset of the demons’ appearance coincides with Radu’s madness.|教団の調査によれば、悪魔が現れ始めた時期とラドゥの狂気は重なっています。|교단의 조사에 따르면 악마들이 나타나기 시작한 것과 라두의 광기는 시기가 겹칩니다.
-2111|2100|102|normal|They say Radu even killed his newborn child and his wife with his own hands.|ラドゥは自らの手で生まれたばかりの子と妻さえも殺したと言います。|라두는 자신의 손으로 갓태어난 자식과 부인도 죽였다고 합니다.
-2112|2100|101|normal|And then he came to wander the castle at night like a ghost…|そして、夜の城を幽霊のように彷徨うようになったのか……|그리고 밤의 성을 유령처럼 배회하게 된건가...
-2113|2100|102|normal|What is certain is that we cannot contend with that evil.|確かなのは、私たちにはその悪に対処できないということです。|확실한 것은 우리들로선 그 악에 대응할 수 없습니다.
-2114|2100|102|normal|No exorcism or weapon has any effect. / Avoidance is our best option.|いかなる退魔術も武器も通じません。/ 避けるのが最善です。|어떠한 퇴마술도 무기도 통하지 않아요./피하는 것이 최선입니다.
-2115|2100|101|normal|Understood. / I’ll make sure to return before midnight whenever possible.|分かった。/ できるだけ真夜中になる前に必ず戻る。|알겠다./가급적 자정 전에는 반드시 복귀하지.
-2116|2100|102|normal|… …|…… ……|... ...
-2117|2100|101|normal|…Don’t look at me like that—I will come back.|……必ず戻る。そんな目で見ないでくれ。|...꼭 돌아올테니 그런 눈으로 보지마.
-2201|2200|102|normal|Venka is a precious sister to me, like my own blood sister.|ベンカは私にとって実の妹も同然の大切な存在です。|벤카는 저에게 친동생이나 마찬가지인 소중한 자매입니다.
-2202|2200|102|normal|Thank you so much for saving her, Enoch.|助けてくれて本当にありがとうございます、エノク。|구해줘서 정말 고마워요. 에녹.
-2203|2200|101|normal|I only did what had to be done.|なすべきことをしたまでだ。|해야할 일을 했을 뿐이다.
-2204|2200|101|normal|She said she would prepare lodgings…|彼女が宿を用意してくれると言っていたが……|그녀가 말하길 숙소를 준비한다던데..
-2205|2200|102|normal|Rest is essential for long expeditions. / Stop by often and take a rest.|長い探索には休息が不可欠です。/ たびたび立ち寄って休んでください。|기나긴 탐색에 휴식은 필수입니다./자주 들려서 휴식을 취하세요.
-2206|2200|102|normal|Especially when your Soul is full, your level will increase while you sleep at your lodging.|特にソウルが満タンの状態であれば宿舎で眠っている間にレベルが上がります。|특히 소울이 가득찬 상태라면 숙소에서 잠을 자는 동안 레벨이 상승합니다.
-2207|2200|102|normal|Saving time is good, but don’t forget / that managing risk is far more important.|時間を節約するのも良いですが、/ 危険を管理することのほうがはるかに重要だという点を忘れないでください。|시간을 아끼는 것도 좋지만, 위험을 관리하는 것이/훨씬 더 중요하다는 점을 잊지마세요.
-2301|2300|102|normal|Serene is safe as well. / Thanks be to God…|セレネも無事ですね。/ 神に感謝を……|세레네도 무사했군요./신께 감사를...
-2302|2300|101|normal|What does she do?|彼女はどんな役目を？|그녀는 어떤 일을 하지?
-2303|2300|102|normal|A forgemaster like Serene is rare even within the Order.|セレネのような製錬師は、教団内でも希少な存在です。|세레네같은 제련사는 교단 내에서도 희소한 존재입니다.
-2304|2300|102|normal|If you have enough souls, she will bless your weapon and strengthen it.|十分なソウルがあれば、武器に祝福を与えて強化してくれます。|충분한 소울이 있다면 무기에 축복을 내려 강화해 줄거예요.
-2305|2300|101|normal|Now is there only one helper left?|これで残る協力者は一人だけか？|이제 남은 조력자는 한명뿐인가?
-2306|2300|102|normal|Yes. A kabbalist named Rashid.|はい。ラシードという名のカバリストです。|네. 라시드라는 카발리스트입니다.
-2307|2300|102|normal|According to Serene, he headed deeper into the castle.|セレネによれば、彼は城のさらに奥へ向かったそうです。|세레네에 따르면 그는 성의 더 깊은 안쪽으로 향했다고 해요.
-2401|2400|102|normal|Rashid has just arrived safely.|ラシードがたった今、無事に到着しました。|라시드가 방금 무사히 도착했습니다
-2402|2400|101|normal|He seemed like a rather slick fellow… / What can he do?|かなり食えない男に見えたが…… / 彼には何ができる？|상당히 능글맞은 남자던데.. /그는 뭘 할 수 있지?
-2403|2400|102|normal|He may look that way, but he’s a kabbalist of great insight.|ああ見えて、見識に優れたカバリストですよ。|저래보여도 식견이 뛰어난 카발리스트랍니다.
-2404|2400|102|normal|If you show him the Bibles you’ve collected, he’ll draw out their true meaning with a deeper interpretation.|集めたバイブルを見せれば、より深い解釈で真意を引き出してくれるでしょう。|수집한 바이블을 보여주면 더 깊은 해석으로 진의를 끌어내줄거예요.
-2405|2400|101|normal|Anyway, that means we’ve rescued all the helpers.|とにかく、これで協力者は全員救出できた。|아무튼 이걸로 모든 조력자들을 구출했다.
-2406|2400|102|normal|Yes. Now all that remains is to find the knights.|ええ。あとは騎士たちを探すだけですね。|네. 이제는 기사들을 찾는 일만 남았군요.
-2407|2400|102|normal|But the knights we have met so far were all corrupted.|しかし、これまで会った騎士は皆、堕落していました。|하지만 지금까지 만났던 기사들은 모두 타락해 있었습니다.
-2408|2400|102|normal|They all served the God-King with upright character…|皆、清廉な人柄で神王に仕えていた方々なのに……|다들 청렴한 성품으로 신왕을 섬기던 분들인데..
-2409|2400|102|normal|What in the world happened?|いったい何があったのでしょう？|대체 무슨 일이 있었던 걸까요?
-2410|2400|101|normal|No matter how mighty the evil, it cannot rule a soul that is perfectly pure.|どれほど強大な悪でも、完全に清らかな魂を支配することはできない。|아무리 강대한 악이라도 완벽히 고결한 영혼은 지배할 수 없다.
-2411|2400|101|normal|…They are human as well. / They must have truths of their own.|…彼らもまた人間だ。/ それぞれに彼ら自身の真実があるはずだ。|...그들 또한 인간이다./자신들만의 진실이 있을테지.
-2501|2500|101|normal|I met Darius Pavenic.|ダリウス パヴェニクに会った。|다리우스 파베니크를 만났다.
-2502|2500|102|normal|So he was alive after all. / I will prepare treatment and rest.|やはりご存命だったのですね。/ 治療と休息の準備をいたします。|역시 살아계셨군요./치료와 휴식의 준비를 하겠습니다.
-2503|2500|101|normal|No… that won’t be necessary. / I killed him.|いや……その必要はない。/ 俺が斬った。|아니.. 그럴 필요는 없다./그는 내가 죽였다.
-2504|2500|102|normal|What did you say? / …What on earth happened?|なんですって？ / ……いったい何があったのですか？|뭐라고요?/...대체 무슨 일이 있었나요?
-2505|2500|101|normal|Darius betrayed His Majesty and offered his soul to a demon.|ダリウスは陛下を裏切り、悪魔に魂を捧げた。|다리우스는 폐하를 배신하고 악마에 영혼을 바쳤다.
-2506|2500|101|normal|So I executed him.|だから俺が処断した。|그래서 내가 처단한 것이다.
-2507|2500|102|normal|Ah… O God… / This is far too harsh a measure.|ああ……神よ……/ あまりにも酷な処置です。|아아.. 신이시여.../너무나 가혹한 처사입니다.
-2508|2500|101|normal|There’s no time to mourn. / We must find the other knights quickly.|悲しんでいる暇はない。/ 他の騎士たちを急いで探さねばならない。|슬퍼할 틈은 없다./다른 기사들도 빨리 찾아야해.
-2509|2500|102|normal|If you head for the underground waterways, you should be able to meet Sir Ja’far, the Shadow Knight.|地下水路へ向かえば、影の騎士ジャファル様に会えるはずです。|지하수로로 향한다면 그림자기사 자파르님을 만날 수 있을거예요.
-2510|2500|102|normal|Given his specialization in covert missions, I’m sure he’s safe.|隠密任務に長けた方ですから、きっとご無事だと信じています。|은밀임무에 특화된 그분이라면 분명 무사하실거라 믿어요.
-2601|2600|101|normal|…Rebecca. / Ja’far met the same end as Darius.|……レベッカ。/ ジャファルもダリウスと同じ結末を迎えた。|...레베카./자파르도 다리우스와 같은 결말을 맞이했다.
-2602|2600|102|normal|That can’t be… / Are you saying Sir Ja’far, the Shadow Knight, betrayed us?|そんな…… / 影の騎士ジャファル様が裏切ったと？|그럴수가../그림자기사 자파르님이 배신했다고요?
-2603|2600|101|normal|You know he isn’t a native subject, don’t you?|彼が帝国の生まれの臣民ではないことは知っているだろう？|그가 신민 출신이 아니라는 것은 알지않나?
-2604|2600|101|normal|He disregarded His Majesty’s mercy… Fool.|陛下の慈悲を顧みず……愚か者だ。|자비를 베푸신 폐하의 은혜도 모르고.. 어리석은 놈.
-2605|2600|102|normal|Sir Ja’far took his clan and naturalized during the suppression of the Ismaili sect.|ジャファル様はイスマイル派討伐の折、一族を連れて帰化なさいました。|자파르님은 이스마일파 토벌 시 일족을 데리고 귀화하셨죠.
-2606|2600|102|normal|Even then, he made that decision for his clan’s survival…|その時でさえ一族の生存のために決断された方ですのに……|그때도 일족의 생존을 위해 그런 결단을 하신 분인데..
-2607|2600|102|normal|Knowing that if he betrayed us, his entire clan would be executed?|彼自身が裏切れば、一族が皆処刑されると分かっていながら？|자신이 배신하면 일족이 모두 처형되리란걸 알면서?
-2608|2600|101|normal|… …|…… ……|... ...
-2609|2600|102|normal|Enoch Lestard. / Do you accept this outcome?|エノク レスタード。/ あなたはこの結末に納得なさるのですか？|에녹 레스타드./당신은 이 결말에 납득하시나요?
-2610|2600|101|normal|…Acceptance isn’t necessary. / It is enough to receive it as fact.|……納得は要らない。/ 事実として受け止めればそれでいい。|...납득은 필요없다./사실로서 받아들이면 그뿐이다.
-2611|2600|101|normal|That leaves two knights. / We must hurry to meet them.|これで残る騎士は二人だ。/ 急いで彼らに会わねばならない。|이걸로 남은 기사도 둘./서둘러 그들과 만나야한다.
-2612|2600|102|normal|…Yes. / I will pray for them.|……はい。/ お二人のために祈ります。|...네./그분들을 위해 기도하겠습니다.
-2701|2700|101|normal|…Catarina Corvin was the same.|……カタリナ コルヴィンも同じだった。|...카타리나 코르빈도 마찬가지였다.
-2702|2700|102|normal|Even Lady Catarina, a noble royal…|高貴なる王族のカタリナ様まで……|고귀한 왕족이신 카타리나님마저...
-2703|2700|101|normal|Though she is certainly of royal blood, scandals involving women never ceased.|確かに彼女は王族だが、女性との醜聞は絶えなかった。|분명 그녀는 왕족이지만, 여성과의 추문은 끊이지않았어.
-2704|2700|101|normal|That nature which goes against God’s will must have led her to corruption.|神の御心に反するその本性が、彼女を堕落へ導いたのだろう。|신의 뜻에 반하는 그 본성이 그녀를 타락으로 이끌었겠지.
-2705|2700|102|normal|…That’s not it.|……そういうことではありません。|...그런게 아닐겁니다.
-2706|2700|101|normal|Not so? / Are you, a nun, affirming homosexuality?|違うと？ / 修道女のあなたが同性愛を肯定するのか？|아니라고?/수도녀가 동성애를 긍정하는건가?
-2707|2700|102|normal|What God asked of us is that we love one another.|神が私たちに望まれたのは、互いを愛しなさいということです。|신이 우리에게 바란 것은 서로 사랑하라는 겁니다.
-2708|2700|102|normal|The nature of the object is not what matters.|その対象の性質は重要ではありません。|그 대상의 속성은 중요한게 아닙니다.
-2709|2700|101|normal|…I’m not in the mood to argue.|……議論する気分ではない。|...논쟁할 기분은 아니군.
-2710|2700|101|normal|The knight who remains is Mircea Dracomir, His Majesty’s loyal retainer.|残る騎士は、陛下の忠臣ミルチャ ドラコミルだ。|이제 남은 기사는 폐하의 충신인 미르체 드라코미르.
-2711|2700|101|normal|He would never betray.|彼が裏切るはずがない。|그가 배신할 일은 없겠지.
-2712|2700|102|normal|Sir Mircea is said to have headed for the castle’s spire.|ミルチャ様は城の尖塔へ向かったと伝えられています。|미르체님은 성의 첨탑으로 향한 것으로 알려져 있습니다.
-2713|2700|102|normal|I will pray for Lady Catarina and for her love.|私はカタリナ様とその愛のために祈ります。|저는 카타리나님과 그분의 사랑을 위해 기도하겠습니다.
-2714|2700|101|normal|… …|…… ……|... ...
-2801|2800|101|normal|Even Mircea, whom I trusted, could not escape the touch of corruption.|信じていたミルチャもまた、堕落の手から逃れられなかった。|믿었던 미르체 또한 타락의 손길에서 벗어나지 못했다.
-2802|2800|102|normal|Ah… O God… / Forgive our sins.|ああ……神よ……/ 我らの罪をお赦しください。|아아.. 신이시여.../저희들의 죄를 용서하소서.
-2803|2800|101|normal|Our mission is not over yet. / Though we failed to save the knights,|まだ任務は終わっていない。/ 騎士たちを救うことには失敗したが、|아직 임무가 끝난 것은 아니야./기사들을 구하는 것에는 실패했지만
-2804|2800|101|normal|I must learn the truth.|俺は真実を知らねばならない。|나는 진실을 알아야만 한다.
-2805|2800|102|normal|The source of the corruption…|堕落の源……|타락의 근원...
-2806|2800|102|normal|In the end, it seems we must face Radu Batory.|結局、私たちはラドゥ バトリと向き合わざるを得ないようですね。|결국 우리는 라두 바토리를 마주해야할 것 같군요.
-2807|2800|101|normal|Right. / I will find a way to confront Batory.|ああ。/ バトリに立ち向かう手段を見つけよう。|그래./바토리를 상대할 방법을 찾겠어.
-2808|2800|102|normal|Understood. / We still have time until the 30th.|承知しました。/ まだ三十日までは時間が残っています。|알겠습니다./아직 30일까지는 시간이 남아 있습니다.
-2809|2800|102|normal|Do your best, Enoch.|最善を尽くしてください、エノク。|최선을 다해봐요. 에녹.
-2901|2900|101|normal|…Rebecca. It seems we were mistaken.|……レベッカ。俺たちは思い違いをしていたようだ。|...레베카. 우리가 잘못생각했던 것 같다.
-2902|2900|101|normal|Radu Batory did not descend into madness and kill his daughter.|ラドゥ バトリは狂気に陥って娘を殺したのではない。|라두 바토리는 광기에 빠져 그의 딸을 죽인게 아니다.
-2903|2900|101|normal|He may have willingly fallen into corruption to protect her instead.|むしろ娘を守るため、自ら堕落したのかもしれない。|오히려 딸을 지키고자 스스로 타락했을지도 모른다.
-2904|2900|102|normal|To protect his daughter? / Then does that mean Elena Batory is alive?|娘を守ろうと？ / ではエレナ バトリは生きているということでしょうか？|딸을 지키려고 했다고요?/그럼 엘레나 바토리가 살아있다는 걸까요?
-2905|2900|101|normal|…That we cannot know.|……それは分からないことだ。|...그건 알 수 없는 일이지.
-2906|2900|101|normal|But Radu feared that his daughter would be consumed by Lilith’s soul.|だがラドゥは、娘がリリスの魂に呑み込まれることを恐れていた。|하지만 라두는 딸이 릴리스의 영혼에 잠식될 것을 두려워했다.
-2907|2900|102|normal|Lilith… / the evil deity who rebelled against the Lord Gnosis and fell into the eternal hell.|リリス……/ 主神グノーシスに背き、永劫地獄へ堕ちた邪神。|릴리스.../주신 그노시스에 반역하여 영겁지옥에 떨어진 악신.
-2908|2900|102|normal|If Radu’s words are true, we must return at once and inform the Order.|もしラドゥの言葉が真実なら、すぐに戻って教団に知らせなければ。|라두의 말이 사실이라면, 당장 돌아가서 교단에 알려야해요.
-2909|2900|101|normal|No… it’s too late for that. / I will find Elena Batory.|いや……それにはもう遅い。/ 俺はエレナ バトリを探す。|아니... 그러기엔 너무 늦어./나는 엘레나 바토리를 찾겠다.
-2910|2900|101|normal|Only that will safeguard the honor of the knights I executed with my own hands.|それだけが、俺の手で処断した騎士たちの名誉を守ることになるだろう。|그것만이 내 손으로 처단한 기사들의 명예를 지키는 방법이야.
-2911|2900|102|normal|…Enoch… / Understood. If that is your will.|……エノク……/ 分かりました。あなたの御心のままに。|...에녹.../알겠습니다. 당신의 뜻이 그러하다면.
-2912|2900|102|normal|May the gods’ blessing be with you…|どうか神々の加護があらんことを……|부디 신들의 가호가 함께 하시길...
-3001|3000|901|normal|Welcome! |いらっしゃいませ！|어서오세요!
-3002|3000|901|normal|Need a break? Or maybe you're looking for a good night's sleep?|少し休息が必要ですか？/それとも快適なベッドでゆっくり休むのはいかがですか？|잠시 휴식이 필요하신가요? /아니면 편안한 침대에서 푹 쉬는건 어떠세요?
-3011|3010|901|normal|When your soul is full, don't push yourself—come back!|ソウルが満タンになったら無理しないで戻ってきてください！|소울이 가득차면 무리하지말고 돌아오세요!
-3101|3100|101|normal|What are you doing here?|ここで何をしているんだ？|여기서 뭘 하고 있지?
-3102|3100|901|normal|You are... Enoch Lestard?|あなたは…エノク レスタード？|당신은... 에녹 레스타드?
-3103|3100|901|normal|So Rebecca finally came to visit us!|それではレベッカお姉さんがついに来てくださったんですね！|그렇다면 레베카 언니가 드디어 와주셨군요!
-3104|3100|901|normal|I am a sister from the Order who came to aid the Knights./I had been wandering alone, separated from the knights.|私は騎士団を助けに来た教団のシスターです。/騎士たちから離れて、一人で彷徨っていました。|저는 기사단을 도우러 왔던 교단의 시스터입니다./기사들과 떨어져서 홀로 방황하고 있었어요.
-3105|3100|101|normal|I'll have to postpone the greetings for later./Don't leave my side.|挨拶は後回しにすべきだろう。/俺のそばから離れるな。|인사는 나중으로 미뤄야 할 것 같군./내 옆에서 떨어지지마.
-3111|3110|901|normal|You're as formidable as the rumors say! /Venka was truly moved!|噂通り強かったですね！/ベンカは本当に感動しました！|소문대로 강하시군요!/벤카는 정말 감동했어요!
-3112|3110|101|normal|So you're the helper Rebecca mentioned. /What about the others?|君がレベッカが話していた協力者か。/他の連中は？|네가 레베카가 말했던 조력자로군./다른 사람들은?
-3113|3110|901|normal|Selenne, the smelter, parted ways near the underground water source...|製錬師セレーネお姉さんは地下水道近くで別れました…|제련사 세레네 언니는 지하수로 근처에서 헤어졌어요...
-3114|3110|901|normal|There was also a Kabbalist named Rashid... His whereabouts are unknown.|ラシードというカバリストもいたのですが…/彼の行方もわかりません。|라시드라는 카발리스트도 있었는데.../그의 행방도 몰라요.
-3115|3110|101|normal|I see./This place is dangerous, so hurry back to the chapel.|そうか。/ここは危険だから、早く礼拝堂に戻れ。|그렇군./이곳은 위험하니 빨리 예배당으로 돌아가.
-3116|3110|901|normal|I'll prepare the lodging for you./You must return safely!|私は宿泊施設を用意しておきます。/無事に帰ってきてくださいね！|저는 숙소를 준비해둘게요./무사히 돌아오셔야 해요!
-3201|3200|901|normal|Oh! Thank you so much for helping me earlier!|あっ！さっき助けてくださって本当にありがとうございました！|앗! 아까 도와주셔서 정말 감사했어요!
-3202|3200|901|normal|I'll formally introduce myself./I'm Venka, in charge of managing the accommodations.|正式にご挨拶申し上げます。/私は宿泊施設管理を担当するベンカです。|정식으로 인사드릴게요./저는 숙소관리를 담당하는 벤카입니다.
-3203|3200|901|normal|I'll do my best to ensure this mission is completed safely!|今回の任務が無事に完了できるよう最善を尽くします！|이번 임무가 무사히 완료될 수 있도록 최선을 다할게요!
-4001|4000|902|normal|Which weapon are you planning to upgrade this time?|今度はどの武器を強化するつもりだ？|이번엔 어떤 무기를 강화할 셈이지?
-4002|4000|902|normal|Each weapon has different characteristics, so think carefully before deciding.|武器ごとに特徴が異なるので、よく考えて決めるように。|무기마다 특징이 다르니까 잘 생각해서 결정하도록.
-4101|4100|101|normal|Are you the forgemaster Serene? / I heard about you from Venka.|あなたが製錬師セレネか？ / ベンカから聞いた。|네가 제련사 세레네인가?/벤카에게서 들었다.
-4102|4100|902|normal|Ah… Venka is safe as well? / Thank you, O God.|ああ……ベンカも無事なのか。/ 感謝します、神よ。|아아.. 벤카도 무사했나./감사합니다. 신이시여.
-4103|4100|101|normal|I am Enoch Lestard, here to investigate the castle.|俺は城を調査しに来たエノク レスタードだ。|나는 성을 조사하러온 에녹 레스타드다.
-4104|4100|902|normal|Hey, watch it. / This place is crawling with ghouls.|おい、気をつけろ。/ ここは屍鬼がうじゃうじゃいる。|이봐. 조심해./여기는 시귀들이 깔렸다고.
-4111|4110|101|normal|Is that the last of them…? / Serene, are you hurt anywhere?|これで終わりか……？ / セレネ、どこか傷はないか？|이걸로 끝인가.../세레네. 다친 곳은 없나?
-4112|4110|902|normal|I’ll thank you for now. / But I didn’t particularly need your help.|とりあえず礼は言っておく。/ だが、別にお前の助けは必要なかった。|일단 감사인사는 해두지./하지만 네 도움은 딱히 필요없었다.
-4113|4110|101|normal|Hm?|ふむ？|흐음?
-4114|4110|902|normal|I’m a saint who works miracles. / If I put my mind to it, this much is nothing…|私は奇跡を行使する聖者だ。/ 本気を出せばこの程度……|나는 기적을 행사하는 성자다./마음만 먹으면 이 정도쯤...
-4115|4110|101|normal|I see. / Then can you make it back to the chapel on your own?|そうか。/ なら、一人で礼拝堂まで戻れるか？|그런가./그럼 혼자 예배당까지 돌아갈 수 있겠어?
-4116|4110|902|normal|O–of course! / Don’t underestimate me!|も、もちろんだ！ / 私を侮るな！|무...물론이다!/나를 얕잡아보지마!
-4201|4200|902|normal|Made it back in one piece? / …You’re tougher than you look.|無事に戻れたか？ / ……見た目より頑丈だな。|무사히 돌아왔나?/...보기보다 튼튼하군.
-4202|4200|101|normal|… …|…… ……|... ...
-4203|4200|902|normal|What’s with that face…? / A situation like that—I could’ve handled it without your help…|なんだ、その顔は…… / その程度の状況、お前の助けがなくても……|뭐냐. 그 얼굴은.../그 정도 상황은 네가 도와주지 않았어도...
-4204|4200|902|normal|Anyway, I’m the Order’s arcane forgemaster. / My skills are proven—trust me and leave it to me.|とにかく、私は教団の魔法製錬師だ。/ 腕は確かだ、任せてくれ。|아무튼 나는 교단의 마법제련사다./실력은 확실하니 믿고 맡겨봐.
-5001|5000|903|normal|Hmm… that Bible is truly interesting. / Could you let me see it for a moment?|ふむ……そのバイブルは実に興味深いな。/ 少し見せてもらえるか？|흠.. 그 바이블은 정말 흥미롭군./내게 잠시 보여주겠나?
-5101|5100|903|normal|Whoa there, you, sir knight. / Mind giving me a hand?|おっと、そこの騎士殿。/ ちょっと手を貸してくれないか？|어이쿠. 거기 기사양반./나 좀 도와달라고?
-5102|5100|101|normal|Are you Rashid? / Why did you come all the way to such a dangerous place?|お前がラシードか？/ なぜこんな危険な場所まで来た？|네가 라시드인가?/왜 이런 위험한 곳까지 왔지?
-5103|5100|903|normal|I was trying to look into the golems around here… / and before long I was cornered.|この辺りのゴーレムを調べようとしたら……/ すぐに窮地に追い込まれてしまってね。|이 근처 골렘들을 살펴보려 했더니.../금새 궁지에 몰렸지 뭐야?
-5104|5100|101|normal|Stay well hidden. / I’ll deal with the golems first.|しっかり身を隠していろ。/ まずはゴーレムを片付ける。|잘 숨어있으라고./골렘들부터 처리하겠다.
-5111|5110|903|normal|Hah… so this is the power of a Holy Knight!? / Impressive, sir knight.|ひゃあ……これが神聖騎士の力か！？/ お見事だな、騎士殿。|햐... 이게 신성기사의 힘인가!?/대단하시구만 기사나리.
-5112|5110|101|normal|I heard you were a kabbalist… / Are you really Rashid himself?|お前がカバリストだと聞いたが……/ 本当にラシード本人か？|카발리스트라 들었다만.../정말 라시드 본인 맞나?
-5113|5110|903|normal|Of course, of course! I’m that Rashid. / I owe the Order in various ways, you see.|もちろんさ！ 俺がそのラシードだ。/ 教団にはいろいろ世話になっていてね。|그럼그럼! 내가 그 라시드야./교단에는 여러가지로 신세가 있어서 말이지.
-5114|5110|101|normal|If you’re the man himself, that’s enough. / Return to the chapel where Rebecca is.|本人ならそれでいい。/ レベッカのいる礼拝堂へ戻れ。|본인이 맞으면 됐다./레베카가 있는 예배당으로 돌아가도록.
-5115|5110|903|normal|For Sister Blue, Rebecca, to step forward… / this isn’t an ordinary situation…|シスター ブルー、レベッカが出てくるとは……/ これはただ事じゃないな……|시스터 블루' 레베카가 나서다니.../이거 보통 일이 아니였구만...
-5201|5200|903|normal|There you are, sir knight. / We both had a rough time back there.|来たな、騎士殿。/ さっきはお互い大変だったな。|오셨구만 기사양반./아까는 서로 고생이였지.
-5202|5200|903|normal|As you can see, I don’t belong to the Order. / But the same goes for you, doesn’t it?|見てのとおり、俺は教団の所属じゃない。/ だが、それはあんたも同じだろ？|나는 보시다시피 교단 소속은 아니야./하지만 그건 댁도 마찬가지지?
-5203|5200|903|normal|This castle is truly a dreadful place. / Let’s finish whatever mission you’ve got and get out.|この城は本当にひどい場所だ。/ さっさと任務とやらを片付けて出よう。|이 성은 정말 끔찍한 곳이야./얼른 임무인지를 해결하고 떠나자고.
-6001|6000|306|normal|Oh… knight of the God-King. / All is already too late.|おお……神王の騎士よ。/ すべては手遅れだ。|오오... 신왕의 기사여./이미 모든 것이 늦었도다.
-6002|6000|306|normal|Return to whence you came.|来たるべき所へ帰るがよい。|그대가 온 곳으로 돌아갈지어다.
-6101|6100|306|normal|M-my… my daughter… / D-don’t you lay a hand on her!|わ、我が……娘に…/さ、触れるなぁぁっ！！|내... 내 딸에 /손...손대지마아아앗!!
-6102|6100|306|normal|She is everything to me… / Do you think she would bow to the blood of Batory?!|あの子は私のすべてだ……/ バトリの血などに屈するとでも思うか！|그 애는 나의 모든 것이야.../바토리의 피따위에 굴복할 것 같으냐!
-6103|6100|306|normal|Oh… my daughter. / Even if the lilith’s soul were to devour you…|おお……我が娘よ。/ たとえリリスの魂が汝を喰らおうとも……|오오... 내 딸아./비록 릴리스의 영혼이 널 집어삼킨다해도...
-6201|6200|101|normal|…Found you. Elena Batory. / The incarnate Lilith, is it?|……見つけた。エレナ バトリ。/ 受肉したリリス、か。|...찾았다. 엘네나 바토리./수육한 릴리스인가.
-6202|6200|305|normal|You’ve come all the way here after all. / Enoch Lestard.|ついにここまで来ましたね。/ エノク レスタード。|기어코 여기까지 왔군요./에녹 레스타드.
-6203|6200|101|normal|Yes. The source of all corruption—the root of evil. / I’ll cut you down and end this nightmare.|ああ。すべての堕落の元凶、悪の根源。/ 俺が斬ってこの悪夢を終わらせる。|그래. 모든 타락의 원흉. 악의 근원./너를 베어서 이 악몽을 끝내겠다.
-6204|6200|305|normal|Corruption? The root? / …Enoch, what are you talking about?|堕落？ 元凶？ / ……エノク、何をおっしゃっているのです。|타락? 원흉?/...에녹. 무슨 소리를 하는건가요.
-6205|6200|305|normal|I merely gave power to those who desired it.|私はただ、力を望む者に力を与えただけ。|나는 그저 힘을 원하는 자들에게 힘을 주었을 뿐.
-6206|6200|305|normal|Each of them must have confided their own reasons and anguish to you.|彼らはそれぞれの理由と苦悩を、あなたに打ち明けたはずでしょう。|그들은 각자의 이유와 고뇌를 당신에게 털어놓았을텐데.
-6207|6200|305|normal|…You didn’t listen, did you.|……お聞きにならなかったのですね。|...듣지 않은거군요.
-6208|6200|101|normal|I have no reason to heed the empty words of traitors.|裏切り者の戯言に耳を貸す理由はない。|배신자들의 허언따위 들어줄 이유가 없다.
-6209|6200|101|normal|If you deny His Majesty and threaten the Holy Capital, whatever excuses you make—that is evil.|陛下を否定し聖都を脅かすのなら、どんな弁明であれ――それは悪だ。|폐하를 부정하고 성도를 위협한다면, 어떤 말로 변명하던 그것은 악이다.
-6210|6200|305|normal|Evil is you, who refuse to change, Enoch Lestard.|悪とは、変わろうとしないあなたのことです、エノク レスタード。|악은 변하지 않으려는 당신입니다. 에녹 레스타드.
-6211|6200|305|normal|To lock yourself inside the shell of the world… / how pitiable.|世界という殻に自らを閉じ込めるなんて……/ 哀れなお方。|세계의 껍질 속에 자신을 가두어놓다니.../가여운 사람.
-6212|6200|101|normal|Silence, demon! / It’s useless to try to beguile me!|黙れ、悪魔め！/ 俺を惑わそうとしても無駄だ！|닥쳐라! 악마!/나를 현혹하려고해도 소용없다!
-6213|6200|101|normal|In the name of the Holy Knights of Yurationus! / I will cut you down!|ユラティオヌス神聖騎士の名に懸けて！/ 俺が斬る！|유라티오누스 신성기사의 이름을 걸고!/너를 베겠다! 
-7001|7000|901|normal|Ah! Enoch has returned!|あっ！ エノク様が戻られました！|앗! 에녹님이 돌아오셨어요!
-7002|7000|902|normal|You did it. / I knew you’d make it back safely.|やったね。/ あなたなら無事に帰ってくると思っていたわ。|해냈구나. /너라면 무사히 돌아올 줄 알았어.
-7003|7000|903|normal|So it’s over now, sir knight? / Time to bid farewell to this accursed castle!|これで終わりかい、騎士殿？ / この忌まわしい城ともお別れだな！|이제 끝난건가 기사양반? /이 지긋지긋한 성과도 작별이군!
-7004|7000|102|normal|Enoch, I’m glad you returned safely.|エノク、無事にお戻りになって嬉しいです。|에녹. 무사히 돌아와서 기뻐요.
-7005|7000|101|normal|…Everyone… / thank you.|……みんな……/ ありがとう。|...다들.../고맙다.
-7006|7000|101|normal|The root of evil, Lilith, is gone… / We have completed our mission.|悪の根源リリスは消え……/ 我々は任務を果たした。|악의 근원 릴리스는 사라졌고.../우리는 임무를 완수했다.
-7007|7000|102|normal|There were many sacrifices. / But now everything has returned to the way it was.|多くの犠牲がありました。/ しかし今はすべてが元通りになりましたね。|많은 희생이 있었습니다./하지만 이제 모든 것이 원래대로 돌아왔군요.
-7101|7100|901|normal|Ahh! The castle is collapsing!|ああっ！ 城が崩れている！|아앗! 성이 무너지고 있어요!
-7102|7100|902|normal|At this rate we’ll be crushed!|このままだと押し潰されるわ！|이러다 깔리겠어!
-7103|7100|102|normal|Venka! Elena! / Don’t panic!|ベンカ！ エレナ！ / 慌てないでください！|벤카! 엘레나!/허둥대지 마세요!
-7104|7100|903|normal|Hey! Quit dawdling and let’s get out of here!|おい！ ぐずぐずせずにさっさと出るぞ！|이봐! 꾸물대지말고 얼른 나가자고!
-7201|7200|101|normal|(…Darius… Ja’far… Catarina… Drache…)|（……ダリウス…… ジャファル…… カタリナ…… ドラチェ……）|(...다리우스... 제파르... 카타리나... 드라체...)
-7202|7200|101|normal|(Do you truly believe the world as it is now is wrong?)|（本当に今の世界が間違っていると思うのか？）|(정말로 너희들은 지금의 세계가 잘못되었다고 생각해?)
-7203|7200|101|normal|(…I am…)|（……俺は……）|(...나는...)
-7204|7200|101|normal|……|……|......
-7301|7300|305|normal|Yes, Enoch Lestard… / Struggle more, wander more.|そうです、エノク レスタード……/ もっと苦悩し、もっと彷徨いなさい。|그래요. 에녹 레스타드.../더 고뇌하고 더 방황하세요.
-7302|7300|305|normal|You humans must not stand still.|人間は立ち止まってはなりません。|당신들 인간은 멈춰서서는 안됩니다.
-7303|7300|305|normal|At the end of that journey, we shall meet again.|その旅路の果てで、私たちはまた相まみえるでしょう。|그 여로의 끝에 우리는 다시 만나겠죠.
-7304|7300|305|normal|Until then, please…|それまで、どうか……|그때까지 부디...
+﻿Index|GroupID|CharacterID|Emotion|EN|JP|KR|CHT|CHS
+1001|1000|102|normal|I’ve been waiting. / Holy Knight Enoch Lestard.|お待ちしていました。/ 神聖騎士エノク レスタード。|기다리고 있었습니다. /신성기사 에녹 레스타드.|一直在恭候大駕。 /神聖騎士 伊諾克·萊斯塔德。|一直在恭候大驾。 /神圣骑士 伊诺克·莱斯塔德。
+1002|1000|101|normal|And you are?|あなたは？|당신은?|您是？|您是？
+1003|1000|102|normal|I am Rebecca, dispatched from the Order. / I’ll be accompanying this mission. Pleased to work with you.|教団から派遣されたレベッカです。/ 今回の任務に同行します。よろしくお願いします。|교단에서 파견된 레베카입니다./이번 임무에 동행하게 되었죠. 잘 부탁합니다.|我是教團派遣的蕾貝卡。/將會隨行參與這次任務。請多指教。|我是教团派遣的蕾贝卡。/将会随行参与这次任务。请多指教。
+1004|1000|101|normal|Likewise. / …It seems we don’t have time for pleasantries.|こちらこそ。/ ……挨拶を交わしている暇はなさそうだ。|이쪽이야말로./...인사를 나눌 시간은 없을 것 같군.|我也是。/……看來沒時間寒暄了。|我也是。/……看来没时间寒暄了。
+1005|1000|102|anger|Yes… they’ve already come this far. / I’ll assist as well.|ええ……すでにここまで来ていますね。/ 私も手伝います。|네... 이미 여기까지 와 있군요./저도 돕겠습니다.|是的……已經來到這裡了。/我也會幫忙。|是的……已经来到这里了。/我也会帮忙。
+1101|1100|102|normal|That seems to be the last of them.|これで片付きましたね。|이걸로 끝난 것 같군요.|這樣就解決了。|这样就解决了。
+1102|1100|101|normal|Let’s hurry. The sun will set soon.|急ぐぞ。まもなく日が沈む。|서두르자. 곧 해가 진다.|快走吧。太陽快下山了。|快走吧。太阳快下山了。
+1201|1200|102|normal|We’ll use this chapel as our base.|この礼拝堂を拠点にします。|이 예배당을 거점으로 삼을겁니다.|我們將以這座禮拜堂為據點。|我们将以这座礼拜堂为据点。
+1202|1200|102|anger|I’ll begin the purification now. / Please protect me from the demons.|これから浄化を始めます。/ 悪魔から私を守ってください。|이제부터 정화를 시작하겠습니다. /악마들로부터 저를 지켜주세요.|現在開始進行淨化。/請保護我免受惡魔傷害。|现在开始进行净化。/请保护我免受恶魔伤害。
+1203|1200|101|normal|Leave it to me.|俺に任せろ。|맡겨줘.|交給我吧。|交给我吧。
+1301|1300|102|normal|It’s safe now. / Thank you for guarding me, Enoch.|もう安全ですね。/ 守ってくれてありがとう、エノク。|이제 안전하군요. /지켜줘서 고마워요. 에녹.|現在安全了。/謝謝你的保護。伊諾克。|现在安全了。/谢谢你的保护。伊诺克。
+1302|1300|101|normal|Think nothing of it. / What can we do at the base?|礼には及ばない。/ 拠点では何ができる？|천만에. /거점에서는 뭘 할 수 있지?|不客氣。/在據點能做什麼？|不客气。/在据点能做什么？
+1303|1300|102|normal|The sisters and supporters dispatched by the Order will aid our mission.|教団から派遣された修道女たちと協力者が、私たちの任務を助けてくれます。|교단에서 파견된 자매들과 조력자가 우리의 임무를 도울거예요.|教團派遣的姐妹和協助者會幫助我們的任務。|教团派遣的姐妹和协助者会帮助我们的任务。
+1304|1300|102|normal|But for now, rescuing them comes first.|ですが今は、彼女たちの救出が先です。|하지만 지금은 그들을 구출하는 것이 먼저입니다.|但現在首要任務是救出他們。|但现在首要任务是救出他们。
+1305|1300|101|normal|Is this our only base? / What do we do when we go deeper?|拠点はここだけか？/ さらに奥へ進むときはどうする？|거점은 이곳뿐인가?/더 깊은 곳으로 들어갈 때는 어떻게하지?|據點只有這裡嗎？/進入更深處時該怎麼辦？|据点只有这里吗？/进入更深处时该怎么办？
+1306|1300|102|normal|If we find an empty chapel while exploring the castle, we can move our base there.|城を探索中に空の礼拝堂を見つけたら、そこへ拠点を移せます。|성을 탐색하는 동안 빈 예배당을 발견하면 그곳으로 거점을 옮길 수 있습니다.|探索城堡時如果發現空的禮拜堂，可以將據點轉移過去。|探索城堡时如果发现空的礼拜堂，可以将据点转移过去。
+1307|1300|102|anger|However, the purification rite must succeed. / The deeper chapels are more dangerous, so choose carefully.|ただし、浄化の儀式を成功させる必要があります。/ 奥の礼拝堂ほど危険ですから、よく判断して決めてください。|다만, 정화의 의식에 성공해야합니다. /깊은 곳의 예배당일수록 위험하니 잘 판단해서 결정하세요.|不過，必須成功完成淨化儀式。/越深處的禮拜堂越危險，請慎重判斷。|不过，必须成功完成净化仪式。/越深处的礼拜堂越危险，请慎重判断。
+1308|1300|102|normal|Before we begin the search, I have something for you.|探索を始める前に、あなたに渡すものがあります。|탐색을 시작하기 전에 당신에게 줄 것이 있습니다.|在開始探索前，我有東西要給你。|在开始探索前，我有东西要给你。
+1401|1400|101|normal|What’s this? A Bible and a Zodiac Stone?|これは？ バイブルと星座石か？|이것은? 바이블과 성좌석?|這是？聖典和星座石？|这是？圣典和星座石？
+1402|1400|102|normal|Yes. As a Holy Knight, you should be able to wield this Bible.|はい。神聖騎士のあなたなら、このバイブルを扱えるはずです。|네. 신성기사인 당신은 이 바이블을 다룰 수 있을겁니다.|是的。身為神聖騎士的你應該能使用這本聖典。|是的。身为神圣骑士的你应该能使用这本圣典。
+1403|1400|102|normal|And the Zodiac Stones manifest mysterious powers simply by being in your possession. / Collecting them will greatly aid your exploration.|それから星座石は、所持しているだけで神秘的な力を発揮します。/ 集めれば探索に大いに役立ちます。|그리고 성좌석은 소유하는 것만으로 신비한 능력을 발휘합니다./수집하면 탐색에 큰 도움이 될 거예요.|而星座石只要持有就能發揮神秘力量。/收集它們會對探索有很大幫助。|而星座石只要持有就能发挥神秘力量。/收集它们会对探索有很大帮助。
+1404|1400|102|normal|One last request. / You must keep this without fail.|最後にお願いがあります。/ 必ず守ってください。|마지막으로 당부드릴게 있습니다. /반드시 지켜주셔야 합니다.|最後有一件事要拜託你。/請務必遵守。|最后有一件事要拜托你。/请务必遵守。
+1405|1400|102|normal|Please return before midnight every day.|毎日、必ず真夜中になる前に戻ってきてください。|매일 자정을 넘기기 전에 돌아와주세요.|請在每天午夜前回來。|请在每天午夜前回来。
+1406|1400|102|normal|In your current state, the castle’s night is extremely dangerous.|今のあなたに、この城の夜は非常に危険です。|지금의 당신에게 이 성의 밤은 매우 위험합니다.|對現在的你來說，這座城堡的夜晚非常危險。|对现在的你来说，这座城堡的夜晚非常危险。
+1407|1400|101|normal|I’ll take caution. Then I’ll begin the exploration.|用心しよう。では探索を始める。|주의하지. 그럼 탐색을 시작하겠다.|我會注意的。那麼開始探索吧。|我会注意的。那么开始探索吧。
+1501|1500|102|normal|It’s certainly an empty chapel. The purification rite is possible.|確かに空の礼拝堂ですね。浄化の儀式が行えます。|확실히 빈 예배당이네요. 정화 의식이 가능합니다.|確實是空的禮拜堂。可以進行淨化儀式。|确实是空的礼拜堂。可以进行净化仪式。
+1502|1500|101|normal|Rest easy. I’ll protect you this time as well.|安心しろ。今回も必ず守り抜いてみせる。|안심하도록. 이번에도 반드시 지켜내 보이겠다.|放心吧。這次我也一定會守住。|放心吧。这次我也一定会守住。
+1503|1500|102|normal|Then I’ll begin. / I’m counting on you, Enoch.|それでは始めます。/ よろしくお願いします、エノク。|그럼 시작하겠습니다. /잘 부탁드립니다. 에녹.|那麼開始了。/拜託了。伊諾克。|那么开始了。/拜托了。伊诺克。
+1601|1600|101|normal|Darius! Are you unharmed?|ダリウス！ 無事だったか？|다리우스!/무사했었나!|達里烏斯！/你沒事吧！|达里乌斯！/你没事吧！
+1602|1600|301|normal|What the… Enoch Lestard. / You came too?|なんだ…エノク レスタードか。/ お前も来たのか？|뭐야... 에녹 레스타드./너도 왔냐?|什麼嘛……伊諾克·萊斯塔德。/你也來了嗎？|什么嘛……伊诺克·莱斯塔德。/你也来了吗？
+1603|1600|101|normal|Where are the knights who came to investigate?|調査に来た騎士団の連中はどこだ？|조사하러 온 기사단의 인원들은 어디있지?|來調查的騎士團成員在哪裡？|来调查的骑士团成员在哪里？
+1604|1600|301|normal|Who knows… maybe they all died… / Well… what does it matter.|さあな…皆死んじまったかもな… / まあ…それが何だっていうんだ。|글쎄...다들 죽어버렸던가.../뭐... 그게 뭐가 중요하겠어.|誰知道呢……大概都死了吧……/哼……那有什麼重要的。|谁知道呢……大概都死了吧……/哼……那有什么重要的。
+1605|1600|301|normal|Enoch. How long do we have to keep bowing to those damned nobles?|エノク。俺たちはいつまで腐った貴族どもに頭を下げて生きなきゃならない？|에녹. 우리는 언제까지 망할 귀족들에게 머리를 조아리며 살아야할까?|伊諾克。我們要向那些該死的貴族低頭到什麼時候？|伊诺克。我们要向那些该死的贵族低头到什么时候？
+1606|1600|101|normal|What? / What are you talking about?|なんだと？ / どういう意味だ？|뭐라고?/그게 무슨 소리냐?|什麼？/你在說什麼？|什么？/你在说什么？
+1607|1600|301|normal|You, being a fellow commoner, should know. / They treat us like mere chess pieces.|同じ平民出のお前なら分かるだろ？ / 奴らは俺たちをただの駒としか見ていない。|같은 평민 출신인 너는 알거아냐?/그놈들이 우리를 그저 장기말취급하는걸.|同樣是平民出身的你應該知道吧？/他們只把我們當作棋子。|同样是平民出身的你应该知道吧？/他们只把我们当作棋子。
+1608|1600|301|normal|I’m sick of it.|もううんざりなんだ。|나는 이제 지긋지긋하다고.|我已經受夠了。|我已经受够了。
+1609|1600|101|normal|Darius. Do you intend to insult His Majesty?|ダリウス。陛下を侮辱するつもりか？|다리우스./폐하를 모욕할 셈이냐?|達里烏斯。/你想侮辱陛下嗎？|达里乌斯。/你想侮辱陛下吗？
+1610|1600|301|normal|Heh heh… / You really haven’t changed.|ククク… / 本当にお前は相変わらずだな。|크크큭.../정말 넌 여전하구나.|呵呵呵……/你真是一點都沒變。|呵呵呵……/你真是一点都没变。
+1611|1600|301|normal|But I’m not the same. / Here, I gained real power.|だが俺は違う。/ ここで本物の力を手に入れた。|하지만 난 달라./여기서 나는 진짜 힘을 얻었어.|但我不同。/我在這裡獲得了真正的力量。|但我不同。/我在这里获得了真正的力量。
+1612|1600|301|normal|The power to change this rotten world!|この腐りきった世界を変える力をな！|이 썩어빠진 세상을 바꿀 힘을!|改變這個腐敗世界的力量！|改变这个腐败世界的力量！
+1613|1600|101|normal|You’ve gone mad, Darius Pavenic. / Draw your sword.|正気を失ったな、ダリウス パヴェニク。/ 剣を抜け。|미쳤구나. 다리우스 파베니크./칼을 뽑아라.|你瘋了。達里烏斯·帕貝尼克。/拔劍吧。|你疯了。达里乌斯·帕贝尼克。/拔剑吧。
+1614|1600|301|normal|Then I will. / I’ll purge you first, you hound of the God-King!|ならば抜いてやる。/ まずはお前から粛清だ。神王の猟犬め！|그럼 뽑고말고./너부터 숙청해주마. 신왕의 사냥개가!|求之不得。/先從你開始肅清。神王的獵犬！|求之不得。/先从你开始肃清。神王的猎犬！
+1701|1700|303|normal|…Holy Knight Enoch… / They sent you as well?|…神聖騎士エノク… / お前まで派遣されたのか。|...신성기사 에녹.../당신까지 파견되었나.|……神聖騎士 伊諾克……/連你也派來了嗎。|……神圣骑士 伊诺克……/连你也派来了吗。
+1702|1700|101|normal|Ja’far. You’re alive. / What are you doing here?|ジャファル。生きていたか。/ ここで何をしている？|제파르. 살아있었군./여기서 뭘 하고 있지?|賈法爾。你還活著。/在這裡做什麼？|贾法尔。你还活着。/在这里做什么？
+1703|1700|303|normal|Of course—carrying out God-King Renas’s orders, as always.|もちろんだ――いつも通り神王レナスの命に従っている。|물론 언제나처럼 신왕 레나스의 명령을 수행 중이다.|當然是像往常一樣執行神王雷納斯的命令。|当然是像往常一样执行神王雷纳斯的命令。
+1704|1700|303|normal|Trusting the God-King’s promise to grant me freedom.|自由を与えるという神王の約束を信じて、だ。|내게 자유를 주겠다고 약속한 신왕의 말을 믿고서 말이다.|我相信神王承諾給我自由的話。|我相信神王承诺给我自由的话。
+1705|1700|101|normal|Be grateful for His Majesty’s mercy. / You and your clan were meant to die there.|陛下の慈悲に感謝しろ。/ お前と一族は本来あそこで死んでいたはずだ。|폐하의 자비에 감사해라./너와 일족들은 원래 거기서 죽었어야 했어.|感謝陛下的慈悲吧。/你和你的族人原本應該死在那裡。|感谢陛下的慈悲吧。/你和你的族人原本应该死在那里。
+1706|1700|303|normal|… … / Hahahahaha!!|…… …… / ハハハハハハッ！！|... .../하하하하하하!!|…… ……/哈哈哈哈哈哈！！|…… ……/哈哈哈哈哈哈！！
+1707|1700|101|normal|Are you sane, Ja’far?|正気か、ジャファル？|제 정신이냐? 제파르?|你瘋了嗎？賈法爾？|你疯了吗？贾法尔？
+1708|1700|303|normal|That’s right, Enoch! You’re exactly right!|その通りだ、エノク！ お前の言う通りだ！|맞다! 에녹! 네 말대로다!|沒錯！伊諾克！就像你說的！|没错！伊诺克！就像你说的！
+1709|1700|303|normal|If I’m to live as a slave, stripped of freedom and pride by the God-King…!|もし神王に自由も誇りも奪われ、奴隷として生きるのなら……！|신왕에게 자유와 긍지를 빼앗기고 노예로 살아가게 될거라면!|如果要被神王奪走自由和尊嚴像奴隸一樣活著！|如果要被神王夺走自由和尊严像奴隶一样活着！
+1710|1700|303|normal|I should have cut my own throat on the spot!|その場で自らの首を刎ねるべきだった！|그 자리에서 스스로 목을 베어 마땅했다!|當時就應該自我了斷！|当时就应该自我了断！
+1711|1700|101|normal|But you chose to live. / His Majesty will keep his promise.|だが生きることを選んだのはお前だ。/ 陛下は約束を守られる。|하지만 생존을 택한 것은 너다./폐하께서는 약속을 지킬 것이다.|但選擇生存的是你。/陛下會遵守承諾的。|但选择生存的是你。/陛下会遵守承诺的。
+1712|1700|303|normal|…Don’t make me laugh. / It’s already been over ten years.|……笑わせるな。/ もう十年以上だ。|...웃기지마라./이미 10년이 넘었다.|……別開玩笑了。/已經過了10年。|……别开玩笑了。/已经过了10年。
+1713|1700|303|normal|The God-King has no intention of releasing a convenient pawn.|神王が便利な駒を自ら手放すはずがない。|신왕은 편리한 장기말을 스스로 놓아줄 생각이 없겠지.|神王是不會輕易放開好用的棋子的。|神王是不会轻易放开好用的棋子的。
+1714|1700|303|normal|So I’ve decided to win freedom by my own power.|だから俺は自分の力で自由を掴むと決めた。|그래서 나는 자신의 힘으로 자유를 얻기로 결심했다.|所以我決定用自己的力量獲得自由。|所以我决定用自己的力量获得自由。
+1715|1700|101|normal|Ja’far! / Have you become like Darius too!?|ジャファル！ / お前もダリウスのようになったのか！？|제파르!/너도 다리우스처럼 된거냐!?|賈法爾！/你也變成像達里烏斯那樣了嗎！？|贾法尔！/你也变成像达里乌斯那样了吗！？
+1716|1700|303|normal|Hahahahaha!! / True freedom awaits me!|ハハハハハハッ！！ / 真の自由が俺を待っている！|하하하하하하!!/진정한 자유가 나를 기다린다!|哈哈哈哈哈哈！！/真正的自由在等著我！|哈哈哈哈哈哈！！/真正的自由在等着我！
+1801|1800|304|normal|Welcome, Enoch Lestard. / You still look dependable.|いらっしゃい、エノク レスタード。/ 相変わらず頼もしい姿ですね。|어서오세요. 에녹 레스타드./여전히 믿음직한 모습이로군요.|歡迎。伊諾克·萊斯塔德。/依然是一副可靠的樣子呢。|欢迎。伊诺克·莱斯塔德。/依然是一副可靠的样子呢。
+1802|1800|101|normal|Court Knight, Catarina Corvin… / Why have you not returned to the Holy Capital?|宮廷騎士カタリナ コルヴィン……/ なぜ聖都に戻らなかった？|궁정기사 카타리나 코르빈.../왜 성도로 복귀하지 않았소?|宮廷騎士 卡塔麗娜·科爾賓……/為何沒有返回聖都？|宫廷骑士 卡塔丽娜·科尔宾……/为何没有返回圣都？
+1803|1800|304|normal|The Holy Capital? / You mean that gloomy den of narrow-minded nobles?|聖都？ / あの狭量な貴族どもの陰気な巣窟のこと？|성도?/그 편협한 귀족들의 음침한 소굴말인가요?|聖都？/你是說那些狹隘貴族的陰沉巢穴嗎？|圣都？/你是说那些狭隘贵族的阴沉巢穴吗？
+1804|1800|101|normal|Watch your tongue. / Maintain the dignity of House Corvin.|口を慎め。/ コルヴィン王家の品位を守れ。|말을 삼가시오./코르빈 왕가의 체통을 지키시길.|請慎言。/請保持科爾賓王家的體統。|请慎言。/请保持科尔宾王家的体统。
+1805|1800|304|normal|Ahahaha! / As dull as ever.|アハハ！ / やっぱりつまらない人。|아하하!/역시 재미없는 사람.|啊哈哈！/真是個無趣的人。|啊哈哈！/真是个无趣的人。
+1806|1800|304|normal|Uncle… It seems His Majesty would find you to his liking.|叔父上……陛下もお気に召すでしょうね。|백부님... 폐하께서 마음에 들어하실만 하네요.|伯父……陛下應該會很中意你。|伯父……陛下应该会很中意你。
+1807|1800|304|normal|Here, I’ve found a new value that the Holy Capital lacks.|私はここで、聖都にはない新たな価値を見つけました。|저는 이곳에서 성도에는 없는 새로운 가치를 발견했어요.|我在這裡發現了聖都所沒有的新價值。|我在这里发现了圣都所没有的新价值。
+1808|1800|101|normal|A new value?|新たな価値だと？|새로운 가치?|新價值？|新价值？
+1809|1800|304|normal|It is equality.|それは平等です。|그것은 평등이랍니다.|那就是平等。|那就是平等。
+1810|1800|304|normal|Abolishing bloodlines and classes, making everyone equal regardless of sex.|血統も身分も廃して、男女を問わずすべての人が平等になることです。|혈통과 계급을 철폐하고, 남여할거없이 모든 사람이 동등해지는거죠.|廢除血統和階級，不分男女，所有人都是平等的。|废除血统和阶级，不分男女，所有人都是平等的。
+1811|1800|101|normal|What outrageous nonsense… / Not words for a royal who should lead the subjects.|何という暴言だ…… / 臣民を導く王族の言葉ではない。|무슨 망언을.../신민을 이끌어갈 왕족이 할 소리가 아니오.|真是胡言亂語……/這不是引導臣民的王族該說的話。|真是胡言乱语……/这不是引导臣民的王族该说的话。
+1812|1800|304|normal|Can’t you see that meaningless discrimination makes us all suffer?|意味のない差別が皆を苦しめていると分からないのですか？|무의미한 차별이 우리 모두를 고통스럽게 하고 있다는걸 모르시겠나요?|你難道不知道無意義的歧視正在讓我們所有人痛苦嗎？|你难道不知道无意义的歧视正在让我们所有人痛苦吗？
+1813|1800|304|normal|Even as it goes against the teachings of the Lord Gnosis.|主神グノーシスの教えに背いてまで、ね。|주신 그노시스의 가르침을 거스르면서 말이죠.|違背主神格諾西斯的教誨。|违背主神格诺西斯的教诲。
+1814|1800|101|normal|…Don’t tell me you’ve sold your soul to a demon as well?|……まさか、お前も悪魔に魂を売ったのか？|...설마 당신도 악마에게 영혼을 팔았소?|……難道你也把靈魂賣給了惡魔？|……难道你也把灵魂卖给了恶魔？
+1815|1800|304|normal|I’ve gained the power to liberate Yurationus, which my uncle now rules.|私はいま叔父上が支配するユラティオヌスを解放する力を手に入れました。|저는 지금의 백부님이 지배하는 유라티오누스를 해방할 힘을 얻었어요.|我獲得了將伯父所統治的尤拉提奧努斯解放的力量。|我获得了将伯父所统治的尤拉提奥努斯解放的力量。
+1816|1800|304|normal|I’ll grant you an equal death as well.|あなたにも平等な死を授けてあげます。|당신에게도 평등한 죽음을 선사해드리지요.|我也會賜予你平等的死亡。|我也会赐予你平等的死亡。
+1901|1900|101|normal|…Mircea Dracomir. / Is that you?|……ミルチャ ドラコミル。/ あなたなのか？|...미르체 드라코미르./당신인가?|……米爾切·德拉科米爾。/是你嗎？|……米尔切·德拉科米尔。/是你吗？
+1902|1900|302|normal|Yes, that’s right, Enoch. / It’s been a while.|ああ、そうだ、エノク。/ 久しぶりだな。|그래. 맞네. 에녹./오랫만이군.|是的。沒錯。伊諾克。/好久不見。|是的。没错。伊诺克。/好久不见。
+1903|1900|101|normal|Mircea, in this castle I’ve encountered Darius, Ja’far, and Catarina so far.|ミルチャ。この城で今までにダリウス、ジャファル、カタリナに会った|미르체. 지금까지 이 성에서 다리우스, 제파르, 카타리나를 만났다.|米爾切。至今我在這座城裡遇見了達里烏斯、賈法爾、卡塔麗娜。|米尔切。至今我在这座城里遇见了达里乌斯、贾法尔、卡塔丽娜。
+1904|1900|101|normal|And I cut them all down with these hands.|そして奴らは皆、この手で斬り捨てた。|그리고 그들 모두를 이 손으로 베었다.|而且我親手斬殺了他們。|而且我亲手斩杀了他们。
+1905|1900|302|normal|… …|… …|... ...|…… ……|…… ……
+1906|1900|101|normal|You, called His Majesty’s right hand—surely you’re different?|陛下の右腕と呼ばれるあなたは、違うのだろうな？|폐하의 오른팔이라 불리우는 당신은 다르겠지?|被稱為陛下右手的你應該不同吧？|被称为陛下右手的你应该不同吧？
+1907|1900|302|normal|…In my younger days… before Yurationus was unified…|……若き日……まだユラティオヌスが統一される前……|...젊은 시절... 아직 유라티오누스가 통일되기 전...|……年輕時……在尤拉提奧努斯尚未統一之前……|……年轻时……在尤拉提奥努斯尚未统一之前……
+1908|1900|302|normal|I can still see His Majesty’s gallant figure, always standing personally on the battlefield.|自ら戦場に立たれた凛々しい陛下のお姿が、今も目に焼き付いている。|항상 몸소 전장에 서시던 늠름한 폐하의 모습은 아직도 눈에 선하다.|陛下總是身先士卒的英姿至今仍歷歷在目。|陛下总是身先士卒的英姿至今仍历历在目。
+1909|1900|302|normal|The resolve of this spear, which swore fealty to that figure, has never wavered.|そのお姿に忠誠を誓ったこの槍の決意は、いささかも揺らいではおらん。|그 모습에 충성을 맹세한 이 창의 결의에 흐트러짐은 없나니.|這把發誓效忠那身影的長槍之決意未曾動搖。|这把发誓效忠那身影的长枪之决意未曾动摇。
+1910|1900|101|normal|As expected of the Knight of the Sacred Lance. / His Majesty is concerned—return to the Holy Capital.|さすがは聖槍の騎士だ。/ 陛下も案じておられる、聖都へ戻られよ。|과연 성창의 기사답군./폐하도 걱정하고 계시니 성도로 돌아가세.|不愧是聖槍騎士。/陛下也很擔心，回聖都吧。|不愧是圣枪骑士。/陛下也很担心，回圣都吧。
+1911|1900|302|normal|…With that same loyalty, I dare to declare…|……その忠誠ゆえに、あえて断言しよう……|...그 충정으로 감히 단언하건대...|……憑那份忠誠，我敢斷言……|……凭那份忠诚，我敢断言……
+1912|1900|302|normal|Yurationus must perish.|ユラティオヌスは滅びねばならん。|유라티오누스는 멸망해야만 하네.|尤拉提奧努斯必須滅亡。|尤拉提奥努斯必须灭亡。
+1913|1900|101|normal|Mircea!?|ミルチャ！？|미르체!?|米爾切！？|米尔切！？
+1914|1900|302|normal|The ideals we dreamed of in our youth have vanished without a trace…|若き日に共に夢見た理想は、跡形もなく消え……|젊은 시절 함께 꿈꾸었던 이상은 흔적도 없이 사라지고...|年輕時共同夢想的理想已消失得無影無蹤……|年轻时共同梦想的理想已消失得无影无踪……
+1915|1900|302|normal|His Majesty’s eyes have grown clouded, and the Holy Capital is rife with decadence and corruption.|陛下の目は曇り、聖都には頽廃と腐敗がはびこっている。|폐하의 눈은 흐려졌으며 성도에는 타락과 부패가 만연하지.|陛下的雙眼已蒙蔽，聖都充斥著墮落與腐敗。|陛下的双眼已蒙蔽，圣都充斥着堕落与腐败。
+1916|1900|101|normal|Do you mean to insult His Majesty!|陛下を侮辱するつもりか！|폐하를 모욕할 셈인가!|你想侮辱陛下嗎！|你想侮辱陛下吗！
+1917|1900|302|normal|Enoch, open your eyes. / You must see more broadly.|エノク、目を開け。/ もっと広く見るのだ。|에녹. 눈을 뜨게나./자네는 더 넓게 보아야만 하네.|伊諾克。醒醒吧。/你必須看得更遠。|伊诺克。醒醒吧。/你必须看得更远。
+1918|1900|302|normal|How long will you live a life of blindly following orders?|いつまで命令に盲目的に従う人生を続けるつもりだ？|언제까지 맹목적으로 명령에만 따르는 삶을 살텐가?|你要盲目地服從命令活到什麼時候？|你要盲目地服从命令活到什么时候？
+1919|1900|101|normal|I’ve no time to heed a traitor’s words. / Raise your spear.|裏切り者の言葉に耳を貸す暇はない。/ 槍を取れ。|배신자의 말에 귀기울일 여유는 없다./창을 들어라.|我沒空聽叛徒的話。/舉起槍吧。|我没空听叛徒的话。/举起枪吧。
+1920|1900|302|normal|If that is your conclusion, / then I, too, cannot abandon my ideals.|それが君の結論だというのなら、/ 私もまた理想を捨てるわけにはいかん。|그것이 그대의 결론이라면./이 몸 또한 이상을 포기할수는 없다.|如果那是你的結論。/我也不能放棄理想。|如果那是你的结论。/我也不能放弃理想。
+2001|2000|102|normal|First, we must rescue the denomination's collaborators.|まずは教団の協力者を救出しなければなりません。|우선은 교단의 조력자들을 구출해야 합니다.|首先必須救出教團的協助者。|首先必须救出教团的协助者。
+2002|2000|102|normal|Of course, the whereabouts of the knights are important, but without their help, it will be difficult to complete the mission.|もちろん騎士たちの行方も重要ですが、彼らの助けなしでは任務を完遂するのは難しいでしょう。|물론 기사들의 행방도 중요하지만, 이들의 도움없이는 임무를 완수하기 어려울 거예요.|當然騎士們的行蹤也很重要，但沒有他們的幫助很難完成任務。|当然骑士们的行踪也很重要，但没有他们的帮助很难完成任务。
+2011|2010|102|normal|The knight who was investigating near the castle entrance is Darius Pavenic.|城の入口付近を調べていた騎士はダリウス パヴェニクです。|성 입구 근처를 조사하던 기사는 다리우스 파베니크입니다.|在城堡入口附近調查的騎士是達里烏斯·帕貝尼克。|在城堡入口附近调查的骑士是达里乌斯·帕贝尼克。
+2012|2010|102|normal|I believe he’s still alive, as he is an exceptional swordsman.|卓越した剣士でもありますから、ご存命だと信じています。|탁월한 검사이기도 하시니 살아계시리라 믿어요.|他也是卓越的劍士，相信他還活著。|他也是卓越的剑士，相信他还活着。
+2021|2020|102|normal|You can now use transmission|転送が使えるようになりました。|전송을 사용할 수 있게 되었습니다.|可以使用傳送了。|可以使用传送了。
+2022|2020|102|normal|Whenever you need, you can instantly return to the previous chapel.|必要な時は、いつでも以前の礼拝堂へ即座に移動できますよ。|언제든 필요하다면 기존의 예배당으로 즉시 이동할 수 있어요.|隨時有需要都可以立即移動到已有的禮拜堂。|随时有需要都可以立即移动到已有的礼拜堂。
+2101|2100|101|normal|Rebecca! / What on earth is this castle?!|レベッカ！ / この城はいったい何なんだ！？|레베카!/이 성은 대체 뭐야!?|蕾貝卡！/這座城堡到底是怎麼回事！？|蕾贝卡！/这座城堡到底是怎么回事！？
+2102|2100|101|normal|Little white ghosts rushed me, statues were glaring, and then suddenly a lord wearing a crown and wielding a great sword…|白く小さな幽霊が飛びかかってきて、石像は睨みつけ、突然、王冠をかぶって大剣を持った君主が……|하얗고 작은 유령들이 달려들고 석상이 노려보고 갑자기 왕관을 쓰고 큰 칼을 든 군주가..|白色的小幽靈撲過來，石像瞪著人，突然還有戴著王冠拿著大劍的君主……|白色的小幽灵扑过来，石像瞪着人，突然还有戴着王冠拿着大剑的君主……
+2103|2100|102|normal|Honestly… I told you not to wander around at night…|まったく……夜は出歩かないでって、あれほど申し上げたのに……|정말... 밤에는 돌아다니지 말라고 그렇게 말씀드렸는데...|真是的……我不是說過晚上不要四處走動嗎……|真是的……我不是说过晚上不要四处走动吗……
+2104|2100|101|normal|No… it’s just…|いや……その……|아니... 그게...|不……那個……|不……那个……
+2105|2100|102|normal|It can’t be helped. / As far as I know…|仕方ありません。/ 私の知っている範囲なら……|할 수 없죠./제가 알고있는 정도라면...|沒辦法。/就我知道的程度的話……|没办法。/就我知道的程度的话……
+2106|2100|102|normal|…You already know about this castle’s lord, Radu Batory, don’t you?|…この城の主、ラドゥ バトリについては、すでにご存じですよね？|...이 성의 군주, 라두 바토리에 대해서는 이미 알고 계시지요?|……關於這座城的君主，拉杜·巴托里，你已經知道了吧？|……关于这座城的君主，拉杜·巴托里，你已经知道了吧？
+2107|2100|101|normal|I’ve heard the rumors about the accursed Batory.|呪われたバトリの噂なら聞いたことがある。|저주받은 바토리의 소문은 들은 적 있다.|我聽過關於被詛咒的巴托里的傳聞。|我听过关于被诅咒的巴托里的传闻。
+2108|2100|102|normal|There is a legend that a descendant of House Batory is born with a demon’s soul once every hundred years.|バトリ家の子孫は百年に一度、悪魔の魂をもって生まれる――という伝承です。|바토리가의 자손은 100년에 한번 악마의 영혼으로 태어난다는 전설.|傳說巴托里家的子孫每100年就會作為惡魔之魂誕生。|传说巴托里家的子孙每100年就会作为恶魔之魂诞生。
+2109|2100|101|normal|That crowned specter that appears at night—is that Radu Batory?|夜に現れる、あの王冠をかぶった亡霊がラドゥ バトリだというのか？|밤에 나타나는 그 왕관을 쓴 유령이 라두 바토리라고?|晚上出現的那個戴王冠的幽靈就是拉杜·巴托里？|晚上出现的那个戴王冠的幽灵就是拉杜·巴托里？
+2110|2100|102|normal|According to the Order’s investigation, the onset of the demons’ appearance coincides with Radu’s madness.|教団の調査によれば、悪魔が現れ始めた時期とラドゥの狂気は重なっています。|교단의 조사에 따르면 악마들이 나타나기 시작한 것과 라두의 광기는 시기가 겹칩니다.|根據教團的調查，惡魔開始出現的時期與拉杜發狂的時期重疊。|根据教团的调查，恶魔开始出现的时期与拉杜发狂的时期重叠。
+2111|2100|102|normal|They say Radu even killed his newborn child and his wife with his own hands.|ラドゥは自らの手で生まれたばかりの子と妻さえも殺したと言います。|라두는 자신의 손으로 갓태어난 자식과 부인도 죽였다고 합니다.|據說拉杜親手殺死了剛出生的孩子和夫人。|据说拉杜亲手杀死了刚出生的孩子和夫人。
+2112|2100|101|normal|And then he came to wander the castle at night like a ghost…|そして、夜の城を幽霊のように彷徨うようになったのか……|그리고 밤의 성을 유령처럼 배회하게 된건가...|然後就像幽靈一樣在夜晚的城堡徘徊嗎……|然后就像幽灵一样在夜晚的城堡徘徊吗……
+2113|2100|102|normal|What is certain is that we cannot contend with that evil.|確かなのは、私たちにはその悪に対処できないということです。|확실한 것은 우리들로선 그 악에 대응할 수 없습니다.|確定的是，我們無法對抗那種邪惡。|确定的是，我们无法对抗那种邪恶。
+2114|2100|102|normal|No exorcism or weapon has any effect. / Avoidance is our best option.|いかなる退魔術も武器も通じません。/ 避けるのが最善です。|어떠한 퇴마술도 무기도 통하지 않아요./피하는 것이 최선입니다.|任何退魔術和武器都行不通。/避開是上策。|任何退魔术和武器都行不通。/避开是上策。
+2115|2100|101|normal|Understood. / I’ll make sure to return before midnight whenever possible.|分かった。/ できるだけ真夜中になる前に必ず戻る。|알겠다./가급적 자정 전에는 반드시 복귀하지.|明白了。/我會儘量在午夜前返回。|明白了。/我会尽量在午夜前返回。
+2116|2100|102|normal|… …|…… ……|... ...|…… ……|…… ……
+2117|2100|101|normal|…Don’t look at me like that—I will come back.|……必ず戻る。そんな目で見ないでくれ。|...꼭 돌아올테니 그런 눈으로 보지마.|……我一定會回來的，別用那種眼神看我。|……我一定会回来的，别用那种眼神看我。
+2201|2200|102|normal|Venka is a precious sister to me, like my own blood sister.|ベンカは私にとって実の妹も同然の大切な存在です。|벤카는 저에게 친동생이나 마찬가지인 소중한 자매입니다.|溫卡對我來說就像親妹妹一樣，是重要的姐妹。|文卡对我来说就像亲妹妹一样，是重要的姐妹。
+2202|2200|102|normal|Thank you so much for saving her, Enoch.|助けてくれて本当にありがとうございます、エノク。|구해줘서 정말 고마워요. 에녹.|謝謝你救了她。伊諾克。|谢谢你救了她。伊诺克。
+2203|2200|101|normal|I only did what had to be done.|なすべきことをしたまでだ。|해야할 일을 했을 뿐이다.|我只是做了該做的事。|我只是做了该做的事。
+2204|2200|101|normal|She said she would prepare lodgings…|彼女が宿を用意してくれると言っていたが……|그녀가 말하길 숙소를 준비한다던데..|她說會準備宿所……|她说会准备宿所……
+2205|2200|102|normal|Rest is essential for long expeditions. / Stop by often and take a rest.|長い探索には休息が不可欠です。/ たびたび立ち寄って休んでください。|기나긴 탐색에 휴식은 필수입니다./자주 들려서 휴식을 취하세요.|漫長的探索中休息是必須的。/請經常回來休息。|漫长的探索中休息是必须的。/请经常回来休息。
+2206|2200|102|normal|Especially when your Soul is full, your level will increase while you sleep at your lodging.|特にソウルが満タンの状態であれば宿舎で眠っている間にレベルが上がります。|특히 소울이 가득찬 상태라면 숙소에서 잠을 자는 동안 레벨이 상승합니다.|特別是在靈魂充滿的狀態下，在宿所睡覺時等級會提升。|特别是在灵魂充满的状态下，在宿所睡觉时等级会提升。
+2207|2200|102|normal|Saving time is good, but don’t forget / that managing risk is far more important.|時間を節約するのも良いですが、/ 危険を管理することのほうがはるかに重要だという点を忘れないでください。|시간을 아끼는 것도 좋지만, 위험을 관리하는 것이/훨씬 더 중요하다는 점을 잊지마세요.|節省時間固然好，但請別忘了/管理風險更為重要。|节省时间固然好，但请别忘了/管理风险更为重要。
+2301|2300|102|normal|Serene is safe as well. / Thanks be to God…|セレネも無事ですね。/ 神に感謝を……|세레네도 무사했군요./신께 감사를...|賽琳也沒事啊。/感謝神……|赛琳也没事啊。/感谢神……
+2302|2300|101|normal|What does she do?|彼女はどんな役目を？|그녀는 어떤 일을 하지?|她是做什麼的？|她是做什么的？
+2303|2300|102|normal|A forgemaster like Serene is rare even within the Order.|セレネのような製錬師は、教団内でも希少な存在です。|세레네같은 제련사는 교단 내에서도 희소한 존재입니다.|像賽琳這樣的鍛造師在教團內也是稀有的存在。|像赛琳这样的锻造师在教团内也是稀有的存在。
+2304|2300|102|normal|If you have enough souls, she will bless your weapon and strengthen it.|十分なソウルがあれば、武器に祝福を与えて強化してくれます。|충분한 소울이 있다면 무기에 축복을 내려 강화해 줄거예요.|如果有足夠的靈魂，她會為武器賜福進行強化。|如果有足够的灵魂，她会为武器赐福进行强化。
+2305|2300|101|normal|Now is there only one helper left?|これで残る協力者は一人だけか？|이제 남은 조력자는 한명뿐인가?|現在剩下的協助者只有一人了嗎？|现在剩下的协助者只有一人了吗？
+2306|2300|102|normal|Yes. A kabbalist named Rashid.|はい。ラシードという名のカバリストです。|네. 라시드라는 카발리스트입니다.|是的。是一位叫拉希德的卡巴拉學者。|是的。是一位叫拉希德的卡巴拉学者。
+2307|2300|102|normal|According to Serene, he headed deeper into the castle.|セレネによれば、彼は城のさらに奥へ向かったそうです。|세레네에 따르면 그는 성의 더 깊은 안쪽으로 향했다고 해요.|據賽琳說，他前往了城堡更深處。|据赛琳说，他前往了城堡更深处。
+2401|2400|102|normal|Rashid has just arrived safely.|ラシードがたった今、無事に到着しました。|라시드가 방금 무사히 도착했습니다|拉希德剛才平安到達了。|拉希德刚才平安到达了。
+2402|2400|101|normal|He seemed like a rather slick fellow… / What can he do?|かなり食えない男に見えたが…… / 彼には何ができる？|상당히 능글맞은 남자던데.. /그는 뭘 할 수 있지?|是一個相當油腔滑調的男人……/他能做什麼？|是一个相当油腔滑调的男人……/他能做什么？
+2403|2400|102|normal|He may look that way, but he’s a kabbalist of great insight.|ああ見えて、見識に優れたカバリストですよ。|저래보여도 식견이 뛰어난 카발리스트랍니다.|別看他那樣，他可是見識卓越的卡巴拉學者。|别看他那样，他可是见识卓越的卡巴拉学者。
+2404|2400|102|normal|If you show him the Bibles you’ve collected, he’ll draw out their true meaning with a deeper interpretation.|集めたバイブルを見せれば、より深い解釈で真意を引き出してくれるでしょう。|수집한 바이블을 보여주면 더 깊은 해석으로 진의를 끌어내줄거예요.|如果給他看收集到的聖典，他能透過更深層的解析引出真意。|如果给他看收集到的圣典，他能透过更深层的解析引出真意。
+2405|2400|101|normal|Anyway, that means we’ve rescued all the helpers.|とにかく、これで協力者は全員救出できた。|아무튼 이걸로 모든 조력자들을 구출했다.|總之這樣就救出了所有協助者。|总之这样就救出了所有协助者。
+2406|2400|102|normal|Yes. Now all that remains is to find the knights.|ええ。あとは騎士たちを探すだけですね。|네. 이제는 기사들을 찾는 일만 남았군요.|是的。現在只剩下尋找騎士了。|是的。现在只剩下寻找骑士了。
+2407|2400|102|normal|But the knights we have met so far were all corrupted.|しかし、これまで会った騎士は皆、堕落していました。|하지만 지금까지 만났던 기사들은 모두 타락해 있었습니다.|但是至今遇到的騎士都已經墮落了。|但是至今遇到的骑士都已经堕落了。
+2408|2400|102|normal|They all served the God-King with upright character…|皆、清廉な人柄で神王に仕えていた方々なのに……|다들 청렴한 성품으로 신왕을 섬기던 분들인데..|他們都是以清廉的品格侍奉神王的人……|他们都是以清廉的品格侍奉神王的人……
+2409|2400|102|normal|What in the world happened?|いったい何があったのでしょう？|대체 무슨 일이 있었던 걸까요?|到底發生了什麼事？|到底发生了什么事？
+2410|2400|101|normal|No matter how mighty the evil, it cannot rule a soul that is perfectly pure.|どれほど強大な悪でも、完全に清らかな魂を支配することはできない。|아무리 강대한 악이라도 완벽히 고결한 영혼은 지배할 수 없다.|無論多麼強大的邪惡，都無法支配完美高潔的靈魂。|无论多么强大的邪恶，都无法支配完美高洁的灵魂。
+2411|2400|101|normal|…They are human as well. / They must have truths of their own.|…彼らもまた人間だ。/ それぞれに彼ら自身の真実があるはずだ。|...그들 또한 인간이다./자신들만의 진실이 있을테지.|……他們也是人。/應該也有屬於他們自己的真相吧。|……他们也是人。/应该也有属于他们自己的真相吧。
+2501|2500|101|normal|I met Darius Pavenic.|ダリウス パヴェニクに会った。|다리우스 파베니크를 만났다.|我遇見了達里烏斯·帕貝尼克。|我遇见了达里乌斯·帕贝尼克。
+2502|2500|102|normal|So he was alive after all. / I will prepare treatment and rest.|やはりご存命だったのですね。/ 治療と休息の準備をいたします。|역시 살아계셨군요./치료와 휴식의 준비를 하겠습니다.|果然還活著。/我會準備治療和休息。|果然还活着。/我会准备治疗和休息。
+2503|2500|101|normal|No… that won’t be necessary. / I killed him.|いや……その必要はない。/ 俺が斬った。|아니.. 그럴 필요는 없다./그는 내가 죽였다.|不……不需要。/他被我殺了。|不……不需要。/他被我杀了。
+2504|2500|102|normal|What did you say? / …What on earth happened?|なんですって？ / ……いったい何があったのですか？|뭐라고요?/...대체 무슨 일이 있었나요?|什麼？/……到底發生了什麼事？|什么？/……到底发生了什么事？
+2505|2500|101|normal|Darius betrayed His Majesty and offered his soul to a demon.|ダリウスは陛下を裏切り、悪魔に魂を捧げた。|다리우스는 폐하를 배신하고 악마에 영혼을 바쳤다.|達里烏斯背叛了陛下，將靈魂獻給了惡魔。|达里乌斯背叛了陛下，将灵魂献给了恶魔。
+2506|2500|101|normal|So I executed him.|だから俺が処断した。|그래서 내가 처단한 것이다.|所以我處決了他。|所以我处决了他。
+2507|2500|102|normal|Ah… O God… / This is far too harsh a measure.|ああ……神よ……/ あまりにも酷な処置です。|아아.. 신이시여.../너무나 가혹한 처사입니다.|啊啊……神啊……/太殘酷了。|啊啊……神啊……/太残酷了。
+2508|2500|101|normal|There’s no time to mourn. / We must find the other knights quickly.|悲しんでいる暇はない。/ 他の騎士たちを急いで探さねばならない。|슬퍼할 틈은 없다./다른 기사들도 빨리 찾아야해.|沒時間悲傷。/必須盡快找到其他騎士。|没时间悲伤。/必须尽快找到其他骑士。
+2509|2500|102|normal|If you head for the underground waterways, you should be able to meet Sir Ja’far, the Shadow Knight.|地下水路へ向かえば、影の騎士ジャファル様に会えるはずです。|지하수로로 향한다면 그림자기사 자파르님을 만날 수 있을거예요.|如果前往地下水道，應該能見到影之騎士賈法爾大人。|如果前往地下水道，应该能见到影之骑士贾法尔大人。
+2510|2500|102|normal|Given his specialization in covert missions, I’m sure he’s safe.|隠密任務に長けた方ですから、きっとご無事だと信じています。|은밀임무에 특화된 그분이라면 분명 무사하실거라 믿어요.|特化於隱密任務的那位大人一定沒事的。|特化于隐密任务的那位大人一定没事的。
+2601|2600|101|normal|…Rebecca. / Ja’far met the same end as Darius.|……レベッカ。/ ジャファルもダリウスと同じ結末を迎えた。|...레베카./자파르도 다리우스와 같은 결말을 맞이했다.|……蕾貝卡。/賈法爾也迎來了和達里烏斯一樣的結局。|……蕾贝卡。/贾法尔也迎来了和达里乌斯一样的结局。
+2602|2600|102|normal|That can’t be… / Are you saying Sir Ja’far, the Shadow Knight, betrayed us?|そんな…… / 影の騎士ジャファル様が裏切ったと？|그럴수가../그림자기사 자파르님이 배신했다고요?|怎麼會……/影之騎士賈法爾大人背叛了？|怎么会……/影之骑士贾法尔大人背叛了？
+2603|2600|101|normal|You know he isn’t a native subject, don’t you?|彼が帝国の生まれの臣民ではないことは知っているだろう？|그가 신민 출신이 아니라는 것은 알지않나?|你不知道他不是神民出身嗎？|你不知道他不是神民出身吗？
+2604|2600|101|normal|He disregarded His Majesty’s mercy… Fool.|陛下の慈悲を顧みず……愚か者だ。|자비를 베푸신 폐하의 은혜도 모르고.. 어리석은 놈.|不知陛下慈悲的恩惠……愚蠢的傢伙。|不知陛下慈悲的恩惠……愚蠢的家伙。
+2605|2600|102|normal|Sir Ja’far took his clan and naturalized during the suppression of the Ismaili sect.|ジャファル様はイスマイル派討伐の折、一族を連れて帰化なさいました。|자파르님은 이스마일파 토벌 시 일족을 데리고 귀화하셨죠.|賈法爾大人在討伐伊斯瑪儀派時帶著族人歸化了。|贾法尔大人在讨伐伊斯玛仪派时带着族人归化了。
+2606|2600|102|normal|Even then, he made that decision for his clan’s survival…|その時でさえ一族の生存のために決断された方ですのに……|그때도 일족의 생존을 위해 그런 결단을 하신 분인데..|那時也是為了族人的生存而做出決斷的人……|那时也是为了族人的生存而做出决断的人……
+2607|2600|102|normal|Knowing that if he betrayed us, his entire clan would be executed?|彼自身が裏切れば、一族が皆処刑されると分かっていながら？|자신이 배신하면 일족이 모두 처형되리란걸 알면서?|明知道自己背叛的話族人都會被處決？|明知道自己背叛的话族人都会被处决？
+2608|2600|101|normal|… …|…… ……|... ...|…… ……|…… ……
+2609|2600|102|normal|Enoch Lestard. / Do you accept this outcome?|エノク レスタード。/ あなたはこの結末に納得なさるのですか？|에녹 레스타드./당신은 이 결말에 납득하시나요?|伊諾克·萊斯塔德。/你能接受這個結局嗎？|伊诺克·莱斯塔德。/你能接受这个结局吗？
+2610|2600|101|normal|…Acceptance isn’t necessary. / It is enough to receive it as fact.|……納得は要らない。/ 事実として受け止めればそれでいい。|...납득은 필요없다./사실로서 받아들이면 그뿐이다.|……不需要接受。/作為事實接受即可。|……不需要接受。/作为事实接受即可。
+2611|2600|101|normal|That leaves two knights. / We must hurry to meet them.|これで残る騎士は二人だ。/ 急いで彼らに会わねばならない。|이걸로 남은 기사도 둘./서둘러 그들과 만나야한다.|這樣剩下的騎士還有兩人。/必須趕快與他們會合。|这样剩下的骑士还有两人。/必须赶快与他们会合。
+2612|2600|102|normal|…Yes. / I will pray for them.|……はい。/ お二人のために祈ります。|...네./그분들을 위해 기도하겠습니다.|……是的。/我會為他們祈禱。|……是的。/我会为他们祈祷。
+2701|2700|101|normal|…Catarina Corvin was the same.|……カタリナ コルヴィンも同じだった。|...카타리나 코르빈도 마찬가지였다.|……卡塔麗娜·科爾賓也一樣。|……卡塔丽娜·科尔宾也一样。
+2702|2700|102|normal|Even Lady Catarina, a noble royal…|高貴なる王族のカタリナ様まで……|고귀한 왕족이신 카타리나님마저...|連高貴的王族卡塔麗娜大人也……|连高贵的王族卡塔丽娜大人也……
+2703|2700|101|normal|Though she is certainly of royal blood, scandals involving women never ceased.|確かに彼女は王族だが、女性との醜聞は絶えなかった。|분명 그녀는 왕족이지만, 여성과의 추문은 끊이지않았어.|她雖然是王族，但與女性的醜聞不斷。|她虽然是王族，但与女性的丑闻不断。
+2704|2700|101|normal|That nature which goes against God’s will must have led her to corruption.|神の御心に反するその本性が、彼女を堕落へ導いたのだろう。|신의 뜻에 반하는 그 본성이 그녀를 타락으로 이끌었겠지.|違反神意的本性引導她走向墮落吧。|违反神意的本性引导她走向堕落吧。
+2705|2700|102|normal|…That’s not it.|……そういうことではありません。|...그런게 아닐겁니다.|……應該不是那樣的。|……应该不是那样的。
+2706|2700|101|normal|Not so? / Are you, a nun, affirming homosexuality?|違うと？ / 修道女のあなたが同性愛を肯定するのか？|아니라고?/수도녀가 동성애를 긍정하는건가?|不是？/修女肯定同性戀嗎？|不是？/修女肯定同性恋吗？
+2707|2700|102|normal|What God asked of us is that we love one another.|神が私たちに望まれたのは、互いを愛しなさいということです。|신이 우리에게 바란 것은 서로 사랑하라는 겁니다.|神希望我們做的是彼此相愛。|神希望我们做的是彼此相爱。
+2708|2700|102|normal|The nature of the object is not what matters.|その対象の性質は重要ではありません。|그 대상의 속성은 중요한게 아닙니다.|對象的屬性並不重要。|对象的属性并不重要。
+2709|2700|101|normal|…I’m not in the mood to argue.|……議論する気分ではない。|...논쟁할 기분은 아니군.|……我沒心情爭論。|……我没心情争论。
+2710|2700|101|normal|The knight who remains is Mircea Dracomir, His Majesty’s loyal retainer.|残る騎士は、陛下の忠臣ミルチャ ドラコミルだ。|이제 남은 기사는 폐하의 충신인 미르체 드라코미르.|現在剩下的騎士是陛下的忠臣米爾切·德拉科米爾。|现在剩下的骑士是陛下的忠臣米尔切·德拉科米尔。
+2711|2700|101|normal|He would never betray.|彼が裏切るはずがない。|그가 배신할 일은 없겠지.|他應該不會背叛吧。|他应该不会背叛吧。
+2712|2700|102|normal|Sir Mircea is said to have headed for the castle’s spire.|ミルチャ様は城の尖塔へ向かったと伝えられています。|미르체님은 성의 첨탑으로 향한 것으로 알려져 있습니다.|據說米爾切大人前往了城堡的尖塔。|据说米尔切大人前往了城堡的尖塔。
+2713|2700|102|normal|I will pray for Lady Catarina and for her love.|私はカタリナ様とその愛のために祈ります。|저는 카타리나님과 그분의 사랑을 위해 기도하겠습니다.|我會為卡塔麗娜大人和她的愛祈禱。|我会为卡塔丽娜大人和她的爱祈祷。
+2714|2700|101|normal|… …|…… ……|... ...|…… ……|…… ……
+2801|2800|101|normal|Even Mircea, whom I trusted, could not escape the touch of corruption.|信じていたミルチャもまた、堕落の手から逃れられなかった。|믿었던 미르체 또한 타락의 손길에서 벗어나지 못했다.|連我信任的米爾切也沒能逃脫墮落的魔掌。|连我信任的米尔切也没能逃脱堕落的魔掌。
+2802|2800|102|normal|Ah… O God… / Forgive our sins.|ああ……神よ……/ 我らの罪をお赦しください。|아아.. 신이시여.../저희들의 죄를 용서하소서.|啊啊……神啊……/請寬恕我們的罪過。|啊啊……神啊……/请宽恕我们的罪过。
+2803|2800|101|normal|Our mission is not over yet. / Though we failed to save the knights,|まだ任務は終わっていない。/ 騎士たちを救うことには失敗したが、|아직 임무가 끝난 것은 아니야./기사들을 구하는 것에는 실패했지만|任務還沒有結束。/雖然拯救騎士失敗了|任务还没有结束。/虽然拯救骑士失败了
+2804|2800|101|normal|I must learn the truth.|俺は真実を知らねばならない。|나는 진실을 알아야만 한다.|但我必須知道真相。|但我必须知道真相。
+2805|2800|102|normal|The source of the corruption…|堕落の源……|타락의 근원...|墮落的根源……|堕落的根源……
+2806|2800|102|normal|In the end, it seems we must face Radu Batory.|結局、私たちはラドゥ バトリと向き合わざるを得ないようですね。|결국 우리는 라두 바토리를 마주해야할 것 같군요.|結果看來我們必須面對拉杜·巴托里。|结果看来我们必须面对拉杜·巴托里。
+2807|2800|101|normal|Right. / I will find a way to confront Batory.|ああ。/ バトリに立ち向かう手段を見つけよう。|그래./바토리를 상대할 방법을 찾겠어.|是的。/我會尋找對付巴托里的方法。|是的。/我会寻找对付巴托里的方法。
+2808|2800|102|normal|Understood. / We still have time until the 30th.|承知しました。/ まだ三十日までは時間が残っています。|알겠습니다./아직 30일까지는 시간이 남아 있습니다.|明白了。/距離30日還有一段時間。|明白了。/距离30日还有一段时间。
+2809|2800|102|normal|Do your best, Enoch.|最善を尽くしてください、エノク。|최선을 다해봐요. 에녹.|盡力而為吧。伊諾克。|尽力而为吧。伊诺克。
+2901|2900|101|normal|…Rebecca. It seems we were mistaken.|……レベッカ。俺たちは思い違いをしていたようだ。|...레베카. 우리가 잘못생각했던 것 같다.|……蕾貝卡。我們好像想錯了。|……蕾贝卡。我们好像想错了。
+2902|2900|101|normal|Radu Batory did not descend into madness and kill his daughter.|ラドゥ バトリは狂気に陥って娘を殺したのではない。|라두 바토리는 광기에 빠져 그의 딸을 죽인게 아니다.|拉杜·巴托里並不是因為陷入瘋狂而殺死女兒。|拉杜·巴托里并不是因为陷入疯狂而杀死女儿。
+2903|2900|101|normal|He may have willingly fallen into corruption to protect her instead.|むしろ娘を守るため、自ら堕落したのかもしれない。|오히려 딸을 지키고자 스스로 타락했을지도 모른다.|說不定反而是為了保護女兒而讓自己墮落。|说不定反而是为了保护女儿而让自己堕落。
+2904|2900|102|normal|To protect his daughter? / Then does that mean Elena Batory is alive?|娘を守ろうと？ / ではエレナ バトリは生きているということでしょうか？|딸을 지키려고 했다고요?/그럼 엘레나 바토리가 살아있다는 걸까요?|為了保護女兒？/那麼埃琳娜·巴托里還活著嗎？|为了保护女儿？/那么埃琳娜·巴托里还活着吗？
+2905|2900|101|normal|…That we cannot know.|……それは分からないことだ。|...그건 알 수 없는 일이지.|……那是未知數。|……那是未知数。
+2906|2900|101|normal|But Radu feared that his daughter would be consumed by Lilith’s soul.|だがラドゥは、娘がリリスの魂に呑み込まれることを恐れていた。|하지만 라두는 딸이 릴리스의 영혼에 잠식될 것을 두려워했다.|但拉杜害怕女兒被莉莉絲的靈魂侵蝕。|但拉杜害怕女儿被莉莉丝的灵魂侵蚀。
+2907|2900|102|normal|Lilith… / the evil deity who rebelled against the Lord Gnosis and fell into the eternal hell.|リリス……/ 主神グノーシスに背き、永劫地獄へ堕ちた邪神。|릴리스.../주신 그노시스에 반역하여 영겁지옥에 떨어진 악신.|莉莉絲……/背叛主神格諾西斯而墮入永劫地獄的惡神。|莉莉丝……/背叛主神格诺西斯而堕入永劫地狱的恶神。
+2908|2900|102|normal|If Radu’s words are true, we must return at once and inform the Order.|もしラドゥの言葉が真実なら、すぐに戻って教団に知らせなければ。|라두의 말이 사실이라면, 당장 돌아가서 교단에 알려야해요.|如果拉杜說的是事實，必須馬上回去通知教團。|如果拉杜说的是事实，必须马上回去通知教团。
+2909|2900|101|normal|No… it’s too late for that. / I will find Elena Batory.|いや……それにはもう遅い。/ 俺はエレナ バトリを探す。|아니... 그러기엔 너무 늦어./나는 엘레나 바토리를 찾겠다.|不……那樣太遲了。/我要尋找埃琳娜·巴托里。|不……那样太迟了。/我要寻找埃琳娜·巴托里。
+2910|2900|101|normal|Only that will safeguard the honor of the knights I executed with my own hands.|それだけが、俺の手で処断した騎士たちの名誉を守ることになるだろう。|그것만이 내 손으로 처단한 기사들의 명예를 지키는 방법이야.|只有那樣才能守護被我親手處決的騎士們的名譽。|只有那样才能守护被我亲手处决的骑士们的名誉。
+2911|2900|102|normal|…Enoch… / Understood. If that is your will.|……エノク……/ 分かりました。あなたの御心のままに。|...에녹.../알겠습니다. 당신의 뜻이 그러하다면.|……伊諾克……/我知道了。如果你意已決。|……伊诺克……/我知道了。如果你意已决。
+2912|2900|102|normal|May the gods’ blessing be with you…|どうか神々の加護があらんことを……|부디 신들의 가호가 함께 하시길...|願諸神的加護與你同在……|愿诸神的加护与你同在……
+3001|3000|901|normal|Welcome! |いらっしゃいませ！|어서오세요!|歡迎回來！|欢迎回来！
+3002|3000|901|normal|Need a break? Or maybe you're looking for a good night's sleep?|少し休息が必要ですか？/それとも快適なベッドでゆっくり休むのはいかがですか？|잠시 휴식이 필요하신가요? /아니면 편안한 침대에서 푹 쉬는건 어떠세요?|需要稍微休息一下嗎？/還是在舒適的床上好好睡一覺呢？|需要稍微休息一下吗？/还是在舒适的床上好好睡一觉呢？
+3011|3010|901|normal|When your soul is full, don't push yourself—come back!|ソウルが満タンになったら無理しないで戻ってきてください！|소울이 가득차면 무리하지말고 돌아오세요!|靈魂滿了的話不要勉強，快回來喔！|灵魂满了的话不要勉强，快回来喔！
+3021|3020|901|normal|Finally, my last day in this castle...|ついにこの城で過ごす最後の日ですね…|마침내 이 성에서 보내는 마지막 날이네요...|DUMMY|DUMMY
+3022|3020|901|normal|Let's give it our all until the very end, with no regrets!|最後まで後悔なく、精一杯頑張ってみようよ！|끝까지 후회없이 최선을 다해봐요!|DUMMY|DUMMY
+3101|3100|101|normal|What are you doing here?|ここで何をしているんだ？|여기서 뭘 하고 있지?|在這裡做什麼？|在这里做什么？
+3102|3100|901|normal|You are... Enoch Lestard?|あなたは…エノク レスタード？|당신은... 에녹 레스타드?|你是……伊諾克·萊斯塔德？|你是……伊诺克·莱斯塔德？
+3103|3100|901|normal|So Rebecca finally came to visit us!|それではレベッカお姉さんがついに来てくださったんですね！|그렇다면 레베카 언니가 드디어 와주셨군요!|這麼說蕾貝卡姐姐終於來了！|这么说蕾贝卡姐姐终于来了！
+3104|3100|901|normal|I am a sister from the Order who came to aid the Knights./I had been wandering alone, separated from the knights.|私は騎士団を助けに来た教団のシスターです。/騎士たちから離れて、一人で彷徨っていました。|저는 기사단을 도우러 왔던 교단의 시스터입니다./기사들과 떨어져서 홀로 방황하고 있었어요.|我是來幫助騎士團的教團修女。/和騎士們走散了，獨自一人在徘徊。|我是来帮助骑士团的教团修女。/和骑士们走散了，独自一人在徘徊。
+3105|3100|101|normal|I'll have to postpone the greetings for later./Don't leave my side.|挨拶は後回しにすべきだろう。/俺のそばから離れるな。|인사는 나중으로 미뤄야 할 것 같군./내 옆에서 떨어지지마.|問候就留到之後吧。/別離開我身邊。|问候就留到之后吧。/别离开我身边。
+3111|3110|901|normal|You're as formidable as the rumors say! /Venka was truly moved!|噂通り強かったですね！/ベンカは本当に感動しました！|소문대로 강하시군요!/벤카는 정말 감동했어요!|果然和傳聞一樣強！/溫卡真的很感動！|果然和传闻一样强！/文卡真的很感动！
+3112|3110|101|normal|So you're the helper Rebecca mentioned. /What about the others?|君がレベッカが話していた協力者か。/他の連中は？|네가 레베카가 말했던 조력자로군./다른 사람들은?|你就是蕾貝卡說的協助者吧。/其他人呢？|你就是蕾贝卡说的协助者吧。/其他人呢？
+3113|3110|901|normal|Selenne, the smelter, parted ways near the underground water source...|製錬師セレーネお姉さんは地下水道近くで別れました…|제련사 세레네 언니는 지하수로 근처에서 헤어졌어요...|鍛造師賽琳姐姐在地下水道附近走散了……|锻造师赛琳姐姐在地下水道附近走散了……
+3114|3110|901|normal|There was also a Kabbalist named Rashid... His whereabouts are unknown.|ラシードというカバリストもいたのですが…/彼の行方もわかりません。|라시드라는 카발리스트도 있었는데.../그의 행방도 몰라요.|還有叫拉希德的卡巴拉學者……/也不知道他的行蹤。|还有叫拉希德的卡巴拉学者……/也不知道他的行踪。
+3115|3110|101|normal|I see./This place is dangerous, so hurry back to the chapel.|そうか。/ここは危険だから、早く礼拝堂に戻れ。|그렇군./이곳은 위험하니 빨리 예배당으로 돌아가.|這樣啊。/這裡很危險，快回禮拜堂去。|这样啊。/这里很危险，快回礼拜堂去。
+3116|3110|901|normal|I'll prepare the lodging for you./You must return safely!|私は宿泊施設を用意しておきます。/無事に帰ってきてくださいね！|저는 숙소를 준비해둘게요./무사히 돌아오셔야 해요!|我會準備好宿所的。/一定要平安回來喔！|我会准备好宿所的。/一定要平安回来喔！
+3201|3200|901|normal|Oh! Thank you so much for helping me earlier!|あっ！さっき助けてくださって本当にありがとうございました！|앗! 아까 도와주셔서 정말 감사했어요!|啊！剛才謝謝你的幫助！|啊！刚才谢谢你的帮助！
+3202|3200|901|normal|I'll formally introduce myself./I'm Venka, in charge of managing the accommodations.|正式にご挨拶申し上げます。/私は宿泊施設管理を担当するベンカです。|정식으로 인사드릴게요./저는 숙소관리를 담당하는 벤카입니다.|正式向您問候。/我是負責管理宿所的溫卡。|正式向您问候。/我是负责管理宿所的文卡。
+3203|3200|901|normal|I'll do my best to ensure this mission is completed safely!|今回の任務が無事に完了できるよう最善を尽くします！|이번 임무가 무사히 완료될 수 있도록 최선을 다할게요!|為了能平安完成這次任務，我會盡全力的！|为了能平安完成这次任务，我会尽全力的！
+4001|4000|902|normal|Which weapon are you planning to upgrade this time?|今度はどの武器を強化するつもりだ？|이번엔 어떤 무기를 강화할 셈이지?|這次打算強化什麼武器？|这次打算强化什么武器？
+4002|4000|902|normal|Each weapon has different characteristics, so think carefully before deciding.|武器ごとに特徴が異なるので、よく考えて決めるように。|무기마다 특징이 다르니까 잘 생각해서 결정하도록.|每個武器特徵不同，好好考慮再決定。|每个武器特征不同，好好考虑再决定。
+4101|4100|101|normal|Are you the forgemaster Serene? / I heard about you from Venka.|あなたが製錬師セレネか？ / ベンカから聞いた。|네가 제련사 세레네인가?/벤카에게서 들었다.|你是鍛造師賽琳嗎？/聽溫卡說了。|你是锻造师赛琳吗？/听文卡说了。
+4102|4100|902|normal|Ah… Venka is safe as well? / Thank you, O God.|ああ……ベンカも無事なのか。/ 感謝します、神よ。|아아.. 벤카도 무사했나./감사합니다. 신이시여.|啊啊……溫卡也沒事嗎。/感謝神。|啊啊……文卡也没事吗。/感谢神。
+4103|4100|101|normal|I am Enoch Lestard, here to investigate the castle.|俺は城を調査しに来たエノク レスタードだ。|나는 성을 조사하러온 에녹 레스타드다.|我是來調查城堡的伊諾克·萊斯塔德。|我是来调查城堡的伊诺克·莱斯塔德。
+4104|4100|902|normal|Hey, watch it. / This place is crawling with ghouls.|おい、気をつけろ。/ ここは屍鬼がうじゃうじゃいる。|이봐. 조심해./여기는 시귀들이 깔렸다고.|喂。小心點。/這裡到處都是屍鬼。|喂。小心点。/这里到处都是尸鬼。
+4111|4110|101|normal|Is that the last of them…? / Serene, are you hurt anywhere?|これで終わりか……？ / セレネ、どこか傷はないか？|이걸로 끝인가.../세레네. 다친 곳은 없나?|這樣就結束了嗎……/賽琳。有沒有受傷？|这样就结束了吗……/赛琳。有没有受伤？
+4112|4110|902|normal|I’ll thank you for now. / But I didn’t particularly need your help.|とりあえず礼は言っておく。/ だが、別にお前の助けは必要なかった。|일단 감사인사는 해두지./하지만 네 도움은 딱히 필요없었다.|姑且先道謝吧。/但其實不需要你的幫助。|姑且先道谢吧。/但其实不需要你的帮助。
+4113|4110|101|normal|Hm?|ふむ？|흐음?|嗯？|嗯？
+4114|4110|902|normal|I’m a saint who works miracles. / If I put my mind to it, this much is nothing…|私は奇跡を行使する聖者だ。/ 本気を出せばこの程度……|나는 기적을 행사하는 성자다./마음만 먹으면 이 정도쯤...|我是行使奇蹟的聖者。/只要有心，這種程度……|我是行使奇迹的圣者。/只要有心，这种程度……
+4115|4110|101|normal|I see. / Then can you make it back to the chapel on your own?|そうか。/ なら、一人で礼拝堂まで戻れるか？|그런가./그럼 혼자 예배당까지 돌아갈 수 있겠어?|是嗎。/那你能一個人回禮拜堂嗎？|是吗。/那你一个人能回礼拜堂吗？
+4116|4110|902|normal|O–of course! / Don’t underestimate me!|も、もちろんだ！ / 私を侮るな！|무...물론이다!/나를 얕잡아보지마!|當……當然！/別小看我！|当……当然！/别小看我！
+4201|4200|902|normal|Made it back in one piece? / …You’re tougher than you look.|無事に戻れたか？ / ……見た目より頑丈だな。|무사히 돌아왔나?/...보기보다 튼튼하군.|平安回來了嗎？/……看來比想像中結實。|平安回来了吗？/……看来比想象中结实。
+4202|4200|101|normal|… …|…… ……|... ...|…… ……|…… ……
+4203|4200|902|normal|What’s with that face…? / A situation like that—I could’ve handled it without your help…|なんだ、その顔は…… / その程度の状況、お前の助けがなくても……|뭐냐. 그 얼굴은.../그 정도 상황은 네가 도와주지 않았어도...|什麼啊。那張臉……/那種情況就算你不幫忙也……|什么啊。那张脸……/那种情况就算你不帮忙也……
+4204|4200|902|normal|Anyway, I’m the Order’s arcane forgemaster. / My skills are proven—trust me and leave it to me.|とにかく、私は教団の魔法製錬師だ。/ 腕は確かだ、任せてくれ。|아무튼 나는 교단의 마법제련사다./실력은 확실하니 믿고 맡겨봐.|總之我是教團的魔法鍛造師。/實力是確定的，儘管交給我吧。|总之我是教团的魔法锻造师。/实力是确定的，尽管交给我吧。
+5001|5000|903|normal|Hmm… that Bible is truly interesting. / Could you let me see it for a moment?|ふむ……そのバイブルは実に興味深いな。/ 少し見せてもらえるか？|흠.. 그 바이블은 정말 흥미롭군./내게 잠시 보여주겠나?|嗯……那本聖典真有趣。/能借我看一下嗎？|嗯……那本圣典真有趣。/能借我看一下吗？
+5101|5100|903|normal|Whoa there, you, sir knight. / Mind giving me a hand?|おっと、そこの騎士殿。/ ちょっと手を貸してくれないか？|어이쿠. 거기 기사양반./나 좀 도와달라고?|哎呀。那邊的騎士老爺。/能不能幫幫我？|哎呀。那边的骑士老爷。/能不能帮帮我？
+5102|5100|101|normal|Are you Rashid? / Why did you come all the way to such a dangerous place?|お前がラシードか？/ なぜこんな危険な場所まで来た？|네가 라시드인가?/왜 이런 위험한 곳까지 왔지?|你是拉希德嗎？/為什麼來這種危險的地方？|你是拉希德吗？/为什么来这种危险的地方？
+5103|5100|903|normal|I was trying to look into the golems around here… / and before long I was cornered.|この辺りのゴーレムを調べようとしたら……/ すぐに窮地に追い込まれてしまってね。|이 근처 골렘들을 살펴보려 했더니.../금새 궁지에 몰렸지 뭐야?|我想調查這附近的魔像……/馬上就陷入困境了不是嗎？|我想调查这附近的魔像……/马上就陷入困境了不是吗？
+5104|5100|101|normal|Stay well hidden. / I’ll deal with the golems first.|しっかり身を隠していろ。/ まずはゴーレムを片付ける。|잘 숨어있으라고./골렘들부터 처리하겠다.|躲好。/我先解決魔像。|躲好。/我先解决魔像。
+5111|5110|903|normal|Hah… so this is the power of a Holy Knight!? / Impressive, sir knight.|ひゃあ……これが神聖騎士の力か！？/ お見事だな、騎士殿。|햐... 이게 신성기사의 힘인가!?/대단하시구만 기사나리.|哇……這就是神聖騎士的力量嗎！？/真了不起啊騎士老爺。|哇……这就是神圣骑士的力量吗！？/真了不起啊骑士老爷。
+5112|5110|101|normal|I heard you were a kabbalist… / Are you really Rashid himself?|お前がカバリストだと聞いたが……/ 本当にラシード本人か？|카발리스트라 들었다만.../정말 라시드 본인 맞나?|聽說是卡巴拉學者……/你真的是拉希德本人嗎？|听说是卡巴拉学者……/你真的是拉希德本人吗？
+5113|5110|903|normal|Of course, of course! I’m that Rashid. / I owe the Order in various ways, you see.|もちろんさ！ 俺がそのラシードだ。/ 教団にはいろいろ世話になっていてね。|그럼그럼! 내가 그 라시드야./교단에는 여러가지로 신세가 있어서 말이지.|沒錯沒錯！我就是那個拉希德。/受了教團很多照顧呢。|没错没错！我就是那个拉希德。/受了教团很多照顾呢。
+5114|5110|101|normal|If you’re the man himself, that’s enough. / Return to the chapel where Rebecca is.|本人ならそれでいい。/ レベッカのいる礼拝堂へ戻れ。|본인이 맞으면 됐다./레베카가 있는 예배당으로 돌아가도록.|是本人就行了。/回蕾貝卡所在的禮拜堂去。|是本人就行了。/回蕾贝卡所在的礼拜堂去。
+5115|5110|903|normal|For Sister Blue, Rebecca, to step forward… / this isn’t an ordinary situation…|シスター ブルー、レベッカが出てくるとは……/ これはただ事じゃないな……|시스터 블루' 레베카가 나서다니.../이거 보통 일이 아니였구만...|“蒼藍修女”蕾貝卡都出動了……/這可不是普通的事啊……|“苍蓝修女”蕾贝卡都出动了……/这可不是普通的事啊……
+5201|5200|903|normal|There you are, sir knight. / We both had a rough time back there.|来たな、騎士殿。/ さっきはお互い大変だったな。|오셨구만 기사양반./아까는 서로 고생이였지.|來了啊騎士老爺。/剛才彼此都辛苦了。|来了啊骑士老爷。/刚才彼此都辛苦了。
+5202|5200|903|normal|As you can see, I don’t belong to the Order. / But the same goes for you, doesn’t it?|見てのとおり、俺は教団の所属じゃない。/ だが、それはあんたも同じだろ？|나는 보시다시피 교단 소속은 아니야./하지만 그건 댁도 마찬가지지?|如你所見我不是教團的人。/不過你也一樣吧？|如你所见我不是教团的人。/不过你也一样吧？
+5203|5200|903|normal|This castle is truly a dreadful place. / Let’s finish whatever mission you’ve got and get out.|この城は本当にひどい場所だ。/ さっさと任務とやらを片付けて出よう。|이 성은 정말 끔찍한 곳이야./얼른 임무인지를 해결하고 떠나자고.|這座城真是個可怕的地方。/快點解決什麼任務離開吧。|这座城真是个可怕的地方。/快点解决什么任务离开吧。
+6001|6000|306|normal|Oh… knight of the God-King. / All is already too late.|おお……神王の騎士よ。/ すべては手遅れだ。|오오... 신왕의 기사여./이미 모든 것이 늦었도다.|喔喔……神王的騎士啊。/一切都已經太遲了。|喔喔……神王的骑士啊。/一切都已经太迟了。
+6002|6000|306|normal|Return to whence you came.|来たるべき所へ帰るがよい。|그대가 온 곳으로 돌아갈지어다.|回到你來的地方去吧。|回到你来的地方去吧。
+6101|6100|306|normal|M-my… my daughter… / D-don’t you lay a hand on her!|わ、我が……娘に…/さ、触れるなぁぁっ！！|내... 내 딸에 /손...손대지마아아앗!!|對……對我的女兒 /不……不許出手啊啊啊！！|对……对我的女儿 /不……不许出手啊啊啊！！
+6102|6100|306|normal|She is everything to me… / Do you think she would bow to the blood of Batory?!|あの子は私のすべてだ……/ バトリの血などに屈するとでも思うか！|그 애는 나의 모든 것이야.../바토리의 피따위에 굴복할 것 같으냐!|那孩子是我的一切……/怎麼可能屈服於巴托里的血統！|那孩子是我的一切……/怎么可能屈服于巴托里的血统！
+6103|6100|306|normal|Oh… my daughter. / Even if the lilith’s soul were to devour you…|おお……我が娘よ。/ たとえリリスの魂が汝を喰らおうとも……|오오... 내 딸아./비록 릴리스의 영혼이 널 집어삼킨다해도...|喔喔……我的女兒啊。/即使莉莉絲的靈魂將你吞噬……|喔喔……我的女儿啊。/即使莉莉丝的灵魂将你吞噬……
+6201|6200|101|normal|…Found you. Elena Batory. / The incarnate Lilith, is it?|……見つけた。エレナ バトリ。/ 受肉したリリス、か。|...찾았다. 엘네나 바토리./수육한 릴리스인가.|……找到了。埃琳娜·巴托里。/受肉的莉莉絲嗎。|……找到了。埃琳娜·巴托里。/受肉的莉莉丝吗。
+6202|6200|305|normal|You’ve come all the way here after all. / Enoch Lestard.|ついにここまで来ましたね。/ エノク レスタード。|기어코 여기까지 왔군요./에녹 레스타드.|終於來到這裡了呢。/伊諾克·萊斯塔德。|终于来到这里了呢。/伊诺克·莱斯塔德。
+6203|6200|101|normal|Yes. The source of all corruption—the root of evil. / I’ll cut you down and end this nightmare.|ああ。すべての堕落の元凶、悪の根源。/ 俺が斬ってこの悪夢を終わらせる。|그래. 모든 타락의 원흉. 악의 근원./너를 베어서 이 악몽을 끝내겠다.|是的。所有墮落的元兇。惡的根源。/我要斬了你結束這場噩夢。|是的。所有堕落的元凶。恶的根源。/我要斩了你结束这场噩梦。
+6204|6200|305|normal|Corruption? The root? / …Enoch, what are you talking about?|堕落？ 元凶？ / ……エノク、何をおっしゃっているのです。|타락? 원흉?/...에녹. 무슨 소리를 하는건가요.|墮落？元兇？/……伊諾克。你在說什麼呢。|堕落？元凶？/……伊诺克。你在说什么呢。
+6205|6200|305|normal|I merely gave power to those who desired it.|私はただ、力を望む者に力を与えただけ。|나는 그저 힘을 원하는 자들에게 힘을 주었을 뿐.|我只是給予渴望力量的人力量而已。|我只是给予渴望力量的人力量而已。
+6206|6200|305|normal|Each of them must have confided their own reasons and anguish to you.|彼らはそれぞれの理由と苦悩を、あなたに打ち明けたはずでしょう。|그들은 각자의 이유와 고뇌를 당신에게 털어놓았을텐데.|他們應該向你傾訴了各自的理由和苦惱吧。|他们应该向你倾诉了各自的理由和苦恼吧。
+6207|6200|305|normal|…You didn’t listen, did you.|……お聞きにならなかったのですね。|...듣지 않은거군요.|……你沒聽進去啊。|……你没听进去啊。
+6208|6200|101|normal|I have no reason to heed the empty words of traitors.|裏切り者の戯言に耳を貸す理由はない。|배신자들의 허언따위 들어줄 이유가 없다.|我沒理由聽叛徒的謊言。|我没理由听叛徒的谎言。
+6209|6200|101|normal|If you deny His Majesty and threaten the Holy Capital, whatever excuses you make—that is evil.|陛下を否定し聖都を脅かすのなら、どんな弁明であれ――それは悪だ。|폐하를 부정하고 성도를 위협한다면, 어떤 말로 변명하던 그것은 악이다.|否定陛下威脅聖都的話，無論用什麼話辯解那都是惡。|否定陛下威胁圣都的话，无论用什么话辩解那都是恶。
+6210|6200|305|normal|Evil is you, who refuse to change, Enoch Lestard.|悪とは、変わろうとしないあなたのことです、エノク レスタード。|악은 변하지 않으려는 당신입니다. 에녹 레스타드.|惡是不願改變的你。伊諾克·萊斯塔德。|恶是不愿改变的你。伊诺克·莱斯塔德。
+6211|6200|305|normal|To lock yourself inside the shell of the world… / how pitiable.|世界という殻に自らを閉じ込めるなんて……/ 哀れなお方。|세계의 껍질 속에 자신을 가두어놓다니.../가여운 사람.|將自己囚禁在世界的殼中……/可憐的人。|将自己囚禁在世界的壳中……/可怜的人。
+6212|6200|101|normal|Silence, demon! / It’s useless to try to beguile me!|黙れ、悪魔め！/ 俺を惑わそうとしても無駄だ！|닥쳐라! 악마!/나를 현혹하려고해도 소용없다!|住口！惡魔！/想迷惑我也沒用！|住口！恶魔！/想迷惑我也没用！
+6213|6200|101|normal|In the name of the Holy Knights of Yurationus! / I will cut you down!|ユラティオヌス神聖騎士の名に懸けて！/ 俺が斬る！|유라티오누스 신성기사의 이름을 걸고!/너를 베겠다! |賭上尤拉提奧努斯神聖騎士之名！/我要斬了你！|赌上尤拉提奧努斯神圣骑士之名！/我要斩了你！
+7001|7000|901|normal|Ah! Enoch has returned!|あっ！ エノク様が戻られました！|앗! 에녹님이 돌아오셨어요!|啊！伊諾克大人回來了！|啊！伊诺克大人回来了！
+7002|7000|902|normal|You did it. / I knew you’d make it back safely.|やったね。/ あなたなら無事に帰ってくると思っていたわ。|해냈구나. /너라면 무사히 돌아올 줄 알았어.|做到了呢。/我就知道你一定會平安回來。|做到了呢。/我就知道你一定会平安回来。
+7003|7000|903|normal|So it’s over now, sir knight? / Time to bid farewell to this accursed castle!|これで終わりかい、騎士殿？ / この忌まわしい城ともお別れだな！|이제 끝난건가 기사양반? /이 지긋지긋한 성과도 작별이군!|現在結束了嗎騎士老爺？/和這該死的城堡也告別了！|现在结束了吗骑士老爷？/和这该死的城堡也告别了！
+7004|7000|102|normal|Enoch, I’m glad you returned safely.|エノク、無事にお戻りになって嬉しいです。|에녹. 무사히 돌아와서 기뻐요.|伊諾克。很高興你平安回來。|伊诺克。很高兴你平安回来。
+7005|7000|101|normal|…Everyone… / thank you.|……みんな……/ ありがとう。|...다들.../고맙다.|……大家……/謝謝。|……大家……/谢谢。
+7006|7000|101|normal|The root of evil, Lilith, is gone… / We have completed our mission.|悪の根源リリスは消え……/ 我々は任務を果たした。|악의 근원 릴리스는 사라졌고.../우리는 임무를 완수했다.|惡的根源莉莉絲消失了……/我們完成了任務。|恶的根源莉莉丝消失了……/我们完成了任务。
+7007|7000|102|normal|There were many sacrifices. / But now everything has returned to the way it was.|多くの犠牲がありました。/ しかし今はすべてが元通りになりましたね。|많은 희생이 있었습니다./하지만 이제 모든 것이 원래대로 돌아왔군요.|雖然有很多犧牲。/但現在一切都恢復原狀了呢。|虽然有很多牺牲。/但现在一切都恢复原状了呢。
+7101|7100|901|normal|Ahh! The castle is collapsing!|ああっ！ 城が崩れている！|아앗! 성이 무너지고 있어요!|啊啊！城堡正在崩塌！|啊啊！城堡正在崩塌！
+7102|7100|902|normal|At this rate we’ll be crushed!|このままだと押し潰されるわ！|이러다 깔리겠어!|這樣下去會被壓扁的！|这样下去会被压扁的！
+7103|7100|102|normal|Venka! Elena! / Don’t panic!|ベンカ！ エレナ！ / 慌てないでください！|벤카! 엘레나!/허둥대지 마세요!|溫卡！埃琳娜！/不要慌張！|文卡！埃琳娜！/不要慌张！
+7104|7100|903|normal|Hey! Quit dawdling and let’s get out of here!|おい！ ぐずぐずせずにさっさと出るぞ！|이봐! 꾸물대지말고 얼른 나가자고!|喂！別磨蹭了快出去！|喂！别磨蹭了快出去！
+7201|7200|101|normal|(…Darius… Ja’far… Catarina… Drache…)|（……ダリウス…… ジャファル…… カタリナ…… ドラチェ……）|(...다리우스... 제파르... 카타리나... 드라체...)|（……達里烏斯……賈法爾……卡塔麗娜……德拉科米爾……）|（……达里乌斯……贾法爾……卡塔丽娜……德拉科米爾……）
+7202|7200|101|normal|(Do you truly believe the world as it is now is wrong?)|（本当に今の世界が間違っていると思うのか？）|(정말로 너희들은 지금의 세계가 잘못되었다고 생각해?)|（你們真的認為現在的世界是錯誤的嗎？）|（你们真的认为现在的世界是错误的吗？）
+7203|7200|101|normal|(…I am…)|（……俺は……）|(...나는...)|（……我……）|（……我……）
+7204|7200|101|normal|……|……|......|…… ……|…… ……
+7301|7300|305|normal|Yes, Enoch Lestard… / Struggle more, wander more.|そうです、エノク レスタード……/ もっと苦悩し、もっと彷徨いなさい。|그래요. 에녹 레스타드.../더 고뇌하고 더 방황하세요.|是的。伊諾克·萊斯塔德……/更加苦惱更加徬徨吧。|是的。伊诺克·莱斯塔德……/更加苦恼更加彷徨吧。
+7302|7300|305|normal|You humans must not stand still.|人間は立ち止まってはなりません。|당신들 인간은 멈춰서서는 안됩니다.|你們人類不能停下腳步。|你们人类不能停下脚步。
+7303|7300|305|normal|At the end of that journey, we shall meet again.|その旅路の果てで、私たちはまた相まみえるでしょう。|그 여로의 끝에 우리는 다시 만나겠죠.|在那旅途的盡頭我們會再相見吧。|在那旅途的尽头我们会再相见吧。
+7304|7300|305|normal|Until then, please…|それまで、どうか……|그때까지 부디...|到那時為止請……|到那时为止请……

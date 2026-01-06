@@ -65,45 +65,52 @@ public class ItemInfo : MonoBehaviour
                 }
                 if (EItemSubType.maxHP == thisItem.itemSubType)
                 {
-                    if (SteamAchievementManager.I != null) SteamAchievementManager.I.AddMaxHP(1);
+                    // if (SteamAchievementManager.I != null) SteamAchievementManager.I.AddMaxHP(1);
                     DataBase.Instance.CalculateMaxHP(thisItem.itemMaxHp);
                     DataBase.Instance.CalculateCurrentHp(thisItem.itemMaxHp);
                 }
                 if (EItemSubType.maxSP == thisItem.itemSubType)
                 {
-                    if (SteamAchievementManager.I != null) SteamAchievementManager.I.AddMaxSP(1);
+                    // if (SteamAchievementManager.I != null) SteamAchievementManager.I.AddMaxSP(1);
                     DataBase.Instance.CalculateMaxSP(thisItem.itemMaxSp);
                     DataBase.Instance.CalculateCurrentSp(thisItem.itemMaxSp);
                 }
                 if (EItemSubType.stamina == thisItem.itemSubType)
                 {
-                    if (SteamAchievementManager.I != null) SteamAchievementManager.I.AddStamina(1);
+                    // if (SteamAchievementManager.I != null) SteamAchievementManager.I.AddStamina(1);
                     DataBase.Instance.staminaManager.AddMaxStaminaPoints(1);
                 }
-                InGameUIManager.Instance.ItemUI.ItemDisplaySetting(itemSprite != null ? itemSprite.sprite : null, name, desc);
+                InGameUIManager.Instance.ItemUI.ItemDisplaySetting(
+                    itemSprite != null ? itemSprite.sprite : null, name, desc);
                 break;
 
+
             case EItemType.stone:
-                if (SteamAchievementManager.I != null)
+                // if (SteamAchievementManager.I != null)
+                // {
+                //     SteamAchievementManager.I.AddStone(1);
+                //     if (thisItem.itemId == 1)
+                //     {
+                //         DataBase.Instance.staminaManager.AddMaxStaminaPoints(1);
+                //         SteamAchievementManager.I.AddStamina(1);
+                //     }
+                // }
+                if (thisItem.itemId == 1)
                 {
-                    SteamAchievementManager.I.AddStone(1);
-                    if (thisItem.itemId == 1)
-                    {
-                        DataBase.Instance.staminaManager.AddMaxStaminaPoints(1);
-                        SteamAchievementManager.I.AddStamina(1);
-                    }
+                    // 스태미너 보너스 자체는 계속 적용
+                    DataBase.Instance.staminaManager.AddMaxStaminaPoints(1);
                 }
                 ItemDisplayActive(name, desc);
                 DataBase.Instance.EquipStone();
                 break;
 
             case EItemType.bible:
-                if (SteamAchievementManager.I != null) SteamAchievementManager.I.AddBible(1);
+                // if (SteamAchievementManager.I != null) SteamAchievementManager.I.AddBible(1);
                 ItemDisplayActive(name, desc);
                 break;
 
             case EItemType.weapon:
-                if (SteamAchievementManager.I != null) SteamAchievementManager.I.AddWeapon(1);
+                // if (SteamAchievementManager.I != null) SteamAchievementManager.I.AddWeapon(1);
                 ItemDisplayActive(name, desc);
                 break;
 
@@ -111,6 +118,11 @@ public class ItemInfo : MonoBehaviour
                 // 기타 타입 공통 처리
                 ItemDisplayActive(name, desc);
                 break;
+        }
+        // 아이템 획득 결과를 기준으로 업적/Stat 재계산
+        if (SteamAchievementManager.I != null)
+        {
+            SteamAchievementManager.I.RefreshItemCollectionStats();
         }
         gameObject.SetActive(false);
     }

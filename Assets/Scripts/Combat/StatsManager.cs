@@ -250,7 +250,7 @@ public class StatsManager : MonoBehaviour
         if (_body)
         {
             // 몸에 닿은거면 데미지 절반 처리
-            Mathf.RoundToInt(damage);
+            damage = Mathf.RoundToInt(damage * 0.5f);
         }
         if (damage <= 0)
         {

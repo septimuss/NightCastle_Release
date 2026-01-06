@@ -36,6 +36,7 @@ public class LaboratoryManager : MonoBehaviour
     private Item selectedBible;
     private int selectedBibleIndex = -1;
     private bool isPopupActive = false;
+    private const int MaxBibleLevel = 10;
 
     private void Awake()
     {
@@ -214,24 +215,24 @@ public class LaboratoryManager : MonoBehaviour
         if (levelText != null)
         {
             int currentLevel = DataBase.Instance.GetBibleLevel(bible.itemId);
-            levelText.text = $"Lv:{currentLevel}";
+            levelText.text = (currentLevel >= MaxBibleLevel) ? "Lv:MAX" : $"Lv:{currentLevel}";
         }
 
         // 강화 비용 표시
         TMP_Text costText = buttonObj.transform.Find("Cost")?.GetComponent<TMP_Text>();
         if (costText != null)
         {
-            int enhanceCost = CalculateEnhanceCost(bible);
-            costText.text = $"{enhanceCost}";
-
-            // 소울이 부족하면 빨간색으로 표시
-            if (DataBase.Instance.currentSoul < enhanceCost)
+            int currentLevel = DataBase.Instance.GetBibleLevel(bible.itemId);
+            if (currentLevel >= MaxBibleLevel)
             {
-                costText.color = Color.red;
+                costText.text = "-";
+                costText.color = Color.white;
             }
             else
             {
-                costText.color = Color.white;
+                int enhanceCost = CalculateEnhanceCost(bible);
+                costText.text = $"{enhanceCost}";
+                costText.color = (DataBase.Instance.currentSoul < enhanceCost) ? Color.red : Color.white;
             }
         }
     }
@@ -253,6 +254,30 @@ public class LaboratoryManager : MonoBehaviour
 
         int currentBibleLevel = DataBase.Instance.GetBibleLevel(selectedBible.itemId);
         int playerLevel = DataBase.Instance.playerStats.level;
+
+        // 최대 레벨인지 체크
+        if (currentBibleLevel >= MaxBibleLevel)
+        {
+            string maxLevelMessage = Parser.Instance.FindStringByEnum("TXT_LAB_MAX_LEVEL");
+            if (string.IsNullOrEmpty(maxLevelMessage))
+                maxLevelMessage = "최대 레벨에 도달해 더 이상 레벨업할 수 없습니다.";
+
+            canvas.interactable = false;
+            isPopupActive = true;
+
+            PopupUI.Instance.SetCanvas(canvas)
+                .PopupType(PopupType.message)
+                .SetMessage(maxLevelMessage)
+                .OnClose(() => {
+                    isPopupActive = false;
+                    canvas.interactable = true;
+                    PopupUI.Instance.ResetPopup();
+                    FocusBibleButton();
+                })
+                .Show();
+            return;
+        }
+
 
         // 에녹의 레벨을 넘는지 체크
         if (currentBibleLevel >= playerLevel)

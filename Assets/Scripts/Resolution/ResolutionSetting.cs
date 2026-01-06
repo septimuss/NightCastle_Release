@@ -1,32 +1,79 @@
+using System.Collections;
 using UnityEngine;
 
 public class ResolutionSetting : MonoBehaviour
 {
-    private void Start()
+    [Header("Base (Game) Resolution")]
+    [SerializeField] private int baseWidth = 1920;
+    [SerializeField] private int baseHeight = 1080;
+
+    [Header("Camera (optional)")]
+    [SerializeField] private Camera targetCamera;
+
+    private void Awake()
     {
-        SetResolution(); // 초기에 게임 해상도 고정
+        if (targetCamera == null)
+            targetCamera = Camera.main;
     }
 
-    /* 해상도 설정하는 함수 */
-    public void SetResolution()
+    private void OnEnable()
     {
-        int setWidth = 1920; // 사용자 설정 너비
-        int setHeight = 1080; // 사용자 설정 높이
+        ResolutionManager.Applied += HandleApplied;
+    }
 
-        int deviceWidth = Screen.width; // 기기 너비 저장
-        int deviceHeight = Screen.height; // 기기 높이 저장
+    private void OnDisable()
+    {
+        ResolutionManager.Applied -= HandleApplied;
+    }
 
-        Screen.SetResolution(setWidth, (int)(((float)deviceHeight / deviceWidth) * setWidth), true); // SetResolution 함수 제대로 사용하기
+    private void Start()
+    {
+        // 씬 진입 시도 한 번 갱신
+        StartCoroutine(UpdateLetterboxNextFrames());
+    }
 
-        if ((float)setWidth / setHeight < (float)deviceWidth / deviceHeight) // 기기의 해상도 비가 더 큰 경우
+    private void HandleApplied()
+    {
+        // 해상도/모드 변경 직후는 Screen.width/height 반영이 늦을 수 있어 2프레임 대기
+        StartCoroutine(UpdateLetterboxNextFrames());
+    }
+
+    private IEnumerator UpdateLetterboxNextFrames()
+    {
+        yield return null;
+        yield return null;
+        UpdateLetterbox();
+    }
+
+    public void UpdateLetterbox()
+    {
+        Camera cam = targetCamera != null ? targetCamera : Camera.main;
+        if (cam == null)
+            return;
+
+        int deviceWidth = Screen.width;
+        int deviceHeight = Screen.height;
+
+        float targetAspect = (float)baseWidth / baseHeight;
+        float currentAspect = (float)deviceWidth / deviceHeight;
+
+        if (Mathf.Approximately(currentAspect, targetAspect))
         {
-            float newWidth = ((float)setWidth / setHeight) / ((float)deviceWidth / deviceHeight); // 새로운 너비
-            Camera.main.rect = new Rect((1f - newWidth) / 2f, 0f, newWidth, 1f); // 새로운 Rect 적용
+            cam.rect = new Rect(0f, 0f, 1f, 1f);
+            return;
         }
-        else // 게임의 해상도 비가 더 큰 경우
+
+        // 현재 화면이 더 "홀쭉"하면 위아래 레터박스
+        if (currentAspect < targetAspect)
         {
-            float newHeight = ((float)deviceWidth / deviceHeight) / ((float)setWidth / setHeight); // 새로운 높이
-            Camera.main.rect = new Rect(0f, (1f - newHeight) / 2f, 1f, newHeight); // 새로운 Rect 적용
+            float newHeight = currentAspect / targetAspect;
+            cam.rect = new Rect(0f, (1f - newHeight) / 2f, 1f, newHeight);
+        }
+        // 현재 화면이 더 "넓"으면 좌우 레터박스
+        else
+        {
+            float newWidth = targetAspect / currentAspect;
+            cam.rect = new Rect((1f - newWidth) / 2f, 0f, newWidth, 1f);
         }
     }
 }

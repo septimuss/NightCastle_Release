@@ -26,6 +26,7 @@ public class Menu : MonoBehaviour
     [SerializeField] private TMP_Text daggerNameText;
     [SerializeField] private TMP_Text bowNameText;
     [SerializeField] private TMP_Text spearNameText;
+    [SerializeField] private TMP_Text uiKeyText;
 
     [SerializeField] private GameObject[] menuButtons;
     [SerializeField] private GameObject[] subMenuWindows;
@@ -89,6 +90,9 @@ public class Menu : MonoBehaviour
         daggerNameText.text = Parser.Instance.FindStringByEnum("ITEM_NAME_16");
         bowNameText.text = Parser.Instance.FindStringByEnum("ITEM_NAME_17");
         spearNameText.text = Parser.Instance.FindStringByEnum("ITEM_NAME_14");
+        string confirm = Parser.Instance.FindStringByEnum("KEY_CONFIRM");
+        string cancel = Parser.Instance.FindStringByEnum("KEY_CANCEL");
+        uiKeyText.text = confirm + "\n" + cancel;
         UpdateAllTextBox();
     }
     private void UpdateAllTextBox()

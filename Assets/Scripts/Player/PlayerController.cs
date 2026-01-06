@@ -847,8 +847,10 @@ public class PlayerController : MonoBehaviour
     public void MagicCast(int _id)
     {
         Magic magic;
-        int level = DataBase.Instance.GetBibleLevel(_id);
-        if (Parser.Instance.magicsDict.TryGetValue((_id, level), out magic))
+        int magicLevel = DataBase.Instance.GetBibleLevel(_id);
+        if (magicLevel > 10)
+            magicLevel = 10;
+        if (Parser.Instance.magicsDict.TryGetValue((_id, magicLevel), out magic))
         {
             switch (magic.magicType)
             {

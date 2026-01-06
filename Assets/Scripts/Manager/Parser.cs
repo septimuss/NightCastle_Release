@@ -2,7 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System.IO;
-using UnityEngine.InputSystem;
+using System.Globalization; // [중요] 이 네임스페이스가 반드시 필요합니다.
+
 public static class ExtensionMethods  // string을 Enum으로 변환해주는 확장 메소드. string.ToEnum<enum 타입> 으로 사용.
 {
     public static T ToEnum<T>(this string value)
@@ -85,17 +86,23 @@ public class Parser : Singleton<Parser>
     // 초기 SP 리젠값
     public float initSPRegenInterval;
     // intro 맵의 시작 지점
-    public Vector2 introPos;
+    [System.NonSerialized]
+    public Vector2 introPos = new Vector2(-38f,3.1f);
     // Intro 종료 후 첫 시작 지점
-    public Vector2 startPos;
+    [System.NonSerialized]
+    public Vector2 startPos = new Vector2(-98f, -8.1f);
     // 게임을 로드했을때 chapel의 시작 지점 (세이브가 chapel밖에 안되므로 항상 동일)
-    public Vector2 loadPos;
+    [System.NonSerialized]
+    public Vector2 loadPos = new Vector2(-4f, 3.1f);
     // chapel 내의 시설인 여관의 좌표
-    public Vector2 innPos;
+    [System.NonSerialized]
+    public Vector2 innPos = new Vector2(9f, 3.1f);
     // chapel 내의 시설인 연구소의 좌표
-    public Vector2 labsPos;
+    [System.NonSerialized]
+    public Vector2 labsPos = new Vector2(-9f, 3.1f);
     // chapel 내의 시설인 무기강화의 좌표
-    public Vector2 smithPos;
+    [System.NonSerialized]
+    public Vector2 smithPos = new Vector2(-14f, 3.1f);
 
     // resource폴더 내의 item sprite를 배열로 저장
     public string itemSpritePath;
@@ -138,13 +145,13 @@ public class Parser : Singleton<Parser>
             if (row[0] != "")
             {
                 Stats _stats = new Stats();
-                int.TryParse(row[0], out _stats.id);
-                int.TryParse(row[2], out _stats.level);
-                int.TryParse(row[3], out _stats.maxHp);
-                int.TryParse(row[4], out _stats.maxSp);
-                int.TryParse(row[5], out _stats.atk);
-                int.TryParse(row[6], out _stats.def);
-                int.TryParse(row[7], out _stats.mp);
+                int.TryParse(row[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out _stats.id);
+                int.TryParse(row[2], NumberStyles.Integer, CultureInfo.InvariantCulture, out _stats.level);
+                int.TryParse(row[3], NumberStyles.Integer, CultureInfo.InvariantCulture, out _stats.maxHp);
+                int.TryParse(row[4], NumberStyles.Integer, CultureInfo.InvariantCulture, out _stats.maxSp);
+                int.TryParse(row[5], NumberStyles.Integer, CultureInfo.InvariantCulture, out _stats.atk);
+                int.TryParse(row[6], NumberStyles.Integer, CultureInfo.InvariantCulture, out _stats.def);
+                int.TryParse(row[7], NumberStyles.Integer, CultureInfo.InvariantCulture, out _stats.mp);
                 stats.Add(_stats);
             }
         }
@@ -158,9 +165,8 @@ public class Parser : Singleton<Parser>
             if (row[0] != "")
             {
                 RequiredExp _exps = new RequiredExp();
-                int.TryParse(row[0], out _exps.level);
-                int.TryParse(row[1], out _exps.requiredExp);
-
+                int.TryParse(row[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out _exps.level);
+                int.TryParse(row[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out _exps.requiredExp);
                 exps.Add(_exps);
             }
         }
@@ -174,11 +180,10 @@ public class Parser : Singleton<Parser>
             if (row[0] != "")
             {
                 DropInfo _drop = new DropInfo();
-                int.TryParse(row[0], out _drop.id);
-                int.TryParse(row[1], out _drop.level);
-                int.TryParse(row[2], out _drop.dropMin);
-                int.TryParse(row[3], out _drop.dropMax);
-
+                int.TryParse(row[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out _drop.id);
+                int.TryParse(row[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out _drop.level);
+                int.TryParse(row[2], NumberStyles.Integer, CultureInfo.InvariantCulture, out _drop.dropMin);
+                int.TryParse(row[3], NumberStyles.Integer, CultureInfo.InvariantCulture, out _drop.dropMax);
                 drops.Add(_drop);
             }
         }
@@ -192,7 +197,7 @@ public class Parser : Singleton<Parser>
             if (row[0] != "")
             {
                 CharacterInfo _info = new CharacterInfo();
-                int.TryParse(row[0], out _info.id);
+                int.TryParse(row[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out _info.id);
                 _info.characterName = row[1];
                 _info.prefabPath = row[2];
                 _info.normalSprite = row[3];
@@ -214,23 +219,22 @@ public class Parser : Singleton<Parser>
             if (row[0] != "")
             {
                 Item _item = new Item();
-                int.TryParse(row[0], out _item.itemId);
+                int.TryParse(row[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out _item.itemId);
                 _item.itemType = row[1].ToEnum<EItemType>();
                 _item.itemSubType = row[2].ToEnum<EItemSubType>();
                 _item.itemName = row[3].ToEnum<EStringType>();
                 _item.itemDesc = row[4].ToEnum<EStringType>();
-                int.TryParse(row[5], out _item.itemAtk);
-                int.TryParse(row[6], out _item.itemDef);
-                int.TryParse(row[7], out _item.itemMp);
-                int.TryParse(row[8], out _item.itemMaxHp);
-                int.TryParse(row[9], out _item.itemMaxSp);
-                int.TryParse(row[10], out _item.stamina);
-                int.TryParse(row[11], out _item.hpRecovery);
-                int.TryParse(row[12], out _item.spRecovery);
-                int.TryParse(row[13], out _item.soul);
+                int.TryParse(row[5], NumberStyles.Integer, CultureInfo.InvariantCulture, out _item.itemAtk);
+                int.TryParse(row[6], NumberStyles.Integer, CultureInfo.InvariantCulture, out _item.itemDef);
+                int.TryParse(row[7], NumberStyles.Integer, CultureInfo.InvariantCulture, out _item.itemMp);
+                int.TryParse(row[8], NumberStyles.Integer, CultureInfo.InvariantCulture, out _item.itemMaxHp);
+                int.TryParse(row[9], NumberStyles.Integer, CultureInfo.InvariantCulture, out _item.itemMaxSp);
+                int.TryParse(row[10], NumberStyles.Integer, CultureInfo.InvariantCulture, out _item.stamina);
+                int.TryParse(row[11], NumberStyles.Integer, CultureInfo.InvariantCulture, out _item.hpRecovery);
+                int.TryParse(row[12], NumberStyles.Integer, CultureInfo.InvariantCulture, out _item.spRecovery);
+                int.TryParse(row[13], NumberStyles.Integer, CultureInfo.InvariantCulture, out _item.soul);
                 _item.itemSprite = row[14];
-                int.TryParse(row[15], out _item.itemDefault);
-
+                int.TryParse(row[15], NumberStyles.Integer, CultureInfo.InvariantCulture, out _item.itemDefault);
                 items.Add(_item);
             }
         }
@@ -245,18 +249,23 @@ public class Parser : Singleton<Parser>
             if (row[0] != "")
             {
                 Magic _magic = new Magic();
-                int.TryParse(row[0], out _magic.magicId);
+                int.TryParse(row[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out _magic.magicId);
                 _magic.magicName = row[1];
                 _magic.magicType = row[2].ToEnum<EMagicType>();
-                int.TryParse(row[3], out _magic.level);
-                int.TryParse(row[4], out _magic.cost);
-                float.TryParse(row[5], out _magic.damageRatio);
-                float.TryParse(row[6], out _magic.atkRatio);
-                float.TryParse(row[7], out _magic.defRatio);
-                int.TryParse(row[8], out _magic.hpRecovery);
-                int.TryParse(row[9], out _magic.spRecovery);
-                float.TryParse(row[10], out _magic.duration);
-                float.TryParse(row[11], out _magic.tick);
+                int.TryParse(row[3], NumberStyles.Integer, CultureInfo.InvariantCulture, out _magic.level);
+                int.TryParse(row[4], NumberStyles.Integer, CultureInfo.InvariantCulture, out _magic.cost);
+
+                // [수정] float 파싱에 CultureInfo.InvariantCulture 적용
+                float.TryParse(row[5], NumberStyles.Float, CultureInfo.InvariantCulture, out _magic.damageRatio);
+                float.TryParse(row[6], NumberStyles.Float, CultureInfo.InvariantCulture, out _magic.atkRatio);
+                float.TryParse(row[7], NumberStyles.Float, CultureInfo.InvariantCulture, out _magic.defRatio);
+
+                int.TryParse(row[8], NumberStyles.Integer, CultureInfo.InvariantCulture, out _magic.hpRecovery);
+                int.TryParse(row[9], NumberStyles.Integer, CultureInfo.InvariantCulture, out _magic.spRecovery);
+
+                // [수정]
+                float.TryParse(row[10], NumberStyles.Float, CultureInfo.InvariantCulture, out _magic.duration);
+                float.TryParse(row[11], NumberStyles.Float, CultureInfo.InvariantCulture, out _magic.tick);
 
                 magics.Add(_magic);
             }
@@ -272,13 +281,12 @@ public class Parser : Singleton<Parser>
             if (row[0] != "")
             {
                 Weapon _weapon = new Weapon();
-                int.TryParse(row[0], out _weapon.weaponID);
+                int.TryParse(row[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out _weapon.weaponID);
                 _weapon.weaponName = row[1];
                 _weapon.weaponType = row[2].ToEnum<EWeaponType>();
-                int.TryParse(row[3], out _weapon.level);
-                int.TryParse(row[4], out _weapon.atkValue);
-                int.TryParse(row[5], out _weapon.defValue);
-
+                int.TryParse(row[3], NumberStyles.Integer, CultureInfo.InvariantCulture, out _weapon.level);
+                int.TryParse(row[4], NumberStyles.Integer, CultureInfo.InvariantCulture, out _weapon.atkValue);
+                int.TryParse(row[5], NumberStyles.Integer, CultureInfo.InvariantCulture, out _weapon.defValue);
                 weapons.Add(_weapon);
             }
         }
@@ -294,9 +302,9 @@ public class Parser : Singleton<Parser>
             {
                 ChapelInfo _chapel = new ChapelInfo();
                 _chapel.emptyChapelName = row[0];
-                int.TryParse(row[1], out _chapel.sceneMoveId);
+                int.TryParse(row[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out _chapel.sceneMoveId);
                 _chapel.moveToSceneName = row[2];
-                int.TryParse(row[3], out _chapel.newMoveId);
+                int.TryParse(row[3], NumberStyles.Integer, CultureInfo.InvariantCulture, out _chapel.newMoveId);
 
                 chapelInfos.Add(_chapel);
             }
@@ -310,10 +318,10 @@ public class Parser : Singleton<Parser>
             if (row[0] != "")
             {
                 SceneMoveInfo _sceneMove = new SceneMoveInfo();
-                int.TryParse(row[0], out _sceneMove.sceneMoveId);
-                int.TryParse(row[1], out _sceneMove.startPosId);
-                float.TryParse(row[2], out _sceneMove.positionX);
-                float.TryParse(row[3], out _sceneMove.positionY);
+                int.TryParse(row[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out _sceneMove.sceneMoveId);
+                int.TryParse(row[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out _sceneMove.startPosId);
+                float.TryParse(row[2], NumberStyles.Float, CultureInfo.InvariantCulture, out _sceneMove.positionX);
+                float.TryParse(row[3], NumberStyles.Float, CultureInfo.InvariantCulture, out _sceneMove.positionY);
                 sceneMoves.Add(_sceneMove);
             }
         }
@@ -327,14 +335,14 @@ public class Parser : Singleton<Parser>
             if (row[0] != "")
             {
                 NightSpawn _nightInfo = new NightSpawn();
-                int.TryParse(row[0], out _nightInfo.nightSpawnType);
-                int.TryParse(row[1], out _nightInfo.untilDays);
+                int.TryParse(row[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out _nightInfo.nightSpawnType);
+                int.TryParse(row[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out _nightInfo.untilDays);
                 _nightInfo.nightKingName = row[2];
                 _nightInfo.nightBabyName = row[3];
-                int.TryParse(row[4], out _nightInfo.spawnRateMin);
-                int.TryParse(row[5], out _nightInfo.spawnRateMax);
-                float.TryParse(row[6], out _nightInfo.spawnRandomPosX);
-                float.TryParse(row[7], out _nightInfo.spawnRandomPosY);
+                int.TryParse(row[4], NumberStyles.Integer, CultureInfo.InvariantCulture, out _nightInfo.spawnRateMin);
+                int.TryParse(row[5], NumberStyles.Integer, CultureInfo.InvariantCulture, out _nightInfo.spawnRateMax);
+                float.TryParse(row[6], NumberStyles.Float, CultureInfo.InvariantCulture, out _nightInfo.spawnRandomPosX);
+                float.TryParse(row[7], NumberStyles.Float, CultureInfo.InvariantCulture, out _nightInfo.spawnRandomPosY);
                 nightSpawns.Add(_nightInfo);
             }
         }
@@ -359,15 +367,15 @@ public class Parser : Singleton<Parser>
         {
             if (configArray[i].key == Ekey.INTRO_CHARACTER)
             {
-                introCharacterId = int.Parse(configArray[i].value);
+                introCharacterId = int.Parse(configArray[i].value, CultureInfo.InvariantCulture);
             }
             if (configArray[i].key == Ekey.START_CHARACTER)
             {
-                startCharacterId = int.Parse(configArray[i].value);
+                startCharacterId = int.Parse(configArray[i].value, CultureInfo.InvariantCulture);
             }
             if (configArray[i].key == Ekey.DEFAULT_SP_REGENE)
             {
-                initSPRegenInterval = float.Parse(configArray[i].value);
+                initSPRegenInterval = float.Parse(configArray[i].value, CultureInfo.InvariantCulture);
             }
             if (configArray[i].key == Ekey.PATH_ITEM_SPRITE)
             {
@@ -378,60 +386,6 @@ public class Parser : Singleton<Parser>
             {
                 faceSpritePath = configArray[i].value;
                 faceSprites = Resources.LoadAll<Sprite>(faceSpritePath.Trim());
-            }
-            if (configArray[i].key == Ekey.INTRO_POSITION_X)
-            {
-                float x = float.Parse(configArray[i].value);
-                if (configArray[i + 1].key == Ekey.INTRO_POSITION_Y)
-                {
-                    float y = float.Parse(configArray[i + 1].value);
-                    introPos = new Vector2(x, y);
-                }
-            }
-            if (configArray[i].key == Ekey.START_POSITION_X)
-            {
-                float x = float.Parse(configArray[i].value);
-                if (configArray[i + 1].key == Ekey.START_POSITION_Y)
-                {
-                    float y = float.Parse(configArray[i + 1].value);
-                    startPos = new Vector2(x, y);
-                }
-            }
-            if (configArray[i].key == Ekey.LOAD_POSITION_X)
-            {
-                float x = float.Parse(configArray[i].value);
-                if (configArray[i + 1].key == Ekey.LOAD_POSITION_Y)
-                {
-                    float y = float.Parse(configArray[i + 1].value);
-                    loadPos = new Vector2(x, y);
-                }
-            }
-            if (configArray[i].key == Ekey.INN_POSITION_X)
-            {
-                float x = float.Parse(configArray[i].value);
-                if (configArray[i + 1].key == Ekey.INN_POSITION_Y)
-                {
-                    float y = float.Parse(configArray[i + 1].value);
-                    innPos = new Vector2(x, y);
-                }
-            }
-            if (configArray[i].key == Ekey.SMITH_POSITION_X)
-            {
-                float x = float.Parse(configArray[i].value);
-                if (configArray[i + 1].key == Ekey.SMITH_POSITION_Y)
-                {
-                    float y = float.Parse(configArray[i + 1].value);
-                    smithPos = new Vector2(x, y);
-                }
-            }
-            if (configArray[i].key == Ekey.LABS_POSITION_X)
-            {
-                float x = float.Parse(configArray[i].value);
-                if (configArray[i + 1].key == Ekey.LABS_POSITION_Y)
-                {
-                    float y = float.Parse(configArray[i + 1].value);
-                    labsPos = new Vector2(x, y);
-                }
             }
         }
     }
@@ -448,7 +402,7 @@ public class Parser : Singleton<Parser>
             if (row[0] != "")
             {
                 StringText _text = new StringText();
-                int.TryParse(row[0], out _text.stringId);
+                int.TryParse(row[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out _text.stringId);
                 _text.stringType = row[1].ToEnum<EStringType>();
                 switch (_language)
                 {
@@ -461,6 +415,13 @@ public class Parser : Singleton<Parser>
                     case 2:
                         _text.stringText = row[4];
                         break;
+                    case 3:
+                        _text.stringText = row[5];
+                        break;
+                    case 4:
+                        _text.stringText = row[6];
+                        break;
+
                 }
                 strings.Add(_text);
             }
@@ -475,9 +436,9 @@ public class Parser : Singleton<Parser>
             if (row[0] != "")
             {
                 DialogText _dialog = new DialogText();
-                int.TryParse(row[0], out _dialog.dialogId);
-                int.TryParse(row[1], out _dialog.dialogGroupId);
-                int.TryParse(row[2], out _dialog.characterId);
+                int.TryParse(row[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out _dialog.dialogId);
+                int.TryParse(row[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out _dialog.dialogGroupId);
+                int.TryParse(row[2], NumberStyles.Integer, CultureInfo.InvariantCulture, out _dialog.characterId);
                 _dialog.emotion = row[3].ToEnum<EEmotionType>();
                 switch (_language)
                 {
@@ -489,6 +450,12 @@ public class Parser : Singleton<Parser>
                         break;
                     case 2:
                         _dialog.dialogTextEN = row[6];
+                        break;
+                    case 3:
+                        _dialog.dialogTextEN = row[7];
+                        break;
+                    case 4:
+                        _dialog.dialogTextEN = row[8];
                         break;
                 }
                 dialogs.Add(_dialog);

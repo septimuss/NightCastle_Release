@@ -4,34 +4,84 @@ using UnityEngine;
 
 public class ResolutionController : MonoBehaviour
 {
-    public TMP_Dropdown Dropdown;
-    private List<ResolutionData> _options = new();
+    [Header("Dropdowns (TMP)")]
+    [SerializeField] private TMP_Dropdown resolutionDropdown;
+    [SerializeField] private TMP_Dropdown screenModeDropdown; // 0: Windowed, 1: Fullscreen
+
+    private bool _initializing;
 
     private void Start()
     {
-        // 해상도를 가져옵니다.
-        Resolution[] resolutions = Screen.resolutions;
-        foreach (Resolution resolution in resolutions)
+        if (ResolutionManager.Instance == null)
         {
-            if (ResolutionUtility.CheckMinimumResolution(resolution.width))
-                _options.Add(new ResolutionData(resolution.width, resolution.height, resolution.refreshRateRatio));
+            Debug.LogError("[ResolutionController] ResolutionManager가 씬에 없습니다. (ResolutionManager 오브젝트를 추가하세요)");
+            return;
         }
 
-        // 유니티가 초기에 드롭다운에 제공하는 List 값을 제거합니다.
-        Dropdown.ClearOptions();
+        _initializing = true;
 
-        // 드롭다운에 해상도를 추가합니다.
-        Dropdown.AddOptions(_options.ConvertAll(option => option.ToString()));
+        SetupResolutionDropdown();
+        SetupScreenModeDropdown();
+        SyncDropdownValuesFromCurrent();
 
-        // 드롭다운을 선택하면 해상도를 변경합니다.
-        Dropdown.onValueChanged.AddListener(ChangeResolution);
+        // 리스너 등록(초기 값 세팅 이후)
+        resolutionDropdown.onValueChanged.AddListener(OnResolutionChanged);
+        screenModeDropdown.onValueChanged.AddListener(OnScreenModeChanged);
+
+        _initializing = false;
     }
 
-    private void ChangeResolution(int index)
+    private void SetupResolutionDropdown()
     {
-        // FullScreenMode.ExclusiveFullScreen은 해상도에 맞춰 모니터의 해상도를 강제로 변경합니다. (Windows Only)
-        ResolutionData resolutionData = _options[index];
-        Screen.SetResolution(resolutionData.Width, resolutionData.Height, FullScreenMode.ExclusiveFullScreen,
-            resolutionData.RefreshRateRatio);
+        var mgr = ResolutionManager.Instance;
+
+        var options = new List<TMP_Dropdown.OptionData>(mgr.Presets.Length);
+        for (int i = 0; i < mgr.Presets.Length; i++)
+        {
+            string label = string.IsNullOrWhiteSpace(mgr.Presets[i].label)
+                ? $"{mgr.Presets[i].width} x {mgr.Presets[i].height}"
+                : mgr.Presets[i].label;
+
+            options.Add(new TMP_Dropdown.OptionData(label));
+        }
+
+        resolutionDropdown.ClearOptions();
+        resolutionDropdown.AddOptions(options);
+    }
+
+    private void SetupScreenModeDropdown()
+    {
+        screenModeDropdown.ClearOptions();
+        screenModeDropdown.AddOptions(new List<string>
+        {
+            "Windowed",
+            "Fullscreen"
+        });
+    }
+
+    private void SyncDropdownValuesFromCurrent()
+    {
+        var mgr = ResolutionManager.Instance;
+
+        int presetIndex = mgr.FindPresetIndex(mgr.LastAppliedWidth, mgr.LastAppliedHeight);
+        resolutionDropdown.value = presetIndex;
+        resolutionDropdown.RefreshShownValue();
+
+        screenModeDropdown.value = mgr.LastAppliedFullscreen ? 1 : 0;
+        screenModeDropdown.RefreshShownValue();
+    }
+
+    private void OnResolutionChanged(int index)
+    {
+        if (_initializing) return;
+        ResolutionManager.Instance.ApplyPreset(index);
+    }
+
+    private void OnScreenModeChanged(int index)
+    {
+        if (_initializing) return;
+
+        bool fullscreen = (index == 1);
+        ResolutionManager.Instance.ApplyFullscreen(fullscreen);
     }
 }

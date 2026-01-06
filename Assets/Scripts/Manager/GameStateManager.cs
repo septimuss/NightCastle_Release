@@ -95,9 +95,20 @@ namespace Asset.Scripts.Manager
         {
             InGameUIManager.Instance.UISetActive(false);
             InGameUIManager.Instance.dayDisplay.DisplayClear();
-            DataBase.Instance.CreatePlayerCharacter(Parser.Instance.introPos);
-            DataBase.Instance.PlayerMoveDuration(1f, enochRunDuration);
+
+            var boot = FindFirstObjectByType<StartSceneBootstrapper>();
+            if (boot != null)
+            {
+                boot.BeginNewGameIntro();
+            }
+            else
+            {
+                // 부트스트랩이 씬에 없을 때의 최소 fallback
+                DataBase.Instance.CreatePlayerCharacter(Parser.Instance.introPos);
+            }
         }
+
+
         public void LoadStageSetting()
         {
             DataBase.Instance.CreatePlayerCharacter(Parser.Instance.innPos);
@@ -122,6 +133,11 @@ namespace Asset.Scripts.Manager
             InGameUIManager.Instance.dayDisplay.CheckDayChange();
             InGameUIManager.Instance.dayDisplay.DayDisplay();
             InputManager.Instance.SwitchActionMap("Player");
+            if (SteamAchievementManager.I != null)
+            {
+                // 메서드 이름을 위에서 변경한 이름(CheckDoomsdayAchievement)으로 호출
+                SteamAchievementManager.I.CheckDoomsdayAchievement(WorldTime.WorldTime.Instance.currentTime.days);
+            }
         }
         // 인트로 이후 첫번째 샤펠에 들어갔을때
         public void FirstChapelLoaded()

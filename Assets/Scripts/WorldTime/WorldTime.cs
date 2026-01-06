@@ -70,11 +70,16 @@ namespace WorldTime
         }
         public void NextMorning()
         {
+            // [변경됨] 1. 날짜를 먼저 증가시킵니다.
+            currentTime.days++;
+
+            // [변경됨] 2. 증가된 날짜(currentTime.days)를 기준으로 업적 달성 여부를 체크합니다.
             if (SteamAchievementManager.I != null)
             {
-                SteamAchievementManager.I.CompleteGameWithDayCount(1);
+                // 메서드 이름을 위에서 변경한 이름(CheckDoomsdayAchievement)으로 호출
+                SteamAchievementManager.I.CheckDoomsdayAchievement(currentTime.days);
             }
-            currentTime.days++;
+
             currentTime.timeSpan = TimeSpan.FromHours(startHour);
             currentTime.cumulateMins = 0;
             TimezoneSetting();
