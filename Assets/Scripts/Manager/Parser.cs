@@ -464,10 +464,15 @@ public class Parser : Singleton<Parser>
     }
     public void SaveGameConfig(int _language, float _bgmVolume, float _sfxVolume)
     {
-        Option option = new Option();
+        Option option = Serializer.Load<Option>("option");
+        if (option == null)
+            option = new Option();
+
         option.language = _language;
         option.bgmVolume = _bgmVolume;
         option.sfxVolume = _sfxVolume;
+
+        // bindingsJson은 기존 값 유지
         Serializer.Save<Option>("option", option);
     }
 

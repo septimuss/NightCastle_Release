@@ -7,6 +7,7 @@ using UnityEngine.UIElements;
 public class ProjectileController : PoolAble
 {
     [HideInInspector] public int power;           // 발사체 공격력. 발사한 개체의 atk를 따른다
+    [SerializeField] public float damageMultiplier = 1f; // 발사체 공격력 배율
     [Header("Properties")]
     public bool magic = false; // 마법데미지로 방어력을 무시한다.
     public bool breakable = false; // 플레이어의 공격으로 파괴할 수 있다.
@@ -296,6 +297,7 @@ public class ProjectileController : PoolAble
         if (projectile.TryGetComponent<ProjectileController>(out var controller))
         {
             controller.power = power;
+            controller.damageMultiplier = damageMultiplier;
         }
     }
     private void CleanUpFX()
@@ -384,13 +386,15 @@ public class ProjectileController : PoolAble
             }
             else
             {
+                int scaledPower = Mathf.RoundToInt(power * Mathf.Max(0f, damageMultiplier));
+
                 if (!magic)
                 {
-                    damage = _statsManager.DamageCaculator(power, _statsManager.stats.def, false, false);
+                    damage = _statsManager.DamageCaculator(scaledPower, _statsManager.stats.def, false, false);
                 }
                 else
                 {
-                    damage = _statsManager.DamageCaculator(power, _statsManager.stats.def, true, false);
+                    damage = _statsManager.DamageCaculator(scaledPower, _statsManager.stats.def, true, false);
                 }
             }
 

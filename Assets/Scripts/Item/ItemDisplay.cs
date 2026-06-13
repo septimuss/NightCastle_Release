@@ -1,9 +1,8 @@
+using System;
 using System.Collections;
-using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
-using System;
 
 public class ItemDisplay : MonoBehaviour
 {
@@ -11,14 +10,37 @@ public class ItemDisplay : MonoBehaviour
     public TMP_Text itemName;
     public TMP_Text itemDesc;
     public Button closeBtn;
-    [SerializeField] private float canvasFadeDuration;
+    [SerializeField] private float canvasFadeDuration = 0.2f;
+
     private CanvasGroup canvasGroup;
+    private Coroutine fadeRoutine;
+    private Coroutine closeEnableRoutine;
+
+    private bool isOpen;
+    private bool isClosing;
+
+    Action mItemGetEndAction;
 
     private void Awake()
     {
         TryGetComponent(out canvasGroup);
+
+        if (canvasGroup == null)
+        {
+            Debug.LogError("[ItemDisplay] CanvasGroup is missing.");
+            enabled = false;
+            return;
+        }
+
         canvasGroup.alpha = 0f;
+        canvasGroup.interactable = false;
+        canvasGroup.blocksRaycasts = false;
+
+        closeBtn.gameObject.SetActive(false);
+        closeBtn.onClick.RemoveListener(OnClose);
+        closeBtn.onClick.AddListener(OnClose);
     }
+
     private void ResetItem()
     {
         itemIcon.sprite = null;
@@ -26,59 +48,113 @@ public class ItemDisplay : MonoBehaviour
         itemDesc.text = "";
     }
 
-#nullable enable
-    Action? mItemGetEndAction;
-    // ItemInfo에서 아이템 데이터를 인자로 받는다.
-    // 실제 연출에 관한 부분은 여기서 총괄. ItemInfo에서는 관여하지 않음.
-    public void ItemDisplaySetting(Sprite _icon, string _name, string _desc, Action? action = null)
+    public void ItemDisplaySetting(Sprite icon, string name, string desc, Action action = null)
     {
-        canvasGroup.alpha = 0f;
+        StopRunningCoroutines();
+
+        isOpen = true;
+        isClosing = false;
+        mItemGetEndAction = action;
+
         DataBase.Instance.PauseGame(true);
         InputManager.Instance.SwitchActionMap("UI");
         InGameUIManager.Instance.ToggleBox(true, true, 0f, 1f);
-        itemIcon.sprite = _icon;
-        itemName.text = _name;
-        itemDesc.text = _desc;
-        mItemGetEndAction = action;
-        StartCoroutine(CanvasFade(true));
+
+        itemIcon.sprite = icon;
+        itemName.text = name;
+        itemDesc.text = desc;
+
+        closeBtn.gameObject.SetActive(false);
+        canvasGroup.interactable = false;
+        canvasGroup.blocksRaycasts = true;
+
+        fadeRoutine = StartCoroutine(CanvasFadeRoutine(true));
     }
 
-    // 나중에 fade 연출 추가할 것
-    private IEnumerator CloseButtonActive()
-    {
-        yield return new WaitForSecondsRealtime(2f);
-        closeBtn.gameObject.SetActive(true);
-        yield return new WaitForSecondsRealtime(0.5f);
-        canvasGroup.interactable = true;
-        closeBtn.Select();
-    }
     public void OnClose()
     {
+        if (!isOpen || isClosing)
+            return;
+
+        isClosing = true;
+        StopRunningCoroutines();
+
         canvasGroup.interactable = false;
-        StartCoroutine(CanvasFade(false));
+        fadeRoutine = StartCoroutine(CanvasFadeRoutine(false));
     }
-    private IEnumerator CanvasFade(bool _enable)
+
+    private IEnumerator CloseButtonActiveRoutine()
     {
-        float process = 0f;
-        while(process < 1f)
+        yield return new WaitForSecondsRealtime(2f);
+
+        if (!isOpen || isClosing)
+            yield break;
+
+        closeBtn.gameObject.SetActive(true);
+
+        yield return new WaitForSecondsRealtime(0.5f);
+
+        if (!isOpen || isClosing)
+            yield break;
+
+        canvasGroup.interactable = true;
+        canvasGroup.blocksRaycasts = true;
+        closeBtn.Select();
+    }
+
+    private IEnumerator CanvasFadeRoutine(bool enable)
+    {
+        float start = canvasGroup.alpha;
+        float end = enable ? 1f : 0f;
+        float t = 0f;
+
+        while (t < canvasFadeDuration)
         {
-            process += Time.unscaledDeltaTime / canvasFadeDuration;
-            canvasGroup.alpha = Mathf.Lerp(canvasGroup.alpha, _enable ? 1f : 0f, process);
+            t += Time.unscaledDeltaTime;
+            float p = Mathf.Clamp01(t / canvasFadeDuration);
+            canvasGroup.alpha = Mathf.Lerp(start, end, p);
             yield return null;
         }
-        if (!_enable)
+
+        canvasGroup.alpha = end;
+
+        if (enable)
         {
-            ResetItem();
-            closeBtn.gameObject.SetActive(false);
-            InGameUIManager.Instance.ToggleBox(false, true, 0f, 1f);
-            InputManager.Instance.SwitchActionMap("Player");
-            DataBase.Instance.PauseGame(false);
-            mItemGetEndAction?.Invoke();
+            SoundManager.Instance.PlaySound2D("getUnique", 0f, false, SoundType.SFX);
+            closeEnableRoutine = StartCoroutine(CloseButtonActiveRoutine());
         }
         else
         {
-            SoundManager.Instance.PlaySound2D("getUnique", 0f, false, SoundType.SFX);
-            StartCoroutine(CloseButtonActive());
+            isOpen = false;
+            isClosing = false;
+
+            ResetItem();
+            closeBtn.gameObject.SetActive(false);
+            canvasGroup.interactable = false;
+            canvasGroup.blocksRaycasts = false;
+
+            InGameUIManager.Instance.ToggleBox(false, true, 0f, 1f);
+            InputManager.Instance.SwitchActionMap("Player");
+            DataBase.Instance.PauseGame(false);
+
+            Action endAction = mItemGetEndAction;
+            mItemGetEndAction = null;
+            endAction?.Invoke();
+        }
+    }
+
+    private void StopRunningCoroutines()
+    {
+        if (fadeRoutine != null)
+        {
+            StopCoroutine(fadeRoutine);
+            fadeRoutine = null;
+        }
+
+        if (closeEnableRoutine != null)
+        {
+            StopCoroutine(closeEnableRoutine);
+            closeEnableRoutine = null;
         }
     }
 }

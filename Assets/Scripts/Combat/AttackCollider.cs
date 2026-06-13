@@ -9,10 +9,10 @@ public class AttackCollider : MonoBehaviour
     [SerializeField] public bool isBodyCollider;
     [SerializeField] public float forcePowerX = 0f;
     [SerializeField] public float forcePowerY = 0f;
+    [SerializeField] public float damageMultiplier = 1f;
     [HideInInspector] public Combat combat;
     [HideInInspector] public StatsManager ownerStats;
     public System.Action<AttackCollider> OnHitWithSource; // 소스까지 같이 넘기는 이벤트 (신규)
-    public System.Action OnHit;
 
     void Awake()
     {
@@ -30,7 +30,7 @@ public class AttackCollider : MonoBehaviour
             combat.activeForceX = forcePowerX;
             combat.activeForceY = forcePowerY;
             combat.isBodyCollider = isBodyCollider;
-            OnHit?.Invoke();
+            combat.activeDamageMultiplier = Mathf.Max(0f, damageMultiplier);
             OnHitWithSource?.Invoke(this); // 누가 보냈는지 전달
         }
     }

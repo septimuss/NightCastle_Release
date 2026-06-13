@@ -65,6 +65,9 @@ public class InputManager : MonoBehaviour
         menu = FindFirstObjectByType<Menu>();
         TryGetComponent(out playerInput);
         TryGetComponent(out rebindUI);
+        // 저장된 키 설정 복원
+        LoadKeyConfig(playerInput.actions);
+
         var defaultMapName = playerInput.defaultActionMap;
         if (string.IsNullOrEmpty(defaultMapName))
         {

@@ -20,6 +20,7 @@ public class Combat : MonoBehaviour
     [HideInInspector] public bool isBodyCollider = false;
     [HideInInspector] public float activeForceX;
     [HideInInspector] public float activeForceY;
+    [HideInInspector] public float activeDamageMultiplier = 1f;
 
     protected StatsManager statsManager;
 
@@ -63,8 +64,6 @@ public class Combat : MonoBehaviour
                 // Body 접촉 데미지는 별도의 BodyContactDamage/Proximity 로직이 처리
                 continue;
             }
-
-            col.OnHit += HitDetected;
             col.OnHitWithSource += HitDetectedFrom; // 소스까지 받기
 
             subscribedColliders.Add(col);
@@ -77,8 +76,6 @@ public class Combat : MonoBehaviour
         {
             var col = subscribedColliders[i];
             if (!col) continue;
-
-            col.OnHit -= HitDetected;
             col.OnHitWithSource -= HitDetectedFrom;
         }
         subscribedColliders.Clear();
@@ -125,8 +122,10 @@ public class Combat : MonoBehaviour
         else if (statsManager.CompareTag("PlayerBody") && !ColliderDetected.CompareTag("Enemy")) return;
         else if (statsManager.CompareTag("Npc") && !ColliderDetected.CompareTag("Enemy")) return;
         else if (statsManager.CompareTag(ColliderDetected.tag)) return;
+        float damageMultiplier = _lastSource != null ? Mathf.Max(0f, _lastSource.damageMultiplier) : Mathf.Max(0f, activeDamageMultiplier);
+        int scaledAtk = Mathf.RoundToInt(statsManager.stats.atk * damageMultiplier);
         int bodyHitDamage = statsManager.DamageCaculator(statsManager.stats.atk, targetStats.stats.def, false, true);
-        int damage = isBodyCollider ? bodyHitDamage : statsManager.DamageCaculator(statsManager.stats.atk, targetStats.stats.def, false, false);
+        int damage = isBodyCollider ? bodyHitDamage : statsManager.DamageCaculator(scaledAtk, targetStats.stats.def, false, false);
         Vector2 direction = (targetStats.transform.position - transform.position).normalized;
         targetStats.TryEnterDamageGate(damage, direction, activeForceX, activeForceY, false);
     }

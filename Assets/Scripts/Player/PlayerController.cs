@@ -18,7 +18,7 @@ public class PlayerController : MonoBehaviour
     private PlayerCombat combat;
     private BoxCollider2D playerBoxCollider;
     private CapsuleCollider2D playerCapsuleCollider;
-
+    private const int HealTickCount = 10;
     public OrbitProjectile orbit;
     [HideInInspector] public LampController lamp;
     [SerializeField] private CinemachineImpulseSource impulse;
@@ -860,13 +860,18 @@ public class PlayerController : MonoBehaviour
                     combat.SinglePositionAttack(holyrayDamage, holylayPrefabName, 0, animator.transform.parent.position);
                     break;
                 case EMagicType.heal:
-                    // 10초 지속, 1초마다 회복
+                    // 총 회복량은 최대 HP 대비 HPRecovery 비율로 계산하고, 10틱으로 나누어 회복한다.
                     fxManager.PlayFX("Fx_Heal", transform.position, attach: true);
                     if (DataBase.Instance.effectManager.HasEffect(EffectType.Heal))
                         break;
-                    DataBase.Instance.effectManager.AddEffect(new StatusEffect(EffectType.Heal, magic.duration, magic.tick,
+
+                    int healPerTick = DataBase.Instance.HpRegene(magic.hpRecovery, HealTickCount);
+                    float healTickInterval = Mathf.Max(0.01f, magic.tick);
+                    float healDuration = healTickInterval * HealTickCount;
+
+                    DataBase.Instance.effectManager.AddEffect(new StatusEffect(EffectType.Heal, healDuration, healTickInterval,
                     () => fxManager.CreateParticle("Regene", fxManager.fxNode, attach: true),
-                    () => DataBase.Instance.CalculateCurrentHp(magic.hpRecovery),
+                    () => DataBase.Instance.CalculateCurrentHp(healPerTick),
                     () => RegeneClear()
                     ));
 

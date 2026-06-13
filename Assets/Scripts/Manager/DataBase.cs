@@ -742,9 +742,25 @@ public class DataBase : Singleton<DataBase>
 
     }
 
-    public void HpRegene()
+    public int HpRegene(float _hpRecoveryPercent, int _tickCount)
     {
-        //Mathf.RoundToInt(statsManager.stats.maxHp * magic.hpRecovery);
+        if (_tickCount < 1)
+        {
+            _tickCount = 1;
+        }
+
+        // HPRecovery는 이제 틱당 회복량이 아니라 최대 HP 대비 총 회복 비율로 사용한다.
+        int totalRecovery = Mathf.RoundToInt(playerStats.maxHp * (_hpRecoveryPercent / 100f));
+
+        // 총 회복량을 고정 틱 수로 나눈 뒤, 소수점 없이 반올림한다.
+        int tickRecovery = Mathf.RoundToInt((float)totalRecovery / _tickCount);
+
+        if (tickRecovery < 1)
+        {
+            tickRecovery = 1;
+        }
+
+        return tickRecovery;
     }
 
     public void CalculateEquipStats(Item _item, int _symbol)
