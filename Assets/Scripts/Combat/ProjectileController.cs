@@ -27,6 +27,13 @@ public class ProjectileController : PoolAble
     public float durationDown;
     public float stayTime;
     public float spineSize;
+
+    [Header("Spine Bomb")]
+    public bool spineBomb; // 줄기가 솟은 뒤 폭발 발사체를 생성하고 사라진다.
+    public string spineExplosionProjectile = "spine_explosion";
+    public bool useChainProjectileForSpineBomb = true; // true면 chainProjectile을 우선 사용한다.
+    public Vector2 spineExplosionOffset;
+
     [Header("Boomerang")]
     public bool boomerang;         // 부메랑
     public float initialSpeed = 10f;
@@ -59,6 +66,11 @@ public class ProjectileController : PoolAble
     public bool isTrapProjectile = false; // 함정용 발사체 여부
     public float trapDamageRatio = 0.1f; // MHP 비율 데미지
 
+    [Header("Area Damage")]
+    public bool areaDamage = false; // 일정 시간 남아있는 피해영역이면 체크
+    public float areaDamageInterval = 0.5f; // 같은 대상에게 반복 피해를 주는 간격
+    public bool areaDamageOnEnter = true; // 처음 닿는 순간에도 피해를 줄지 여부
+
     private float timer;
     private float speed;
     private float count = 0f;
@@ -69,6 +81,8 @@ public class ProjectileController : PoolAble
     private float homingElapsedTime; // 유도 시작 후 경과 시간
     private bool init;
     private Quaternion initRotation;
+    private Coroutine spineRoutine;
+    private readonly Dictionary<StatsManager, float> areaDamageTimers = new();
 
     private void Awake()
     {
@@ -86,7 +100,16 @@ public class ProjectileController : PoolAble
     private void OnEnable()
     {
         init = true;
-        if (spine) SpineProjectile();
+        areaDamageTimers.Clear();
+
+        if (spineBomb)
+        {
+            spineRoutine = StartCoroutine(SpineBombRoutine());
+        }
+        else if (spine)
+        {
+            SpineProjectile();
+        }
     }
 
     private void FixedUpdate()
@@ -94,9 +117,9 @@ public class ProjectileController : PoolAble
         if (init)
         {
             count += Time.fixedDeltaTime;
-            if (count > lifeTime)
+            if (count > lifeTime && !(spineBomb && lifeTime <= 0f))
             {
-                if (chainProjectile != "")
+                if (!spineBomb && !areaDamage && !string.IsNullOrEmpty(chainProjectile))
                 {
                     ChainProjectile();
                 }
@@ -171,53 +194,121 @@ public class ProjectileController : PoolAble
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        switch (collision.gameObject.tag)
+        if (collision.CompareTag("Ground"))
         {
-            case "PlayerBody":
-                if (!fromPlayer)
-                {
-                    ProjectileHit(collision);
-                }
-                break;
-            case "Npc":
-                if (!fromPlayer)
-                {
-                    ProjectileHit(collision);
-                }
-                break;
-            case "Enemy":
-                if (fromPlayer)
-                {
-                    ProjectileHit(collision);
-                }
-                break;
-            case "Ground":
-                if (breakWall && DataBase.Instance.activateBreakWall)
-                {
-                    collision.gameObject.TryGetComponent(out BreakableWall breakableWall);
-                    if (breakableWall != null)
-                    {
-                        breakableWall.DestroyWall(true);
-                    }
-                }
-                if (penetrate)
-                {
-                    return;
-                }
-                else
-                {
-                    if (chainProjectile != "")
-                    {
-                        ChainProjectile();
-                    }
-                    if (init)
-                    {
-                        CleanUp();
-                    }
-                }
-                break;
+            HandleGroundHit(collision);
+            return;
+        }
+
+        if (!ShouldHitTarget(collision))
+        {
+            return;
+        }
+
+        if (areaDamage && !areaDamageOnEnter)
+        {
+            RegisterAreaDamageCooldown(collision);
+            return;
+        }
+
+        ProjectileHit(collision);
+        RegisterAreaDamageCooldown(collision);
+    }
+
+    private void OnTriggerStay2D(Collider2D collision)
+    {
+        if (!areaDamage || !init)
+        {
+            return;
+        }
+
+        if (!ShouldHitTarget(collision))
+        {
+            return;
+        }
+
+        if (!collision.TryGetComponent(out StatsManager statsManager))
+        {
+            return;
+        }
+
+        float interval = Mathf.Max(0.02f, areaDamageInterval);
+
+        if (!areaDamageTimers.TryGetValue(statsManager, out float nextDamageTime))
+        {
+            if (!areaDamageOnEnter)
+            {
+                areaDamageTimers[statsManager] = Time.time + interval;
+                return;
+            }
+
+            nextDamageTime = 0f;
+        }
+
+        if (Time.time < nextDamageTime)
+        {
+            return;
+        }
+
+        ProjectileHit(collision);
+        areaDamageTimers[statsManager] = Time.time + interval;
+    }
+
+    private bool ShouldHitTarget(Collider2D collision)
+    {
+        if (collision.CompareTag("PlayerBody") || collision.CompareTag("Npc"))
+        {
+            return !fromPlayer;
+        }
+
+        if (collision.CompareTag("Enemy"))
+        {
+            return fromPlayer;
+        }
+
+        return false;
+    }
+
+    private void RegisterAreaDamageCooldown(Collider2D collision)
+    {
+        if (!areaDamage)
+        {
+            return;
+        }
+
+        if (collision.TryGetComponent(out StatsManager statsManager))
+        {
+            areaDamageTimers[statsManager] = Time.time + Mathf.Max(0.02f, areaDamageInterval);
         }
     }
+
+    private void HandleGroundHit(Collider2D collision)
+    {
+        if (breakWall && DataBase.Instance.activateBreakWall)
+        {
+            collision.gameObject.TryGetComponent(out BreakableWall breakableWall);
+            if (breakableWall != null)
+            {
+                breakableWall.DestroyWall(true);
+            }
+        }
+
+        if (penetrate)
+        {
+            return;
+        }
+
+        if (!string.IsNullOrEmpty(chainProjectile))
+        {
+            ChainProjectile();
+        }
+
+        if (init)
+        {
+            CleanUp();
+        }
+    }
+
     public void ShootProjectile(int _damage, float _dir, float _x, float _y)
     {
         power = _damage;
@@ -294,15 +385,20 @@ public class ProjectileController : PoolAble
     private void ChainProjectile()
     {
         var projectile = ObjectPoolManager.instance.GetGo(chainProjectile, transform.position);
-        if (projectile.TryGetComponent<ProjectileController>(out var controller))
+        if (projectile != null && projectile.TryGetComponent<ProjectileController>(out var controller))
         {
             controller.power = power;
             controller.damageMultiplier = damageMultiplier;
+            controller.fromPlayer = fromPlayer;
+            controller.magic = magic;
+            controller.moveDir = moveDir;
+            controller.addForcePowerX = addForcePowerX;
+            controller.addForcePowerY = addForcePowerY;
         }
     }
     private void CleanUpFX()
     {
-        if (cleanUpFxName != "")
+        if (!string.IsNullOrEmpty(cleanUpFxName))
         {
             ObjectPoolManager.instance.GetGo(cleanUpFxName, transform.position);
         }
@@ -310,7 +406,7 @@ public class ProjectileController : PoolAble
 
     public void SpineProjectile()
     {
-        StartCoroutine(SpineRoutine());
+        spineRoutine = StartCoroutine(SpineRoutine());
     }
 
     private IEnumerator SpineRoutine()
@@ -337,6 +433,60 @@ public class ProjectileController : PoolAble
             float t = timer / durationDown;
             transform.position = Vector3.Lerp(peak, start, t);
             yield return null;
+        }
+
+        spineRoutine = null;
+    }
+
+    private IEnumerator SpineBombRoutine()
+    {
+        Vector3 start = transform.position;
+        Vector3 peak = start + Vector3.up * spineSize;
+
+        float upDuration = Mathf.Max(0.0001f, durationUp);
+        float timer = 0f;
+
+        while (timer < upDuration)
+        {
+            timer += Time.deltaTime;
+            float t = Mathf.Clamp01(timer / upDuration);
+            transform.position = Vector3.Lerp(start, peak, t);
+            yield return null;
+        }
+
+        transform.position = peak;
+
+        if (stayTime > 0f)
+        {
+            yield return new WaitForSeconds(stayTime);
+        }
+
+        SpawnSpineExplosion();
+        CleanUpFX();
+        spineRoutine = null;
+        CleanUp();
+    }
+
+    private void SpawnSpineExplosion()
+    {
+        string projectileName = useChainProjectileForSpineBomb && !string.IsNullOrEmpty(chainProjectile)
+            ? chainProjectile
+            : spineExplosionProjectile;
+
+        if (string.IsNullOrEmpty(projectileName))
+        {
+            return;
+        }
+
+        Vector2 spawnPos = (Vector2)transform.position + spineExplosionOffset;
+        var projectile = ObjectPoolManager.instance.GetGo(projectileName, spawnPos);
+
+        if (projectile != null && projectile.TryGetComponent<ProjectileController>(out var controller))
+        {
+            controller.power = power;
+            controller.fromPlayer = fromPlayer;
+            controller.magic = magic;
+            controller.moveDir = moveDir;
         }
     }
 
@@ -401,7 +551,7 @@ public class ProjectileController : PoolAble
             if (_statsManager.TryEnterDamageGate(damage, moveDir, addForcePowerX, addForcePowerY, magic, 0))
             {
                 // 실제로 1회 통과한 경우만 후속 처리
-                if (chainProjectile != "") ChainProjectile();
+                if (!areaDamage && !string.IsNullOrEmpty(chainProjectile)) ChainProjectile();
                 if (onHitCleanUp)
                 {
                     CleanUpFX();
@@ -419,6 +569,13 @@ public class ProjectileController : PoolAble
     // CleanUp 메서드에 함정용 변수 초기화 추가 (기존 CleanUp 메서드 끝에 추가)
     public void CleanUp()
     {
+        if (spineRoutine != null)
+        {
+            StopCoroutine(spineRoutine);
+            spineRoutine = null;
+        }
+
+        areaDamageTimers.Clear();
         count = 0f;
         homingElapsedTime = 0f;
         if (rigidBody != null)

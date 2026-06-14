@@ -45,6 +45,17 @@ public class BehaviourPlentAttack : StateMachineBehaviour
     [SerializeField] private float triplePredictX = 1.25f;
     [SerializeField] private float tripleMaxPredictX = 2.5f;
 
+    [Header("plent lv3~lv4 Spine Bomb")]
+    [SerializeField] private string level3BombPrefabName = "spine_bomb";
+    [SerializeField] private string level3BombFxPrefabName;
+    [SerializeField] private string level4BombPrefabName = "spine_bomb";
+    [SerializeField] private string level4BombFxPrefabName;
+    [SerializeField] private int level4BombAttackCount = 3;
+    [SerializeField] private float level4BombAttackInterval = 0.25f;
+    [SerializeField] private float level4BombPredictX = 1.25f;
+    [SerializeField] private float level4BombMaxPredictX = 2.5f;
+    [SerializeField] private float bombSpawnYOffset = 0f;
+
     private float timer;
     private BehaviourEnemyEntry entry;
 
@@ -67,9 +78,17 @@ public class BehaviourPlentAttack : StateMachineBehaviour
 
             if (timer <= 0f)
             {
-                if (entry.statsManager.currentLevel == 2 || entry.statsManager.currentLevel == 4)
+                if (entry.statsManager.currentLevel == 2)
                 {
                     FireTripleThornChain(animator, target);
+                }
+                else if (entry.statsManager.currentLevel == 3)
+                {
+                    FireSingleSpineBomb(animator, target.position.x);
+                }
+                else if (entry.statsManager.currentLevel == 4)
+                {
+                    FireSpineBombChain(animator, target);
                 }
                 else
                 {
@@ -173,6 +192,52 @@ public class BehaviourPlentAttack : StateMachineBehaviour
         return prefabName;
     }
 
+    private string GetBombPrefabName()
+    {
+        string prefabName = null;
+
+        switch (entry.statsManager.currentLevel)
+        {
+            case 3:
+                prefabName = level3BombPrefabName;
+                break;
+
+            case 4:
+                prefabName = level4BombPrefabName;
+                break;
+        }
+
+        if (string.IsNullOrEmpty(prefabName))
+        {
+            prefabName = GetSpinePrefabName();
+        }
+
+        return prefabName;
+    }
+
+    private string GetBombFxPrefabName()
+    {
+        string prefabName = null;
+
+        switch (entry.statsManager.currentLevel)
+        {
+            case 3:
+                prefabName = level3BombFxPrefabName;
+                break;
+
+            case 4:
+                prefabName = level4BombFxPrefabName;
+                break;
+        }
+
+        if (string.IsNullOrEmpty(prefabName))
+        {
+            prefabName = GetFxPrefabName();
+        }
+
+        return prefabName;
+    }
+
     private void FireSingleSpine(Animator animator, float xPosition)
     {
         string spineName = GetSpinePrefabName();
@@ -207,6 +272,42 @@ public class BehaviourPlentAttack : StateMachineBehaviour
             float xPosition = baseX + direction * predictDistance;
 
             FireDelayedSpine(animator, xPosition, delay);
+        }
+    }
+
+    private void FireSingleSpineBomb(Animator animator, float xPosition)
+    {
+        string bombName = GetBombPrefabName();
+        string fxName = GetBombFxPrefabName();
+
+        if (string.IsNullOrEmpty(bombName))
+        {
+            return;
+        }
+
+        entry.enemyController.enemyCombat.SinglePositionAttack(
+            0,
+            bombName,
+            0,
+            new Vector2(xPosition, animator.transform.position.y + bombSpawnYOffset),
+            fxName
+        );
+    }
+
+    private void FireSpineBombChain(Animator animator, Transform target)
+    {
+        Vector2 targetVelocity = GetTargetVelocity(target);
+        float direction = GetPredictDirection(target, targetVelocity);
+        float baseX = target.position.x;
+        int count = Mathf.Max(1, level4BombAttackCount);
+
+        for (int i = 0; i < count; i++)
+        {
+            float delay = level4BombAttackInterval * i;
+            float predictDistance = Mathf.Min(level4BombPredictX * i, level4BombMaxPredictX);
+            float xPosition = baseX + direction * predictDistance;
+
+            FireDelayedSpineBomb(animator, xPosition, delay);
         }
     }
 
@@ -268,5 +369,38 @@ public class BehaviourPlentAttack : StateMachineBehaviour
         }
 
         FireSingleSpine(animator, xPosition);
+    }
+
+    private void FireDelayedSpineBomb(Animator animator, float xPosition, float delay)
+    {
+        if (delay <= 0f)
+        {
+            FireSingleSpineBomb(animator, xPosition);
+            return;
+        }
+
+        entry.enemyController.StartCoroutine(CoFireDelayedSpineBomb(animator, xPosition, delay));
+    }
+
+    private IEnumerator CoFireDelayedSpineBomb(Animator animator, float xPosition, float delay)
+    {
+        yield return new WaitForSeconds(delay);
+
+        if (entry == null)
+        {
+            yield break;
+        }
+
+        if (entry.enemyController == null)
+        {
+            yield break;
+        }
+
+        if (entry.sightCheck == null || entry.sightCheck.target == null)
+        {
+            yield break;
+        }
+
+        FireSingleSpineBomb(animator, xPosition);
     }
 }
