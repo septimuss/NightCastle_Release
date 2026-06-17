@@ -1,11 +1,16 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 public class DialogManager : MonoBehaviour
 {
     [Header("인터렉션")]
     [SerializeField] private InteractionManager interactionManager;
+
     [Header("Dialog Data")]
     public int groupid;
+
+    [Header("Dynamic Dialog")]
+    [SerializeField] private bool useDynamicDialog = true;
+    [SerializeField] private string dialogContextKey;
 
     private void OnEnable()
     {
@@ -35,14 +40,21 @@ public class DialogManager : MonoBehaviour
     private void DialogGenerate()
     {
         InputManager.Instance.SaveCurrentActionMap();
-        DialogUI.Instance.DialogDataGenerete(groupid, interactionManager.pauseGame, DialogEnd);
+
+        int resolvedGroupId = useDynamicDialog
+            ? NPCDialogManager.Instance.EvaluateFirstTimeDialog(groupid, dialogContextKey)
+            : groupid;
+
+        DialogUI.Instance.DialogDataGenerete(resolvedGroupId, interactionManager.pauseGame, DialogEnd);
         DialogUI.Instance.ShowDialog();
     }
+
     private void DialogEnd()
     {
         DataBase.Instance.PauseGame(false);
         InputManager.Instance.LoadCurrentActionMap();
     }
+
     public void OpenChapelSelection()
     {
         if (MapUI.Instance != null)
