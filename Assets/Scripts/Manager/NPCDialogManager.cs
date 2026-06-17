@@ -106,6 +106,14 @@ public class NPCDialogRule
 [Serializable]
 public class NPCDialogCondition
 {
+    private static readonly string[] InteractionIdMemberNames =
+    {
+        "interactionId",
+        "interactionID",
+        "id",
+        "ID"
+    };
+
     public NPCDialogConditionType conditionType = NPCDialogConditionType.Always;
 
     [Tooltip("bool/dictionary 계열 조건에서 기대하는 값입니다.")]
@@ -117,7 +125,7 @@ public class NPCDialogCondition
     [Tooltip("bossId, sceneName, shopId 등 문자열 키 조건에 사용합니다.")]
     public string stringKey;
 
-    [Tooltip("Count/Level/Day/Hour 계열 조건에서 비교 기준값으로 사용합니다.")]
+    [Tooltip("Count/Level 계열 조건에서 비교 기준값으로 사용합니다.")]
     public int compareValue = 1;
 
     [Tooltip("체크하면 최종 판정 결과를 반전합니다.")]
@@ -175,7 +183,7 @@ public class NPCDialogCondition
                 return db.activateImmotalKill == expectedBool;
 
             case NPCDialogConditionType.SoulFull:
-                return db.currentSoul >= db.maxSoul == expectedBool;
+                return (db.currentSoul >= db.maxSoul) == expectedBool;
             case NPCDialogConditionType.PlayerLevelAtLeast:
                 return db.playerStats.level >= intValue;
             case NPCDialogConditionType.PlayerLevelAtMost:
@@ -190,7 +198,7 @@ public class NPCDialogCondition
                 return WorldTime.WorldTime.Instance.currentTime.timeSpan.Hours <= intValue;
 
             case NPCDialogConditionType.HasItem:
-                return db.inventoryItems != null && db.inventoryItems.ContainsKey(intValue) == expectedBool;
+                return (db.inventoryItems != null && db.inventoryItems.ContainsKey(intValue)) == expectedBool;
             case NPCDialogConditionType.BodyItemCountAtLeast:
                 return db.bodyItemCounts != null && db.bodyItemCounts.TryGetValue(intValue, out int bodyItemCount) && bodyItemCount >= compareValue;
             case NPCDialogConditionType.BibleLevelAtLeast:
@@ -234,9 +242,40 @@ public class NPCDialogCondition
 
         for (int i = 0; i < db.interactions.Count; i++)
         {
-            Interaction interaction = db.interactions[i];
-            if (interaction != null && interaction.interactionId == interactionId)
+            object interaction = db.interactions[i];
+            if (TryGetInteractionId(interaction, out int id) && id == interactionId)
             {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static bool TryGetInteractionId(object interaction, out int id)
+    {
+        id = 0;
+        if (interaction == null)
+        {
+            return false;
+        }
+
+        Type type = interaction.GetType();
+        for (int i = 0; i < InteractionIdMemberNames.Length; i++)
+        {
+            string memberName = InteractionIdMemberNames[i];
+
+            var field = type.GetField(memberName);
+            if (field != null && field.FieldType == typeof(int))
+            {
+                id = (int)field.GetValue(interaction);
+                return true;
+            }
+
+            var property = type.GetProperty(memberName);
+            if (property != null && property.PropertyType == typeof(int))
+            {
+                id = (int)property.GetValue(interaction);
                 return true;
             }
         }
