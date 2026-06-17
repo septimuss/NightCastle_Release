@@ -41,12 +41,26 @@ public class DialogManager : MonoBehaviour
     {
         InputManager.Instance.SaveCurrentActionMap();
 
-        int resolvedGroupId = useDynamicDialog
-            ? NPCDialogManager.Instance.EvaluateFirstTimeDialog(groupid, dialogContextKey)
-            : groupid;
+        int resolvedGroupId = ResolveDialogGroupId();
 
         DialogUI.Instance.DialogDataGenerete(resolvedGroupId, interactionManager.pauseGame, DialogEnd);
         DialogUI.Instance.ShowDialog();
+    }
+
+    private int ResolveDialogGroupId()
+    {
+        if (!useDynamicDialog)
+        {
+            return groupid;
+        }
+
+        NPCDialogManager npcDialogManager = FindFirstObjectByType<NPCDialogManager>();
+        if (npcDialogManager == null)
+        {
+            return groupid;
+        }
+
+        return npcDialogManager.EvaluateFirstTimeDialog(groupid, dialogContextKey);
     }
 
     private void DialogEnd()
