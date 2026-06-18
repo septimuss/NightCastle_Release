@@ -27,6 +27,7 @@ public class LaboratoryManager : MonoBehaviour
 
     [Header("Dialog IDs")]
     [SerializeField] private float waitDuration;
+    [SerializeField] private string dialogContextKey = "Rashid";
     [SerializeField] private int first;
     [SerializeField] private int helloDialogId;
     [SerializeField] private int talkDialogId;
@@ -68,26 +69,26 @@ public class LaboratoryManager : MonoBehaviour
             }
         }
     }
-    // enhanceUI »óÅÂ È®ÀÎ ¸Ş¼­µå
+    // enhanceUI ìƒíƒœ í™•ì¸ ë©”ì„œë“œ
     public bool IsEnhanceUIActive()
     {
         return enhanceUI.activeInHierarchy;
     }
 
-    // ÆË¾÷ »óÅÂ È®ÀÎ ¸Ş¼­µå
+    // íŒì—… ìƒíƒœ í™•ì¸ ë©”ì„œë“œ
     public bool IsPopupActive()
     {
         return isPopupActive;
     }
 
-    // enhanceUI ´İ±â ¸Ş¼­µå
+    // enhanceUI ë‹«ê¸° ë©”ì„œë“œ
     public void CloseEnhanceUI()
     {
         ShowMainMenu();
     }
     private void SetupButtonTexts()
     {
-        // ¹öÆ° ÅØ½ºÆ® ¼³Á¤ (Parser¿¡¼­ °¡Á®¿À°Å³ª Á÷Á¢ ¼³Á¤)
+        // ë²„íŠ¼ í…ìŠ¤íŠ¸ ì„¤ì • (Parserì—ì„œ ê°€ì ¸ì˜¤ê±°ë‚˜ ì§ì ‘ ì„¤ì •)
         enhanceButton.GetComponentInChildren<TMP_Text>().text = Parser.Instance.FindStringByEnum("BTN_LAB_ENHANCE");
         talkButton.GetComponentInChildren<TMP_Text>().text = Parser.Instance.FindStringByEnum("BTN_TALK");
         leaveButton.GetComponentInChildren<TMP_Text>().text = Parser.Instance.FindStringByEnum("BTN_LEAVE");
@@ -103,17 +104,8 @@ public class LaboratoryManager : MonoBehaviour
 
     private IEnumerator WaitForDialog(float wait, int dialogId, Action action)
     {
-        if (dialogId != 0)
-        {
-            yield return new WaitForSecondsRealtime(wait);
-            DialogUI.Instance.DialogDataGenerete(dialogId, false, action);
-            DialogUI.Instance.ShowDialog();
-        }
-        else
-        {
-            yield return new WaitForSecondsRealtime(wait);
-            action?.Invoke();
-        }
+        yield return new WaitForSecondsRealtime(wait);
+        NPCDialogManager.ShowUIDialog(dialogId, false, action, dialogContextKey);
     }
 
     private void ShowMainMenu()
@@ -150,7 +142,7 @@ public class LaboratoryManager : MonoBehaviour
         CreateBibleButtons();
         UpdateSoulDisplay();
 
-        // Ã¹ ¹øÂ° ¹ÙÀÌºí ¹öÆ° ¼±ÅÃ
+        // ì²« ë²ˆì§¸ ë°”ì´ë¸” ë²„íŠ¼ ì„ íƒ
         if (bibleButtons.Count > 0)
         {
             bibleButtons[0].GetComponent<Button>().Select();
@@ -160,10 +152,10 @@ public class LaboratoryManager : MonoBehaviour
 
     private void CreateBibleButtons()
     {
-        // ±âÁ¸ ¹öÆ°µé Á¦°Å
+        // ê¸°ì¡´ ë²„íŠ¼ë“¤ ì œê±°
         ClearBibleButtons();
 
-        // ÀÎº¥Åä¸®¿¡¼­ ¹ÙÀÌºí ¾ÆÀÌÅÛ¸¸ ÇÊÅÍ¸µ
+        // ì¸ë²¤í† ë¦¬ì—ì„œ ë°”ì´ë¸” ì•„ì´í…œë§Œ í•„í„°ë§
         var bibleItems = DataBase.Instance.inventoryItems.Values
             .Where(item => item.itemType == EItemType.bible)
             .ToList();
@@ -179,15 +171,15 @@ public class LaboratoryManager : MonoBehaviour
         GameObject buttonObj = Instantiate(bibleButtonPrefab, bibleContainer);
         Button button = buttonObj.GetComponent<Button>();
 
-        // ³×ºñ°ÔÀÌ¼Ç ¼³Á¤
+        // ë„¤ë¹„ê²Œì´ì…˜ ì„¤ì •
         Navigation nav = button.navigation;
-        nav.mode = Navigation.Mode.Automatic; // ÀÚµ¿ ³×ºñ°ÔÀÌ¼Ç
+        nav.mode = Navigation.Mode.Automatic; // ìë™ ë„¤ë¹„ê²Œì´ì…˜
         button.navigation = nav;
 
-        // ¹ÙÀÌºí Á¤º¸ ¼³Á¤
+        // ë°”ì´ë¸” ì •ë³´ ì„¤ì •
         SetupBibleButton(buttonObj, bible);
 
-        // ¹öÆ° ÀÌº¥Æ® ¼³Á¤
+        // ë²„íŠ¼ ì´ë²¤íŠ¸ ì„¤ì •
         int capturedIndex = index;
         button.onClick.AddListener(() => SelectBible(bible, capturedIndex));
 
@@ -196,21 +188,21 @@ public class LaboratoryManager : MonoBehaviour
 
     private void SetupBibleButton(GameObject buttonObj, Item bible)
     {
-        // ¹ÙÀÌºí ¾ÆÀÌÄÜ ¼³Á¤
+        // ë°”ì´ë¸” ì•„ì´ì½˜ ì„¤ì •
         Image iconImage = buttonObj.transform.Find("Icon")?.GetComponent<Image>();
         if (iconImage != null)
         {
             iconImage.sprite = Parser.Instance.GetSprite(bible.itemSprite, Parser.Instance.itemSprites);
         }
 
-        // ¹ÙÀÌºí ÀÌ¸§ ¼³Á¤
+        // ë°”ì´ë¸” ì´ë¦„ ì„¤ì •
         TMP_Text nameText = buttonObj.transform.Find("Name")?.GetComponent<TMP_Text>();
         if (nameText != null)
         {
             nameText.text = Parser.Instance.FindStringByEnum(bible.itemName.ToString());
         }
 
-        // ÇöÀç ·¹º§ Ç¥½Ã
+        // í˜„ì¬ ë ˆë²¨ í‘œì‹œ
         TMP_Text levelText = buttonObj.transform.Find("Level")?.GetComponent<TMP_Text>();
         if (levelText != null)
         {
@@ -218,7 +210,7 @@ public class LaboratoryManager : MonoBehaviour
             levelText.text = (currentLevel >= MaxBibleLevel) ? "Lv:MAX" : $"Lv:{currentLevel}";
         }
 
-        // °­È­ ºñ¿ë Ç¥½Ã
+        // ê°•í™” ë¹„ìš© í‘œì‹œ
         TMP_Text costText = buttonObj.transform.Find("Cost")?.GetComponent<TMP_Text>();
         if (costText != null)
         {
@@ -242,10 +234,10 @@ public class LaboratoryManager : MonoBehaviour
         selectedBible = bible;
         selectedBibleIndex = index;
 
-        // ¼±ÅÃµÈ ¹ÙÀÌºí ÇÏÀÌ¶óÀÌÆ® Ã³¸®
+        // ì„ íƒëœ ë°”ì´ë¸” í•˜ì´ë¼ì´íŠ¸ ì²˜ë¦¬
         UpdateBibleButtonSelection();
 
-        // °­È­ È®ÀÎ ÆË¾÷ ¹Ù·Î È£Ãâ
+        // ê°•í™” í™•ì¸ íŒì—… ë°”ë¡œ í˜¸ì¶œ
         ShowEnhanceConfirmPopup();
     }
     private void ShowEnhanceConfirmPopup()
@@ -255,12 +247,12 @@ public class LaboratoryManager : MonoBehaviour
         int currentBibleLevel = DataBase.Instance.GetBibleLevel(selectedBible.itemId);
         int playerLevel = DataBase.Instance.playerStats.level;
 
-        // ÃÖ´ë ·¹º§ÀÎÁö Ã¼Å©
+        // ìµœëŒ€ ë ˆë²¨ì¸ì§€ ì²´í¬
         if (currentBibleLevel >= MaxBibleLevel)
         {
             string maxLevelMessage = Parser.Instance.FindStringByEnum("TXT_LAB_MAX_LEVEL");
             if (string.IsNullOrEmpty(maxLevelMessage))
-                maxLevelMessage = "ÃÖ´ë ·¹º§¿¡ µµ´ŞÇØ ´õ ÀÌ»ó ·¹º§¾÷ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+                maxLevelMessage = "ìµœëŒ€ ë ˆë²¨ì— ë„ë‹¬í•´ ë” ì´ìƒ ë ˆë²¨ì—…í•  ìˆ˜ ì—†ìŠµë‹ˆë‹¤.";
 
             canvas.interactable = false;
             isPopupActive = true;
@@ -279,7 +271,7 @@ public class LaboratoryManager : MonoBehaviour
         }
 
 
-        // ¿¡³ìÀÇ ·¹º§À» ³Ñ´ÂÁö Ã¼Å©
+        // ì—ë…¹ì˜ ë ˆë²¨ì„ ë„˜ëŠ”ì§€ ì²´í¬
         if (currentBibleLevel >= playerLevel)
         {
             string levelLimitMessage = Parser.Instance.FindStringByEnum("TXT_LAB_LEVEL_FAIL");
@@ -324,7 +316,7 @@ public class LaboratoryManager : MonoBehaviour
             Image background = bibleButtons[i].GetComponent<Image>();
             if (i == selectedBibleIndex)
             {
-                background.color = Color.yellow; // ¼±ÅÃµÈ ¾ÆÀÌÅÛ ÇÏÀÌ¶óÀÌÆ®
+                background.color = Color.yellow; // ì„ íƒëœ ì•„ì´í…œ í•˜ì´ë¼ì´íŠ¸
             }
             else
             {
@@ -337,18 +329,18 @@ public class LaboratoryManager : MonoBehaviour
 
     private void ConfirmEnhancement()
     {
-        isPopupActive = true; // ÆË¾÷ È°¼ºÈ­
+        isPopupActive = true; // íŒì—… í™œì„±í™”
         int enhanceCost = CalculateEnhanceCost(selectedBible);
 
         if (DataBase.Instance.currentSoul >= enhanceCost)
         {
-            // ¼Ò¿ï Â÷°¨
+            // ì†Œìš¸ ì°¨ê°
             DataBase.Instance.CalculateSoul(-enhanceCost);
 
-            // ¹ÙÀÌºí ·¹º§ »ó½Â
+            // ë°”ì´ë¸” ë ˆë²¨ ìƒìŠ¹
             DataBase.Instance.UpgradeBibleLevel(selectedBible.itemId);
 
-            // UI ¾÷µ¥ÀÌÆ®
+            // UI ì—…ë°ì´íŠ¸
             UpdateSoulDisplay();
             RefreshBibleButtons();
 
@@ -372,7 +364,7 @@ public class LaboratoryManager : MonoBehaviour
 
     private void ResetEnhanceUI()
     {
-        isPopupActive = false; // ÆË¾÷ ºñÈ°¼ºÈ­
+        isPopupActive = false; // íŒì—… ë¹„í™œì„±í™”
         canvas.interactable = true;
         PopupUI.Instance.ResetPopup();
         FocusBibleButton();
@@ -390,7 +382,7 @@ public class LaboratoryManager : MonoBehaviour
 
     private void RefreshBibleButtons()
     {
-        // ±âÁ¸ ¹öÆ°µéÀÇ Á¤º¸¸¸ ¾÷µ¥ÀÌÆ®
+        // ê¸°ì¡´ ë²„íŠ¼ë“¤ì˜ ì •ë³´ë§Œ ì—…ë°ì´íŠ¸
         var bibleItems = DataBase.Instance.inventoryItems.Values
             .Where(item => item.itemType == EItemType.bible)
             .ToList();
@@ -416,7 +408,7 @@ public class LaboratoryManager : MonoBehaviour
     private int CalculateEnhanceCost(Item bible)
     {
         int currentLevel = DataBase.Instance.GetBibleLevel(bible.itemId);
-        // ·¹º§º° °­È­ ºñ¿ë °è»ê (¿¹: ·¹º§ * 100)
+        // ë ˆë²¨ë³„ ê°•í™” ë¹„ìš© ê³„ì‚° (ì˜ˆ: ë ˆë²¨ * 100)
         return currentLevel * DataBase.Instance.enhanceCostBible;
     }
 
