@@ -7,6 +7,30 @@ public class NPCDialogManager : Singleton<NPCDialogManager>
     [Header("Dynamic NPC Dialog Rules")]
     [SerializeField] private List<NPCDialogRule> dialogRules = new List<NPCDialogRule>();
 
+    public static int ResolveDialogGroupIdForUI(int defaultDialogGroupId, string contextKey = "")
+    {
+        NPCDialogManager npcDialogManager = UnityEngine.Object.FindFirstObjectByType<NPCDialogManager>();
+        if (npcDialogManager == null)
+        {
+            return defaultDialogGroupId;
+        }
+
+        return npcDialogManager.ResolveDialogGroupId(defaultDialogGroupId, contextKey);
+    }
+
+    public static void ShowUIDialog(int defaultDialogGroupId, bool pauseGame, Action action = null, string contextKey = "")
+    {
+        if (defaultDialogGroupId <= 0)
+        {
+            action?.Invoke();
+            return;
+        }
+
+        int resolvedDialogGroupId = ResolveDialogGroupIdForUI(defaultDialogGroupId, contextKey);
+        DialogUI.Instance.DialogDataGenerete(resolvedDialogGroupId, pauseGame, action);
+        DialogUI.Instance.ShowDialog();
+    }
+
     public int EvaluateFirstTimeDialog(int defaultDialogGroupId)
     {
         return ResolveDialogGroupId(defaultDialogGroupId, string.Empty);
@@ -66,7 +90,7 @@ public class NPCDialogRule
     [Tooltip("이 값이 0이면 모든 기본 dialog group id에 대해 검사합니다.")]
     public int baseDialogGroupId;
 
-    [Tooltip("비워두면 contextKey를 구분하지 않습니다. NPC별 구분이 필요하면 DialogManager의 dialogContextKey와 맞추세요.")]
+    [Tooltip("비워두면 contextKey를 구분하지 않습니다. NPC별 구분이 필요하면 DialogManager 또는 UI Manager의 dialogContextKey와 맞추세요.")]
     public string contextKey;
 
     public int overrideDialogGroupId;
