@@ -26,6 +26,7 @@ public class SmithManager : MonoBehaviour
 
     [Header("Dialog IDs")]
     [SerializeField] private float waitDuration;
+    [SerializeField] private string dialogContextKey = "Serene";
     [SerializeField] private int first;
     [SerializeField] private int helloDialogId;
     [SerializeField] private int talkDialogId;
@@ -67,19 +68,19 @@ public class SmithManager : MonoBehaviour
         }
     }
 
-    // enhanceUI »óÅÂ È®ÀÎ ¸Ş¼­µå
+    // enhanceUI ìƒíƒœ í™•ì¸ ë©”ì„œë“œ
     public bool IsEnhanceUIActive()
     {
         return enhanceUI.activeInHierarchy;
     }
 
-    // ÆË¾÷ »óÅÂ È®ÀÎ ¸Ş¼­µå
+    // íŒì—… ìƒíƒœ í™•ì¸ ë©”ì„œë“œ
     public bool IsPopupActive()
     {
         return isPopupActive;
     }
 
-    // enhanceUI ´İ±â ¸Ş¼­µå
+    // enhanceUI ë‹«ê¸° ë©”ì„œë“œ
     public void CloseEnhanceUI()
     {
         ShowMainMenu();
@@ -102,17 +103,8 @@ public class SmithManager : MonoBehaviour
 
     private IEnumerator WaitForDialog(float wait, int dialogId, Action action)
     {
-        if (dialogId != 0)
-        {
-            yield return new WaitForSecondsRealtime(wait);
-            DialogUI.Instance.DialogDataGenerete(dialogId, false, action);
-            DialogUI.Instance.ShowDialog();
-        }
-        else
-        {
-            yield return new WaitForSecondsRealtime(wait);
-            action?.Invoke();
-        }
+        yield return new WaitForSecondsRealtime(wait);
+        NPCDialogManager.ShowUIDialog(dialogId, false, action, dialogContextKey);
     }
 
     private void ShowMainMenu()
@@ -149,7 +141,7 @@ public class SmithManager : MonoBehaviour
         CreateWeaponButtons();
         UpdateSoulDisplay();
 
-        // Ã¹ ¹øÂ° ¹«±â ¹öÆ° ¼±ÅÃ
+        // ì²« ë²ˆì§¸ ë¬´ê¸° ë²„íŠ¼ ì„ íƒ
         if (weaponButtons.Count > 0)
         {
             weaponButtons[0].GetComponent<Button>().Select();
@@ -159,10 +151,10 @@ public class SmithManager : MonoBehaviour
 
     private void CreateWeaponButtons()
     {
-        // ±âÁ¸ ¹öÆ°µé Á¦°Å
+        // ê¸°ì¡´ ë²„íŠ¼ë“¤ ì œê±°
         ClearWeaponButtons();
 
-        // ÀÎº¥Åä¸®¿¡¼­ ¹«±â ¾ÆÀÌÅÛ¸¸ ÇÊÅÍ¸µ
+        // ì¸ë²¤í† ë¦¬ì—ì„œ ë¬´ê¸° ì•„ì´í…œë§Œ í•„í„°ë§
         var weaponItems = DataBase.Instance.inventoryItems.Values
             .Where(item => item.itemType == EItemType.weapon)
             .ToList();
@@ -178,15 +170,15 @@ public class SmithManager : MonoBehaviour
         GameObject buttonObj = Instantiate(weaponButtonPrefab, weaponContainer);
         Button button = buttonObj.GetComponent<Button>();
 
-        // ³»ºñ°ÔÀÌ¼Ç ¼³Á¤
+        // ë‚´ë¹„ê²Œì´ì…˜ ì„¤ì •
         Navigation nav = button.navigation;
-        nav.mode = Navigation.Mode.Automatic; // ÀÚµ¿ ³»ºñ°ÔÀÌ¼Ç
+        nav.mode = Navigation.Mode.Automatic; // ìë™ ë‚´ë¹„ê²Œì´ì…˜
         button.navigation = nav;
 
-        // ¹«±â Á¤º¸ ¼³Á¤
+        // ë¬´ê¸° ì •ë³´ ì„¤ì •
         SetupWeaponButton(buttonObj, weapon);
 
-        // ¹öÆ° ÀÌº¥Æ® ¼³Á¤
+        // ë²„íŠ¼ ì´ë²¤íŠ¸ ì„¤ì •
         int capturedIndex = index;
         button.onClick.AddListener(() => SelectWeapon(weapon, capturedIndex));
 
@@ -195,21 +187,21 @@ public class SmithManager : MonoBehaviour
 
     private void SetupWeaponButton(GameObject buttonObj, Item weapon)
     {
-        // ¹«±â ¾ÆÀÌÄÜ ¼³Á¤
+        // ë¬´ê¸° ì•„ì´ì½˜ ì„¤ì •
         Image iconImage = buttonObj.transform.Find("Icon")?.GetComponent<Image>();
         if (iconImage != null)
         {
             iconImage.sprite = Parser.Instance.GetSprite(weapon.itemSprite, Parser.Instance.itemSprites);
         }
 
-        // ¹«±â ÀÌ¸§ ¼³Á¤
+        // ë¬´ê¸° ì´ë¦„ ì„¤ì •
         TMP_Text nameText = buttonObj.transform.Find("Name")?.GetComponent<TMP_Text>();
         if (nameText != null)
         {
             nameText.text = Parser.Instance.FindStringByEnum(weapon.itemName.ToString());
         }
 
-        // ÇöÀç ·¹º§ Ç¥½Ã
+        // í˜„ì¬ ë ˆë²¨ í‘œì‹œ
         TMP_Text levelText = buttonObj.transform.Find("Level")?.GetComponent<TMP_Text>();
         if (levelText != null)
         {
@@ -217,14 +209,14 @@ public class SmithManager : MonoBehaviour
             levelText.text = $"Lv:{currentLevel}";
         }
 
-        // °­È­ ºñ¿ë Ç¥½Ã
+        // ê°•í™” ë¹„ìš© í‘œì‹œ
         TMP_Text costText = buttonObj.transform.Find("Cost")?.GetComponent<TMP_Text>();
         if (costText != null)
         {
             int enhanceCost = CalculateEnhanceCost(weapon);
             costText.text = $"{enhanceCost}";
 
-            // ¼Ò¿ïÀÌ ºÎÁ·ÇÏ¸é »¡°£»öÀ¸·Î Ç¥½Ã
+            // ì†Œìš¸ì´ ë¶€ì¡±í•˜ë©´ ë¹¨ê°„ìƒ‰ìœ¼ë¡œ í‘œì‹œ
             if (DataBase.Instance.currentSoul < enhanceCost)
             {
                 costText.color = Color.red;
@@ -241,10 +233,10 @@ public class SmithManager : MonoBehaviour
         selectedWeapon = weapon;
         selectedWeaponIndex = index;
 
-        // ¼±ÅÃµÈ ¹«±â ÇÏÀÌ¶óÀÌÆ® Ã³¸®
+        // ì„ íƒëœ ë¬´ê¸° í•˜ì´ë¼ì´íŠ¸ ì²˜ë¦¬
         UpdateWeaponButtonSelection();
 
-        // °­È­ È®ÀÎ ÆË¾÷ ¹Ù·Î È£Ãâ
+        // ê°•í™” í™•ì¸ íŒì—… ë°”ë¡œ í˜¸ì¶œ
         ShowEnhanceConfirmPopup();
     }
 
@@ -255,7 +247,7 @@ public class SmithManager : MonoBehaviour
         int currentWeaponLevel = DataBase.Instance.GetWeaponLevel(selectedWeapon.itemId);
         int playerLevel = DataBase.Instance.playerStats.level;
 
-        // ¿¡³ìÀÇ ·¹º§À» ³Ñ´ÂÁö Ã¼Å©
+        // ì—ë…¹ì˜ ë ˆë²¨ì„ ë„˜ëŠ”ì§€ ì²´í¬
         if (currentWeaponLevel >= playerLevel)
         {
             string levelLimitMessage = Parser.Instance.FindStringByEnum("TXT_SMITH_LEVEL_FAIL");
@@ -301,7 +293,7 @@ public class SmithManager : MonoBehaviour
             Image background = weaponButtons[i].GetComponent<Image>();
             if (i == selectedWeaponIndex)
             {
-                background.color = Color.yellow; // ¼±ÅÃµÈ ¾ÆÀÌÅÛ ÇÏÀÌ¶óÀÌÆ®
+                background.color = Color.yellow; // ì„ íƒëœ ì•„ì´í…œ í•˜ì´ë¼ì´íŠ¸
             }
             else
             {
@@ -312,24 +304,24 @@ public class SmithManager : MonoBehaviour
 
     private void ConfirmEnhancement()
     {
-        isPopupActive = true; // ÆË¾÷ È°¼ºÈ­
+        isPopupActive = true; // íŒì—… í™œì„±í™”
         int enhanceCost = CalculateEnhanceCost(selectedWeapon);
 
         if (DataBase.Instance.currentSoul >= enhanceCost)
         {
-            // ¼Ò¿ï Â÷°¨
+            // ì†Œìš¸ ì°¨ê°
             DataBase.Instance.CalculateSoul(-enhanceCost);
 
-            // ¹«±â ·¹º§ »ó½Â
+            // ë¬´ê¸° ë ˆë²¨ ìƒìŠ¹
             DataBase.Instance.IncreaseWeaponLevel(selectedWeapon.itemId);
 
-            // ÇöÀç ÀåÂøÁßÀÎ ¹«±â¶ó¸é ´Ù½Ã ÀåÂøÇÏ¿© ½ºÅÈ °»½Å
+            // í˜„ì¬ ì¥ì°©ì¤‘ì¸ ë¬´ê¸°ë¼ë©´ ë‹¤ì‹œ ì¥ì°©í•˜ì—¬ ìŠ¤íƒ¯ ê°±ì‹ 
             if (DataBase.Instance.equippedWeapon.itemId == selectedWeapon.itemId)
             {
                 DataBase.Instance.EquipWeapon(DataBase.Instance.equippedWeapon);
             }
 
-            // UI ¾÷µ¥ÀÌÆ®
+            // UI ì—…ë°ì´íŠ¸
             UpdateSoulDisplay();
             RefreshWeaponButtons();
 
@@ -353,7 +345,7 @@ public class SmithManager : MonoBehaviour
 
     private void ResetEnhanceUI()
     {
-        isPopupActive = false; // ÆË¾÷ ºñÈ°¼ºÈ­
+        isPopupActive = false; // íŒì—… ë¹„í™œì„±í™”
         canvas.interactable = true;
         PopupUI.Instance.ResetPopup();
         FocusWeaponButton();
@@ -370,7 +362,7 @@ public class SmithManager : MonoBehaviour
 
     private void RefreshWeaponButtons()
     {
-        // ±âÁ¸ ¹öÆ°µéÀÇ Á¤º¸¸¸ ¾÷µ¥ÀÌÆ®
+        // ê¸°ì¡´ ë²„íŠ¼ë“¤ì˜ ì •ë³´ë§Œ ì—…ë°ì´íŠ¸
         var weaponItems = DataBase.Instance.inventoryItems.Values
             .Where(item => item.itemType == EItemType.weapon)
             .ToList();
@@ -396,7 +388,7 @@ public class SmithManager : MonoBehaviour
     private int CalculateEnhanceCost(Item weapon)
     {
         int currentLevel = DataBase.Instance.GetWeaponLevel(weapon.itemId);
-        // ·¹º§º° °­È­ ºñ¿ë °è»ê (¿¹: ·¹º§ * 100)
+        // ë ˆë²¨ë³„ ê°•í™” ë¹„ìš© ê³„ì‚° (ì˜ˆ: ë ˆë²¨ * 100)
         return currentLevel * DataBase.Instance.enhanceCostWeapon;
     }
 
@@ -407,7 +399,7 @@ public class SmithManager : MonoBehaviour
 
     private void OnLeaveComplete()
     {
-        // ´ëÀå°£ À§Ä¡·Î ÇÃ·¹ÀÌ¾î ÀÌµ¿ (Parser¿¡¼­ À§Ä¡ ¼³Á¤ ÇÊ¿ä)
+        // ëŒ€ì¥ê°„ ìœ„ì¹˜ë¡œ í”Œë ˆì´ì–´ ì´ë™ (Parserì—ì„œ ìœ„ì¹˜ ì„¤ì • í•„ìš”)
         Vector2 playerPos = Parser.Instance.smithPos;
         DataBase.Instance.CreatePlayerCharacter(playerPos);
         WorldTime.WorldTime.Instance.StartWorldTime();
