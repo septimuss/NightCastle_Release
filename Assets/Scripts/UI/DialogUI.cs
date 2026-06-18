@@ -1,10 +1,10 @@
-﻿using System.Collections;
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UI.Dialogs;
-using System;
 
 public class DialogUI : MonoBehaviour
 {
@@ -22,6 +22,7 @@ public class DialogUI : MonoBehaviour
     [SerializeField] private float typingSpeed = 0.05f; // 글자가 나타나는 속도
     private Coroutine typingRoutine;
     private bool isTyping;
+    private bool isEndingDialog;
     [HideInInspector] public int currentDialogId = -1;
     private TMP_Text currentText;
     private string currentFullSentence;
@@ -83,6 +84,10 @@ public class DialogUI : MonoBehaviour
         nextButtonCanvas.alpha = 0f;
         gameObject.SetActive(true);
         mDialogEndAction = action;
+        isEndingDialog = false;
+        currentDialogId = -1;
+        currentText = null;
+        currentFullSentence = string.Empty;
         int length = Parser.Instance.dialogs.Count;
         add = 1;
         talkGroupIndex = _groupId;
@@ -146,6 +151,11 @@ public class DialogUI : MonoBehaviour
     }
     public void DialogNext()
     {
+        if (isEndingDialog)
+        {
+            return;
+        }
+
         if (isTyping)
         {
             SkipByDialogId(currentDialogId, false);
@@ -161,7 +171,7 @@ public class DialogUI : MonoBehaviour
 
         if (dialogList.Count == add)
         {
-            StartCoroutine(DialogEnd());
+            BeginDialogEnd();
         }
         else
         {
@@ -170,12 +180,25 @@ public class DialogUI : MonoBehaviour
         }
     }
 
+    private void BeginDialogEnd()
+    {
+        if (isEndingDialog)
+        {
+            return;
+        }
+
+        isEndingDialog = true;
+        StartCoroutine(DialogEnd());
+    }
+
     private IEnumerator DialogEnd()
     {
         yield return new WaitForEndOfFrame();
         // 예약된 함수 실행
         mDialogEndAction?.Invoke();
         gameObject.SetActive(false);
+        currentDialogId = -1;
+        isEndingDialog = false;
     }
     // 진행 중인 문장이 주어진 dialogId와 같다면 즉시 종료(다음으로 진행)
     public void SkipByDialogId(int dialogId, bool advanceToNext = true)
@@ -208,6 +231,30 @@ public class DialogUI : MonoBehaviour
             nextButtonCanvas.interactable = true;
             nextButton.Select();
         }
+    }
+
+    // 현재 진행 중인 dialog group id를 통째로 스킵하고 종료 콜백을 실행한다.
+    public void SkipCurrentDialogId()
+    {
+        if (!gameObject.activeSelf || isEndingDialog)
+        {
+            return;
+        }
+
+        if (typingRoutine != null)
+        {
+            StopCoroutine(typingRoutine);
+            typingRoutine = null;
+        }
+
+        isTyping = false;
+        currentDialogId = -1;
+        nextButtonCanvas.alpha = 0f;
+        nextButtonCanvas.interactable = false;
+        enochBox.alpha = 0f;
+        otherBox.alpha = 0f;
+
+        BeginDialogEnd();
     }
 
     public void SetName(int id)
