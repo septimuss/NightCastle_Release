@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(PlayerInput))]
@@ -506,6 +506,17 @@ public class InputManager : MonoBehaviour
             if (DialogUI.Instance.gameObject.activeSelf)
             {
                 DialogUI.Instance.SkipByDialogId(DialogUI.Instance.currentDialogId, false);
+            }
+        }
+    }
+
+    public void OnSkipDialogId(InputAction.CallbackContext context)
+    {
+        if (context.performed && DialogUI.Instance != null)
+        {
+            if (DialogUI.Instance.gameObject.activeSelf)
+            {
+                DialogUI.Instance.SkipCurrentDialogId();
             }
         }
     }
