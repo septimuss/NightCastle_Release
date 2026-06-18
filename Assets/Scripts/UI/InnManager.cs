@@ -21,6 +21,7 @@ public class InnManager : MonoBehaviour
     [SerializeField] private TMP_Text top;
 
     [Header("Dialog")]
+    [SerializeField] private string dialogContextKey = "Venka";
     [SerializeField] private int first;
     [SerializeField] private int hello;
     [SerializeField] private int bye;
@@ -70,24 +71,15 @@ public class InnManager : MonoBehaviour
 #nullable enable
     private IEnumerator WaitForDialog(float _wait, int _dialogid, Action? _action = null)
     {
-        if (_dialogid != 0)
-        {
-            yield return new WaitForSecondsRealtime(_wait);
-            DialogUI.Instance.DialogDataGenerete(_dialogid, false, _action);
-            DialogUI.Instance.ShowDialog();
-        }
-        else
-        {
-            yield return new WaitForSecondsRealtime(_wait);
-            _action?.Invoke();
-        }
+        yield return new WaitForSecondsRealtime(_wait);
+        NPCDialogManager.ShowUIDialog(_dialogid, false, _action, dialogContextKey);
     }
 
     public void OnStay()
     {
         popupString = Parser.Instance.FindStringByEnum("TXT_INN_QUESTION_STAY");
         menuCanvas.interactable = false;
-        PopupUI.Instance.SetCanvas(menuCanvas) // Äµ¹ö½º Àü´Þ
+        PopupUI.Instance.SetCanvas(menuCanvas) // ìº”ë²„ìŠ¤ ì „ë‹¬
             .PopupType(PopupType.select)
             .SetMessage(popupString)
             .OnYes(OnStayYes)
@@ -103,11 +95,11 @@ public class InnManager : MonoBehaviour
     }
     private void OnStayNo()
     {
-        // Äµ¹ö½º »óÈ£ÀÛ¿ë ´Ù½Ã È°¼ºÈ­
+        // ìº”ë²„ìŠ¤ ìƒí˜¸ìž‘ìš© ë‹¤ì‹œ í™œì„±í™”
         menuCanvas.interactable = true;
-        // InitShop() ÇÔ¼ö È£Ãâ·Î ¹öÆ° ´Ù½Ã ¼±ÅÃ
+        // InitShop() í•¨ìˆ˜ í˜¸ì¶œë¡œ ë²„íŠ¼ ë‹¤ì‹œ ì„ íƒ
         InitShop();
-        // PopupUI ÀÎ½ºÅÏ½º ÃÊ±âÈ­
+        // PopupUI ì¸ìŠ¤í„´ìŠ¤ ì´ˆê¸°í™”
         PopupUI.Instance.ResetPopup();
     }
     private void Stay()
@@ -119,7 +111,7 @@ public class InnManager : MonoBehaviour
     {
         popupString = Parser.Instance.FindStringByEnum("TXT_INN_SAVED");
         DataBase.Instance.SaveToJson();
-        PopupUI.Instance.SetCanvas(menuCanvas) // Äµ¹ö½º Àü´Þ
+        PopupUI.Instance.SetCanvas(menuCanvas) // ìº”ë²„ìŠ¤ ì „ë‹¬
             .PopupType(PopupType.message)
             .SetMessage(popupString)
             .OnClose(OnStayResult)
@@ -135,7 +127,7 @@ public class InnManager : MonoBehaviour
     {
         popupString = Parser.Instance.FindStringByEnum("TXT_INN_QUESTION");
         menuCanvas.interactable = false;
-        PopupUI.Instance.SetCanvas(menuCanvas) // Äµ¹ö½º Àü´Þ
+        PopupUI.Instance.SetCanvas(menuCanvas) // ìº”ë²„ìŠ¤ ì „ë‹¬
             .PopupType(PopupType.select)
             .SetMessage(popupString)
             .OnYes(OnRestYes)
@@ -151,7 +143,7 @@ public class InnManager : MonoBehaviour
     }
     private void OnRestNo()
     {
-        menuCanvas.interactable = true; // Äµ¹ö½º »óÈ£ÀÛ¿ë º¹¿ø
+        menuCanvas.interactable = true; // ìº”ë²„ìŠ¤ ìƒí˜¸ìž‘ìš© ë³µì›
         InitShop();
         PopupUI.Instance.ResetPopup();
     }
@@ -167,7 +159,7 @@ public class InnManager : MonoBehaviour
             DataBase.Instance.LevelUp();
             DataBase.Instance.FullHeal();
             popupString = Parser.Instance.FindStringByEnum("TXT_LEVEL_UP_RESULT");
-            PopupUI.Instance.SetCanvas(menuCanvas) // Äµ¹ö½º Àü´Þ
+            PopupUI.Instance.SetCanvas(menuCanvas) // ìº”ë²„ìŠ¤ ì „ë‹¬
                 .PopupType(PopupType.message)
                 .SetMessage(popupString)
                 .OnClose(OnRestResult)
@@ -177,7 +169,7 @@ public class InnManager : MonoBehaviour
         {
             DataBase.Instance.FullHeal();
             popupString = Parser.Instance.FindStringByEnum("TXT_INN_SAVED");
-            PopupUI.Instance.SetCanvas(menuCanvas) // Äµ¹ö½º Àü´Þ
+            PopupUI.Instance.SetCanvas(menuCanvas) // ìº”ë²„ìŠ¤ ì „ë‹¬
                 .PopupType(PopupType.message)
                 .SetMessage(popupString)
                 .OnClose(OnRestResult)
@@ -194,7 +186,7 @@ public class InnManager : MonoBehaviour
         WorldTime.WorldTime.Instance.NextMorning();
         DataBase.Instance.SaveToJson();
         PopupUI.Instance.ResetPopup();
-        menuCanvas.interactable = true; // Äµ¹ö½º »óÈ£ÀÛ¿ë º¹¿ø
+        menuCanvas.interactable = true; // ìº”ë²„ìŠ¤ ìƒí˜¸ìž‘ìš© ë³µì›
         StartCoroutine(WaitForDialog(waitDuration, 0, OnLeave));
     }
     public void OnLeave()
@@ -233,7 +225,7 @@ public class InnManager : MonoBehaviour
     {
         StartCoroutine(CoFadeOut(fadeOutTime, nextEvent));
     }
-    // Åõ¸í -> ºÒÅõ¸í
+    // íˆ¬ëª… -> ë¶ˆíˆ¬ëª…
     IEnumerator CoFadeIn(float fadeOutTime, Action? nextEvent = null)
     {
         float process = 0f;
@@ -242,14 +234,14 @@ public class InnManager : MonoBehaviour
         while (process < duration)
         {
             process += Time.unscaledDeltaTime / fadeOutTime;
-            float t = process / duration; // 0~1·Î Á¤±ÔÈ­
+            float t = process / duration; // 0~1ë¡œ ì •ê·œí™”
             allCanvas.alpha = Mathf.Lerp(1.0f, 0.0f, t);
             yield return null;
         }
         if (nextEvent != null) nextEvent();
     }
 
-    // ºÒÅõ¸í -> Åõ¸í
+    // ë¶ˆíˆ¬ëª… -> íˆ¬ëª…
     IEnumerator CoFadeOut(float fadeOutTime, Action? nextEvent = null)
     {
         float process = 0f;
@@ -258,7 +250,7 @@ public class InnManager : MonoBehaviour
         while (process < duration)
         {
             process += Time.unscaledDeltaTime / fadeOutTime;
-            float t = process / duration; // 0~1·Î Á¤±ÔÈ­
+            float t = process / duration; // 0~1ë¡œ ì •ê·œí™”
             allCanvas.alpha = Mathf.Lerp(0.0f, 1.0f, t);
             yield return null;
         }
