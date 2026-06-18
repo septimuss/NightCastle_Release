@@ -16,14 +16,14 @@ public class TransmissionManager : MonoBehaviour
     [SerializeField] private Button leaveButton;
 
     [Header("Dialog ID")]
-
+    [SerializeField] private string dialogContextKey = "Rebecca";
     [SerializeField] private int nightBossMeetDialogId;
     [SerializeField] private int transmissionOpendDialogId;
     [SerializeField] private int innOpendDialogId;
     [SerializeField] private int smithOpendDialogId;
     [SerializeField] private int labOpendDialogId;
     [SerializeField] private int saberOpendDialogId;
-    [SerializeField] private int assassinOpendDialogId; // ¿øº»: "Assasin" Á¶°Ç¸íÀº DB ÂÊ¿¡ ¸ÂÃß¼¼¿ä.
+    [SerializeField] private int assassinOpendDialogId; // ì›ë³¸: "Assasin" ì¡°ê±´ëª…ì€ DB ìª½ì— ë§ì¶”ì„¸ìš”.
     [SerializeField] private int angelOpendDialogId;
     [SerializeField] private int eligosOpendDialogId;
     [SerializeField] private int nightbossOpendDialogId;
@@ -33,7 +33,7 @@ public class TransmissionManager : MonoBehaviour
     [SerializeField] private int byeDialogId;
 
     private bool newDialog;
-    private int pendingDialogId; // ÀÌ¹ø¿¡ ¡°Ã³À½¡± Ãâ·ÂÇÒ ´ë»ç ID (¾øÀ¸¸é 0)
+    private int pendingDialogId; // ì´ë²ˆì— â€œì²˜ìŒâ€ ì¶œë ¥í•  ëŒ€ì‚¬ ID (ì—†ìœ¼ë©´ 0)
 
     private InteractionManager interactionManager;
     private Animator animator;
@@ -52,7 +52,7 @@ public class TransmissionManager : MonoBehaviour
             interactionManager.OnInteractionTriggered += HandleInteraction;
         }
 
-        // ÇöÀç »óÅÂ¿¡¼­ ÃÖÃÊ ´Ş¼º Á¶°ÇÀÌ ÀÖ´ÂÁö »çÀü Á¡°Ë
+        // í˜„ì¬ ìƒíƒœì—ì„œ ìµœì´ˆ ë‹¬ì„± ì¡°ê±´ì´ ìˆëŠ”ì§€ ì‚¬ì „ ì ê²€
         EvaluateFirstTimeDialog();
     }
 
@@ -82,11 +82,11 @@ public class TransmissionManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Start ½ÃÁ¡ÀÇ »óÈ²¿¡ µû¶ó:
-    /// 1) pendingDialogId(Ã³À½ ´Ş¼º)°¡ ÀÖÀ¸¸é: ±× ´ë»ç 1È¸ Ãâ·Â + interactions¿¡ ÀúÀå.
-    ///    - transmissionActive¸é ´ë»ç ÈÄ ¸Ş´º Ç¥½Ã
-    ///    - ¾Æ´Ï¸é ÀÏ¹İÃ³·³ º¹±Í
-    /// 2) ¾øÀ¸¸é ±âÁ¸ ·ÎÁ÷ À¯Áö
+    /// Start ì‹œì ì˜ ìƒí™©ì— ë”°ë¼:
+    /// 1) pendingDialogId(ì²˜ìŒ ë‹¬ì„±)ê°€ ìˆìœ¼ë©´: ê·¸ ëŒ€ì‚¬ 1íšŒ ì¶œë ¥ + interactionsì— ì €ì¥.
+    ///    - transmissionActiveë©´ ëŒ€ì‚¬ í›„ ë©”ë‰´ í‘œì‹œ
+    ///    - ì•„ë‹ˆë©´ ì¼ë°˜ì²˜ëŸ¼ ë³µê·€
+    /// 2) ì—†ìœ¼ë©´ ê¸°ì¡´ ë¡œì§ ìœ ì§€
     /// </summary>
     private void StartTransmissionSequence()
     {
@@ -97,10 +97,10 @@ public class TransmissionManager : MonoBehaviour
 
         if (pendingDialogId != 0)
         {
-            // Ã³À½ ´Ş¼ºµÈ Á¶°ÇÀÇ ´ë»ç¸¦ 1È¸¸¸ Ãâ·ÂÇÏµµ·Ï Áï½Ã ±â·Ï
+            // ì²˜ìŒ ë‹¬ì„±ëœ ì¡°ê±´ì˜ ëŒ€ì‚¬ë¥¼ 1íšŒë§Œ ì¶œë ¥í•˜ë„ë¡ ì¦‰ì‹œ ê¸°ë¡
             EnsureInteractionRecorded(pendingDialogId);
 
-            // Àü¼Û °¡´É ¿©ºÎ¿¡ µû¶ó ÈÄ¼Ó ¾×¼Ç ºĞ±â
+            // ì „ì†¡ ê°€ëŠ¥ ì—¬ë¶€ì— ë”°ë¼ í›„ì† ì•¡ì…˜ ë¶„ê¸°
             if (isTransmissionActive)
             {
                 StartCoroutine(WaitForDialog(1f, pendingDialogId, ShowTransmissionMenu));
@@ -112,32 +112,32 @@ public class TransmissionManager : MonoBehaviour
             return;
         }
 
-        // ¿©±âºÎÅÍ´Â ±âÁ¸ µ¿ÀÛ
+        // ì—¬ê¸°ë¶€í„°ëŠ” ê¸°ì¡´ ë™ì‘
         if (isTransmissionActive)
         {
             var interaction = DataBase.Instance.interactions.Find(x => x.id == transmissionOpendDialogId);
             if (interaction != null)
             {
-                // ¹Ù·Î ¸Ş´º Ç¥½Ã
+                // ë°”ë¡œ ë©”ë‰´ í‘œì‹œ
                 ShowTransmissionMenu();
             }
             else
             {
-                // Àü¼Û ½Ã½ºÅÛ ÃÖÃÊ ¾È³» ´ë»ç 1È¸ Ãâ·Â ÈÄ ±â·ÏÇÏ°í ¸Ş´º
+                // ì „ì†¡ ì‹œìŠ¤í…œ ìµœì´ˆ ì•ˆë‚´ ëŒ€ì‚¬ 1íšŒ ì¶œë ¥ í›„ ê¸°ë¡í•˜ê³  ë©”ë‰´
                 EnsureInteractionRecorded(transmissionOpendDialogId);
                 StartCoroutine(WaitForDialog(1f, transmissionOpendDialogId, ShowTransmissionMenu));
             }
         }
         else
         {
-            // ÀÏ¹İ ´ë»ç Ãâ·Â ÈÄ Á¾·á
+            // ì¼ë°˜ ëŒ€ì‚¬ ì¶œë ¥ í›„ ì¢…ë£Œ
             StartCoroutine(WaitForDialog(1f, normalDialogId, LeaveToGame));
         }
     }
 
     /// <summary>
-    /// DBÀÇ ÇöÀç »óÅÂ¸¦ Á¶È¸ÇÏ¿© ¡°¾ÆÁ÷ ÇÑ ¹øµµ Ãâ·ÂÇÏÁö ¾ÊÀº Ã¹ ´Ş¼º Á¶°Ç¡±À» Å½Áö.
-    /// Å½Áö ½Ã pendingDialogId ¼³Á¤ ¹× newDialog=true
+    /// DBì˜ í˜„ì¬ ìƒíƒœë¥¼ ì¡°íšŒí•˜ì—¬ â€œì•„ì§ í•œ ë²ˆë„ ì¶œë ¥í•˜ì§€ ì•Šì€ ì²« ë‹¬ì„± ì¡°ê±´â€ì„ íƒì§€.
+    /// íƒì§€ ì‹œ pendingDialogId ì„¤ì • ë° newDialog=true
     /// </summary>
     private void EvaluateFirstTimeDialog()
     {
@@ -145,8 +145,8 @@ public class TransmissionManager : MonoBehaviour
         pendingDialogId = 0;
         newDialog = false;
 
-        // À§¿¡¼­ ¾Æ·¡·Î "¿ì¼±¼øÀ§"¸¦ À¯ÁöÇÏ¸é¼­,
-        // ¾ÆÁ÷ ±â·ÏµÇÁö ¾ÊÀº Ã¹ ¹øÂ° Á¶°ÇÀ» ÇÏ³ª¸¸ ¼±ÅÃ
+        // ìœ„ì—ì„œ ì•„ë˜ë¡œ "ìš°ì„ ìˆœìœ„"ë¥¼ ìœ ì§€í•˜ë©´ì„œ,
+        // ì•„ì§ ê¸°ë¡ë˜ì§€ ì•Šì€ ì²« ë²ˆì§¸ ì¡°ê±´ì„ í•˜ë‚˜ë§Œ ì„ íƒ
         CheckCandidate(DataBase.Instance.nightBossMeet, nightBossMeetDialogId);
         CheckCandidate(DataBase.Instance.IsShopOpened("inn"), innOpendDialogId);
         CheckCandidate(DataBase.Instance.IsShopOpened("smith"), smithOpendDialogId);
@@ -158,13 +158,13 @@ public class TransmissionManager : MonoBehaviour
         CheckCandidate(DataBase.Instance.IsBossDefeated("NightBoss"), nightbossOpendDialogId);
 
 
-        // ·ÎÄÃ ÇïÆÛ: ¾ÆÁ÷ ¾Æ¹« °Íµµ ¼±ÅÃµÇÁö ¾Ê¾Ò°í, Á¶°ÇÀÌ ÂüÀÌ¸ç, ±â·Ïµµ ¾ÈµÆÀ¸¸é Ã¤ÅÃ
+        // ë¡œì»¬ í—¬í¼: ì•„ì§ ì•„ë¬´ ê²ƒë„ ì„ íƒë˜ì§€ ì•Šì•˜ê³ , ì¡°ê±´ì´ ì°¸ì´ë©°, ê¸°ë¡ë„ ì•ˆëìœ¼ë©´ ì±„íƒ
         void CheckCandidate(bool condition, int dialogId)
         {
-            if (pendingDialogId != 0) return;      // ÀÌ¹Ì ÇÏ³ª °í¸¥ °æ¿ì ´õ ³»·Á°¡Áö ¾ÊÀ½
-            if (!condition) return;                // Á¶°Ç ºÒÃæÁ·
-            if (dialogId == 0) return;             // ¹Ì¼¼ÆÃ º¸È£
-            if (IsRecorded(dialogId)) return;      // ÀÌ¹Ì interactions¿¡ ±â·ÏµÊ
+            if (pendingDialogId != 0) return;      // ì´ë¯¸ í•˜ë‚˜ ê³ ë¥¸ ê²½ìš° ë” ë‚´ë ¤ê°€ì§€ ì•ŠìŒ
+            if (!condition) return;                // ì¡°ê±´ ë¶ˆì¶©ì¡±
+            if (dialogId == 0) return;             // ë¯¸ì„¸íŒ… ë³´í˜¸
+            if (IsRecorded(dialogId)) return;      // ì´ë¯¸ interactionsì— ê¸°ë¡ë¨
 
             pendingDialogId = dialogId;
             newDialog = true;
@@ -185,7 +185,7 @@ public class TransmissionManager : MonoBehaviour
     }
 
     /// <summary>
-    /// dialogId°¡ ¾ÆÁ÷ ±â·ÏµÇÁö ¾Ê¾Ò´Ù¸é interactions¿¡ 1È¸¿ëÀ¸·Î ±â·Ï
+    /// dialogIdê°€ ì•„ì§ ê¸°ë¡ë˜ì§€ ì•Šì•˜ë‹¤ë©´ interactionsì— 1íšŒìš©ìœ¼ë¡œ ê¸°ë¡
     /// </summary>
     private void EnsureInteractionRecorded(int dialogId)
     {
@@ -204,17 +204,8 @@ public class TransmissionManager : MonoBehaviour
 
     private IEnumerator WaitForDialog(float wait, int dialogId, Action action)
     {
-        if (dialogId != 0)
-        {
-            yield return new WaitForSecondsRealtime(wait);
-            DialogUI.Instance.DialogDataGenerete(dialogId, true, action);
-            DialogUI.Instance.ShowDialog();
-        }
-        else
-        {
-            yield return new WaitForSecondsRealtime(wait);
-            action?.Invoke();
-        }
+        yield return new WaitForSecondsRealtime(wait);
+        NPCDialogManager.ShowUIDialog(dialogId, true, action, dialogContextKey);
     }
 
     private void ShowTransmissionMenu()
