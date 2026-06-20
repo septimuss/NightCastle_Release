@@ -11,6 +11,7 @@ public class TransmissionManager : MonoBehaviour
     [Header("UI Components")]
     [SerializeField] private CanvasGroup canvas;
     [SerializeField] private GameObject menuBox;
+    [SerializeField] private GameObject rebbecaStand;
     [SerializeField] private Button transmissionButton;
     [SerializeField] private Button talkButton;
     [SerializeField] private Button leaveButton;
@@ -212,6 +213,7 @@ public class TransmissionManager : MonoBehaviour
     {
         canvas.interactable = true;
         menuBox.SetActive(true);
+        rebbecaStand.SetActive(true);
         transmissionButton.Select();
     }
 
@@ -243,6 +245,7 @@ public class TransmissionManager : MonoBehaviour
     public void LeaveToGame()
     {
         EvaluateFirstTimeDialog();
+        rebbecaStand.SetActive(false);
         DataBase.Instance.PauseGame(false);
         InputManager.Instance.SwitchActionMap("Player");
 

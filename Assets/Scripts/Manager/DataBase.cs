@@ -415,6 +415,9 @@ public class DataBase : Singleton<DataBase>
                 bibleLevels[bibleLevel.bibleId] = bibleLevel.currentLevel;
             }
         }
+        // 기존 세이브의 saveCurrentMagic 값이 오래된 CSV 수치를 들고 있을 수 있으므로,
+        // 로드 직후 장착 바이블과 바이블 레벨을 기준으로 currentMagic을 마스터 데이터에서 재생성한다.
+        RefreshCurrentMagicFromMasterAfterLoad();
         weaponLevels = new Dictionary<int, int>();
         if (savedata.saveWeaponLevels != null)
         {
@@ -431,51 +434,100 @@ public class DataBase : Singleton<DataBase>
                 triggeredMovers[trigger.triggerId] = trigger.isActivated;
             }
         }
-        MigrateItemStringEnumsFromMaster();
+        MigrateSavedRuntimeDataFromMaster();
         // 로드 후 UI 동기화 (게임 시작 시 부활 효과가 있다면 아이콘 표시)
         StartCoroutine(SyncReviveUIAfterLoad());
         // 맵 데이터 로드
         MapManager.Instance.LoadMapData();
 
     }
-    private void MigrateItemStringEnumsFromMaster()
+    private void MigrateSavedRuntimeDataFromMaster()
     {
-        // 1) 인벤토리
+        RefreshSavedItemsFromMaster();
+        RefreshCurrentMagicFromMasterAfterLoad();
+    }
+    private void RefreshSavedItemsFromMaster()
+    {
+        // 1) 인벤토리 Item 전체를 Item.csv 마스터 데이터 기준으로 갱신한다.
+        // 기존 코드는 itemName / itemDesc만 갱신했기 때문에,
+        // itemAtk, itemDef, itemMaxHp, itemMaxSp, itemSubType 등 CSV 변경이 기존 세이브에 남을 수 있었다.
         if (inventoryItems != null)
         {
-            // inventoryItems: Dictionary<int, Item> (key: itemId)
             var keys = new List<int>(inventoryItems.Keys);
             foreach (var id in keys)
             {
-                if (Parser.Instance.TryGetItemById(id, out var master))
+                if (Parser.Instance.TryGetItemById(id, out var masterItem))
                 {
-                    var invItem = inventoryItems[id];
-                    invItem.itemName = master.itemName;   // enum 재주입
-                    invItem.itemDesc = master.itemDesc;   // enum 재주입
-                    inventoryItems[id] = invItem;         // 값 타입/복사 주의 시 구조체라면 재할당
+                    inventoryItems[id] = masterItem;
                 }
             }
         }
 
-        // 2) 장착 무기
-        if (equippedWeapon != null && Parser.Instance.TryGetItemById(equippedWeapon.itemId, out var masterWeapon))
+        // 2) 장착 무기도 Item.csv 마스터 데이터 기준으로 갱신한다.
+        if (equippedWeapon != null && equippedWeapon.itemId != 0)
         {
-            equippedWeapon.itemName = masterWeapon.itemName;
-            equippedWeapon.itemDesc = masterWeapon.itemDesc;
+            if (Parser.Instance.TryGetItemById(equippedWeapon.itemId, out var masterWeapon))
+            {
+                equippedWeapon = masterWeapon;
+            }
         }
 
-        // 3) 장착 바이블
+        // 3) 장착 바이블도 Item.csv 마스터 데이터 기준으로 갱신한다.
         if (equippedBible != null)
         {
             for (int i = 0; i < equippedBible.Length; i++)
             {
-                var b = equippedBible[i];
-                if (b != null && Parser.Instance.TryGetItemById(b.itemId, out var masterBible))
+                Item bible = equippedBible[i];
+
+                if (bible == null || bible.itemId == 0)
                 {
-                    b.itemName = masterBible.itemName;
-                    b.itemDesc = masterBible.itemDesc;
-                    equippedBible[i] = b;
+                    equippedBible[i] = new Item();
+                    continue;
                 }
+
+                if (Parser.Instance.TryGetItemById(bible.itemId, out var masterBible))
+                {
+                    equippedBible[i] = masterBible;
+                }
+            }
+        }
+    }
+    private void RefreshCurrentMagicFromMasterAfterLoad()
+    {
+        // currentMagic은 저장 데이터라기보다 equippedBible + bibleLevels에서 계산 가능한 파생 데이터다.
+        // 기존 세이브에 저장된 Magic 수치가 오래된 Magic.csv 값을 들고 있을 수 있으므로,
+        // 로드 직후 항상 마스터 Magic.csv 기준으로 재생성한다.
+        if (equippedBible == null)
+            return;
+
+        if (currentMagic == null || currentMagic.Length != equippedBible.Length)
+        {
+            currentMagic = new Magic[equippedBible.Length];
+        }
+
+        for (int i = 0; i < equippedBible.Length; i++)
+        {
+            Item bible = equippedBible[i];
+
+            if (bible == null || bible.itemId == 0)
+            {
+                currentMagic[i] = new Magic();
+                continue;
+            }
+
+            int currentLevel = GetBibleLevel(bible.itemId);
+
+            if (Parser.Instance.magicsDict.TryGetValue((bible.itemId, currentLevel), out Magic masterMagic))
+            {
+                currentMagic[i] = masterMagic;
+            }
+            else if (Parser.Instance.magicsDict.TryGetValue((bible.itemId, 1), out Magic defaultMagic))
+            {
+                currentMagic[i] = defaultMagic;
+            }
+            else
+            {
+                currentMagic[i] = new Magic();
             }
         }
     }
