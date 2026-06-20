@@ -240,7 +240,7 @@ public class TransmissionManager : MonoBehaviour
         StartCoroutine(WaitForDialog(1f, byeDialogId, LeaveToGame));
     }
 
-    private void LeaveToGame()
+    public void LeaveToGame()
     {
         EvaluateFirstTimeDialog();
         DataBase.Instance.PauseGame(false);
