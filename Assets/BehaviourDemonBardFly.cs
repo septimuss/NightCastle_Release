@@ -37,12 +37,20 @@ public class BehaviourDemonBardFly : StateMachineBehaviour
                 entry.enemyController.FlyZigzag(entry.enemyController.moveSpeed, randomWaveHeight, waveSpeed);
                 break;
             case 4:
-                float _randomWaveHeight = Random.Range(waveHeight / waveRandom, waveHeight * waveRandom);
-                float randomWaveSpeed = Random.Range(waveSpeed / waveRandom, waveSpeed * waveRandom);
-                float randomSpeed = Random.Range(entry.enemyController.moveSpeed / waveRandom, entry.enemyController.moveSpeed * waveRandom);
-                entry.enemyController.FlyZigzag(randomSpeed, _randomWaveHeight, randomWaveSpeed);
+                FlyRandomZigzag();
+                break;
+            default:
+                FlyRandomZigzag();
                 break;
         }
+    }
+
+    private void FlyRandomZigzag()
+    {
+        float randomWaveHeight = Random.Range(waveHeight / waveRandom, waveHeight * waveRandom);
+        float randomWaveSpeed = Random.Range(waveSpeed / waveRandom, waveSpeed * waveRandom);
+        float randomSpeed = Random.Range(entry.enemyController.moveSpeed / waveRandom, entry.enemyController.moveSpeed * waveRandom);
+        entry.enemyController.FlyZigzag(randomSpeed, randomWaveHeight, randomWaveSpeed);
     }
 
     override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
