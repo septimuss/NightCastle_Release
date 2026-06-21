@@ -202,6 +202,11 @@ public class BehaviourElfArcherAttack : StateMachineBehaviour
 
     private LevelAttackSetting GetLevelAttackSetting(int level)
     {
+        if (level >= 4)
+        {
+            return level4AttackSetting;
+        }
+
         switch (level)
         {
             case 1:
@@ -212,9 +217,6 @@ public class BehaviourElfArcherAttack : StateMachineBehaviour
 
             case 3:
                 return level3AttackSetting;
-
-            case 4:
-                return level4AttackSetting;
 
             default:
                 return null;
