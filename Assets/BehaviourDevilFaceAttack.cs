@@ -46,6 +46,10 @@ public class BehaviourDevilFaceAttack : StateMachineBehaviour
                 cooltime = cooltime4;
                 enemyController.effect.PlayFX(preFxName4, enemyController.enemyCombat.projectiles[0].muzzle[0].transform);
                 break;
+            default:
+                cooltime = cooltime4;
+                enemyController.effect.PlayFX(preFxName4, enemyController.enemyCombat.projectiles[0].muzzle[0].transform);
+                break;
         }
         timer = cooltime;
     }

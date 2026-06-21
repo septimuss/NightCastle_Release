@@ -9,6 +9,8 @@ public class BehaviourIgnoreDamage : StateMachineBehaviour
     public bool level2 = true;
     public bool level3 = true;
     public bool level4 = true;
+    public bool level5 = true;
+    public bool level6 = true;
     private StatsManager stats;
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
@@ -38,6 +40,18 @@ public class BehaviourIgnoreDamage : StateMachineBehaviour
                 break;
             case 4:
                 if (level4)
+                {
+                    stats.IgnoreDamageSwitch(true);
+                }
+                break;
+            case 5:
+                if (level5)
+                {
+                    stats.IgnoreDamageSwitch(true);
+                }
+                break;
+            case 6:
+                if (level6)
                 {
                     stats.IgnoreDamageSwitch(true);
                 }

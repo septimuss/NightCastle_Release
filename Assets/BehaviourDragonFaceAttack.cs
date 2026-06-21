@@ -49,6 +49,9 @@ public class BehaviourDragonFaceAttack : StateMachineBehaviour
             case 4:
                 cooltime = cooltime4;
                 break;
+            default:
+                cooltime = cooltime4;
+                break;
         }
         projectileName = enemyCombat.projectiles[0].prefab.name;
         fireNode = enemyCombat.projectiles[0].muzzle[0];
