@@ -27,27 +27,27 @@ namespace WorldTime
         public event EventHandler<TimeSpan> WorldTimeHourChanged;
         public event EventHandler<TimeSpan> WorldTimeDayChanged;
 
-        [SerializeField] private float dayLength; // °ÔÀÓ ³» ÇÏ·ç ±æÀÌ¸¦ ¸îÃÊ·Î Á¤ÇÒ °ÍÀÎ°¡? 
-        [SerializeField] private int startHour; // °ÔÀÓ ½ÃÀÛ ½Ã°£ 
-        [SerializeField] private int lastDay; // °ÔÀÓ ¸¶Áö¸· ³¯ÀÚ
-        [SerializeField] private int demoDay; // µ¥¸ğ¿¡¼­ ÇÃ·¹ÀÌ°¡´ÉÇÑ ¸¶Áö¸· ³¯ÀÚ
+        [SerializeField] private float dayLength; // ê²Œì„ ë‚´ í•˜ë£¨ ê¸¸ì´ë¥¼ ëª‡ì´ˆë¡œ ì •í•  ê²ƒì¸ê°€? 
+        [SerializeField] private int startHour; // ê²Œì„ ì‹œì‘ ì‹œê°„ 
+        [SerializeField] private int lastDay; // ê²Œì„ ë§ˆì§€ë§‰ ë‚ ì
+        [SerializeField] private int demoDay; // ë°ëª¨ì—ì„œ í”Œë ˆì´ê°€ëŠ¥í•œ ë§ˆì§€ë§‰ ë‚ ì
         public CurrentTime currentTime = new CurrentTime();
-        private bool timeStop; // ÀÌ °ªÀÌ trueÀÌ¸é addmin ·çÇÁ°¡ Á¾·áµÈ´Ù.
-        private bool timeCheck; // addmin ·çÇÁ°¡ ÁøÇàÁßÀÎÁö¸¦ Ã¼Å©ÇÑ´Ù.
+        private bool timeStop; // ì´ ê°’ì´ trueì´ë©´ addmin ë£¨í”„ê°€ ì¢…ë£Œëœë‹¤.
+        private bool timeCheck; // addmin ë£¨í”„ê°€ ì§„í–‰ì¤‘ì¸ì§€ë¥¼ ì²´í¬í•œë‹¤.
         private Coroutine coroutine;
 
         private float minuteLength => dayLength / WorldTimeConstants.MinutesInDay;
 
         public void initWorldTIme()
         {
-            // ¿ùµåÅ¸ÀÓ ÃÊ±âÈ­
+            // ì›”ë“œíƒ€ì„ ì´ˆê¸°í™”
             currentTime = new CurrentTime();
             timeCheck = false;
             timeStop = true;
         }
         public void StartWorldTime()
         {
-            // ¿ùµåÅ¸ÀÓÀ» ½ÃÀÛÇÏ·Á¸é ÀÌ ÇÔ¼ö¸¦ ¿ÜºÎ¿¡¼­ ½ÇÇàÇØ¾ßÇÑ´Ù.
+            // ì›”ë“œíƒ€ì„ì„ ì‹œì‘í•˜ë ¤ë©´ ì´ í•¨ìˆ˜ë¥¼ ì™¸ë¶€ì—ì„œ ì‹¤í–‰í•´ì•¼í•œë‹¤.
 
             timeStop = false;
             if (!timeCheck)
@@ -57,7 +57,7 @@ namespace WorldTime
         }
         public void TimeStop()
         {
-            // ÀÌ¹ø addmin·çÇÁ¸¦ ¸¶Áö¸·À¸·Î ½Ã°£ Ä«¿îÆ®¸¦ Á¤ÁöÇÑ´Ù.
+            // ì´ë²ˆ addminë£¨í”„ë¥¼ ë§ˆì§€ë§‰ìœ¼ë¡œ ì‹œê°„ ì¹´ìš´íŠ¸ë¥¼ ì •ì§€í•œë‹¤.
             timeStop = true;
             if (coroutine != null)
             {
@@ -70,19 +70,20 @@ namespace WorldTime
         }
         public void NextMorning()
         {
-            // [º¯°æµÊ] 1. ³¯Â¥¸¦ ¸ÕÀú Áõ°¡½ÃÅµ´Ï´Ù.
+            // [ë³€ê²½ë¨] 1. ë‚ ì§œë¥¼ ë¨¼ì € ì¦ê°€ì‹œí‚µë‹ˆë‹¤.
             currentTime.days++;
 
-            // [º¯°æµÊ] 2. Áõ°¡µÈ ³¯Â¥(currentTime.days)¸¦ ±âÁØÀ¸·Î ¾÷Àû ´Ş¼º ¿©ºÎ¸¦ Ã¼Å©ÇÕ´Ï´Ù.
+            // [ë³€ê²½ë¨] 2. ì¦ê°€ëœ ë‚ ì§œ(currentTime.days)ë¥¼ ê¸°ì¤€ìœ¼ë¡œ ì—…ì  ë‹¬ì„± ì—¬ë¶€ë¥¼ ì²´í¬í•©ë‹ˆë‹¤.
             if (SteamAchievementManager.I != null)
             {
-                // ¸Ş¼­µå ÀÌ¸§À» À§¿¡¼­ º¯°æÇÑ ÀÌ¸§(CheckDoomsdayAchievement)À¸·Î È£Ãâ
+                // ë©”ì„œë“œ ì´ë¦„ì„ ìœ„ì—ì„œ ë³€ê²½í•œ ì´ë¦„(CheckDoomsdayAchievement)ìœ¼ë¡œ í˜¸ì¶œ
                 SteamAchievementManager.I.CheckDoomsdayAchievement(currentTime.days);
             }
 
             currentTime.timeSpan = TimeSpan.FromHours(startHour);
             currentTime.cumulateMins = 0;
             TimezoneSetting();
+            WorldTimeDayChanged?.Invoke(this, currentTime.timeSpan);
         }
         public bool LastdayCheck()
         {
@@ -170,4 +171,3 @@ namespace WorldTime
         }
     }
 }
-
