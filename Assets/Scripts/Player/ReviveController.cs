@@ -41,8 +41,8 @@ public class ReviveController : MonoBehaviour
             return;
         }
 
-        WorldTime.WorldTime.Instance.WorldTimeHourChanged += CheckWorldTime;
-        WorldTime.WorldTime.Instance.WorldTimeDayChanged += CheckWorldTime;
+        WorldTime.WorldTime.Instance.WorldTimeHourChanged += CheckWorldTimeHour;
+        WorldTime.WorldTime.Instance.WorldTimeDayChanged += CheckWorldTimeDay;
         reviveEventSubscribed = true;
     }
 
@@ -56,8 +56,8 @@ public class ReviveController : MonoBehaviour
     {
         if (reviveEventSubscribed && WorldTime.WorldTime.Instance != null)
         {
-            WorldTime.WorldTime.Instance.WorldTimeHourChanged -= CheckWorldTime;
-            WorldTime.WorldTime.Instance.WorldTimeDayChanged -= CheckWorldTime;
+            WorldTime.WorldTime.Instance.WorldTimeHourChanged -= CheckWorldTimeHour;
+            WorldTime.WorldTime.Instance.WorldTimeDayChanged -= CheckWorldTimeDay;
             reviveEventSubscribed = false;
         }
     }
@@ -73,15 +73,30 @@ public class ReviveController : MonoBehaviour
                DataBase.Instance.lastReviveDay != currentDay;
     }
 
-    private void CheckWorldTime(object sender, TimeSpan newTime)
+    private void CheckWorldTimeHour(object sender, TimeSpan newTime)
     {
         if (!DataBase.Instance.activateRevive || WorldTime.WorldTime.Instance == null)
         {
             return;
         }
 
-        // WorldTimeHourChanged는 날짜 증가 전에 호출될 수 있으므로,
-        // WorldTimeDayChanged까지 함께 받아 날짜 증가 후의 재지급을 보장한다.
+        // 시간 변경 이벤트는 날짜 증가 전에 먼저 호출될 수 있으므로, 정각 부여만 처리한다.
+        // 날짜 증가 후의 재부여는 CheckWorldTimeDay에서 별도로 처리한다.
+        if (WorldTime.WorldTime.Instance.currentTime.timeSpan.Hours == grantHour)
+        {
+            DataBase.Instance.GrantReviveEffect();
+        }
+    }
+
+    private void CheckWorldTimeDay(object sender, TimeSpan newTime)
+    {
+        if (!DataBase.Instance.activateRevive || WorldTime.WorldTime.Instance == null)
+        {
+            return;
+        }
+
+        // 날짜 변경 이벤트는 currentTime.days 증가 후 호출되므로,
+        // 자연 시간 경과와 NextMorning 계열 모두 여기서 하루 1회 재지급을 보장한다.
         if (WorldTime.WorldTime.Instance.currentTime.timeSpan.Hours >= grantHour)
         {
             DataBase.Instance.GrantReviveEffect();
