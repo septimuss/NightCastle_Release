@@ -4,8 +4,9 @@ using UnityEngine;
 
 public class ReviveController : MonoBehaviour
 {
-    [SerializeField] private int grantHour = 6; // ºÎÈ° È¿°ú¸¦ ºÎ¿©ÇÒ ½Ã°£ (±âº» 6½Ã)
+    [SerializeField] private int grantHour = 6; // ë¶€í™œ íš¨ê³¼ë¥¼ ë¶€ì—¬í•  ì‹œê°„ (ê¸°ë³¸ 6ì‹œ)
     private int currentHour;
+    private bool reviveEventSubscribed;
 
     void Start()
     {
@@ -17,20 +18,32 @@ public class ReviveController : MonoBehaviour
 
     public void ReviveStart()
     {
-        // °ÔÀÓ ½ÃÀÛ ½Ã ÇöÀç ½Ã°£ÀÌ ºÎÈ° È¿°ú ºÎ¿© ½Ã°£ ÀÌÈÄÀÌ°í, 
-        // ¾ÆÁ÷ ¿À´Ã ºÎÈ° È¿°ú¸¦ ¹ÞÁö ¾Ê¾Ò´Ù¸é ºÎ¿©
+        // ê²Œìž„ ì‹œìž‘ ì‹œ í˜„ìž¬ ì‹œê°„ì´ ë¶€í™œ íš¨ê³¼ ë¶€ì—¬ ì‹œê°„ ì´í›„ì´ê³ ,
+        // ì•„ì§ ì˜¤ëŠ˜ ë¶€í™œ íš¨ê³¼ë¥¼ ë°›ì§€ ì•Šì•˜ë‹¤ë©´ ë¶€ì—¬
         bool shouldGrantRevive = TimeCheck();
         if (shouldGrantRevive)
         {
             DataBase.Instance.GrantReviveEffect();
         }
-        else if (DataBase.Instance.effectManager.HasEffect(EffectType.Revive))
+        else if (DataBase.Instance.effectManager != null && DataBase.Instance.effectManager.HasEffect(EffectType.Revive))
         {
-            // ÀÌ¹Ì ºÎÈ° È¿°ú°¡ ÀÖ´Ù¸é UI Ç¥½Ã
+            // ì´ë¯¸ ë¶€í™œ íš¨ê³¼ê°€ ìžˆë‹¤ë©´ UI í‘œì‹œ
             StartCoroutine(ShowReviveIconDelayed());
         }
 
+        SubscribeWorldTimeEvents();
+    }
+
+    private void SubscribeWorldTimeEvents()
+    {
+        if (reviveEventSubscribed || WorldTime.WorldTime.Instance == null)
+        {
+            return;
+        }
+
         WorldTime.WorldTime.Instance.WorldTimeHourChanged += CheckWorldTime;
+        WorldTime.WorldTime.Instance.WorldTimeDayChanged += CheckWorldTime;
+        reviveEventSubscribed = true;
     }
 
     private IEnumerator ShowReviveIconDelayed()
@@ -38,11 +51,14 @@ public class ReviveController : MonoBehaviour
         yield return new WaitUntil(() => InGameUIManager.Instance != null);
         InGameUIManager.Instance.ShowReviveIcon(true);
     }
+
     private void OnDestroy()
     {
-        if (WorldTime.WorldTime.Instance != null)
+        if (reviveEventSubscribed && WorldTime.WorldTime.Instance != null)
         {
             WorldTime.WorldTime.Instance.WorldTimeHourChanged -= CheckWorldTime;
+            WorldTime.WorldTime.Instance.WorldTimeDayChanged -= CheckWorldTime;
+            reviveEventSubscribed = false;
         }
     }
 
@@ -51,7 +67,7 @@ public class ReviveController : MonoBehaviour
         currentHour = WorldTime.WorldTime.Instance.currentTime.timeSpan.Hours;
         int currentDay = WorldTime.WorldTime.Instance.currentTime.days;
 
-        // ÇöÀç ½Ã°£ÀÌ ºÎ¿© ½Ã°£ ÀÌÈÄÀÌ°í, ¿À´Ã ¾ÆÁ÷ ºÎÈ° È¿°ú¸¦ ¹ÞÁö ¾Ê¾Ò´Ù¸é true
+        // í˜„ìž¬ ì‹œê°„ì´ ë¶€ì—¬ ì‹œê°„ ì´í›„ì´ê³ , ì˜¤ëŠ˜ ì•„ì§ ë¶€í™œ íš¨ê³¼ë¥¼ ë°›ì§€ ì•Šì•˜ë‹¤ë©´ true
         return currentHour >= grantHour &&
                !DataBase.Instance.hasReviveToday &&
                DataBase.Instance.lastReviveDay != currentDay;
@@ -59,8 +75,14 @@ public class ReviveController : MonoBehaviour
 
     private void CheckWorldTime(object sender, TimeSpan newTime)
     {
-        // ºÎÈ° È¿°ú ºÎ¿© ½Ã°£ÀÌ µÇ¸é È¿°ú ºÎ¿©
-        if (WorldTime.WorldTime.Instance.currentTime.timeSpan.Hours == grantHour)
+        if (!DataBase.Instance.activateRevive || WorldTime.WorldTime.Instance == null)
+        {
+            return;
+        }
+
+        // WorldTimeHourChangedëŠ” ë‚ ì§œ ì¦ê°€ ì „ì— í˜¸ì¶œë  ìˆ˜ ìžˆìœ¼ë¯€ë¡œ,
+        // WorldTimeDayChangedê¹Œì§€ í•¨ê»˜ ë°›ì•„ ë‚ ì§œ ì¦ê°€ í›„ì˜ ìž¬ì§€ê¸‰ì„ ë³´ìž¥í•œë‹¤.
+        if (WorldTime.WorldTime.Instance.currentTime.timeSpan.Hours >= grantHour)
         {
             DataBase.Instance.GrantReviveEffect();
         }
