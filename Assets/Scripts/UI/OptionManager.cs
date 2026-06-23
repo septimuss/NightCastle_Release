@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UI.Popups;
+using WorldTime;
 using UnityEngine.EventSystems;
 
 public class OptionManager : MonoBehaviour
@@ -28,9 +29,16 @@ public class OptionManager : MonoBehaviour
     [SerializeField] private GameObject bgmFocusIndicator; // 추가
     [SerializeField] private GameObject sfxFocusIndicator; // 추가
 
+    private const float MinVolume = 0.01f;
+    private const float VolumeChangeThreshold = 0.0001f;
+
     private int dropdownValue;
     private CanvasGroup menuCanvas;
     private Button startBtn;
+
+    private float lastAppliedBGMVolume = -1f;
+    private float lastAppliedSFXVolume = -1f;
+    private bool isLoadingVolumeSettings;
 
     public void Initialize(CanvasGroup _menuCanvas, Button _startBtn)
     {
@@ -41,10 +49,94 @@ public class OptionManager : MonoBehaviour
         LoadVolumeSettings();
         SetFocusIndicators(false, false);
     }
+
     private void Update()
     {
         UpdateFocusIndicator();
+        WatchVolumeSliderChanges();
     }
+
+    private void WatchVolumeSliderChanges()
+    {
+        if (isLoadingVolumeSettings)
+        {
+            return;
+        }
+
+        if (configBox == null || !configBox.activeInHierarchy)
+        {
+            return;
+        }
+
+        if (mBGMSoundSlider == null || mSFXSoundSlider == null)
+        {
+            return;
+        }
+
+        float bgmVolume = GetSafeVolume(mBGMSoundSlider.value);
+        float sfxVolume = GetSafeVolume(mSFXSoundSlider.value);
+
+        bool changed = false;
+
+        if (IsVolumeChanged(bgmVolume, lastAppliedBGMVolume))
+        {
+            ApplyBGMVolume(bgmVolume);
+            changed = true;
+        }
+
+        if (IsVolumeChanged(sfxVolume, lastAppliedSFXVolume))
+        {
+            ApplySFXVolume(sfxVolume);
+            changed = true;
+        }
+
+        if (changed)
+        {
+            SaveVolumeSettings();
+        }
+    }
+
+    private bool IsVolumeChanged(float current, float previous)
+    {
+        return previous < 0f || Mathf.Abs(current - previous) > VolumeChangeThreshold;
+    }
+
+    private float GetSafeVolume(float value)
+    {
+        return value <= MinVolume ? MinVolume : value;
+    }
+
+    private void ApplyBGMVolume(float volume)
+    {
+        SoundManager.Instance.SetVolume(SoundType.BGM, volume);
+        lastAppliedBGMVolume = volume;
+    }
+
+    private void ApplySFXVolume(float volume)
+    {
+        SoundManager.Instance.SetVolume(SoundType.SFX, volume);
+        lastAppliedSFXVolume = volume;
+    }
+
+    private void ApplyCurrentVolumeSettings(bool save)
+    {
+        if (mBGMSoundSlider == null || mSFXSoundSlider == null)
+        {
+            return;
+        }
+
+        float bgmVolume = GetSafeVolume(mBGMSoundSlider.value);
+        float sfxVolume = GetSafeVolume(mSFXSoundSlider.value);
+
+        ApplyBGMVolume(bgmVolume);
+        ApplySFXVolume(sfxVolume);
+
+        if (save)
+        {
+            SaveVolumeSettings();
+        }
+    }
+
     private void UpdateFocusIndicator() // 추가
     {
         // 옵션창이 닫혀있으면 표시 끄기
@@ -95,6 +187,7 @@ public class OptionManager : MonoBehaviour
         if (sfxFocusIndicator != null && sfxFocusIndicator.gameObject.activeSelf != sfx)
             sfxFocusIndicator.gameObject.SetActive(sfx);
     }
+
     private void LabelTextSetting()
     {
         string language = Parser.Instance.FindStringByEnum("CONFIG_LANGUAGE");
@@ -124,10 +217,10 @@ public class OptionManager : MonoBehaviour
             case 2:
                 currentLan.text = "Korean(KR)";
                 break;
-            //case 3:
+                //case 3:
                 //currentLan.text = "Traditional Chinese(CHT)";
                 //break;
-            //case 4:
+                //case 4:
                 //currentLan.text = "Simplified Chinese(CHS)";
                 //break;
         }
@@ -139,10 +232,13 @@ public class OptionManager : MonoBehaviour
         SetFocusIndicators(false, false); // 추가 (초기엔 드롭다운 포커스)
         CurrentLanguageDisplay();
         LanguageDropdownSetting();
+        ApplyCurrentVolumeSettings(false);
     }
 
     public void OnCloseOption()
     {
+        ApplyCurrentVolumeSettings(true);
+
         if (dropdownValue != Parser.Instance.currentLanguage)
         {
             if (languageChangePopup)
@@ -155,11 +251,14 @@ public class OptionManager : MonoBehaviour
                     .SetMessage(confirmMessage)
                     .OnYes(() => {
                         Parser.Instance.currentLanguage = dropdownValue;
-                        Parser.Instance.SaveGameConfig(dropdownValue, mBGMSoundSlider.value, mSFXSoundSlider.value);
+                        Parser.Instance.SaveGameConfig(dropdownValue, GetSafeVolume(mBGMSoundSlider.value), GetSafeVolume(mSFXSoundSlider.value));
+                        ApplyCurrentVolumeSettings(false);
                         Parser.Instance.StringTextParser(dropdownValue);
+                        RefreshWorldTimeDisplayLanguage();
                         CompleteOptionClose();
                     })
                     .OnNo(() => {
+                        Parser.Instance.SaveGameConfig(Parser.Instance.currentLanguage, GetSafeVolume(mBGMSoundSlider.value), GetSafeVolume(mSFXSoundSlider.value));
                         CompleteOptionClose();
                     })
                     .Show();
@@ -167,8 +266,10 @@ public class OptionManager : MonoBehaviour
             else
             {
                 Parser.Instance.currentLanguage = dropdownValue;
-                Parser.Instance.SaveGameConfig(dropdownValue, mBGMSoundSlider.value, mSFXSoundSlider.value);
+                Parser.Instance.SaveGameConfig(dropdownValue, GetSafeVolume(mBGMSoundSlider.value), GetSafeVolume(mSFXSoundSlider.value));
+                ApplyCurrentVolumeSettings(false);
                 Parser.Instance.StringTextParser(dropdownValue);
+                RefreshWorldTimeDisplayLanguage();
                 CompleteOptionClose();
             }
         }
@@ -212,6 +313,7 @@ public class OptionManager : MonoBehaviour
         //languageDropdown.options.Add(new TMP_Dropdown.OptionData("Traditional Chinese(CHT)"));
         //languageDropdown.options.Add(new TMP_Dropdown.OptionData("Simplified Chinese(CHS)"));
         languageDropdown.value = Parser.Instance.currentLanguage;
+        dropdownValue = Parser.Instance.currentLanguage;
         languageDropdown.RefreshShownValue();
         languageDropdown.Select();
     }
@@ -223,33 +325,58 @@ public class OptionManager : MonoBehaviour
 
     public void BGMValueChanged()
     {
-        float volume = mBGMSoundSlider.value <= 0.01f ? 0.01f : mBGMSoundSlider.value;
-        SoundManager.Instance.SetVolume(SoundType.BGM, volume);
-        SaveVolumeSettings(); // 추가
+        ApplyCurrentVolumeSettings(true);
     }
 
     public void SFXValueChanged()
     {
-        float volume = mSFXSoundSlider.value <= 0.01f ? 0.01f : mSFXSoundSlider.value;
-        SoundManager.Instance.SetVolume(SoundType.SFX, volume);
-        SaveVolumeSettings(); // 추가
+        ApplyCurrentVolumeSettings(true);
     }
 
     private void SaveVolumeSettings()
     {
-        float bgmVolume = mBGMSoundSlider.value <= 0.01f ? 0.01f : mBGMSoundSlider.value;
-        float sfxVolume = mSFXSoundSlider.value <= 0.01f ? 0.01f : mSFXSoundSlider.value;
+        if (mBGMSoundSlider == null || mSFXSoundSlider == null)
+        {
+            return;
+        }
+
+        float bgmVolume = GetSafeVolume(mBGMSoundSlider.value);
+        float sfxVolume = GetSafeVolume(mSFXSoundSlider.value);
         Parser.Instance.SaveGameConfig(Parser.Instance.currentLanguage, bgmVolume, sfxVolume);
     }
 
     private void LoadVolumeSettings()
     {
+        isLoadingVolumeSettings = true;
+
         // 저장된 볼륨 값으로 슬라이더 설정
         Option option = Serializer.Load<Option>("option");
         if (option != null)
         {
-            mBGMSoundSlider.value = option.bgmVolume;
-            mSFXSoundSlider.value = option.sfxVolume;
+            float bgmVolume = GetSafeVolume(option.bgmVolume);
+            float sfxVolume = GetSafeVolume(option.sfxVolume);
+
+            if (mBGMSoundSlider != null)
+            {
+                mBGMSoundSlider.SetValueWithoutNotify(bgmVolume);
+            }
+
+            if (mSFXSoundSlider != null)
+            {
+                mSFXSoundSlider.SetValueWithoutNotify(sfxVolume);
+            }
+        }
+
+        isLoadingVolumeSettings = false;
+        ApplyCurrentVolumeSettings(false);
+    }
+    private void RefreshWorldTimeDisplayLanguage()
+    {
+        WorldTimeDisplay worldTimeDisplay = FindFirstObjectByType<WorldTimeDisplay>();
+
+        if (worldTimeDisplay != null)
+        {
+            worldTimeDisplay.RefreshTimeLabels();
         }
     }
 }

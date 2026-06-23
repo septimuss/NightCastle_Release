@@ -40,6 +40,9 @@ public class BehavioutGhostAttack : StateMachineBehaviour
             case 4:
                 noRange = true;
                 break;
+            default:
+                noRange = true;
+                break;
         }
     }
 

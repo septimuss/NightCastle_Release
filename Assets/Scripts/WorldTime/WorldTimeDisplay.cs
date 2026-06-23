@@ -16,8 +16,7 @@ namespace WorldTime
         private void Start()
         {
             WorldTime.Instance.WorldTimeChanged += OnWorldTimeChanged;
-            hour = Parser.Instance.FindStringByEnum("LABEL_HOUR");
-            day = Parser.Instance.FindStringByEnum("LABEL_DAY");
+            RefreshTimeLabels();
         }
 
         private void OnDestroy()
@@ -33,6 +32,17 @@ namespace WorldTime
         {
             time.SetText(WorldTime.Instance.currentTime.timeSpan.Hours.ToString() + hour);
             days.SetText(WorldTime.Instance.currentTime.days.ToString() + day);
+        }
+        public void RefreshTimeLabels()
+        {
+            hour = Parser.Instance.FindStringByEnum("LABEL_HOUR");
+            day = Parser.Instance.FindStringByEnum("LABEL_DAY");
+
+            if (WorldTime.Instance != null)
+            {
+                time.SetText(WorldTime.Instance.currentTime.timeSpan.Hours.ToString() + hour);
+                days.SetText(WorldTime.Instance.currentTime.days.ToString() + day);
+            }
         }
     }
     

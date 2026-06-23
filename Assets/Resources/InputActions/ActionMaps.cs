@@ -120,15 +120,6 @@ namespace ControlMap
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""DialogSkip"",
-                    ""type"": ""Button"",
-                    ""id"": ""0bda1e68-8ec6-481b-9084-b2633f878fd9"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -250,28 +241,6 @@ namespace ControlMap
                     ""processors"": """",
                     ""groups"": "";KeyBoard"",
                     ""action"": ""Cancle"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""99654b5e-4487-40a4-b7af-788f8f259324"",
-                    ""path"": ""<Gamepad>/leftShoulder"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": "";GamePad"",
-                    ""action"": ""DialogSkip"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""d6b7a527-a560-4ec6-9b5e-181be2f2b872"",
-                    ""path"": ""<Keyboard>/s"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": "";KeyBoard"",
-                    ""action"": ""DialogSkip"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1262,7 +1231,6 @@ namespace ControlMap
             m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
             m_UI_Confirm = m_UI.FindAction("Confirm", throwIfNotFound: true);
             m_UI_Cancle = m_UI.FindAction("Cancle", throwIfNotFound: true);
-            m_UI_DialogSkip = m_UI.FindAction("DialogSkip", throwIfNotFound: true);
             // Player
             m_Player = asset.FindActionMap("Player", throwIfNotFound: true);
             m_Player_Move = m_Player.FindAction("Move", throwIfNotFound: true);
@@ -1381,7 +1349,6 @@ namespace ControlMap
         private readonly InputAction m_UI_Navigate;
         private readonly InputAction m_UI_Confirm;
         private readonly InputAction m_UI_Cancle;
-        private readonly InputAction m_UI_DialogSkip;
         /// <summary>
         /// Provides access to input actions defined in input action map "UI".
         /// </summary>
@@ -1405,10 +1372,6 @@ namespace ControlMap
             /// Provides access to the underlying input action "UI/Cancle".
             /// </summary>
             public InputAction @Cancle => m_Wrapper.m_UI_Cancle;
-            /// <summary>
-            /// Provides access to the underlying input action "UI/DialogSkip".
-            /// </summary>
-            public InputAction @DialogSkip => m_Wrapper.m_UI_DialogSkip;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -1444,9 +1407,6 @@ namespace ControlMap
                 @Cancle.started += instance.OnCancle;
                 @Cancle.performed += instance.OnCancle;
                 @Cancle.canceled += instance.OnCancle;
-                @DialogSkip.started += instance.OnDialogSkip;
-                @DialogSkip.performed += instance.OnDialogSkip;
-                @DialogSkip.canceled += instance.OnDialogSkip;
             }
 
             /// <summary>
@@ -1467,9 +1427,6 @@ namespace ControlMap
                 @Cancle.started -= instance.OnCancle;
                 @Cancle.performed -= instance.OnCancle;
                 @Cancle.canceled -= instance.OnCancle;
-                @DialogSkip.started -= instance.OnDialogSkip;
-                @DialogSkip.performed -= instance.OnDialogSkip;
-                @DialogSkip.canceled -= instance.OnDialogSkip;
             }
 
             /// <summary>
@@ -2150,13 +2107,6 @@ namespace ControlMap
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnCancle(InputAction.CallbackContext context);
-            /// <summary>
-            /// Method invoked when associated input action "DialogSkip" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-            /// </summary>
-            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-            void OnDialogSkip(InputAction.CallbackContext context);
         }
         /// <summary>
         /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Player" which allows adding and removing callbacks.

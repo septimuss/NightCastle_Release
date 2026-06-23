@@ -36,7 +36,7 @@ public class DayDisplayManager : MonoBehaviour
     {
         int days = WorldTime.WorldTime.Instance.currentTime.days;
         // 5, 10, 15일에만 경고색
-        bool isAlertDay = (days == 5 || days == 10 || days == 15);
+        bool isAlertDay = (days == 5 || days == 10 || days == 15 || days == 20 || days == 25);
         dayText.color = isAlertDay ? alertColor : normalColor;
         dayText.text = "DAY " + days.ToString();
         coroutine = StartCoroutine(DayTextFadeIn());

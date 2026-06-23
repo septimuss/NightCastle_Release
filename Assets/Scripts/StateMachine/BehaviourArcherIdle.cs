@@ -75,6 +75,10 @@ public class BehaviourArcherIdle : StateMachineBehaviour
 
             case 4:
                 return useArrowRainBeforeDashOnLevel4;
+            case 5:
+                return useArrowRainBeforeDashOnLevel4;
+            case 6:
+                return useArrowRainBeforeDashOnLevel4;
 
             default:
                 return false;

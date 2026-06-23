@@ -9,7 +9,7 @@
 1201|1200|102|normal|We’ll use this chapel as our base.|この礼拝堂を拠点にします。|이 예배당을 거점으로 삼을겁니다.|我們將以這座禮拜堂為據點。|我们将以这座礼拜堂为据点。
 1202|1200|102|anger|I’ll begin the purification now. / Please protect me from the demons.|これから浄化を始めます。/ 悪魔から私を守ってください。|이제부터 정화를 시작하겠습니다. /악마들로부터 저를 지켜주세요.|現在開始進行淨化。/請保護我免受惡魔傷害。|现在开始进行净化。/请保护我免受恶魔伤害。
 1203|1200|101|normal|Leave it to me.|俺に任せろ。|맡겨줘.|交給我吧。|交给我吧。
-1301|1300|102|normal|It’s safe now. / Thank you for guarding me, Enoch.|もう安全ですね。/ 守ってくれてありがとう、エノク。|이제 안전하군요. /지켜줘서 고마워요. 에녹.|現在安全了。/謝謝你的保護。伊諾克。|现在安全了。/谢谢你的保护。伊诺克。
+1301|1300|102|normal|It’s safe now. / Thank you for guarding me, Enoch.|もう安全ですね。/守ってくれてありがとう、エノク。|이제 안전하군요. /지켜줘서 고마워요. 에녹.|現在安全了。/謝謝你的保護。伊諾克。|现在安全了。/谢谢你的保护。伊诺克。
 1302|1300|101|normal|Think nothing of it. / What can we do at the base?|礼には及ばない。/ 拠点では何ができる？|천만에. /거점에서는 뭘 할 수 있지?|不客氣。/在據點能做什麼？|不客气。/在据点能做什么？
 1303|1300|102|normal|The sisters and supporters dispatched by the Order will aid our mission.|教団から派遣された修道女たちと協力者が、私たちの任務を助けてくれます。|교단에서 파견된 자매들과 조력자가 우리의 임무를 도울거예요.|教團派遣的姐妹和協助者會幫助我們的任務。|教团派遣的姐妹和协助者会帮助我们的任务。
 1304|1300|102|normal|But for now, rescuing them comes first.|ですが今は、彼女たちの救出が先です。|하지만 지금은 그들을 구출하는 것이 먼저입니다.|但現在首要任務是救出他們。|但现在首要任务是救出他们。
@@ -24,9 +24,41 @@
 1405|1400|102|normal|Please return before midnight every day.|毎日、必ず真夜中になる前に戻ってきてください。|매일 자정을 넘기기 전에 돌아와주세요.|請在每天午夜前回來。|请在每天午夜前回来。
 1406|1400|102|normal|In your current state, the castle’s night is extremely dangerous.|今のあなたに、この城の夜は非常に危険です。|지금의 당신에게 이 성의 밤은 매우 위험합니다.|對現在的你來說，這座城堡的夜晚非常危險。|对现在的你来说，这座城堡的夜晚非常危险。
 1407|1400|101|normal|I’ll take caution. Then I’ll begin the exploration.|用心しよう。では探索を始める。|주의하지. 그럼 탐색을 시작하겠다.|我會注意的。那麼開始探索吧。|我会注意的。那么开始探索吧。
-1501|1500|102|normal|It’s certainly an empty chapel. The purification rite is possible.|確かに空の礼拝堂ですね。浄化の儀式が行えます。|확실히 빈 예배당이네요. 정화 의식이 가능합니다.|確實是空的禮拜堂。可以進行淨化儀式。|确实是空的礼拜堂。可以进行净化仪式。
-1502|1500|101|normal|Rest easy. I’ll protect you this time as well.|安心しろ。今回も必ず守り抜いてみせる。|안심하도록. 이번에도 반드시 지켜내 보이겠다.|放心吧。這次我也一定會守住。|放心吧。这次我也一定会守住。
-1503|1500|102|normal|Then I’ll begin. / I’m counting on you, Enoch.|それでは始めます。/ よろしくお願いします、エノク。|그럼 시작하겠습니다. /잘 부탁드립니다. 에녹.|那麼開始了。/拜託了。伊諾克。|那么开始了。/拜托了。伊诺克。
+1501|1500|102|normal|It’s certainly an empty chapel. /The purification rite is possible.|確かに空の礼拝堂ですね /浄化の儀式が行えます。|확실히 빈 예배당이네요. /정화 의식이 가능합니다.|確實是空的禮拜堂。可以進行淨化儀式。|确实是空的礼拜堂。可以进行净化仪式。
+1502|1500|102|normal|From the terrain, it looks like we’ll need to be prepared for attacks from above.|地形から見て、上方からの攻撃に備える必要がありそうです。|지형 상 위쪽에서의 공격에 대비할 필요가 있어보입니다.|DUMMY|DUMMY
+1503|1500|101|normal|Don’t worry./I should be able to counter them with Divine Ray.|心配するな。/神聖な光線で対応できるはずだ。|걱정마./신성한 광선으로 대응할 수 있을 것이다.|放心吧。這次我也一定會守住。|放心吧。这次我也一定会守住。
+1504|1500|102|normal|Then I’ll begin. / I’m counting on you, Enoch.|それでは始めます。/ よろしくお願いします、エノク。|그럼 시작하겠습니다. /잘 부탁드립니다. 에녹.|那麼開始了。/拜託了。伊諾克。|那么开始了。/拜托了。伊诺克。
+1521|1520|102|normal|This place could serve as a base for exploring the underground waterways.|ここは地下水路探索の拠点にできそうですね。|이곳은 지하수로 탐색의 거점이 될 수 있겠네요.|DUMMY|DUMMY
+1522|1520|101|normal|Rebecca./Before we begin the purification, I have a question.|レベッカ。/浄化を始める前に聞きたいことがある。|레베카./정화를 시작하기 전에 질문이 있다만..|DUMMY|DUMMY
+1523|1520|102|normal|Yes. If it is something I can answer.|はい。私に答えられることでしたら。|네. 제가 답할 수 있는 일이라면.|DUMMY|DUMMY
+1524|1520|101|normal|What is that unfamiliar object floating up there?/It seems to be connected to the device below.|あの上に浮かんでいる見慣れない物体は何だ？/下の装置とつながっているようだが……|저 위쪽에 떠 있는 못보던 물체는 뭐지?/아래쪽 장치와 연결된 것으로 보이는데..|DUMMY|DUMMY
+1525|1520|102|normal|This Batory Castle is undergoing an otherworldly transformation./Malice made manifest is warping the castle’s structure and, at times, testing our faith.|このバトリー城では異界化が進んでいます。/実体化した悪意が城の構造を歪め、時には信仰を試すのです。|이 바토리 성은 이계화가 진행 중이예요./실체화된 악의가 성의 구조를 왜곡하고, 때로는 믿음을 시험하지요.|DUMMY|DUMMY
+1526|1520|101|normal|Hmm… More concretely?|うむ……具体的には？|으음... 구체적으로 말해서?|DUMMY|DUMMY
+1527|1520|102|normal|In other words.../I’m saying I don’t really know either.|つまり……/私にもよく分からない、ということです。|그러니까.../저도 잘 모르겠다는 이야기랍니다.|DUMMY|DUMMY
+1528|1520|101|normal|… …|… …|... ...|DUMMY|DUMMY
+1529|1520|102|normal|It may be a clue to the purification./Trust your instincts, Enoch.|もしかすると浄化の手がかりになるかもしれません。/あなたの直感を信じてください、エノク。|어쩌면 정화의 단서가 될지도 모르죠./당신의 직관을 믿으세요. 에녹.|DUMMY|DUMMY
+1541|1540|101|normal|To explore the heart of the castle, we must purify this chapel.|城の中心部を探索するには、この礼拝堂を浄化しなければならない。|성 중심부의 탐색을 위해서는 이 예배당을 정화해야만 한다.|DUMMY|DUMMY
+1542|1540|102|normal|I hear Lady Katarina organized a fairly large investigation party.|カタリナ様はかなり大規模な調査団を編成したそうです。|카타리나님은 상당한 규모의 조사단을 편성했다고 합니다.|DUMMY|DUMMY
+1543|1540|102|normal|This area may be just that vast and extensive.|それだけこの区域は広大なのかもしれませんね。|그만큼 이 구역은 넓고 방대할지도 모르겠네요.|DUMMY|DUMMY
+1544|1540|101|normal|But the chapel’s structure is plain enough./Are they planning to force their way straight through?|だが礼拝堂の構造は平凡だな。/正面から押し切るつもりか？|하지만 예배당의 구조는 평범하군./정면으로 밀어붙일 작정인가?|DUMMY|DUMMY
+1545|1540|102|normal|Don’t let your guard down, Enoch./I’ll begin the purification.|油断しないでください、エノク。/浄化を始めます。|방심하지 마세요. 에녹./정화를 시작하겠습니다.|DUMMY|DUMMY
+1551|1550|102|normal|These terrain features and structures.../The otherworldly transformation has progressed severely.|この地形と構造は……/異界化が深刻に進んでいますね。|이 지형과 구조들은.../이계화가 심각하게 진행되었군요.|DUMMY|DUMMY
+1552|1550|101|normal|Humans learn./This time, I’ve seen through it.|人間は学習するものだ。/今回は見抜いた。|인간은 학습하는 법이지./이번에는 간파했다.|DUMMY|DUMMY
+1553|1550|102|normal|It’s good to see you so confident, Enoch./Would you tell me as well?|自信があるのは良いことですね、エノク。/私にも教えていただけますか？|자신감이 보기 좋네요. 에녹./저에게도 알려주시겠어요?|DUMMY|DUMMY
+1554|1550|101|normal|When you step onto these platforms here, pillars rise from below.|ここにある足場の上に乗ると、下から柱がせり上がる仕組みになっている。|여기 이 발판들 위로 올라서면 아래쪽에 기둥이 솟아오르는 구조로 되어있어.|DUMMY|DUMMY
+1555|1550|102|normal|Hmm, hmm... I see./...And then?|ふむふむ……なるほど。/……それで？|흠흠... 과연./...그래서요?|DUMMY|DUMMY
+1556|1550|101|normal|...That is all I know.|……それ以上は分からん。|...그 이상은 모른다.|DUMMY|DUMMY
+1557|1550|102|normal|… …|…… ……|... ...|DUMMY|DUMMY
+1558|1550|101|normal|W-what is that reaction?/I’m sure it will be useful somewhere.|な、何だ、その反応は。/どこかで役に立つだろう。|뭐, 뭔가. 그 반응은./어딘가에 쓸모가 있겠지.|DUMMY|DUMMY
+1559|1550|102|normal|Sigh... In the end, we have no choice but to try it ourselves again.|はぁ……結局今回も、直接ぶつかってみるしかなさそうですね。|휴... 결국 이번에도 직접 부딪혀보는 수 밖에 없군요.|DUMMY|DUMMY
+1560|1550|101|normal|Let’s begin the ritual, Rebecca.|儀式を始めよう、レベッカ。|의식을 시작하자. 레베카.|DUMMY|DUMMY
+1571|1570|102|normal|This is the second chapel in the spire./I sense powerful malice here.|尖塔の礼拝堂は二つ目ですね。/ここから強大な悪意を感じます。|첨탑의 예배당은 두번째네요./이곳에서 강대한 악의를 느낍니다.|DUMMY|DUMMY
+1572|1570|101|normal|We keep climbing higher and higher... /I can’t tell how far this goes.|だんだん高い場所へ上っているが…… /どこまで続いているのか分からんな。|점점 높은 곳으로 올라가고 있는데... /어디까지 이어지고 있을지 모르겠군.|DUMMY|DUMMY
+1573|1570|102|normal|The space inside the castle can no longer be measured by ordinary perception.|すでに城内の空間は、日常的な感覚では測れません。|이미 성 내부의 공간은 일상적인 감각으로 측정할 수 없습니다.|DUMMY|DUMMY
+1574|1570|102|normal|But I have a feeling this will be the final chapel.|でも、今回が最後の礼拝堂になるような予感がします。|하지만 이번이 마지막 예배당일 것 같다는 예감이 들어요.|DUMMY|DUMMY
+1575|1570|101|normal|Let’s hope so./If we find Mircea, I’ll have plenty to ask him.|そう願おう。/ミルチャを見つけたら、奴に聞きたいことが山ほどある。|그러길 빌지./미르체를 찾으면 그에게 물어볼게 많아.|DUMMY|DUMMY
+1576|1570|102|normal|Please focus on the purification ritual for now./This will likely be the harshest trial yet.|今は浄化の儀式に集中してください。/おそらく最も過酷な試練になるでしょう。|지금은 정화의 의식에 집중해주세요./아마도 가장 혹독한 시련이 될테죠.|DUMMY|DUMMY
+1577|1570|101|normal|Rest easy. /I’ll protect you this time as well.|安心しろ。/今回も必ず守り抜いてみせる。|안심하도록. /이번에도 반드시 지켜내 보이겠다.|DUMMY|DUMMY
 1601|1600|101|normal|Darius! Are you unharmed?|ダリウス！ 無事だったか？|다리우스!/무사했었나!|達里烏斯！/你沒事吧！|达里乌斯！/你没事吧！
 1602|1600|301|normal|What the… Enoch Lestard. / You came too?|なんだ…エノク レスタードか。/ お前も来たのか？|뭐야... 에녹 레스타드./너도 왔냐?|什麼嘛……伊諾克·萊斯塔德。/你也來了嗎？|什么嘛……伊诺克·莱斯塔德。/你也来了吗？
 1603|1600|101|normal|Where are the knights who came to investigate?|調査に来た騎士団の連中はどこだ？|조사하러 온 기사단의 인원들은 어디있지?|來調查的騎士團成員在哪裡？|来调查的骑士团成员在哪里？
@@ -99,31 +131,31 @@
 2012|2010|102|normal|I believe he’s still alive, as he is an exceptional swordsman.|卓越した剣士でもありますから、ご存命だと信じています。|탁월한 검사이시니 무사하시리라 믿어요.|他也是卓越的劍士，相信他還活著。|他也是卓越的剑士，相信他还活着。
 2021|2020|102|normal|You can now use transmission|転送が使えるようになりました。|전송을 사용할 수 있게 되었습니다.|可以使用傳送了。|可以使用传送了。
 2022|2020|102|normal|Whenever you need, you can instantly return to the previous chapel.|必要な時は、いつでも以前の礼拝堂へ即座に移動できますよ。|언제든 필요하다면 기존의 예배당으로 즉시 이동할 수 있어요.|隨時有需要都可以立即移動到已有的禮拜堂。|随时有需要都可以立即移动到已有的礼拜堂。
-2031|2030|102|normal|이 성에 도착하고나서 날자가 흐를수록 악의 힘이 강대해지는 것을 느껴요.|이 성에 도착하고나서 날자가 흐를수록 악의 힘이 강대해지는 것을 느껴요.|이 성에 도착하고나서 날자가 흐를수록 악의 힘이 강대해지는 것을 느껴요.|DUMMY|DUMMY
-2032|2030|102|normal|가능한 매일 레벨을 올릴 수 있도록 하세요./곧 새로운 악마들이 등장할거예요.|가능한 매일 레벨을 올릴 수 있도록 하세요./곧 새로운 악마들이 등장할거예요.|가능한 매일 레벨을 올릴 수 있도록 하세요./곧 새로운 악마들이 등장할거예요.|DUMMY|DUMMY
-2041|2040|102|normal|벤카의 말에 따르면 무기제련사 세레네와 지하수로 근처에서 헤어졌다고 해요.|벤카의 말에 따르면 무기제련사 세레네와 지하수로 근처에서 헤어졌다고 해요.|벤카의 말에 따르면 무기제련사 세레네와 지하수로 근처에서 헤어졌다고 해요.|DUMMY|DUMMY
-2042|2040|102|normal|그녀는 아직 젊지만 세인트의 칭호를 받을만큼 강한 신앙심의 소유자입니다.|그녀는 아직 젊지만 세인트의 칭호를 받을만큼 강한 신앙심의 소유자입니다.|그녀는 아직 젊지만 세인트의 칭호를 받을만큼 강한 신앙심의 소유자입니다.|DUMMY|DUMMY
-2043|2040|102|normal|자기 몸정도는 지킬 수 있을거예요./부디 그녀를 찾아서 도와주세요.|자기 몸정도는 지킬 수 있을거예요./부디 그녀를 찾아서 도와주세요.|자기 몸정도는 지킬 수 있을거예요./부디 그녀를 찾아서 도와주세요.|DUMMY|DUMMY
-2051|2050|102|normal|지하수로 깊숙한 곳에는 그림자기사 쟈파르님이 고립되어 있을지도 몰라요..|지하수로 깊숙한 곳에는 그림자기사 쟈파르님이 고립되어 있을지도 몰라요..|지하수로 깊숙한 곳에는 그림자기사 쟈파르님이 고립되어 있을지도 몰라요..|DUMMY|DUMMY
-2052|2050|102|normal|원래 어쎄신이셨던 분이니 그 단련된 정신에는 악이 깃들지 못할겁니다.|원래 어쎄신이셨던 분이니 그 단련된 정신에는 악이 깃들지 못할겁니다.|원래 어쎄신이셨던 분이니 그 단련된 정신에는 악이 깃들지 못할겁니다.|DUMMY|DUMMY
-2061|2060|102|normal|저의 예감이지만 응접실부근에는 카발리스트 라시드가 있을 것 같아요.|저의 예감이지만 응접실부근에는 카발리스트 라시드가 있을 것 같아요.|저의 예감이지만 성 안쪽에는 카발리스트 라시드가 있을 것 같아요.|DUMMY|DUMMY
-2062|2060|102|normal|그는 교단 소속이 아니지만, 비의와 신비에 관해서는 전문가입니다.|그는 교단 소속이 아니지만, 비의와 신비에 관해서는 전문가입니다.|그는 교단 소속이 아니지만, 비의와 신비에 관해서는 전문가입니다.|DUMMY|DUMMY
-2063|2060|102|normal|우리들이 임무를 완수하는데 큰 도움을 줄거예요.|우리들이 임무를 완수하는데 큰 도움을 줄거예요.|우리들이 임무를 완수하는데 큰 도움을 줄거예요.|DUMMY|DUMMY
-2071|2070|102|normal|대강당에서는 신왕 라시드의 조카이자 궁정기사로 이름높은 카타리나님을 찾아야합니다.|대강당에서는 신왕 라시드의 조카이자 궁정기사로 이름높은 카타리나님을 찾아야합니다.|대강당에서는 신왕 라시드의 조카이자 궁정기사로 이름높은 카타리나님을 찾아야합니다.|DUMMY|DUMMY
-2072|2070|102|normal|카타리나님은 활의 명수이기도 합니다./간단히 당하실 분이 아니예요.|카타리나님은 활의 명수이기도 합니다./간단히 당하실 분이 아니예요.|카타리나님은 활의 명수이기도 합니다./간단히 당하실 분이 아니예요.|DUMMY|DUMMY
-2073|2070|102|normal|이번에야말로 반드시 구출할 수 있기를 기도할게요.|이번에야말로 반드시 구출할 수 있기를 기도할게요.|이번에야말로 반드시 구출할 수 있기를 기도할게요.|DUMMY|DUMMY
-2081|2080|102|normal|...이제 최후의 기사만이 남았네요.|...이제 최후의 기사만이 남았네요.|...이제 최후의 기사만이 남았네요.|DUMMY|DUMMY
-2082|2080|102|normal|젊은 시절부터 신왕 라시드와 함께 전장을 누빈, 노장 미르체님./그 충성심은 누구나 인정하고 있죠.|젊은 시절부터 신왕 라시드와 함께 전장을 누빈, 노장 미르체님./그 충성심은 누구나 인정하고 있죠.|젊은 시절부터 신왕 라시드와 함께 전장을 누빈, 노장 미르체님./그 충성심은 누구나 인정하고 있죠.|DUMMY|DUMMY
-2083|2080|102|normal|미르체님은 성의 첨탑으로 향하셨다고 합니다.|미르체님은 성의 첨탑으로 향하셨다고 합니다.|미르체님은 성의 첨탑으로 향하셨다고 합니다.|DUMMY|DUMMY
-2091|2090|102|normal|불멸의 존재와 맞설 수 있는 방법이 뭐가 있을까요?|불멸의 존재와 맞설 수 있는 방법이 뭐가 있을까요?|불멸의 존재와 맞설 수 있는 방법이 뭐가 있을까요?|DUMMY|DUMMY
-2092|2090|102|normal|어쩌면 성좌석이 그 열쇠를 쥐고 있을지도 모른다는 예감이 듭니다.|어쩌면 성좌석이 그 열쇠를 쥐고 있을지도 모른다는 예감이 듭니다.|어쩌면 성좌석이 그 열쇠를 쥐고 있을지도 모른다는 예감이 듭니다.|DUMMY|DUMMY
-2151|2150|102|normal|신들은 오래전부터 이 세계에 직접 관여하지 않으십니다.|신들은 오래전부터 이 세계에 직접 관여하지 않으십니다.|신들은 오래전부터 이 세계에 직접 관여하지 않으십니다.|DUMMY|DUMMY
-2152|2150|102|normal|우리는 기도를 통해 주신 그노시스의 무의식에 작은 파문을 일으키고, 그 반향이 다시 돌아오는 것뿐이죠.|우리는 기도를 통해 주신 그노시스의 무의식에 작은 파문을 일으키고, 그 반향이 다시 돌아오는 것뿐이죠.|우리는 기도를 통해 주신 그노시스의 무의식에 작은 파문을 일으키고, 그 반향이 다시 돌아오는 것뿐이죠.|DUMMY|DUMMY
-2153|2150|102|normal|하지만 신격을 잃은 릴리스는 다릅니다./불멸의 영혼이기에, 수육하여 세계의 질서를 무너뜨리려 하죠.|하지만 신격을 잃은 릴리스는 다릅니다./불멸의 영혼이기에, 수육하여 세계의 질서를 무너뜨리려 하죠.|하지만 신격을 잃은 릴리스는 다릅니다./불멸의 영혼이기에, 수육하여 세계의 질서를 무너뜨리려 하죠.|DUMMY|DUMMY
-2154|2150|102|normal|교단은 여러번 그녀를 막아냈지만, 설마 바토리의 혈통에 숨어있었다니...|교단은 여러번 그녀를 막아냈지만, 설마 바토리의 혈통에 숨어있었다니...|교단은 여러번 그녀를 막아냈지만, 설마 바토리의 혈통에 숨어있었다니...|DUMMY|DUMMY
-2155|2150|102|normal|힘겨운 싸움이 될거예요./에녹. 반드시 무사히 돌아오셔야 해요.|힘겨운 싸움이 될거예요./에녹. 반드시 무사히 돌아오셔야 해요.|힘겨운 싸움이 될거예요./에녹. 반드시 무사히 돌아오셔야 해요.|DUMMY|DUMMY
-2161|2160|102|normal|오늘로서 바토리 성의 탐색은 막을 내리게 됩니다.|오늘로서 바토리 성의 탐색은 막을 내리게 됩니다.|오늘로서 바토리 성의 탐색은 막을 내리게 됩니다.|DUMMY|DUMMY
-2162|2160|102|normal|결과가 어떻게 되었든 최선을 다해보죠.|결과가 어떻게 되었든 최선을 다해보죠.|결과와 상관없이 우리의 여정은 무의미한 것이 아니였다고 믿어요.|DUMMY|DUMMY
+2031|2030|102|normal|Since we arrived at this castle, I can feel the power of malice growing stronger with each passing day.|この城に到着してから、日が経つごとに悪意の力が強大になっていくのを感じます。|이 성에 도착하고나서 날자가 흐를수록 악의 힘이 강대해지는 것을 느껴요.|DUMMY|DUMMY
+2032|2030|102|normal|Try to level up every day if you can./New demons will soon appear.|できる限り毎日レベルを上げるようにしてください。/まもなく新たな悪魔たちが現れるでしょう。|가능한 매일 레벨을 올릴 수 있도록 하세요./곧 새로운 악마들이 등장할거예요.|DUMMY|DUMMY
+2041|2040|102|normal|According to Venka, she was separated from the forgemaster Serene near the underground waterways.|ベンカの話では、製錬師セレーネとは地下水路の近くではぐれたそうです。|벤카의 말에 따르면 무기제련사 세레네와 지하수로 근처에서 헤어졌다고 해요.|DUMMY|DUMMY
+2042|2040|102|normal|She is still young, but her faith is strong enough to have earned the title of Saint.|彼女はまだ若いですが、セイントの称号を受けるほど強い信仰心の持ち主です。|그녀는 아직 젊지만 세인트의 칭호를 받을만큼 강한 신앙심의 소유자입니다.|DUMMY|DUMMY
+2043|2040|102|normal|She should be able to protect herself, at least./Please find her and help her.|自分の身くらいは守れるはずです。/どうか彼女を見つけて助けてください。|자기 몸정도는 지킬 수 있을거예요./부디 그녀를 찾아서 도와주세요.|DUMMY|DUMMY
+2051|2050|102|normal|Sir Ja’far, the Shadow Knight, may be isolated deep within the underground waterways.|地下水路の奥深くには、影の騎士ジャファル様が孤立しているかもしれません。|지하수로 깊숙한 곳에는 그림자기사 쟈파르님이 고립되어 있을지도 몰라요..|DUMMY|DUMMY
+2052|2050|102|normal|He was originally an assassin, so evil should not be able to take root in his disciplined mind.|もともと暗殺者だった方ですから、その鍛え抜かれた精神に悪が宿ることはないはずです。|원래 어쎄신이셨던 분이니 그 단련된 정신에는 악이 깃들지 못할겁니다.|DUMMY|DUMMY
+2061|2060|102|normal|It is only my intuition, but I feel that the cabalist Rashid is somewhere inside the castle.|私の予感ですが、城の奥にはカバリストのラシードがいるような気がします。|저의 예감이지만 성 안쪽에는 카발리스트 라시드가 있을 것 같아요.|DUMMY|DUMMY
+2062|2060|102|normal|He is not a member of the Order, but he is an expert in arcana and mysteries.|彼は教団所属ではありませんが、秘儀と神秘に関しては専門家です。|그는 교단 소속이 아니지만, 비의와 신비에 관해서는 전문가입니다.|DUMMY|DUMMY
+2063|2060|102|normal|He will be a great help in completing our mission.|私たちが任務を果たすうえで、大きな助けになってくれるでしょう。|우리들이 임무를 완수하는데 큰 도움을 줄거예요.|DUMMY|DUMMY
+2071|2070|102|normal|In the great hall, we must find Lady Katarina, God-King Renas’s niece and a renowned court knight.|大広間では、神王レナスの姪であり、宮廷騎士として名高いカタリナ様を探さなければなりません。|대강당에서는 신왕 레나스의 조카이자 궁정기사로 이름높은 카타리나님을 찾아야합니다.|DUMMY|DUMMY
+2072|2070|102|normal|Lady Katarina is also a master archer./She is not someone who would be defeated easily.|カタリナ様は弓の名手でもあります。/簡単に倒される方ではありません。|카타리나님은 활의 명수이기도 합니다./간단히 당하실 분이 아니예요.|DUMMY|DUMMY
+2073|2070|102|normal|I’ll pray that this time, we will surely be able to rescue her.|今度こそ必ず救出できるよう祈っています。|이번에야말로 반드시 구출할 수 있기를 기도할게요.|DUMMY|DUMMY
+2081|2080|102|normal|...Now only the final knight remains.|……これで最後の騎士だけが残りましたね。|...이제 최후의 기사만이 남았네요.|DUMMY|DUMMY
+2082|2080|102|normal|Sir Mircea, the Knight of the Sacred Spear, who has fought alongside God-King Renas since their youth...|若き日から神王レナスと共に戦場を駆けた聖槍の騎士、ミルチャ様……|젊은 시절부터 신왕 레나스와 함께 전장을 누빈 성창의 기사 미르체님...|DUMMY|DUMMY
+2083|2080|102|normal|Sir Mircea is said to have headed for the castle’s spire.|ミルチャ様は城の尖塔へ向かったと伝えられています。|미르체님은 성의 첨탑으로 향하셨다고 합니다.|DUMMY|DUMMY
+2091|2090|102|normal|What method could there be to stand against an immortal being?|不滅の存在に立ち向かう方法など、あるのでしょうか？|불멸의 존재와 맞설 수 있는 방법이 뭐가 있을까요?|DUMMY|DUMMY
+2092|2090|102|normal|I have a feeling the Zodiac Stones may hold the key.|もしかすると星座石がその鍵を握っているのかもしれない、そんな予感がします。|어쩌면 성좌석이 그 열쇠를 쥐고 있을지도 모른다는 예감이 듭니다.|DUMMY|DUMMY
+2151|2150|102|normal|The gods have not directly intervened in this world for a very long time.|神々は遠い昔から、この世界に直接関与しておられません。|신들은 오래전부터 이 세계에 직접 관여하지 않으십니다.|DUMMY|DUMMY
+2152|2150|102|normal|Through prayer, we merely stir a small ripple in the unconscious of Lord Gnosis, and receive its echo in return.|私たちは祈りを通じて主神グノーシスの無意識に小さな波紋を起こし、その反響が返ってくるだけなのです。|우리는 기도를 통해 주신 그노시스의 무의식에 작은 파문을 일으키고, 그 반향이 다시 돌아오는 것뿐이죠.|DUMMY|DUMMY
+2153|2150|102|normal|But Lilith, who lost her divinity, is different./Because hers is an immortal soul, she seeks to incarnate and overturn the order of the world.|ですが、神格を失ったリリスは違います。/不滅の魂であるがゆえに、受肉して世界の秩序を崩そうとしているのです。|하지만 신격을 잃은 릴리스는 다릅니다./불멸의 영혼이기에, 수육하여 세계의 질서를 무너뜨리려 하죠.|DUMMY|DUMMY
+2154|2150|102|normal|The Order has stopped her many times, but to think she was hiding in the Batory bloodline...|教団は何度も彼女を阻んできましたが、まさかバトリーの血統に潜んでいたなんて……|교단은 여러번 그녀를 막아냈지만, 설마 바토리의 혈통에 숨어있었다니...|DUMMY|DUMMY
+2155|2150|102|normal|It will be a difficult battle./Enoch, you must return safely.|厳しい戦いになるでしょう。/エノク、必ず無事に戻ってきてください。|힘겨운 싸움이 될거예요./에녹. 반드시 무사히 돌아오셔야 해요.|DUMMY|DUMMY
+2161|2160|102|normal|As of today, the exploration of Batory Castle will come to an end.|今日をもって、バトリー城の探索は幕を下ろします。|오늘로서 바토리 성의 탐색은 막을 내리게 됩니다.|DUMMY|DUMMY
+2162|2160|102|normal|Whatever the outcome, I believe our journey was not meaningless.|結果がどうであれ、私たちの旅は無意味ではなかったと信じています。|결과와 상관없이 우리의 여정은 무의미한 것이 아니였다고 믿어요.|DUMMY|DUMMY
 2101|2100|101|normal|Rebecca! / What on earth is this castle?!|レベッカ！ / この城はいったい何なんだ！？|레베카!/이 성은 대체 뭐야!?|蕾貝卡！/這座城堡到底是怎麼回事！？|蕾贝卡！/这座城堡到底是怎么回事！？
 2102|2100|101|normal|Little white ghosts rushed me, statues were glaring, and then suddenly a lord wearing a crown and wielding a great sword…|白く小さな幽霊が飛びかかってきて、石像は睨みつけ、突然、王冠をかぶって大剣を持った君主が……|하얗고 작은 유령들이 달려들고 석상이 노려보고 갑자기 왕관을 쓰고 큰 칼을 든 군주가..|白色的小幽靈撲過來，石像瞪著人，突然還有戴著王冠拿著大劍的君主……|白色的小幽灵扑过来，石像瞪着人，突然还有戴着王冠拿着大剑的君主……
 2103|2100|102|normal|Honestly… I told you not to wander around at night…|まったく……夜は出歩かないでって、あれほど申し上げたのに……|정말... 밤에는 돌아다니지 말라고 그렇게 말씀드렸는데...|真是的……我不是說過晚上不要四處走動嗎……|真是的……我不是说过晚上不要四处走动吗……
@@ -228,8 +260,8 @@
 3011|3010|901|normal|When your soul is full, don't push yourself—come back!|ソウルが満タンになったら無理しないで戻ってきてください！|소울이 가득차면 무리하지말고 돌아오세요!|靈魂滿了的話不要勉強，快回來喔！|灵魂满了的话不要勉强，快回来喔！
 3021|3020|901|normal|Finally, my last day in this castle...|ついにこの城で過ごす最後の日ですね…|마침내 이 성에서 보내는 마지막 날이네요...|DUMMY|DUMMY
 3022|3020|901|normal|Let's give it our all until the very end, with no regrets!|最後まで後悔なく、精一杯頑張ってみようよ！|끝까지 후회없이 최선을 다해봐요!|DUMMY|DUMMY
-3031|3030|901|normal|에녹님. 지금 충분한 소울이 모인 것 같아요.|에녹님. 지금 충분한 소울이 모인 것 같아요.|에녹님. 지금 충분한 소울이 모인 것 같아요.|DUMMY|DUMMY
-3032|3030|901|normal|오늘은 그만 휴식을 취하고 내일 더 강해진 모습으로 탐색을 이어나가시는게 어떨까요?|오늘은 그만 휴식을 취하고 내일 더 강해진 모습으로 탐색을 이어나가시는게 어떨까요?|오늘은 그만 휴식을 취하고 내일 더 강해진 모습으로 탐색을 이어나가시는게 어떨까요?|DUMMY|DUMMY
+3031|3030|901|normal|Sir Enoch. It looks like you’ve gathered enough Souls now.|エノク様。今、十分なソウルが集まったようです。|에녹님. 지금 충분한 소울이 모인 것 같아요.|DUMMY|DUMMY
+3032|3030|901|normal|Why don’t you stop for today, rest, and continue exploring tomorrow when you’re stronger?|今日はこの辺で休み、明日さらに強くなった状態で探索を続けてはいかがでしょうか？|오늘은 그만 쉬고 내일 더 강해진 상태로 탐색을 이어 나가시는게 어떨까요?|DUMMY|DUMMY
 3101|3100|101|normal|What are you doing here?|ここで何をしているんだ？|여기서 뭘 하고 있지?|在這裡做什麼？|在这里做什么？
 3102|3100|901|normal|You are... Enoch Lestard?|あなたは…エノク レスタード？|당신은... 에녹 레스타드?|你是……伊諾克·萊斯塔德？|你是……伊诺克·莱斯塔德？
 3103|3100|901|normal|So Rebecca finally came to visit us!|それではレベッカお姉さんがついに来てくださったんですね！|그렇다면 레베카 언니가 드디어 와주셨군요!|這麼說蕾貝卡姐姐終於來了！|这么说蕾贝卡姐姐终于来了！
@@ -246,9 +278,9 @@
 3203|3200|901|normal|I'll do my best to ensure this mission is completed safely!|今回の任務が無事に完了できるよう最善を尽くします！|이번 임무가 무사히 완료될 수 있도록 최선을 다할게요!|為了能平安完成這次任務，我會盡全力的！|为了能平安完成这次任务，我会尽全力的！
 4001|4000|902|normal|Which weapon are you planning to upgrade this time?|今度はどの武器を強化するつもりだ？|이번엔 어떤 무기를 강화할 셈이지?|這次打算強化什麼武器？|这次打算强化什么武器？
 4002|4000|902|normal|Each weapon has different characteristics, so think carefully before deciding.|武器ごとに特徴が異なるので、よく考えて決めるように。|무기마다 특징이 다르니까 잘 생각해서 결정하도록.|每個武器特徵不同，好好考慮再決定。|每个武器特征不同，好好考虑再决定。
-4011|4010|902|normal|무기 레벨이 증가할수록 강화할 때 더 많은 소울이 필요해져.|무기 레벨이 증가할수록 강화할 때 더 많은 소울이 필요해져.|무기 레벨이 증가할수록 강화할 때 더 많은 소울이 필요해져.||
-4012|4010|902|normal|하지만 공격력이 증가하는 폭은 일정하다.|하지만 공격력이 증가하는 폭은 일정하다.|하지만 공격력이 증가하는 폭은 일정하다.||
-4013|4010|902|normal|그러니 너무 하나의 무기에만 치중하는건 효율이 떨어져./다양한 무기의 레벨을 올려두는게 좋아.|그러니 너무 하나의 무기에만 치중하는건 효율이 떨어져./다양한 무기의 레벨을 올려두는게 좋아.|그러니 한가지 무기에만 치중하는건 효율이 떨어져./다양한 무기의 레벨을 올려두는게 좋아.||
+4011|4010|902|normal|The higher a weapon’s level gets, the more Souls it takes to upgrade.|武器レベルが上がるほど、強化に必要なソウルは多くなる。|무기 레벨이 증가할수록 강화할 때 더 많은 소울이 필요해져.||
+4012|4010|902|normal|But the amount its attack power increases stays the same.|だが、攻撃力の上昇幅は一定だ。|하지만 공격력이 증가하는 폭은 일정하다.||
+4013|4010|902|normal|So focusing on a single weapon is inefficient./It’s better to raise the levels of various weapons.|だから一つの武器だけに偏るのは効率が悪い。/さまざまな武器のレベルを上げておくといい。|그러니 한가지 무기에만 치중하는건 효율이 떨어져./다양한 무기의 레벨을 올려두는게 좋아.||
 4101|4100|101|normal|Are you the forgemaster Serene? / I heard about you from Venka.|あなたが製錬師セレネか？ / ベンカから聞いた。|네가 제련사 세레네인가?/벤카에게서 들었다.|你是鍛造師賽琳嗎？/聽溫卡說了。|你是锻造师赛琳吗？/听文卡说了。
 4102|4100|902|normal|Ah… Venka is safe as well? / Thank you, O God.|ああ……ベンカも無事なのか。/ 感謝します、神よ。|아아.. 벤카도 무사했나./감사합니다. 신이시여.|啊啊……溫卡也沒事嗎。/感謝神。|啊啊……文卡也没事吗。/感谢神。
 4103|4100|101|normal|I am Enoch Lestard, here to investigate the castle.|俺は城を調査しに来たエノク レスタードだ。|나는 성을 조사하러온 에녹 레스타드다.|我是來調查城堡的伊諾克·萊斯塔德。|我是来调查城堡的伊诺克·莱斯塔德。
@@ -264,11 +296,11 @@
 4203|4200|902|normal|What’s with that face…? / A situation like that—I could’ve handled it without your help…|なんだ、その顔は…… / その程度の状況、お前の助けがなくても……|뭐냐. 그 얼굴은.../그 정도 상황은 네가 도와주지 않았어도...|什麼啊。那張臉……/那種情況就算你不幫忙也……|什么啊。那张脸……/那种情况就算你不帮忙也……
 4204|4200|902|normal|Anyway, I’m the Order’s arcane forgemaster. / My skills are proven—trust me and leave it to me.|とにかく、私は教団の魔法製錬師だ。/ 腕は確かだ、任せてくれ。|아무튼 나는 교단의 마법제련사다./실력은 확실하니 믿고 맡겨봐.|總之我是教團的魔法鍛造師。/實力是確定的，儘管交給我吧。|总之我是教团的魔法锻造师。/实力是确定的，尽管交给我吧。
 5001|5000|903|normal|Hmm… that Bible is truly interesting. / Could you let me see it for a moment?|ふむ……そのバイブルは実に興味深いな。/ 少し見せてもらえるか？|흠... 그 바이블은 흥미롭군./잠시 보여주겠나?|嗯……那本聖典真有趣。/能借我看一下嗎？|嗯……那本圣典真有趣。/能借我看一下吗？
-5021|5020|903|normal|대부분의 바이블은 강화하면 적에게 입히는 피해량이 증가하지만...|대부분의 바이블은 강화하면 적에게 입히는 피해량이 증가하지만...|대부분의 바이블은 강화하면 적에게 입히는 피해량이 증가하지만...|DUMMY|DUMMY
-5022|5020|903|normal|치유의 기도같은 경우는 회복량과 회복속도가 증가해.|치유의 기도같은 경우는 회복량과 회복속도가 증가해.|치유의 기도같은 경우는 회복량과 회복속도가 증가해.|DUMMY|DUMMY
-5023|5020|903|normal|유일한 치유수단이니까 확실히 강화해두는게 좋을거라고 기사양반.|유일한 치유수단이니까 확실히 강화해두는게 좋을거라고 기사양반.|유일한 치유수단이니까 확실히 강화해두는게 좋을거라고 기사양반.|DUMMY|DUMMY
-5061|5060|903|normal|희생같은 경우는 강화하면 발동 시 더 큰 공격력증가를 얻을 수 있어.|희생같은 경우는 강화하면 발동 시 더 큰 공격력증가를 얻을 수 있어.|희생같은 경우는 강화하면 발동 시 더 큰 공격력증가를 얻을 수 있어.|DUMMY|DUMMY
-5062|5060|903|normal|방어력이 감소하니 리스크는 있지만, 실력에 자신있다면 매력적인 바이블이지.|방어력이 감소하니 리스크는 있지만, 실력에 자신있다면 매력적인 바이블이지.|방어력이 감소하니 리스크는 있지만, 실력에 자신있다면 매력적인 바이블이지.|DUMMY|DUMMY
+5021|5020|903|normal|Most Bibles deal more damage to enemies when upgraded, but...|ほとんどのバイブルは強化すれば敵に与えるダメージが増えるが……|대부분의 바이블은 강화하면 적에게 입히는 피해량이 증가하지만...|DUMMY|DUMMY
+5022|5020|903|normal|In the case of Healing Prayer, its healing amount and recovery speed increase.|癒しの祈りの場合は、回復量と回復速度が上がる。|치유의 기도같은 경우는 회복량과 회복속도가 증가해.|DUMMY|DUMMY
+5023|5020|903|normal|It’s your only means of healing, so you’d do well to strengthen it properly, sir knight.|唯一の回復手段だから、しっかり強化しておくといいと思うぜ、騎士殿。|유일한 치유수단이니까 확실히 강화해두는게 좋을거라고 기사양반.|DUMMY|DUMMY
+5061|5060|903|normal|In the case of Immolation, upgrading it grants a larger attack power increase when activated.|犠牲の場合は、強化すると発動時により大きな攻撃力上昇を得られる。|희생같은 경우는 강화하면 발동 시 더 큰 공격력증가를 얻을 수 있어.|DUMMY|DUMMY
+5062|5060|903|normal|It lowers your defense, so there is risk, but if you’re confident in your skill, it’s an appealing Bible.|防御力が下がるからリスクはあるが、腕に自信があるなら魅力的なバイブルだな。|방어력이 감소하니 리스크는 있지만, 실력에 자신있다면 매력적인 바이블이지.|DUMMY|DUMMY
 5101|5100|903|normal|Whoa there, you, sir knight. / Mind giving me a hand?|おっと、そこの騎士殿。/ ちょっと手を貸してくれないか？|어이쿠. 거기 기사양반./나 좀 도와달라고?|哎呀。那邊的騎士老爺。/能不能幫幫我？|哎呀。那边的骑士老爷。/能不能帮帮我？
 5102|5100|101|normal|Are you Rashid? / Why did you come all the way to such a dangerous place?|お前がラシードか？/ なぜこんな危険な場所まで来た？|네가 라시드인가?/왜 이런 위험한 곳까지 왔지?|你是拉希德嗎？/為什麼來這種危險的地方？|你是拉希德吗？/为什么来这种危险的地方？
 5103|5100|903|normal|I was trying to look into the golems around here… / and before long I was cornered.|この辺りのゴーレムを調べようとしたら……/ すぐに窮地に追い込まれてしまってね。|이 근처 골렘들을 살펴보려 했더니.../금새 궁지에 몰렸지 뭐야?|我想調查這附近的魔像……/馬上就陷入困境了不是嗎？|我想调查这附近的魔像……/马上就陷入困境了不是吗？

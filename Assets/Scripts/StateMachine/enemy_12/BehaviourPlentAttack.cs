@@ -86,7 +86,7 @@ public class BehaviourPlentAttack : StateMachineBehaviour
                 {
                     FireSingleSpineBomb(animator, target.position.x);
                 }
-                else if (entry.statsManager.currentLevel == 4)
+                else if (entry.statsManager.currentLevel >= 4)
                 {
                     FireSpineBombChain(animator, target);
                 }
@@ -151,6 +151,9 @@ public class BehaviourPlentAttack : StateMachineBehaviour
             case 4:
                 prefabName = level4SpinePrefabName;
                 break;
+            default:
+                prefabName = level4SpinePrefabName;
+                break;
         }
 
         if (string.IsNullOrEmpty(prefabName))
@@ -182,6 +185,9 @@ public class BehaviourPlentAttack : StateMachineBehaviour
             case 4:
                 prefabName = level4FxPrefabName;
                 break;
+            default:
+                prefabName = level4FxPrefabName;
+                break;
         }
 
         if (string.IsNullOrEmpty(prefabName))
@@ -205,6 +211,9 @@ public class BehaviourPlentAttack : StateMachineBehaviour
             case 4:
                 prefabName = level4BombPrefabName;
                 break;
+            default:
+                prefabName = level4BombPrefabName;
+                break;
         }
 
         if (string.IsNullOrEmpty(prefabName))
@@ -226,6 +235,9 @@ public class BehaviourPlentAttack : StateMachineBehaviour
                 break;
 
             case 4:
+                prefabName = level4BombFxPrefabName;
+                break;
+            default:
                 prefabName = level4BombFxPrefabName;
                 break;
         }

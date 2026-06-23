@@ -37,6 +37,9 @@ public class BehaviourWizardCast : StateMachineBehaviour
             case 4:
                 castTime = castTime4;
                 break;
+            default:
+                castTime = castTime4;
+                break;
         }
         timer = castTime;
     }

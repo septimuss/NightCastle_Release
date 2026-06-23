@@ -59,6 +59,9 @@ public class BehaviourWingSkullAttack : StateMachineBehaviour
                 case 4:
                     enemyCombat.HomingAttack(1, 0, playerPos, animator.transform.parent.localScale.x, speed4, speed4, speed4);
                     break;
+                default:
+                    enemyCombat.HomingAttack(1, 0, playerPos, animator.transform.parent.localScale.x, speed4, speed4, speed4);
+                    break;
             }
 
             timer = 5000f;
