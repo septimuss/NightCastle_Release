@@ -110,7 +110,7 @@ public class InnManager : MonoBehaviour
     private void StayAction()
     {
         popupString = Parser.Instance.FindStringByEnum("TXT_INN_SAVED");
-        DataBase.Instance.SaveToJson();
+        SaveSlotManager.SaveCurrentSlot();
         PopupUI.Instance.SetCanvas(menuCanvas) // 캔버스 전달
             .PopupType(PopupType.message)
             .SetMessage(popupString)
@@ -184,7 +184,7 @@ public class InnManager : MonoBehaviour
     private void RestResult()
     {
         WorldTime.WorldTime.Instance.NextMorning();
-        DataBase.Instance.SaveToJson();
+        SaveSlotManager.SaveCurrentSlot();
         PopupUI.Instance.ResetPopup();
         menuCanvas.interactable = true; // 캔버스 상호작용 복원
         StartCoroutine(WaitForDialog(waitDuration, 0, OnLeave));
