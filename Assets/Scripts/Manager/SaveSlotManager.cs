@@ -1,4 +1,3 @@
-using System;
 using System.IO;
 using UnityEngine;
 
@@ -57,7 +56,6 @@ public static class SaveSlotManager
         int slot = CurrentSlot;
 
         EnsureLegacySlotSnapshot();
-        RestoreRuntimeMapForSlot(slot);
 
         DataBase.Instance.SaveToJson();
 
@@ -83,7 +81,6 @@ public static class SaveSlotManager
         }
 
         EnsureLegacySlotSnapshot();
-        StoreRuntimeMapForSlot(CurrentSlot);
 
         if (slot == LegacySlot)
         {
