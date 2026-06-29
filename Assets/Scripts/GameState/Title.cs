@@ -40,11 +40,12 @@ namespace Asset.Scripts.Scene
                 }
                 else
                 {
-                    DataBase.Instance.LoadFromJson();
-                    LoadingSceneController.Instance.LoadScene("Chapel", manager.LoadStageSetting);
+                    if (global::SaveSlotManager.LoadCurrentSlot())
+                    {
+                        LoadingSceneController.Instance.LoadScene("Chapel", manager.LoadStageSetting);
+                    }
                 }
             }
         }
     }
 }
-
