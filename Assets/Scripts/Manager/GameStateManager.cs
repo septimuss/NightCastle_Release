@@ -41,7 +41,8 @@ namespace Asset.Scripts.Manager
 
         private void Awake()
         {
-            PlayerPrefs.DeleteAll();
+            //
+            //PlayerPrefs.DeleteAll();
             inventory = Inventory.Instance;
             InputManager.Instance.gameObject.SetActive(true);
         }
