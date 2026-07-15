@@ -19,6 +19,7 @@ public class InnManager : MonoBehaviour
     [SerializeField] private TMP_Text stayText;
     [SerializeField] private TMP_Text leaveText;
     [SerializeField] private TMP_Text top;
+    [SerializeField] private SaveSlotUI saveSlotUI;
 
     [Header("Dialog")]
     [SerializeField] private string dialogContextKey = "Venka";
@@ -28,6 +29,7 @@ public class InnManager : MonoBehaviour
     [SerializeField] private int last;
 
     private string popupString;
+    private int pendingSaveSlot;
     private void Awake()
     {
         restText.text = Parser.Instance.FindStringByEnum("BTN_INN_REST");
@@ -37,6 +39,7 @@ public class InnManager : MonoBehaviour
     }
     private void Start()
     {
+        if (saveSlotUI == null) saveSlotUI = SaveSlotUI.GetOrCreate(this);
         DataBase.Instance.staminaManager.SwitchStaminaRegen(false);
         menuBox.SetActive(false);
         var interaction = DataBase.Instance.interactions.Find(x => x.id == first);
@@ -89,9 +92,8 @@ public class InnManager : MonoBehaviour
 
     private void OnStayYes()
     {
-        menuBox.SetActive(false);
-        StartCoroutine(WaitForDialog(waitDuration, 0, Stay));
         PopupUI.Instance.ResetPopup();
+        StartCoroutine(OpenSaveSlotNextFrame(BeginStay));
     }
     private void OnStayNo()
     {
@@ -109,18 +111,19 @@ public class InnManager : MonoBehaviour
     }
     private void StayAction()
     {
-        popupString = Parser.Instance.FindStringByEnum("TXT_INN_SAVED");
-        DataBase.Instance.SaveToJson();
-        PopupUI.Instance.SetCanvas(menuCanvas) // 캔버스 전달
-            .PopupType(PopupType.message)
-            .SetMessage(popupString)
-            .OnClose(OnStayResult)
-            .Show();
+        bool saved = DataBase.Instance.TrySaveToJson(pendingSaveSlot);
+        ShowSaveResult(saved, OnStayResult, OnStaySaveFailed);
     }
     private void OnStayResult()
     {
         FadeOut(fadeDuration, OnLeave);
         PopupUI.Instance.ResetPopup();
+    }
+
+    private void OnStaySaveFailed()
+    {
+        PopupUI.Instance.ResetPopup();
+        FadeOut(fadeDuration, InitShop);
     }
 
     public void OnRest()
@@ -137,10 +140,10 @@ public class InnManager : MonoBehaviour
 
     private void OnRestYes()
     {
-        menuBox.SetActive(false);
-        StartCoroutine(WaitForDialog(waitDuration, 0, Rest));
         PopupUI.Instance.ResetPopup();
+        StartCoroutine(OpenSaveSlotNextFrame(BeginRest));
     }
+
     private void OnRestNo()
     {
         menuCanvas.interactable = true; // 캔버스 상호작용 복원
@@ -168,27 +171,96 @@ public class InnManager : MonoBehaviour
         else
         {
             DataBase.Instance.FullHeal();
-            popupString = Parser.Instance.FindStringByEnum("TXT_INN_SAVED");
-            PopupUI.Instance.SetCanvas(menuCanvas) // 캔버스 전달
-                .PopupType(PopupType.message)
-                .SetMessage(popupString)
-                .OnClose(OnRestResult)
-                .Show();
+            CompleteRestAndSave();
         }
     }
     private void OnRestResult()
     {
-        FadeOut(fadeDuration, RestResult);
-
+        PopupUI.Instance.ResetPopup();
+        StartCoroutine(CompleteRestNextFrame());
     }
-    private void RestResult()
+
+    private IEnumerator CompleteRestNextFrame()
+    {
+        yield return null;
+        CompleteRestAndSave();
+    }
+
+    private void CompleteRestAndSave()
     {
         WorldTime.WorldTime.Instance.NextMorning();
-        DataBase.Instance.SaveToJson();
-        PopupUI.Instance.ResetPopup();
-        menuCanvas.interactable = true; // 캔버스 상호작용 복원
-        StartCoroutine(WaitForDialog(waitDuration, 0, OnLeave));
+        bool saved = DataBase.Instance.TrySaveToJson(pendingSaveSlot);
+        ShowSaveResult(saved, OnRestSaved, OnRestSaveFailed);
     }
+
+    private void OnRestSaved()
+    {
+        PopupUI.Instance.ResetPopup();
+        FadeOut(fadeDuration, () => StartCoroutine(WaitForDialog(waitDuration, 0, OnLeave)));
+    }
+
+    private void OnRestSaveFailed()
+    {
+        PopupUI.Instance.ResetPopup();
+        FadeOut(fadeDuration, InitShop);
+    }
+
+    private IEnumerator OpenSaveSlotNextFrame(Action<int> selectedAction)
+    {
+        // PopupUI가 기존 확인 팝업의 Canvas 상태를 복원한 다음 슬롯 UI가 이를 차단한다.
+        yield return null;
+        saveSlotUI.Open(
+            SaveSlotUIMode.Save,
+            menuCanvas,
+            selectedAction,
+            CancelSaveSlotSelection);
+    }
+
+    private void BeginStay(int slot)
+    {
+        pendingSaveSlot = slot;
+        menuBox.SetActive(false);
+        StartCoroutine(WaitForDialog(waitDuration, 0, Stay));
+    }
+
+    private void BeginRest(int slot)
+    {
+        pendingSaveSlot = slot;
+        menuBox.SetActive(false);
+        StartCoroutine(WaitForDialog(waitDuration, 0, Rest));
+    }
+
+    private void CancelSaveSlotSelection()
+    {
+        pendingSaveSlot = 0;
+        menuCanvas.interactable = true;
+        menuBox.SetActive(true);
+        restButton.Select();
+    }
+
+    private void ShowSaveResult(bool saved, Action successAction, Action failureAction)
+    {
+        string key = saved ? "TXT_INN_SAVED" : "TXT_SAVE_FAILED";
+        popupString = Parser.Instance.FindStringByEnum(key);
+        if (string.IsNullOrEmpty(popupString))
+        {
+            popupString = saved ? "Your game has been saved." : "Failed to save the game.";
+        }
+
+        if (!saved) Debug.LogError(DataBase.Instance.LastSaveError);
+        PopupUI.Instance.SetCanvas(menuCanvas)
+            .PopupType(PopupType.message)
+            .SetMessage(popupString)
+            .OnClose(() =>
+            {
+                if (saved)
+                    successAction?.Invoke();
+                else
+                    failureAction?.Invoke();
+            })
+            .Show();
+    }
+
     public void OnLeave()
     {
         menuCanvas.interactable = false;

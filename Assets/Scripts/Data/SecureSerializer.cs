@@ -6,13 +6,13 @@ using UnityEngine;
 
 public static class SecureSerializer
 {
-    // ====== ¼³Á¤ ======
-    // ¹İµå½Ã ÇÁ·ÎÁ§Æ®¿ë °íÀ¯ °ªÀ¸·Î ±³Ã¼ÇÏ¼¼¿ä(ºôµå ºĞ¸®/¸®¹ö½º ´ëºñ: ³­µ¶È­ ±ÇÀå).
+    // ====== ì„¤ì • ======
+    // ë°˜ë“œì‹œ í”„ë¡œì íŠ¸ìš© ê³ ìœ  ê°’ìœ¼ë¡œ êµì²´í•˜ì„¸ìš”(ë¹Œë“œ ë¶„ë¦¬/ë¦¬ë²„ìŠ¤ ëŒ€ë¹„: ë‚œë…í™” ê¶Œì¥).
     private const string Passphrase = "w7#J2vM8^Q3fN6@rZ0k!t4LmXy$9pVbC1uD_eH+qR5sT8iG";
     private const int Pbkdf2Iterations = 100_000;
     private const int KeySizeBytes = 32;   // AES-256
-    private const int IvSizeBytes = 16;   // AES ºí·ÏÅ©±â
-    private const int SaltSizeBytes = 16;   // PBKDF2 ¼ÖÆ®
+    private const int IvSizeBytes = 16;   // AES ë¸”ë¡í¬ê¸°
+    private const int SaltSizeBytes = 16;   // PBKDF2 ì†”íŠ¸
     private const int HmacSizeBytes = 32;   // HMAC-SHA256
 
 #if UNITY_EDITOR
@@ -21,47 +21,113 @@ public static class SecureSerializer
     private const string EncExt   = ".sav";
 #endif
 
-    // ÆÄÀÏ Çì´õ
+    // íŒŒì¼ í—¤ë”
     private static readonly byte[] Magic = Encoding.ASCII.GetBytes("NCSV"); // Night Castle Secure V?
     private const byte Version = 1;
 
-    // ====== ¿ÜºÎ API ======
+    // ====== ì™¸ë¶€ API ======
     public static void Save<T>(string filename, T data) where T : class
     {
-        string basePath = Path.Combine(Application.persistentDataPath, filename);
-        string json = JsonUtility.ToJson(data);
-
-#if UNITY_EDITOR
-        File.WriteAllText(basePath + PlainExt, json, Encoding.UTF8);
-#else
-        SaveEncrypted(basePath + EncExt, json);
-#endif
+        if (!TrySave(filename, data, out string error)) throw new IOException(error);
     }
 
     public static T Load<T>(string filename) where T : class
     {
-        string basePath = Path.Combine(Application.persistentDataPath, filename);
-
-#if UNITY_EDITOR
-        string path = basePath + PlainExt;
-        if (!File.Exists(path)) return default;
-        string json = File.ReadAllText(path, Encoding.UTF8);
-        return JsonUtility.FromJson<T>(json);
-#else
-        string path = basePath + EncExt;
-        if (!File.Exists(path)) return default;
-        string json = LoadDecrypted(path);
-        return JsonUtility.FromJson<T>(json);
-#endif
+        if (TryLoad(filename, out T data, out string error)) return data;
+        if (!string.IsNullOrEmpty(error)) Debug.LogWarning(error);
+        return default;
     }
 
-    // ====== ³»ºÎ: ¾ÏÈ£È­ ÀúÀå ======
+    public static bool TrySave<T>(string filename, T data, out string error) where T : class
+    {
+        if (!TryPrepareSave(filename, data, out PendingSaveFile pending, out error)) return false;
+        return SaveFileTransaction.TryCommit(new[] { pending }, out error);
+    }
+
+    public static bool TryPrepareSave<T>(
+        string filename,
+        T data,
+        out PendingSaveFile pending,
+        out string error) where T : class
+    {
+        pending = default;
+        error = null;
+        string basePath = Path.Combine(Application.persistentDataPath, filename);
+        string finalPath;
+
+#if UNITY_EDITOR
+        finalPath = basePath + PlainExt;
+#else
+        finalPath = basePath + EncExt;
+#endif
+
+        string tempPath = finalPath + "." + Guid.NewGuid().ToString("N") + ".tmp";
+        try
+        {
+            string json = JsonUtility.ToJson(data);
+#if UNITY_EDITOR
+            File.WriteAllText(tempPath, json, Encoding.UTF8);
+#else
+            SaveEncrypted(tempPath, json);
+#endif
+            pending = new PendingSaveFile(tempPath, finalPath);
+            return true;
+        }
+        catch (Exception exception)
+        {
+            error = exception.Message;
+            if (File.Exists(tempPath)) File.Delete(tempPath);
+            return false;
+        }
+    }
+
+    public static bool TryLoad<T>(string filename, out T data, out string error) where T : class
+    {
+        data = default;
+        error = null;
+        string basePath = Path.Combine(Application.persistentDataPath, filename);
+#if UNITY_EDITOR
+        string path = basePath + PlainExt;
+#else
+        string path = basePath + EncExt;
+#endif
+        SaveFileTransaction.Recover(path);
+        if (!File.Exists(path))
+        {
+            error = $"ì„¸ì´ë¸Œ íŒŒì¼ì„ ì°¾ì„ ìˆ˜ ì—†ìŠµë‹ˆë‹¤: {path}";
+            return false;
+        }
+
+        try
+        {
+#if UNITY_EDITOR
+            string json = File.ReadAllText(path, Encoding.UTF8);
+#else
+            string json = LoadDecrypted(path);
+#endif
+            data = JsonUtility.FromJson<T>(json);
+            if (data == null)
+            {
+                error = $"ì„¸ì´ë¸Œ ë°ì´í„°ë¥¼ í•´ì„í•  ìˆ˜ ì—†ìŠµë‹ˆë‹¤: {path}";
+                return false;
+            }
+
+            return true;
+        }
+        catch (Exception exception)
+        {
+            error = exception.Message;
+            return false;
+        }
+    }
+
+    // ====== ë‚´ë¶€: ì•”í˜¸í™” ì €ì¥ ======
     private static void SaveEncrypted(string path, string json)
     {
         byte[] salt = RandomBytes(SaltSizeBytes);
         byte[] iv = RandomBytes(IvSizeBytes);
 
-        // ÇÏ³ªÀÇ PBKDF2¿¡¼­ 64¹ÙÀÌÆ®¸¦ »Ì¾Æ 32/32·Î ºĞÇÒ(Enc/Mac Å°)
+        // í•˜ë‚˜ì˜ PBKDF2ì—ì„œ 64ë°”ì´íŠ¸ë¥¼ ë½‘ì•„ 32/32ë¡œ ë¶„í• (Enc/Mac í‚¤)
         byte[] kdf = DeriveKey(Passphrase, salt, Pbkdf2Iterations, KeySizeBytes * 2);
         byte[] encKey = new byte[KeySizeBytes];
         byte[] macKey = new byte[KeySizeBytes];
@@ -71,7 +137,7 @@ public static class SecureSerializer
         byte[] plain = Encoding.UTF8.GetBytes(json);
         byte[] cipher = AesEncryptCbc(plain, encKey, iv);
 
-        // ÆÄÀÏ ±¸Á¶: [Magic(4)] [Version(1)] [Salt(16)] [IV(16)] [Cipher(...)] [HMAC(32)]
+        // íŒŒì¼ êµ¬ì¡°: [Magic(4)] [Version(1)] [Salt(16)] [IV(16)] [Cipher(...)] [HMAC(32)]
         using (var ms = new MemoryStream())
         using (var bw = new BinaryWriter(ms))
         {
@@ -81,7 +147,7 @@ public static class SecureSerializer
             bw.Write(iv);
             bw.Write(cipher);
 
-            // HMACÀº (Magic+Version+Salt+IV+Cipher) ÀüÃ¼¿¡ ´ëÇØ °è»ê
+            // HMACì€ (Magic+Version+Salt+IV+Cipher) ì „ì²´ì— ëŒ€í•´ ê³„ì‚°
             byte[] toMac = ms.ToArray();
             byte[] hmac = ComputeHmac(macKey, toMac);
             bw.Write(hmac);
@@ -90,7 +156,7 @@ public static class SecureSerializer
         }
     }
 
-    // ====== ³»ºÎ: º¹È£È­ ·Îµå ======
+    // ====== ë‚´ë¶€: ë³µí˜¸í™” ë¡œë“œ ======
     private static string LoadDecrypted(string path)
     {
         byte[] all = File.ReadAllBytes(path);
@@ -111,7 +177,7 @@ public static class SecureSerializer
             byte[] salt = br.ReadBytes(SaltSizeBytes);
             byte[] iv = br.ReadBytes(IvSizeBytes);
 
-            // ³²Àº ¹ÙÀÌÆ® = cipher + hmac
+            // ë‚¨ì€ ë°”ì´íŠ¸ = cipher + hmac
             long remain = ms.Length - ms.Position;
             if (remain <= HmacSizeBytes)
                 throw new Exception("Corrupted save file (length).");
@@ -120,12 +186,12 @@ public static class SecureSerializer
             byte[] cipher = br.ReadBytes(cipherLen);
             byte[] fileHmac = br.ReadBytes(HmacSizeBytes);
 
-            // HMAC °ËÁõ
+            // HMAC ê²€ì¦
             int headerLen = (int)(ms.Length - HmacSizeBytes);
             byte[] macArea = new byte[headerLen];
             Buffer.BlockCopy(all, 0, macArea, 0, headerLen);
 
-            // Å° ÆÄ»ı
+            // í‚¤ íŒŒìƒ
             byte[] kdf = DeriveKey(Passphrase, salt, Pbkdf2Iterations, KeySizeBytes * 2);
             byte[] encKey = new byte[KeySizeBytes];
             byte[] macKey = new byte[KeySizeBytes];
@@ -195,7 +261,7 @@ public static class SecureSerializer
     private static bool BytesEqual(ReadOnlySpan<byte> a, ReadOnlySpan<byte> b)
     {
         if (a.Length != b.Length) return false;
-        // Å¸ÀÌ¹Ö ¾ÈÀü ºñ±³
+        // íƒ€ì´ë° ì•ˆì „ ë¹„êµ
         int diff = 0;
         for (int i = 0; i < a.Length; i++) diff |= a[i] ^ b[i];
         return diff == 0;

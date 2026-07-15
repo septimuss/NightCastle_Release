@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -76,6 +76,17 @@ public enum EStringType
     TXT_TUTO_DAY5,
     TXT_POPUP_VENKA,
     TXT_LAB_MAX_LEVEL,
+    TXT_INN_QUESTION_ALERT,
+    TXT_SAVE_SLOT_NEW_GAME,
+    TXT_SAVE_SLOT_CONTINUE,
+    TXT_SAVE_SLOT_SAVE,
+    TXT_SAVE_SLOT,
+    TXT_SAVE_SLOT_EMPTY,
+    TXT_SAVE_SLOT_OCCUPIED,
+    TXT_SAVE_SLOT_OVERWRITE,
+    TXT_SAVE_LOAD_FAILED,
+    TXT_SAVE_FAILED,
+    BTN_CANCEL,
     BTN_YES,
     BTN_NO,
     BTN_OK,

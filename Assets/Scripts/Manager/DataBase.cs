@@ -1,4 +1,4 @@
-﻿using Asset.Scripts.Manager;
+using Asset.Scripts.Manager;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -7,6 +7,9 @@ using Random = UnityEngine.Random;
 
 public class DataBase : Singleton<DataBase>
 {
+    public string LastSaveError { get; private set; }
+    public string LastLoadError { get; private set; }
+
     [HideInInspector] public PlayerController playerController;
     [HideInInspector] public StatsManager statsManager;
     [HideInInspector] public Animator animator;
@@ -226,6 +229,77 @@ public class DataBase : Singleton<DataBase>
     }
     public void SaveToJson()
     {
+        TrySaveToJson(SaveSlotManager.ActiveSlot);
+    }
+
+    public bool TrySaveToJson()
+    {
+        return TrySaveToJson(SaveSlotManager.ActiveSlot);
+    }
+
+    public bool TrySaveToJson(int slot)
+    {
+        LastSaveError = null;
+        if (!SaveSlotManager.IsValidSlot(slot))
+        {
+            LastSaveError = $"유효하지 않은 세이브 슬롯입니다: {slot}";
+            return false;
+        }
+
+        PendingSaveFile gamePending = default;
+        PendingSaveFile mapPending = default;
+        try
+        {
+            SaveData savedata = CreateSaveData();
+            string baseName = SaveSlotManager.GetGameDataBaseName(slot);
+#if UNITY_EDITOR
+            if (!Serializer.TryPrepareSave(baseName, savedata, out gamePending, out string gameError))
+#else
+            if (!SecureSerializer.TryPrepareSave(baseName, savedata, out gamePending, out string gameError))
+#endif
+            {
+                LastSaveError = gameError;
+                return false;
+            }
+
+            if (MapManager.Instance == null)
+            {
+                SaveFileTransaction.Discard(gamePending);
+                LastSaveError = "MapManager를 찾을 수 없습니다.";
+                return false;
+            }
+
+            if (!MapManager.Instance.TryPrepareMapSave(slot, out mapPending, out string mapError))
+            {
+                SaveFileTransaction.Discard(gamePending);
+                LastSaveError = mapError;
+                return false;
+            }
+
+            if (!SaveFileTransaction.TryCommit(
+                new[] { gamePending, mapPending },
+                out string commitError))
+            {
+                LastSaveError = commitError;
+                return false;
+            }
+
+            SaveSlotManager.SetActiveSlot(slot);
+            MapManager.Instance.RefreshRuntimeCache();
+            return true;
+        }
+        catch (Exception exception)
+        {
+            SaveFileTransaction.Discard(gamePending);
+            SaveFileTransaction.Discard(mapPending);
+            LastSaveError = exception.Message;
+            Debug.LogError($"슬롯 {slot} 저장 실패: {exception}");
+            return false;
+        }
+    }
+
+    private SaveData CreateSaveData()
+    {
         SaveData savedata = new SaveData();
         savedata.saveCurrentSoul = currentSoul;
         savedata.saveCharacterId = playerStats.id;
@@ -315,39 +389,77 @@ public class DataBase : Singleton<DataBase>
                 savedata.saveTriggeredMovers.Add(new TriggerMoverData(trigger.Key, trigger.Value));
             }
         }
-        // 저장: 에디터는 기존 Serializer(JSON), 빌드는 SecureSerializer(AES)
-#if UNITY_EDITOR
-        Serializer.Save<SaveData>("data", savedata);
-#else
-    SecureSerializer.Save("data", savedata);
-#endif
-
-        // 맵 데이터 저장(기존 유지)
-        MapManager.Instance.SaveMapData();
+        return savedata;
     }
 
     public void LoadFromJson()
     {
-        // 로드: 에디터는 기존 Serializer(JSON), 빌드는 SecureSerializer(AES)
-#if UNITY_EDITOR
-        SaveData savedata = Serializer.Load<SaveData>("data");
-#else
-    SaveData savedata = SecureSerializer.Load<SaveData>("data");
-#endif
-        if (savedata == null)
+        TryLoadFromJson(SaveSlotManager.ActiveSlot);
+    }
+
+    public bool TryLoadFromJson()
+    {
+        return TryLoadFromJson(SaveSlotManager.ActiveSlot);
+    }
+
+    public bool TryLoadFromJson(int slot)
+    {
+        LastLoadError = null;
+        if (!SaveSlotManager.IsValidSlot(slot))
         {
-            Debug.LogWarning("세이브 파일이 없어 기본값으로 시작합니다.");
-            return;
+            LastLoadError = $"유효하지 않은 세이브 슬롯입니다: {slot}";
+            return false;
         }
+
+        string baseName = SaveSlotManager.GetGameDataBaseName(slot);
+        SaveSlotManager.RecoverSlot(slot);
+#if UNITY_EDITOR
+        bool loaded = Serializer.TryLoad(baseName, out SaveData savedata, out string loadError);
+#else
+        bool loaded = SecureSerializer.TryLoad(baseName, out SaveData savedata, out string loadError);
+#endif
+        if (!loaded || savedata == null)
+        {
+            LastLoadError = loadError ?? "세이브 데이터를 불러올 수 없습니다.";
+            Debug.LogError($"슬롯 {slot} 로드 실패: {LastLoadError}");
+            return false;
+        }
+
+        try
+        {
+            ApplySaveData(savedata);
+            SaveSlotManager.SetActiveSlot(slot);
+
+            if (MapManager.Instance != null &&
+                !MapManager.Instance.TryLoadMapData(slot, out string mapError))
+            {
+                // 게임 데이터가 정상이라면 손상된/없는 맵은 빈 맵으로 시작할 수 있다.
+                Debug.LogWarning($"슬롯 {slot} 맵 데이터 로드 실패. 빈 맵으로 계속합니다: {mapError}");
+            }
+
+            return true;
+        }
+        catch (Exception exception)
+        {
+            LastLoadError = exception.Message;
+            Debug.LogError($"슬롯 {slot} 데이터 적용 실패: {exception}");
+            return false;
+        }
+    }
+
+    private void ApplySaveData(SaveData savedata)
+    {
         currentSoul = savedata.saveCurrentSoul;
         playerStats.id = savedata.saveCharacterId;
         playerStats.level = savedata.saveCurrentLevel;
-        inventoryItems = DataUtils.ToDictionary(savedata.saveInventoryItems, s => s.itemId);
+        inventoryItems = savedata.saveInventoryItems != null
+            ? DataUtils.ToDictionary(savedata.saveInventoryItems, s => s.itemId)
+            : new Dictionary<int, Item>();
         equippedWeapon = savedata.saveEquipedWeapon;
-        equippedBible = savedata.saveEquipedBible;
-        currentMagic = savedata.saveCurrentMagic;
+        equippedBible = savedata.saveEquipedBible ?? new Item[4];
+        currentMagic = savedata.saveCurrentMagic ?? new Magic[4];
         introClear = savedata.saveIntroClear;
-        interactions = savedata.saveInteractions;
+        interactions = savedata.saveInteractions ?? new List<Interaction>();
         transmissionActive = savedata.saveTransmissionActive;
         nightBossMeet = savedata.saveNightBossMeet;
         WorldTime.WorldTime.Instance.currentTime = savedata.saveCurrentTime;
@@ -437,9 +549,6 @@ public class DataBase : Singleton<DataBase>
         MigrateSavedRuntimeDataFromMaster();
         // 로드 후 UI 동기화 (게임 시작 시 부활 효과가 있다면 아이콘 표시)
         StartCoroutine(SyncReviveUIAfterLoad());
-        // 맵 데이터 로드
-        MapManager.Instance.LoadMapData();
-
     }
     private void MigrateSavedRuntimeDataFromMaster()
     {
@@ -1431,5 +1540,3 @@ public class DataBase : Singleton<DataBase>
         }
     }
 }
-
-

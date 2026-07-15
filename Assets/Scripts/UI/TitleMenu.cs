@@ -1,7 +1,7 @@
-﻿using Asset.Scripts.Manager;
+using Asset.Scripts.Manager;
 using System;
 using System.Collections;
-using System.IO;
+using UI.Popups;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -27,9 +27,8 @@ public class TitleMenu : MonoBehaviour
     [SerializeField] private KeySettingManager keyboardManager;
     [SerializeField] private KeySettingManager gamepadManager;
     [SerializeField] private float logoDelay;
+    [SerializeField] private SaveSlotUI saveSlotUI;
 
-    private string m_Path;
-    private string save_Path;
     private bool fileExists;
 
 
@@ -41,16 +40,8 @@ public class TitleMenu : MonoBehaviour
     }
     private void Start()
     {
-        m_Path = Application.persistentDataPath;
-#if UNITY_EDITOR
-        // 에디터: 평문 JSON
-        save_Path = System.IO.Path.Combine(m_Path, "data.json");
-#else
-    // 빌드: 암호화 SAV
-    save_Path = System.IO.Path.Combine(m_Path, "data.sav");
-#endif
-        fileExists = File.Exists(save_Path);
-        Debug.Log(save_Path);
+        fileExists = SaveSlotManager.AnySlotExists();
+        if (saveSlotUI == null) saveSlotUI = SaveSlotUI.GetOrCreate(this);
         InputManager.Instance.LoadKeyConfig(InputManager.Instance.playerInput.actions);
         optionManager.Initialize(menuCanvas, optionBtn);
         keyboardManager.Initialize(menuCanvas, optionBtn);
@@ -142,26 +133,87 @@ public class TitleMenu : MonoBehaviour
     }
     public void OnStart()
     {
-        StartCoroutine(TitleTransitions());
-        // 게임을 첨 시작 = NewGameStart(true)
-
-        GameStateManager.Instance.NewGameStart(true);
-        GameStateManager.Instance.activeState.SwitchState();
+        saveSlotUI.Open(
+            SaveSlotUIMode.NewGame,
+            menuCanvas,
+            OnNewGameSlotSelected,
+            RestoreTitleMenuSelection);
     }
     public void OnContinue()
     {
+        fileExists = SaveSlotManager.AnySlotExists();
         if (!fileExists)
         {
             SoundManager.Instance.PlaySound2D("cancel", 0f, false, SoundType.SFX);
             return;
         }
-        else
+
+        saveSlotUI.Open(
+            SaveSlotUIMode.Continue,
+            menuCanvas,
+            OnContinueSlotSelected,
+            RestoreTitleMenuSelection);
+    }
+
+    private void OnNewGameSlotSelected(int slot)
+    {
+        if (!SaveSlotManager.TryDeleteSlot(slot, out string error))
         {
-            StartCoroutine(TitleTransitions());
-            // 게임을 로드 = NewGameStart(false)
-            GameStateManager.Instance.NewGameStart(false);
-            GameStateManager.Instance.activeState.SwitchState();
+            Debug.LogError(error);
+            ShowError("TXT_SAVE_FAILED", "Failed to save the game.", startBtn);
+            return;
         }
+
+        SaveSlotManager.SetActiveSlot(slot);
+        if (MapManager.Instance != null) MapManager.Instance.ClearMapData();
+        StartCoroutine(TitleTransitions());
+        GameStateManager.Instance.NewGameStart(true);
+        GameStateManager.Instance.activeState.SwitchState();
+    }
+
+    private void OnContinueSlotSelected(int slot)
+    {
+        if (!DataBase.Instance.TryLoadFromJson(slot))
+        {
+            Debug.LogError(DataBase.Instance.LastLoadError);
+            ShowError("TXT_SAVE_LOAD_FAILED", "Failed to load the game.", continueBtn);
+            return;
+        }
+
+        StartCoroutine(TitleTransitions());
+        GameStateManager.Instance.NewGameStart(false);
+        GameStateManager.Instance.activeState.SwitchState();
+    }
+
+    private void RestoreTitleMenuSelection()
+    {
+        menuCanvas.interactable = true;
+        ActiveStartButton();
+    }
+
+    private void ShowError(string key, string fallback, Button returnButton)
+    {
+        string message = fallback;
+        try
+        {
+            string localized = Parser.Instance.FindStringByEnum(key);
+            if (!string.IsNullOrEmpty(localized)) message = localized;
+        }
+        catch
+        {
+            // CSV/enum이 아직 로드되지 않은 경우 영문 fallback을 사용한다.
+        }
+
+        menuCanvas.interactable = false;
+        PopupUI.Instance.SetCanvas(menuCanvas)
+            .PopupType(PopupType.message)
+            .SetMessage(message)
+            .OnClose(() =>
+            {
+                menuCanvas.interactable = true;
+                returnButton.Select();
+            })
+            .Show();
     }
     public void OnOption()
     {

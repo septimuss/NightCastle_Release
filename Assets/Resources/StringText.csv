@@ -63,6 +63,17 @@
 2051|TXT_TUTO_DAY5|<color=Red>Every 5 days the castle’s enemies grow stronger. </color>Some even change their attack patterns, so on the day after <color=Red>each 5-day mark</color>, be especially cautious and avoid pushing too far.|<color=Red>5日ごとに城の敵は強くなります。\n</color>攻撃パターンが変化する敵もいるため、<color=Red>各5日目の翌日</color>は特に注意し、無理に遠くまで探索しないようにしましょう。|<color=Red>매 5일마다 성의 적들이 강해집니다!</color> \n공격 패턴이 바뀌는 적들도 있으니 <color=Red>5일의 다음 날</color>에는 충분히 주의를 기울여서 너무 멀리 탐색을 나가지않도록 합시다.|<color=Red>每過 5 天，城內的敵人都會變得更強。</color>有些甚至會改變攻擊模式，因此在<color=Red>每個第 5 天的隔天</color>，務必格外謹慎，不要冒然走得太遠。|<color=Red>每过 5 天，城里的敌人都会变得更强。</color>有些甚至会改变攻击模式，因此在<color=Red>每逢第 5 天的次日</color>，务必格外小心，不要贸然走得太远。
 2052|TXT_POPUP_VENKA|The <color=yellow>inn</color> at the base is now unlocked.\nAt the inn, you can recover and <color=Red>save your game.</color>Please manage your time well so you can <color=yellow>safely return</color> before nightfall.|拠点の<color=yellow>宿屋</color>が解放されました。\n宿屋では回復はもちろん、<color=Red>ゲームをセーブ</color>できます。夜になる前に<color=yellow>安全に帰還</color>できるよう時間配分を心がけてください。|이제 거점에 <color=yellow>숙소</color>가 해금되었습니다! \n숙소에서는 회복은 물론 <color=Red>게임을 저장</color>할 수 있습니다. 밤이 되기 전에 <color=yellow>안전하게 귀환</color>할 수 있도록 시간을 잘 배분해보세요.|據點的<color=yellow>旅館</color>現已開放。\n在旅館中可以休息並<color=Red>儲存遊戲進度。</color>\n請妥善管理時間，務必在天黑前<color=yellow>安全返回</color>。|据点的<color=yellow>旅馆</color>现已开放。\n在旅馆中可以休息并<color=Red>保存游戏进度。</color>\n请妥善管理时间，务必在天黑前<color=yellow>安全返回</color>。
 2053|TXT_LAB_MAX_LEVEL|You have reached the maximum level and can no longer upgrade.|最大レベルに達したため、これ以上強化できません。|최대 레벨에 도달해 더 이상 강화할 수 없습니다.||
+2054|TXT_INN_QUESTION_ALERT|You do not have enough Souls to level up.\nRest anyway and proceed to the next morning?|レベルアップに必要なソウルが足りません。\nそれでも休んで翌朝まで進めますか？|레벨업에 필요한 소울이 부족합니다.\n그래도 진행하시겠어요?||
+2055|TXT_SAVE_SLOT_NEW_GAME|Select a slot for a new game.|ニューゲームのスロットを選択してください。|새 게임 슬롯을 선택하세요.|請選擇新遊戲欄位。|请选择新游戏栏位。
+2056|TXT_SAVE_SLOT_CONTINUE|Select a slot to continue.|続けるスロットを選択してください。|계속할 슬롯을 선택하세요.|請選擇要繼續的欄位。|请选择要继续的栏位。
+2057|TXT_SAVE_SLOT_SAVE|Select a slot to save.|保存するスロットを選択してください。|저장할 슬롯을 선택하세요.|請選擇儲存欄位。|请选择保存栏位。
+2058|TXT_SAVE_SLOT|SLOT {0}  -  {1}|スロット {0}  -  {1}|슬롯 {0}  -  {1}|欄位 {0}  -  {1}|栏位 {0}  -  {1}
+2059|TXT_SAVE_SLOT_EMPTY|EMPTY|空き|비어 있음|空白|空白
+2060|TXT_SAVE_SLOT_OCCUPIED|OCCUPIED|使用中|사용 중|使用中|使用中
+2061|TXT_SAVE_SLOT_OVERWRITE|Slot {0} is already in use. Overwrite it?|スロット {0} は使用中です。上書きしますか？|슬롯 {0}은(는) 사용 중입니다. 덮어쓸까요?|欄位 {0} 已在使用中。要覆寫嗎？|栏位 {0} 已在使用中。要覆盖吗？
+2062|TXT_SAVE_LOAD_FAILED|Failed to load the game. The save file may be damaged.|ゲームを読み込めませんでした。セーブファイルが破損している可能性があります。|게임을 불러오지 못했습니다. 저장 파일이 손상되었을 수 있습니다.|無法載入遊戲。儲存檔案可能已損壞。|无法加载游戏。保存文件可能已损坏。
+2063|TXT_SAVE_FAILED|Failed to save the game. Your previous save has been preserved.|ゲームを保存できませんでした。以前のセーブデータは保持されています。|게임을 저장하지 못했습니다. 기존 저장 파일은 보존되었습니다.|無法儲存遊戲。原有的儲存檔案已保留。|无法保存游戏。原有的保存文件已保留。
+2064|BTN_CANCEL|CANCEL|キャンセル|취소|取消|取消
 3001|BTN_YES|YES|YES|YES|是|是
 3002|BTN_NO|NO|NO|NO|否|否
 3003|BTN_OK|OK|OK|OK|確定|确定

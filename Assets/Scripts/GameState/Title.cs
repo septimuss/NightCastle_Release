@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Asset.Scripts.Interface;
@@ -40,7 +40,7 @@ namespace Asset.Scripts.Scene
                 }
                 else
                 {
-                    DataBase.Instance.LoadFromJson();
+                    // TitleMenu에서 슬롯 게임 데이터 로드가 성공한 경우에만 이 상태 전환에 도달한다.
                     LoadingSceneController.Instance.LoadScene("Chapel", manager.LoadStageSetting);
                 }
             }

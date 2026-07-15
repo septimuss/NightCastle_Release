@@ -1,48 +1,47 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Text;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class MapManager : Singleton<MapManager>
 {
-    private Dictionary<int, MapData> roomMapData = new Dictionary<int, MapData>();  // roomId¸¦ Å°·Î »ç¿ë
-    private string mapFilePath = "/mapdata.json";
-    private const string PLAYERPREFS_MAP_KEY = "MapData_Runtime";
+    private Dictionary<int, MapData> roomMapData = new Dictionary<int, MapData>();
+    private const string PlayerPrefsMapKey = "MapData_Runtime";
+    private const string PlayerPrefsSlotKey = "MapData_Runtime_Slot";
 
     void Start()
     {
-        // PlayerPrefs¿¡¼­ ¸Ê µ¥ÀÌÅÍ ·Îµå
-        LoadFromPlayerPrefs();
+        RestoreRuntimeCacheForActiveSlot();
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
     void OnDestroy()
     {
         SceneManager.sceneLoaded -= OnSceneLoaded;
-        // Á¾·á ½Ã PlayerPrefs¿¡ ÀúÀå
         SaveToPlayerPrefs();
     }
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        // ¾À ·Îµå ½Ã PlayerPrefs¿¡¼­ µ¥ÀÌÅÍ ´Ù½Ã ·Îµå
-        LoadFromPlayerPrefs();
+        // roomMapDataê°€ í˜„ì¬ í”Œë ˆì´ì˜ ê¶Œìœ„ ìƒíƒœë‹¤. ë§¤ ì”¬ë§ˆë‹¤ PlayerPrefsë¡œ ë®ì–´ì“°ì§€ ì•ŠëŠ”ë‹¤.
+        if (roomMapData.Count == 0) RestoreRuntimeCacheForActiveSlot();
         StartCoroutine(InitializePlayerPosition());
     }
 
     System.Collections.IEnumerator InitializePlayerPosition()
     {
-        yield return new WaitForSeconds(0.5f);  // ÇÃ·¹ÀÌ¾î »ı¼º ´ë±â
+        yield return new WaitForSeconds(0.5f);
         CheckCurrentGrid();
     }
 
     void CheckCurrentGrid()
     {
-        // RoomManagerÀÇ ÇöÀç ¹æ Á¤º¸¸¦ »ç¿ë
         if (RoomManager.Instance == null) return;
 
         int currentRoomId = RoomManager.Instance.currentRoom;
-        if (currentRoomId == 0) return; // 0Àº À¯È¿ÇÏÁö ¾ÊÀº ¹æ ID¶ó°í °¡Á¤
+        if (currentRoomId == 0) return;
 
         var boundaries = FindObjectsByType<CameraBoundaryManager>(FindObjectsSortMode.None);
         foreach (var boundary in boundaries)
@@ -57,132 +56,90 @@ public class MapManager : Singleton<MapManager>
 
     public void UpdateMapData(CameraBoundaryManager boundary)
     {
-        // autoGenerateMapÀÌ false¸é ¸Ê µ¥ÀÌÅÍ »ı¼ºÇÏÁö ¾ÊÀ½
         if (!boundary.autoGenerateMap) return;
 
         int roomId = boundary.roomId;
-
         if (!roomMapData.ContainsKey(roomId))
         {
             roomMapData[roomId] = new MapData { roomId = roomId };
         }
 
         var mapData = roomMapData[roomId];
-
-        // RoomÀÇ ¿ŞÂÊ ÇÏ´Ü Grid ÁÂÇ¥ °è»ê
         Vector2Int roomLeftBottomGrid = CalculateRoomLeftBottomGridPosition(boundary);
 
-        // ±âÁ¸ µ¥ÀÌÅÍ ¾÷µ¥ÀÌÆ® ¶Ç´Â »õ·Î Ãß°¡
         foreach (var grid in boundary.grid)
         {
-            // ½ÇÁ¦ ¿ùµå Grid ÁÂÇ¥ = Room ¿ŞÂÊ ÇÏ´Ü Grid ÁÂÇ¥ + »ó´ë ÁÂÇ¥
             Vector2Int worldGridPos = roomLeftBottomGrid + grid.gridPosition;
-
             var existingGrid = mapData.gridDataList.Find(g => g.position == worldGridPos);
-            if (existingGrid != null)
-            {
-                mapData.gridDataList.Remove(existingGrid);
-            }
+            if (existingGrid != null) mapData.gridDataList.Remove(existingGrid);
 
-            // SavedGridData·Î º¯È¯ÇÒ ¶§ ½ÇÁ¦ ¿ùµå ÁÂÇ¥ ÀúÀå
             var savedGrid = new SavedGridData(grid);
             savedGrid.position = worldGridPos;
-            savedGrid.cellType = CellTypeCompat.Sanitize(savedGrid.cellType); // Ãß°¡
+            savedGrid.cellType = CellTypeCompat.Sanitize(savedGrid.cellType);
             mapData.gridDataList.Add(savedGrid);
         }
-        // PlayerPrefs¿¡ Áï½Ã ÀúÀå
+
         SaveToPlayerPrefs();
-        // MapUI ¾÷µ¥ÀÌÆ®
-        if (MapUI.Instance != null)
-        {
-            MapUI.Instance.RefreshMap();
-        }
+        if (MapUI.Instance != null) MapUI.Instance.RefreshMap();
     }
-    // RoomÀÇ ¿ŞÂÊ ÇÏ´Ü Grid ÁÂÇ¥¸¦ °è»êÇÏ´Â ¸Ş¼­µå
+
     Vector2Int CalculateRoomLeftBottomGridPosition(CameraBoundaryManager boundary)
     {
         var boxCollider = boundary.GetComponent<BoxCollider2D>();
         if (boxCollider == null) return Vector2Int.zero;
 
-        // RoomÀÇ Áß½É À§Ä¡
         Vector2 roomCenter = boundary.transform.position + (Vector3)boxCollider.offset;
-
-        // RoomÀÇ ¿ŞÂÊ ÇÏ´Ü ÄÚ³Ê À§Ä¡
         Vector2 roomLeftBottom = new Vector2(
             roomCenter.x - boxCollider.size.x / 2f,
             roomCenter.y - boxCollider.size.y / 2f
         );
 
-        // RoomÀÇ ¿ŞÂÊ ÇÏ´Ü ±×¸®µå ÁÂÇ¥
         return new Vector2Int(
             Mathf.FloorToInt(roomLeftBottom.x / 20f),
             Mathf.FloorToInt(roomLeftBottom.y / 11f)
         );
     }
-    // ¸ğµç RoomÀÇ ¸Ê µ¥ÀÌÅÍ¸¦ ¹İÈ¯
+
     public List<MapData> GetAllMapData()
     {
         return new List<MapData>(roomMapData.Values);
     }
-    // MapManager.cs¿¡ Ãß°¡ÇÒ ÄÚµå
 
-    // ÇöÀç ¼º´ç Á¤º¸¸¦ ¸Ê°ú ¿¬µ¿ÇÏ´Â ¸Ş¼­µå
     public void UpdateCurrentChapelInMap()
     {
-        // ÇöÀç ¼³Á¤µÈ ¼º´ç Á¤º¸¸¦ ±â¹İÀ¸·Î ¸Ê UI °»½Å
         if (MapUI.Instance != null)
         {
             MapUI.Instance.RefreshMap();
-            Debug.Log($"¸Ê¿¡¼­ ÇöÀç ¼º´ç Á¤º¸¸¦ °»½ÅÇß½À´Ï´Ù: {DataBase.Instance.chapelSceneName}");
+            Debug.Log($"ë§µì—ì„œ í˜„ì¬ ì„±ë‹¹ ì •ë³´ë¥¼ ê°±ì‹ í–ˆìŠµë‹ˆë‹¤: {DataBase.Instance.chapelSceneName}");
         }
     }
 
-    // Æ¯Á¤ ¼º´çÀÇ ¸Ê À§Ä¡ Á¤º¸¸¦ °¡Á®¿À´Â ¸Ş¼­µå
     public Vector2Int GetChapelMapPosition(string chapelSceneName)
     {
-        // chapelSceneName¿¡¼­ roomId ÃßÃâ
         string roomIdStr = ExtractRoomIdFromChapelName(chapelSceneName);
-
-        if (int.TryParse(roomIdStr, out int roomId))
+        if (int.TryParse(roomIdStr, out int roomId) && roomMapData.ContainsKey(roomId))
         {
-            // ÇØ´ç roomÀÇ ¸Ê µ¥ÀÌÅÍ Ã£±â
-            if (roomMapData.ContainsKey(roomId))
-            {
-                var mapData = roomMapData[roomId];
-                if (mapData.gridDataList.Count > 0)
-                {
-                    // Ã¹ ¹øÂ° ±×¸®µåÀÇ À§Ä¡ ¹İÈ¯ (¼º´çÀº º¸Åë ÇÏ³ªÀÇ ±×¸®µå)
-                    return mapData.gridDataList[0].position;
-                }
-            }
+            var mapData = roomMapData[roomId];
+            if (mapData.gridDataList.Count > 0) return mapData.gridDataList[0].position;
         }
 
         return Vector2Int.zero;
     }
 
-    // chapelSceneName¿¡¼­ roomId ÃßÃâ (MapUIÀÇ ¸Ş¼­µå¿Í µ¿ÀÏ)
     private string ExtractRoomIdFromChapelName(string chapelSceneName)
     {
         if (string.IsNullOrEmpty(chapelSceneName)) return "";
-
-        // "EmptyChapel1001" -> "1001" ÃßÃâ
-        if (chapelSceneName.StartsWith("EmptyChapel"))
-        {
-            return chapelSceneName.Substring("EmptyChapel".Length);
-        }
-
-        return "";
+        return chapelSceneName.StartsWith("EmptyChapel")
+            ? chapelSceneName.Substring("EmptyChapel".Length)
+            : "";
     }
 
-    // ¼º´ç Àü¼Û ÈÄ ¸Ê »óÅÂ µ¿±âÈ­
     public void SyncMapAfterChapelTransmission()
     {
-        // ÇöÀç ¼º´ç Á¤º¸¸¦ ¸Ê¿¡ ¹İ¿µ
         UpdateCurrentChapelInMap();
-
-        // ¸Ê µ¥ÀÌÅÍ ÀúÀå
         SaveMapData();
     }
+
     private void MigrateCellTypesInMemory(Dictionary<int, MapData> dict)
     {
         if (dict == null) return;
@@ -190,105 +147,169 @@ public class MapManager : Singleton<MapManager>
         {
             var map = kv.Value;
             if (map?.gridDataList == null) continue;
-            foreach (var g in map.gridDataList)
+            foreach (var grid in map.gridDataList)
             {
-                g.cellType = CellTypeCompat.Sanitize(g.cellType);
+                grid.cellType = CellTypeCompat.Sanitize(grid.cellType);
             }
         }
     }
-    // PlayerPrefs¿¡ ÀúÀå
-    void SaveToPlayerPrefs()
+
+    private void SaveToPlayerPrefs()
     {
         try
         {
-            // ÀúÀå Á÷Àü º¸Á¤(¿É¼Ç)
             MigrateCellTypesInMemory(roomMapData);
-            var allMapData = new List<MapData>(roomMapData.Values);
-            string json = JsonUtility.ToJson(new Serialization<MapData>(allMapData), true);
-            PlayerPrefs.SetString(PLAYERPREFS_MAP_KEY, json);
+            string json = SerializeCurrentMap();
+            PlayerPrefs.SetString(PlayerPrefsMapKey, json);
+            PlayerPrefs.SetInt(PlayerPrefsSlotKey, SaveSlotManager.ActiveSlot);
             PlayerPrefs.Save();
         }
-        catch (System.Exception e)
+        catch (Exception exception)
         {
-            Debug.LogError("PlayerPrefs ¸Ê µ¥ÀÌÅÍ ÀúÀå ½ÇÆĞ: " + e.Message);
+            Debug.LogError("PlayerPrefs ë§µ ë°ì´í„° ì €ì¥ ì‹¤íŒ¨: " + exception.Message);
         }
     }
-    // PlayerPrefs¿¡¼­ ·Îµå
-    void LoadFromPlayerPrefs()
+
+    private void RestoreRuntimeCacheForActiveSlot()
     {
         try
         {
-            if (PlayerPrefs.HasKey(PLAYERPREFS_MAP_KEY))
+            if (!PlayerPrefs.HasKey(PlayerPrefsMapKey) ||
+                PlayerPrefs.GetInt(PlayerPrefsSlotKey, 0) != SaveSlotManager.ActiveSlot)
             {
-                string json = PlayerPrefs.GetString(PLAYERPREFS_MAP_KEY);
-                var data = JsonUtility.FromJson<Serialization<MapData>>(json);
-
-                roomMapData.Clear();
-                foreach (var mapData in data.target)
-                {
-                    roomMapData[mapData.roomId] = mapData;
-                }
-                //·Îµå Á÷ÈÄ º¸Á¤
-                MigrateCellTypesInMemory(roomMapData);
-                // (¼±ÅÃ) JSON Á¤È­
-                SaveToPlayerPrefs();
+                ClearRuntimeCache();
+                return;
             }
+
+            string json = PlayerPrefs.GetString(PlayerPrefsMapKey);
+            var data = JsonUtility.FromJson<Serialization<MapData>>(json);
+            ReplaceRoomMapData(data?.target);
+            MigrateCellTypesInMemory(roomMapData);
         }
-        catch (System.Exception e)
+        catch (Exception exception)
         {
-            Debug.LogError("PlayerPrefs ¸Ê µ¥ÀÌÅÍ ·Îµå ½ÇÆĞ: " + e.Message);
+            Debug.LogError("PlayerPrefs ë§µ ë°ì´í„° ë¡œë“œ ì‹¤íŒ¨: " + exception.Message);
+            roomMapData.Clear();
+            ClearRuntimeCache();
         }
     }
+
     public void SaveMapData()
     {
+        if (!TrySaveMapData(SaveSlotManager.ActiveSlot, out string error))
+        {
+            Debug.LogError("ë§µ ë°ì´í„° ì €ì¥ ì‹¤íŒ¨: " + error);
+        }
+    }
+
+    public bool TrySaveMapData(int slot, out string error)
+    {
+        if (!TryPrepareMapSave(slot, out PendingSaveFile pending, out error)) return false;
+        if (!SaveFileTransaction.TryCommit(new[] { pending }, out error)) return false;
+
+        if (slot == SaveSlotManager.ActiveSlot) SaveToPlayerPrefs();
+        return true;
+    }
+
+    public bool TryPrepareMapSave(int slot, out PendingSaveFile pending, out string error)
+    {
+        pending = default;
+        error = null;
+        if (!SaveSlotManager.IsValidSlot(slot))
+        {
+            error = $"ìœ íš¨í•˜ì§€ ì•Šì€ ì„¸ì´ë¸Œ ìŠ¬ë¡¯ì…ë‹ˆë‹¤: {slot}";
+            return false;
+        }
+
         try
         {
-            // ¸ÕÀú PlayerPrefsÀÇ ÃÖ½Å µ¥ÀÌÅÍ¸¦ ·Îµå
-            LoadFromPlayerPrefs();
-            // ÆÄÀÏ ÀúÀå Á÷Àü º¸Á¤(¿É¼Ç)
+            // ëŒ€ìƒ ìŠ¬ë¡¯ì˜ ê³¼ê±° ë§µì€ ì½ì§€ ì•ŠëŠ”ë‹¤. í˜„ì¬ roomMapDataë§Œ ì €ì¥í•œë‹¤.
             MigrateCellTypesInMemory(roomMapData);
-            var allMapData = new List<MapData>(roomMapData.Values);
-            string json = JsonUtility.ToJson(new Serialization<MapData>(allMapData), true);
-            System.IO.File.WriteAllText(Application.persistentDataPath + mapFilePath, json);
+            string json = SerializeCurrentMap();
+            return SaveFileTransaction.TryPrepareText(
+                SaveSlotManager.GetMapDataPath(slot),
+                json,
+                Encoding.UTF8,
+                out pending,
+                out error);
         }
-        catch (System.Exception e)
+        catch (Exception exception)
         {
-            Debug.LogError("¸Ê µ¥ÀÌÅÍ ÀúÀå ½ÇÆĞ: " + e.Message);
+            error = exception.Message;
+            return false;
         }
     }
 
     public void LoadMapData()
     {
-        try
+        if (!TryLoadMapData(SaveSlotManager.ActiveSlot, out string error))
         {
-            string path = Application.persistentDataPath + mapFilePath;
-            if (System.IO.File.Exists(path))
-            {
-                string json = System.IO.File.ReadAllText(path);
-                var data = JsonUtility.FromJson<Serialization<MapData>>(json);
-
-                roomMapData.Clear();
-                foreach (var mapData in data.target)
-                {
-                    roomMapData[mapData.roomId] = mapData;
-                }
-                // ÆÄÀÏ ·Îµå Á÷ÈÄ º¸Á¤
-                MigrateCellTypesInMemory(roomMapData);
-                // Á¤È­ ÀúÀå(ÆÄÀÏ/PP µÑ ´Ù)
-                SaveToPlayerPrefs();
-                SaveMapData();
-            }
-        }
-        catch (System.Exception e)
-        {
-            Debug.LogError("¸Ê µ¥ÀÌÅÍ ·Îµå ½ÇÆĞ: " + e.Message);
+            Debug.LogError("ë§µ ë°ì´í„° ë¡œë“œ ì‹¤íŒ¨: " + error);
         }
     }
-    // ¸Ê µ¥ÀÌÅÍ ÃÊ±âÈ­ (»õ °ÔÀÓ ½ÃÀÛ ½Ã È£Ãâ)
+
+    public bool TryLoadMapData(int slot, out string error)
+    {
+        error = null;
+        roomMapData.Clear();
+        ClearRuntimeCache();
+
+        try
+        {
+            string path = SaveSlotManager.GetMapDataPath(slot);
+            SaveFileTransaction.Recover(path);
+            if (!File.Exists(path)) return true;
+
+            string json = File.ReadAllText(path, Encoding.UTF8);
+            var data = JsonUtility.FromJson<Serialization<MapData>>(json);
+            if (data == null || data.target == null)
+                throw new InvalidDataException("ë§µ ë°ì´í„°ë¥¼ í•´ì„í•  ìˆ˜ ì—†ìŠµë‹ˆë‹¤.");
+
+            ReplaceRoomMapData(data.target);
+            MigrateCellTypesInMemory(roomMapData);
+            SaveToPlayerPrefs();
+            return true;
+        }
+        catch (Exception exception)
+        {
+            error = exception.Message;
+            roomMapData.Clear();
+            ClearRuntimeCache();
+            return false;
+        }
+    }
+
+    public void RefreshRuntimeCache()
+    {
+        SaveToPlayerPrefs();
+    }
+
     public void ClearMapData()
     {
         roomMapData.Clear();
-        PlayerPrefs.DeleteKey(PLAYERPREFS_MAP_KEY);
+        ClearRuntimeCache();
+    }
+
+    private void ReplaceRoomMapData(List<MapData> maps)
+    {
+        roomMapData.Clear();
+        if (maps == null) return;
+        foreach (var mapData in maps)
+        {
+            if (mapData != null) roomMapData[mapData.roomId] = mapData;
+        }
+    }
+
+    private string SerializeCurrentMap()
+    {
+        var allMapData = new List<MapData>(roomMapData.Values);
+        return JsonUtility.ToJson(new Serialization<MapData>(allMapData), true);
+    }
+
+    private void ClearRuntimeCache()
+    {
+        PlayerPrefs.DeleteKey(PlayerPrefsMapKey);
+        PlayerPrefs.DeleteKey(PlayerPrefsSlotKey);
         PlayerPrefs.Save();
     }
 }
