@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UI.Popups;
 using UnityEngine;
@@ -15,12 +16,24 @@ public enum SaveSlotUIMode
 
 public class SaveSlotUI : MonoBehaviour, ICancelHandler
 {
-    private readonly Button[] slotButtons = new Button[SaveSlotManager.SlotCount];
-    private readonly TMP_Text[] slotLabels = new TMP_Text[SaveSlotManager.SlotCount];
+    [Serializable]
+    private class SlotView
+    {
+        public Button button;
+        public TMP_Text levelText;
+        public TMP_Text dateText;
+        public TMP_Text timeText;
+    }
 
-    private CanvasGroup canvasGroup;
-    private TMP_Text titleText;
-    private Button cancelButton;
+    private const string ResourcePath = "Prefabs/UI/SaveSlotUI";
+
+    [SerializeField] private CanvasGroup rootCanvasGroup;
+    [SerializeField] private TMP_Text[] titleTexts;
+    [SerializeField] private SlotView[] slotViews;
+    [SerializeField] private Button closeButton;
+    [SerializeField] private TMP_Text closeButtonText;
+
+    private readonly SaveSlotSummary[] summaries = new SaveSlotSummary[SaveSlotManager.SlotCount];
     private SaveSlotUIMode mode;
     private CanvasGroup backgroundCanvas;
     private bool backgroundInteractable;
@@ -28,22 +41,42 @@ public class SaveSlotUI : MonoBehaviour, ICancelHandler
     private GameObject previousSelection;
     private Action<int> onSelected;
     private Action onCancelled;
+    private bool initialized;
 
     public static SaveSlotUI GetOrCreate(MonoBehaviour owner)
     {
+        if (owner == null)
+        {
+            Debug.LogError("SaveSlotUI requires a valid owner.");
+            return null;
+        }
+
         SaveSlotUI existing = owner.GetComponentInChildren<SaveSlotUI>(true);
+        Canvas canvas = owner.GetComponentInParent<Canvas>();
+        if (existing == null && canvas != null)
+        {
+            existing = canvas.GetComponentInChildren<SaveSlotUI>(true);
+        }
+
         if (existing != null)
         {
-            existing.EnsureBuilt();
+            existing.Initialize();
             return existing;
         }
 
-        Canvas canvas = owner.GetComponentInParent<Canvas>();
+        SaveSlotUI prefab = Resources.Load<SaveSlotUI>(ResourcePath);
+        if (prefab == null)
+        {
+            Debug.LogError($"SaveSlotUI prefab was not found at Resources/{ResourcePath}.prefab.", owner);
+            return null;
+        }
+
         Transform parent = canvas != null ? canvas.transform : owner.transform;
-        GameObject root = new GameObject("SaveSlotUI", typeof(RectTransform), typeof(CanvasGroup), typeof(Image));
-        root.transform.SetParent(parent, false);
-        SaveSlotUI created = root.AddComponent<SaveSlotUI>();
-        created.EnsureBuilt();
+        SaveSlotUI created = Instantiate(prefab, parent, false);
+        created.name = prefab.name;
+        created.transform.SetAsLastSibling();
+        created.gameObject.SetActive(false);
+        created.Initialize();
         return created;
     }
 
@@ -53,7 +86,12 @@ public class SaveSlotUI : MonoBehaviour, ICancelHandler
         Action<int> selected,
         Action cancelled)
     {
-        EnsureBuilt();
+        if (!Initialize())
+        {
+            cancelled?.Invoke();
+            return;
+        }
+
         mode = openMode;
         backgroundCanvas = blockedCanvas;
         onSelected = selected;
@@ -70,102 +108,184 @@ public class SaveSlotUI : MonoBehaviour, ICancelHandler
             backgroundCanvas.blocksRaycasts = false;
         }
 
-        Refresh();
+        transform.SetAsLastSibling();
         gameObject.SetActive(true);
-        canvasGroup.alpha = 1f;
-        canvasGroup.interactable = true;
-        canvasGroup.blocksRaycasts = true;
+        rootCanvasGroup.alpha = 1f;
+        rootCanvasGroup.interactable = true;
+        rootCanvasGroup.blocksRaycasts = true;
+        Refresh();
         InputManager.Instance.SwitchActionMap("UI");
         StartCoroutine(SelectInitialButtonNextFrame());
     }
 
     public void Refresh()
     {
-        titleText.text = GetModeTitle();
-        for (int index = 0; index < SaveSlotManager.SlotCount; index++)
+        if (!ValidateReferences(true)) return;
+
+        string title = GetModeTitle();
+        for (int index = 0; index < titleTexts.Length; index++)
+        {
+            titleTexts[index].text = title;
+        }
+
+        closeButtonText.text = GetText("BTN_CLOSE", "Close");
+        string emptyText = GetText("TXT_SAVE_SLOT_EMPTY", "Empty");
+        string levelFormat = GetText("TXT_SAVE_SLOT_LEVEL", "LEVEL {0}");
+        string loadFailedText = GetText("TXT_SAVE_LOAD_FAILED", "Failed to load the game.");
+
+        for (int index = 0; index < slotViews.Length; index++)
         {
             int slot = index + 1;
-            bool occupied = SaveSlotManager.SlotExists(slot);
-            string state = occupied
-                ? GetText("TXT_SAVE_SLOT_OCCUPIED", "Occupied")
-                : GetText("TXT_SAVE_SLOT_EMPTY", "Empty");
-            slotLabels[index].text = string.Format(
-                GetText("TXT_SAVE_SLOT", "Slot {0}: {1}"),
-                slot,
-                state);
-            slotButtons[index].interactable = mode != SaveSlotUIMode.Continue || occupied;
+            SaveSlotManager.TryGetSlotSummary(slot, out SaveSlotSummary summary);
+            summaries[index] = summary;
+            SlotView view = slotViews[index];
+
+            if (!summary.Exists)
+            {
+                view.levelText.text = emptyText;
+                view.dateText.text = string.Empty;
+                view.timeText.text = string.Empty;
+            }
+            else if (!summary.IsValid)
+            {
+                view.levelText.text = loadFailedText;
+                view.dateText.text = string.Empty;
+                view.timeText.text = string.Empty;
+            }
+            else
+            {
+                view.levelText.text = string.Format(levelFormat, summary.Level);
+                view.dateText.text = summary.LastWriteTime.ToString("yyyy/MM/dd");
+                view.timeText.text = summary.LastWriteTime.ToString("HH:mm");
+            }
+
+            view.button.interactable = mode != SaveSlotUIMode.Continue ||
+                (summary.Exists && summary.IsValid);
         }
+
+        ConfigureNavigation();
     }
 
-    private void EnsureBuilt()
+    private void Awake()
     {
-        if (canvasGroup != null) return;
+        Initialize();
+    }
 
-        RectTransform rootRect = GetComponent<RectTransform>();
-        rootRect.anchorMin = Vector2.zero;
-        rootRect.anchorMax = Vector2.one;
-        rootRect.offsetMin = Vector2.zero;
-        rootRect.offsetMax = Vector2.zero;
-        rootRect.SetAsLastSibling();
+    private void OnValidate()
+    {
+        ValidateReferences(true);
+    }
 
-        canvasGroup = GetComponent<CanvasGroup>();
-        Image blocker = GetComponent<Image>();
-        blocker.color = new Color(0f, 0f, 0f, 0.8f);
-        blocker.raycastTarget = true;
+    private bool Initialize()
+    {
+        if (initialized) return true;
+        if (!ValidateReferences(true)) return false;
 
-        GameObject panel = CreateUIObject("Panel", transform);
-        RectTransform panelRect = panel.GetComponent<RectTransform>();
-        panelRect.anchorMin = panelRect.anchorMax = new Vector2(0.5f, 0.5f);
-        panelRect.sizeDelta = new Vector2(720f, 520f);
-        Image panelImage = panel.AddComponent<Image>();
-        panelImage.color = new Color(0.08f, 0.08f, 0.1f, 0.98f);
-
-        titleText = CreateLabel("Title", panel.transform, 34, FontStyles.Bold);
-        SetRect(titleText.rectTransform, new Vector2(0f, 190f), new Vector2(650f, 60f));
-
-        for (int index = 0; index < SaveSlotManager.SlotCount; index++)
+        for (int index = 0; index < slotViews.Length; index++)
         {
             int slot = index + 1;
-            Button button = CreateButton("Slot" + slot, panel.transform, out TMP_Text label);
-            SetRect(button.GetComponent<RectTransform>(), new Vector2(0f, 90f - index * 85f), new Vector2(580f, 64f));
-            button.onClick.AddListener(() => OnSlotClicked(slot));
-            slotButtons[index] = button;
-            slotLabels[index] = label;
+            slotViews[index].button.onClick.AddListener(() => OnSlotClicked(slot));
         }
 
-        cancelButton = CreateButton("Cancel", panel.transform, out TMP_Text cancelLabel);
-        cancelLabel.text = GetText("BTN_CANCEL", "Cancel");
-        SetRect(cancelButton.GetComponent<RectTransform>(), new Vector2(0f, -185f), new Vector2(260f, 58f));
-        cancelButton.onClick.AddListener(Cancel);
-        ConfigureNavigation();
+        closeButton.onClick.AddListener(Cancel);
+        initialized = true;
+        return true;
+    }
 
-        gameObject.SetActive(false);
+    private bool ValidateReferences(bool logErrors)
+    {
+        bool valid = true;
+        if (rootCanvasGroup == null) valid &= MissingReference(nameof(rootCanvasGroup), logErrors);
+        if (titleTexts == null || titleTexts.Length == 0)
+        {
+            valid &= MissingReference(nameof(titleTexts), logErrors);
+        }
+        else
+        {
+            for (int index = 0; index < titleTexts.Length; index++)
+            {
+                if (titleTexts[index] == null)
+                    valid &= MissingReference($"{nameof(titleTexts)}[{index}]", logErrors);
+            }
+        }
+
+        if (slotViews == null || slotViews.Length != SaveSlotManager.SlotCount)
+        {
+            if (logErrors)
+                Debug.LogError($"SaveSlotUI.{nameof(slotViews)} must contain exactly {SaveSlotManager.SlotCount} entries.", this);
+            valid = false;
+        }
+        else
+        {
+            for (int index = 0; index < slotViews.Length; index++)
+            {
+                SlotView view = slotViews[index];
+                if (view == null)
+                {
+                    valid &= MissingReference($"{nameof(slotViews)}[{index}]", logErrors);
+                    continue;
+                }
+
+                if (view.button == null) valid &= MissingReference($"{nameof(slotViews)}[{index}].{nameof(view.button)}", logErrors);
+                if (view.levelText == null) valid &= MissingReference($"{nameof(slotViews)}[{index}].{nameof(view.levelText)}", logErrors);
+                if (view.dateText == null) valid &= MissingReference($"{nameof(slotViews)}[{index}].{nameof(view.dateText)}", logErrors);
+                if (view.timeText == null) valid &= MissingReference($"{nameof(slotViews)}[{index}].{nameof(view.timeText)}", logErrors);
+            }
+        }
+
+        if (closeButton == null) valid &= MissingReference(nameof(closeButton), logErrors);
+        if (closeButtonText == null) valid &= MissingReference(nameof(closeButtonText), logErrors);
+        return valid;
+    }
+
+    private bool MissingReference(string fieldName, bool logError)
+    {
+        if (logError)
+            Debug.LogError($"SaveSlotUI prefab reference is missing: {fieldName}.", this);
+        return false;
     }
 
     private void ConfigureNavigation()
     {
-        for (int index = 0; index < slotButtons.Length; index++)
+        var enabledButtons = new List<Button>(SaveSlotManager.SlotCount);
+        for (int index = 0; index < slotViews.Length; index++)
         {
-            Navigation navigation = slotButtons[index].navigation;
-            navigation.mode = Navigation.Mode.Explicit;
-            navigation.selectOnUp = index == 0 ? cancelButton : slotButtons[index - 1];
-            navigation.selectOnDown = index == slotButtons.Length - 1 ? cancelButton : slotButtons[index + 1];
-            slotButtons[index].navigation = navigation;
+            Button button = slotViews[index].button;
+            if (button.interactable) enabledButtons.Add(button);
+            else
+            {
+                Navigation disabledNavigation = button.navigation;
+                disabledNavigation.mode = Navigation.Mode.None;
+                button.navigation = disabledNavigation;
+            }
         }
 
-        Navigation cancelNavigation = cancelButton.navigation;
-        cancelNavigation.mode = Navigation.Mode.Explicit;
-        cancelNavigation.selectOnUp = slotButtons[slotButtons.Length - 1];
-        cancelNavigation.selectOnDown = slotButtons[0];
-        cancelButton.navigation = cancelNavigation;
+        for (int index = 0; index < enabledButtons.Count; index++)
+        {
+            Navigation navigation = enabledButtons[index].navigation;
+            navigation.mode = Navigation.Mode.Explicit;
+            navigation.selectOnUp = index == 0 ? closeButton : enabledButtons[index - 1];
+            navigation.selectOnDown = index == enabledButtons.Count - 1 ? closeButton : enabledButtons[index + 1];
+            navigation.selectOnLeft = null;
+            navigation.selectOnRight = null;
+            enabledButtons[index].navigation = navigation;
+        }
+
+        Navigation closeNavigation = closeButton.navigation;
+        closeNavigation.mode = Navigation.Mode.Explicit;
+        closeNavigation.selectOnUp = enabledButtons.Count > 0 ? enabledButtons[enabledButtons.Count - 1] : closeButton;
+        closeNavigation.selectOnDown = enabledButtons.Count > 0 ? enabledButtons[0] : closeButton;
+        closeNavigation.selectOnLeft = null;
+        closeNavigation.selectOnRight = null;
+        closeButton.navigation = closeNavigation;
     }
 
     private void OnSlotClicked(int slot)
     {
-        bool occupied = SaveSlotManager.SlotExists(slot);
-        if (mode == SaveSlotUIMode.Continue && !occupied) return;
+        SaveSlotSummary summary = summaries[slot - 1];
+        if (mode == SaveSlotUIMode.Continue && (!summary.Exists || !summary.IsValid)) return;
 
-        bool overwrite = occupied &&
+        bool overwrite = summary.Exists &&
             (mode == SaveSlotUIMode.NewGame ||
              (mode == SaveSlotUIMode.Save && slot != SaveSlotManager.ActiveSlot));
 
@@ -175,13 +295,13 @@ public class SaveSlotUI : MonoBehaviour, ICancelHandler
             return;
         }
 
-        canvasGroup.interactable = false;
+        rootCanvasGroup.interactable = false;
         string message = string.Format(
             GetText("TXT_SAVE_SLOT_OVERWRITE", "Overwrite slot {0}?"),
             slot);
         PopupUI.Instance.transform.SetAsLastSibling();
         PopupUI.Instance.selectPopup.transform.SetAsLastSibling();
-        PopupUI.Instance.SetCanvas(canvasGroup)
+        PopupUI.Instance.SetCanvas(rootCanvasGroup)
             .PopupType(PopupType.select)
             .SetMessage(message)
             .OnYes(() => OnOverwriteConfirmed(slot))
@@ -198,8 +318,8 @@ public class SaveSlotUI : MonoBehaviour, ICancelHandler
     private void OnOverwriteCancelled(int slot)
     {
         PopupUI.Instance.ResetPopup();
-        canvasGroup.interactable = true;
-        slotButtons[slot - 1].Select();
+        rootCanvasGroup.interactable = true;
+        slotViews[slot - 1].button.Select();
     }
 
     private void Complete(int slot)
@@ -218,7 +338,7 @@ public class SaveSlotUI : MonoBehaviour, ICancelHandler
 
     public void OnCancel(BaseEventData eventData)
     {
-        if (gameObject.activeInHierarchy && canvasGroup != null && canvasGroup.interactable)
+        if (gameObject.activeInHierarchy && rootCanvasGroup != null && rootCanvasGroup.interactable)
         {
             Cancel();
         }
@@ -226,8 +346,8 @@ public class SaveSlotUI : MonoBehaviour, ICancelHandler
 
     private void Close()
     {
-        canvasGroup.interactable = false;
-        canvasGroup.blocksRaycasts = false;
+        rootCanvasGroup.interactable = false;
+        rootCanvasGroup.blocksRaycasts = false;
         gameObject.SetActive(false);
 
         if (backgroundCanvas != null)
@@ -249,25 +369,34 @@ public class SaveSlotUI : MonoBehaviour, ICancelHandler
     private IEnumerator SelectInitialButtonNextFrame()
     {
         yield return null;
-        int initialSlot = GetInitialSlot();
-        slotButtons[initialSlot - 1].Select();
+        Button initialButton = GetInitialButton();
+        initialButton.Select();
     }
 
-    private int GetInitialSlot()
+    private Button GetInitialButton()
     {
-        if (mode == SaveSlotUIMode.Save) return SaveSlotManager.ActiveSlot;
-
-        for (int slot = 1; slot <= SaveSlotManager.SlotCount; slot++)
+        if (mode == SaveSlotUIMode.Save)
         {
-            bool occupied = SaveSlotManager.SlotExists(slot);
-            if ((mode == SaveSlotUIMode.Continue && occupied) ||
-                (mode == SaveSlotUIMode.NewGame && !occupied))
-            {
-                return slot;
-            }
+            int activeSlot = SaveSlotManager.ActiveSlot;
+            if (SaveSlotManager.IsValidSlot(activeSlot) && slotViews[activeSlot - 1].button.interactable)
+                return slotViews[activeSlot - 1].button;
         }
 
-        return 1;
+        if (mode == SaveSlotUIMode.NewGame)
+        {
+            for (int index = 0; index < summaries.Length; index++)
+            {
+                if (!summaries[index].Exists) return slotViews[index].button;
+            }
+            return slotViews[0].button;
+        }
+
+        for (int index = 0; index < slotViews.Length; index++)
+        {
+            if (slotViews[index].button.interactable) return slotViews[index].button;
+        }
+
+        return closeButton;
     }
 
     private string GetModeTitle()
@@ -294,54 +423,5 @@ public class SaveSlotUI : MonoBehaviour, ICancelHandler
         {
             return fallback;
         }
-    }
-
-    private static GameObject CreateUIObject(string name, Transform parent)
-    {
-        GameObject gameObject = new GameObject(name, typeof(RectTransform));
-        gameObject.transform.SetParent(parent, false);
-        return gameObject;
-    }
-
-    private static TMP_Text CreateLabel(string name, Transform parent, int fontSize, FontStyles style)
-    {
-        GameObject labelObject = CreateUIObject(name, parent);
-        TextMeshProUGUI label = labelObject.AddComponent<TextMeshProUGUI>();
-        label.font = TMP_Settings.defaultFontAsset;
-        label.fontSize = fontSize;
-        label.fontStyle = style;
-        label.color = Color.white;
-        label.alignment = TextAlignmentOptions.Center;
-        label.raycastTarget = false;
-        return label;
-    }
-
-    private static Button CreateButton(string name, Transform parent, out TMP_Text label)
-    {
-        GameObject buttonObject = CreateUIObject(name, parent);
-        Image image = buttonObject.AddComponent<Image>();
-        image.color = new Color(0.2f, 0.2f, 0.24f, 1f);
-        Button button = buttonObject.AddComponent<Button>();
-        ColorBlock colors = button.colors;
-        colors.highlightedColor = new Color(0.42f, 0.36f, 0.18f, 1f);
-        colors.selectedColor = colors.highlightedColor;
-        colors.pressedColor = new Color(0.55f, 0.45f, 0.18f, 1f);
-        colors.disabledColor = new Color(0.12f, 0.12f, 0.14f, 0.65f);
-        button.colors = colors;
-
-        label = CreateLabel("Label", buttonObject.transform, 26, FontStyles.Normal);
-        RectTransform labelRect = label.rectTransform;
-        labelRect.anchorMin = Vector2.zero;
-        labelRect.anchorMax = Vector2.one;
-        labelRect.offsetMin = new Vector2(12f, 4f);
-        labelRect.offsetMax = new Vector2(-12f, -4f);
-        return button;
-    }
-
-    private static void SetRect(RectTransform rect, Vector2 anchoredPosition, Vector2 size)
-    {
-        rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
-        rect.anchoredPosition = anchoredPosition;
-        rect.sizeDelta = size;
     }
 }

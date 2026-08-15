@@ -74,6 +74,8 @@
 2062|TXT_SAVE_LOAD_FAILED|Failed to load the game. The save file may be damaged.|ゲームを読み込めませんでした。セーブファイルが破損している可能性があります。|게임을 불러오지 못했습니다. 저장 파일이 손상되었을 수 있습니다.|無法載入遊戲。儲存檔案可能已損壞。|无法加载游戏。保存文件可能已损坏。
 2063|TXT_SAVE_FAILED|Failed to save the game. Your previous save has been preserved.|ゲームを保存できませんでした。以前のセーブデータは保持されています。|게임을 저장하지 못했습니다. 기존 저장 파일은 보존되었습니다.|無法儲存遊戲。原有的儲存檔案已保留。|无法保存游戏。原有的保存文件已保留。
 2064|BTN_CANCEL|CANCEL|キャンセル|취소|取消|取消
+2065|TXT_SAVE_SLOT_LEVEL|LEVEL {0}|レベル {0}|레벨 {0}|等級 {0}|等级 {0}
+2066|BTN_CLOSE|CLOSE|閉じる|닫기|關閉|关闭
 3001|BTN_YES|YES|YES|YES|是|是
 3002|BTN_NO|NO|NO|NO|否|否
 3003|BTN_OK|OK|OK|OK|確定|确定

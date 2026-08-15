@@ -39,7 +39,7 @@ public class InnManager : MonoBehaviour
     }
     private void Start()
     {
-        if (saveSlotUI == null) saveSlotUI = SaveSlotUI.GetOrCreate(this);
+        EnsureSaveSlotUI();
         DataBase.Instance.staminaManager.SwitchStaminaRegen(false);
         menuBox.SetActive(false);
         var interaction = DataBase.Instance.interactions.Find(x => x.id == first);
@@ -209,11 +209,25 @@ public class InnManager : MonoBehaviour
     {
         // PopupUI가 기존 확인 팝업의 Canvas 상태를 복원한 다음 슬롯 UI가 이를 차단한다.
         yield return null;
+        if (!EnsureSaveSlotUI())
+        {
+            CancelSaveSlotSelection();
+            yield break;
+        }
         saveSlotUI.Open(
             SaveSlotUIMode.Save,
             menuCanvas,
             selectedAction,
             CancelSaveSlotSelection);
+    }
+
+    private bool EnsureSaveSlotUI()
+    {
+        if (saveSlotUI == null) saveSlotUI = SaveSlotUI.GetOrCreate(this);
+        if (saveSlotUI != null) return true;
+
+        Debug.LogError("InnManager could not open SaveSlotUI because the prefab is missing or invalid.", this);
+        return false;
     }
 
     private void BeginStay(int slot)

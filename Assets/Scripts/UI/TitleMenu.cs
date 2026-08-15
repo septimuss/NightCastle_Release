@@ -41,7 +41,7 @@ public class TitleMenu : MonoBehaviour
     private void Start()
     {
         fileExists = SaveSlotManager.AnySlotExists();
-        if (saveSlotUI == null) saveSlotUI = SaveSlotUI.GetOrCreate(this);
+        EnsureSaveSlotUI();
         InputManager.Instance.LoadKeyConfig(InputManager.Instance.playerInput.actions);
         optionManager.Initialize(menuCanvas, optionBtn);
         keyboardManager.Initialize(menuCanvas, optionBtn);
@@ -133,6 +133,7 @@ public class TitleMenu : MonoBehaviour
     }
     public void OnStart()
     {
+        if (!EnsureSaveSlotUI()) return;
         saveSlotUI.Open(
             SaveSlotUIMode.NewGame,
             menuCanvas,
@@ -141,6 +142,7 @@ public class TitleMenu : MonoBehaviour
     }
     public void OnContinue()
     {
+        if (!EnsureSaveSlotUI()) return;
         fileExists = SaveSlotManager.AnySlotExists();
         if (!fileExists)
         {
@@ -153,6 +155,15 @@ public class TitleMenu : MonoBehaviour
             menuCanvas,
             OnContinueSlotSelected,
             RestoreTitleMenuSelection);
+    }
+
+    private bool EnsureSaveSlotUI()
+    {
+        if (saveSlotUI == null) saveSlotUI = SaveSlotUI.GetOrCreate(this);
+        if (saveSlotUI != null) return true;
+
+        Debug.LogError("TitleMenu could not open SaveSlotUI because the prefab is missing or invalid.", this);
+        return false;
     }
 
     private void OnNewGameSlotSelected(int slot)

@@ -4,6 +4,16 @@ using System.IO;
 using System.Text;
 using UnityEngine;
 
+public struct SaveSlotSummary
+{
+    public int Slot;
+    public bool Exists;
+    public bool IsValid;
+    public int Level;
+    public DateTime LastWriteTime;
+    public string Error;
+}
+
 public static class SaveSlotManager
 {
     public const int SlotCount = 3;
@@ -68,6 +78,58 @@ public static class SaveSlotManager
         RecoverSlot(slot);
         string path = GetGameDataPath(slot);
         return File.Exists(path);
+    }
+
+    public static bool TryGetSlotSummary(int slot, out SaveSlotSummary summary)
+    {
+        summary = new SaveSlotSummary
+        {
+            Slot = slot,
+            IsValid = true,
+        };
+
+        if (!IsValidSlot(slot))
+        {
+            summary.IsValid = false;
+            summary.Error = $"Invalid save slot: {slot}";
+            return false;
+        }
+
+        try
+        {
+            RecoverSlot(slot);
+            string path = GetGameDataPath(slot);
+            if (!File.Exists(path)) return true;
+
+            summary.Exists = true;
+            summary.LastWriteTime = File.GetLastWriteTime(path);
+            string baseName = GetGameDataBaseName(slot);
+
+#if UNITY_EDITOR
+            bool loaded = Serializer.TryLoad(baseName, out SaveData saveData, out string error);
+#else
+            bool loaded = SecureSerializer.TryLoad(baseName, out SaveData saveData, out string error);
+#endif
+            if (!loaded || saveData == null)
+            {
+                summary.IsValid = false;
+                summary.Error = string.IsNullOrEmpty(error)
+                    ? $"Failed to read save slot {slot}."
+                    : error;
+                return false;
+            }
+
+            summary.Level = saveData.saveCurrentLevel;
+            return true;
+        }
+        catch (Exception exception)
+        {
+            summary.Exists = File.Exists(GetGameDataPath(slot));
+            summary.IsValid = false;
+            summary.Error = exception.Message;
+            Debug.LogWarning($"Failed to read save slot {slot}: {exception.Message}");
+            return false;
+        }
     }
 
     public static void RecoverSlot(int slot)
