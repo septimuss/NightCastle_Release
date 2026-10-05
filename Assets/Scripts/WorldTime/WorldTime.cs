@@ -57,12 +57,14 @@ namespace WorldTime
         }
         public void TimeStop()
         {
-            // 이번 addmin루프를 마지막으로 시간 카운트를 정지한다.
+            // 현재 실행 중인 시간 루프와 실행 상태를 함께 정지한다.
             timeStop = true;
             if (coroutine != null)
             {
                 StopCoroutine(coroutine);
+                coroutine = null;
             }
+            timeCheck = false;
         }
         public bool TimeCheck()
         {
@@ -96,6 +98,22 @@ namespace WorldTime
                 return false;
             }
         }
+        // 자연 시간 경과와 숙박이 같은 제한일 및 데모 우선순위를 사용한다.
+        public bool TryEndExpiredPeriod(bool skipFieldSequence = false)
+        {
+            if (currentTime.days > demoDay && DataBase.Instance.demo)
+            {
+                DataBase.Instance.DemoEnd(skipFieldSequence);
+                return true;
+            }
+            if (currentTime.days > lastDay)
+            {
+                DataBase.Instance.LastDay(skipFieldSequence);
+                return true;
+            }
+            return false;
+        }
+
         public void TimezoneSetting()
         {
             if (currentTime.timeSpan.Hours >= WorldTimeConstants.MorningHour && currentTime.timeSpan.Hours < WorldTimeConstants.DaybreakHour)
@@ -148,21 +166,13 @@ namespace WorldTime
                 currentTime.cumulateMins = 0;
                 WorldTimeDayChanged?.Invoke(this, currentTime.timeSpan);
             }
-            if (currentTime.days > demoDay && DataBase.Instance.demo)
+            if (TryEndExpiredPeriod())
             {
-                TimeStop();
-                DataBase.Instance.DemoEnd();
-                yield return null;
-            }
-            if (currentTime.days > lastDay)
-            {
-                TimeStop();
-                DataBase.Instance.LastDay();
-                yield return null;
+                yield break;
             }
             if (!timeStop)
             {
-                StartCoroutine(AddMinute());
+                coroutine = StartCoroutine(AddMinute());
             }
             else
             {

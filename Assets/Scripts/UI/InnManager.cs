@@ -196,6 +196,12 @@ public class InnManager : MonoBehaviour
     private void OnRestSaved()
     {
         PopupUI.Instance.ResetPopup();
+        // 저장 결과를 확인한 뒤에도 숙박 암전을 유지한 채 기존 엔딩으로 전환한다.
+        if (WorldTime.WorldTime.Instance.TryEndExpiredPeriod(skipFieldSequence: true))
+        {
+            allCanvas.interactable = false;
+            return;
+        }
         FadeOut(fadeDuration, () => StartCoroutine(WaitForDialog(waitDuration, 0, OnLeave)));
     }
 

@@ -23,7 +23,7 @@ public class LoadingSceneController : MonoBehaviour
                 }
                 else
                 {
-                    // ÀÎ½ºÅÏ½º°¡ ¾ø´Ù¸é »ı¼º
+                    // ì¸ìŠ¤í„´ìŠ¤ê°€ ì—†ë‹¤ë©´ ìƒì„±
                     instance = Create();
                 }
             }
@@ -36,7 +36,7 @@ public class LoadingSceneController : MonoBehaviour
 
     private static LoadingSceneController Create()
     {
-        // ¸®¼Ò½º¿¡¼­ ·Îµå
+        // ë¦¬ì†ŒìŠ¤ì—ì„œ ë¡œë“œ
         return Instantiate(Resources.Load<LoadingSceneController>("Prefabs/UI/Loading"));
     }
 
@@ -75,17 +75,17 @@ public class LoadingSceneController : MonoBehaviour
     {
         //mProgressBar.fillAmount = 0.0f;
 
-        //ÄÚ·çÆ¾ ¾È¿¡¼­ yield returnÀ¸·Î ÄÚ·çÆ¾À» ½ÇÇàÇÏ¸é.. ÇØ´ç ÄÚ·çÆ¾ÀÌ ³¡³¯¶§±îÁö ´ë±âÇÑ´Ù
+        //ì½”ë£¨í‹´ ì•ˆì—ì„œ yield returnìœ¼ë¡œ ì½”ë£¨í‹´ì„ ì‹¤í–‰í•˜ë©´.. í•´ë‹¹ ì½”ë£¨í‹´ì´ ëë‚ ë•Œê¹Œì§€ ëŒ€ê¸°í•œë‹¤
         yield return StartCoroutine(FadeSceneLoad(true));
 
-        //·ÎÄÃ ·Îµù
+        //ë¡œì»¬ ë¡œë”©
         AsyncOperation op = SceneManager.LoadSceneAsync(mLoadSceneName);
 
         op.allowSceneActivation = false;
 
         float process = 0.0f;
 
-        //¾À ·Îµå°¡ ³¡³ªÁö ¾ÊÀº »óÅÂ¶ó¸é?
+        //ì”¬ ë¡œë“œê°€ ëë‚˜ì§€ ì•Šì€ ìƒíƒœë¼ë©´?
         while (!op.isDone)
         {
             yield return null;
@@ -120,29 +120,29 @@ public class LoadingSceneController : MonoBehaviour
         while (process < duration)
         {
             process += Time.unscaledDeltaTime;
-            float t = process / duration; // 0~1·Î Á¤±ÔÈ­
+            float t = process / duration; // 0~1ë¡œ ì •ê·œí™”
             mCanvasGroup.alpha = isFadeIn ? Mathf.Lerp(0.0f, 1.0f, t) : Mathf.Lerp(1.0f, 0.0f, t);
             yield return null;
         }
 
-        // ÆäÀÌµå ¿Ï·á ÈÄ Á¤È®ÇÑ ¾ËÆÄ°ª ¼³Á¤
+        // í˜ì´ë“œ ì™„ë£Œ í›„ ì •í™•í•œ ì•ŒíŒŒê°’ ì„¤ì •
         mCanvasGroup.alpha = isFadeIn ? 1.0f : 0.0f;
     }
     private IEnumerator CoLateStart()
     {
-        // 1) ¾À ·Îµå Á÷ÈÄ ÃÊ±âÈ­(Awake/OnEnable/Start) Èå¸§¿¡ ÇÑ ¹ÚÀÚ ¾çº¸
+        // 1) ì”¬ ë¡œë“œ ì§í›„ ì´ˆê¸°í™”(Awake/OnEnable/Start) íë¦„ì— í•œ ë°•ì ì–‘ë³´
         yield return null;
 
-        // 2) Å¸ÀÏ¸Ê/ÄÄÆ÷ÁöÆ®/Æ®·£½ºÆû º¯°æÀÌ ÀÖ´Ù¸é ¹°¸®¿¡ ¹İ¿µ
+        // 2) íƒ€ì¼ë§µ/ì»´í¬ì§€íŠ¸/íŠ¸ëœìŠ¤í¼ ë³€ê²½ì´ ìˆë‹¤ë©´ ë¬¼ë¦¬ì— ë°˜ì˜
         Physics2D.SyncTransforms();
 
-        // 3) ÇÙ½É: ÃÖ¼Ò 1¹ø ¹°¸® ½ºÅÜÀ» º¸Àå
+        // 3) í•µì‹¬: ìµœì†Œ 1ë²ˆ ë¬¼ë¦¬ ìŠ¤í…ì„ ë³´ì¥
         yield return new WaitForFixedUpdate();
 
-        // 4) ÇÑ¹ø ´õ µ¿±âÈ­(¾ÈÀü)
+        // 4) í•œë²ˆ ë” ë™ê¸°í™”(ì•ˆì „)
         Physics2D.SyncTransforms();
 
-        // ¿¹¾àµÈ ÇÔ¼ö ½ÇÇà(ÇÃ·¹ÀÌ¾î »ı¼º)
+        // ì˜ˆì•½ëœ í•¨ìˆ˜ ì‹¤í–‰(í”Œë ˆì´ì–´ ìƒì„±)
         mOnSceneLoadAction?.Invoke();
 
         yield return new WaitForEndOfFrame();
@@ -157,7 +157,7 @@ public class LoadingSceneController : MonoBehaviour
         StartCoroutine(CoFadeOut(fadeOutTime, nextEvent));
     }
 
-    // Åõ¸í -> ºÒÅõ¸í
+    // íˆ¬ëª… -> ë¶ˆíˆ¬ëª…
     IEnumerator CoFadeIn(float fadeOutTime, Action? nextEvent = null)
     {
         float process = 0f;
@@ -166,14 +166,14 @@ public class LoadingSceneController : MonoBehaviour
         while (process < duration)
         {
             process += Time.unscaledDeltaTime / fadeOutTime;
-            float t = process / duration; // 0~1·Î Á¤±ÔÈ­
+            float t = process / duration; // 0~1ë¡œ ì •ê·œí™”
             mCanvasGroup.alpha = Mathf.Lerp(0.0f, 1.0f, t);
             yield return null;
         }
         if (nextEvent != null) nextEvent();
     }
 
-    // ºÒÅõ¸í -> Åõ¸í
+    // ë¶ˆíˆ¬ëª… -> íˆ¬ëª…
     IEnumerator CoFadeOut(float fadeOutTime, Action? nextEvent = null)
     {
         float process = 0f;
@@ -182,7 +182,7 @@ public class LoadingSceneController : MonoBehaviour
         while (process < duration)
         {
             process += Time.unscaledDeltaTime / fadeOutTime;
-            float t = process / duration; // 0~1·Î Á¤±ÔÈ­
+            float t = process / duration; // 0~1ë¡œ ì •ê·œí™”
             mCanvasGroup.alpha = Mathf.Lerp(1.0f, 0.0f, t);
             yield return null;
         }

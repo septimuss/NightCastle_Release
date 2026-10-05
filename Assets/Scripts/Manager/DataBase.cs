@@ -10,6 +10,9 @@ public class DataBase : Singleton<DataBase>
     public string LastSaveError { get; private set; }
     public string LastLoadError { get; private set; }
 
+    private bool lastDayTransitionRequested;
+    private Coroutine lastDaySequence;
+
     [HideInInspector] public PlayerController playerController;
     [HideInInspector] public StatsManager statsManager;
     [HideInInspector] public Animator animator;
@@ -127,6 +130,7 @@ public class DataBase : Singleton<DataBase>
 
     public void ResetGameData()
     {
+        ResetLastDayTransition();
         PlayerReset();
         // 일단 인벤토리를 다 비움
         inventoryItems.Clear();
@@ -428,6 +432,7 @@ public class DataBase : Singleton<DataBase>
         try
         {
             ApplySaveData(savedata);
+            ResetLastDayTransition();
             SaveSlotManager.SetActiveSlot(slot);
 
             if (MapManager.Instance != null &&
@@ -1491,14 +1496,37 @@ public class DataBase : Singleton<DataBase>
     }
     public void LastDay()
     {
-        StartCoroutine(ILastDaySequence());
+        LastDay(false);
     }
-    IEnumerator ILastDaySequence()
+
+    public void LastDay(bool skipFieldSequence)
+    {
+        // 팝업 콜백과 시간 루프가 겹쳐도 씬 전환은 한 번만 요청한다.
+        if (lastDayTransitionRequested) return;
+        lastDayTransitionRequested = true;
+        WorldTime.WorldTime.Instance.TimeStop();
+        lastDaySequence = StartCoroutine(ILastDaySequence(skipFieldSequence));
+    }
+
+    private void ResetLastDayTransition()
+    {
+        if (lastDaySequence != null)
+        {
+            StopCoroutine(lastDaySequence);
+            lastDaySequence = null;
+        }
+        lastDayTransitionRequested = false;
+    }
+
+    IEnumerator ILastDaySequence(bool skipFieldSequence)
     {
         InputManager.Instance.SwitchActionMap("UI");
         InGameUIManager.Instance.UISetActive(false);
-        Time.timeScale = 0.25f;
-        yield return new WaitForSeconds(GameStateManager.Instance.deathSquenceTime);
+        if (!skipFieldSequence)
+        {
+            Time.timeScale = 0.25f;
+            yield return new WaitForSeconds(GameStateManager.Instance.deathSquenceTime);
+        }
         if (demo) 
         {
             // 데모일때는 데모엔딩으로 가야함
@@ -1508,12 +1536,18 @@ public class DataBase : Singleton<DataBase>
         {
             GameStateManager.Instance.activeLastDay = true;
         }
-        GameStateManager.Instance.activeState.SwitchState();
+        // 이후 시간 정지/복원은 씬 로더가 소유한다.
         Time.timeScale = 1f;
+        GameStateManager.Instance.activeState.SwitchState();
     }
     public void DemoEnd()
     {
-        StartCoroutine(ILastDaySequence());
+        DemoEnd(false);
+    }
+
+    public void DemoEnd(bool skipFieldSequence)
+    {
+        LastDay(skipFieldSequence);
     }
     public void MarkInteractionAsCompleted(int interactionId)
     {
