@@ -194,4 +194,5 @@ public enum EStringType
     ITEM_DESC_28,
     ITEM_DESC_29,
     ITEM_DESC_30,
+    TXT_INN_QUESTION_LASTDAY,
 }

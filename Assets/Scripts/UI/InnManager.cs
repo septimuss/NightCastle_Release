@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using TMPro;
 using UI.Popups;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class InnManager : MonoBehaviour
@@ -30,6 +31,8 @@ public class InnManager : MonoBehaviour
 
     private string popupString;
     private int pendingSaveSlot;
+    private enum LastDayRestState { None, Confirming, Fading, Completed }
+    private LastDayRestState lastDayRestState;
     private void Awake()
     {
         restText.text = Parser.Instance.FindStringByEnum("BTN_INN_REST");
@@ -80,6 +83,7 @@ public class InnManager : MonoBehaviour
 
     public void OnStay()
     {
+        if (lastDayRestState != LastDayRestState.None) return;
         popupString = Parser.Instance.FindStringByEnum("TXT_INN_QUESTION_STAY");
         menuCanvas.interactable = false;
         PopupUI.Instance.SetCanvas(menuCanvas) // 캔버스 전달
@@ -128,6 +132,20 @@ public class InnManager : MonoBehaviour
 
     public void OnRest()
     {
+        if (lastDayRestState != LastDayRestState.None) return;
+        if (!DataBase.Instance.demo && WorldTime.WorldTime.Instance.LastdayCheck())
+        {
+            lastDayRestState = LastDayRestState.Confirming;
+            menuCanvas.interactable = false;
+            PopupUI.Instance.SetCanvas(menuCanvas)
+                .PopupType(PopupType.select)
+                .SetMessage(Parser.Instance.FindStringByEnum("TXT_INN_QUESTION_LASTDAY"))
+                .OnYes(OnLastDayRestYes)
+                .OnNo(OnLastDayRestNo)
+                .Show();
+
+            return;
+        }
         popupString = Parser.Instance.FindStringByEnum("TXT_INN_QUESTION");
         menuCanvas.interactable = false;
         PopupUI.Instance.SetCanvas(menuCanvas) // 캔버스 전달
@@ -136,6 +154,34 @@ public class InnManager : MonoBehaviour
             .OnYes(OnRestYes)
             .OnNo(OnRestNo)
             .Show();
+    }
+
+    private void OnLastDayRestYes()
+    {
+        if (lastDayRestState != LastDayRestState.Confirming) return;
+        lastDayRestState = LastDayRestState.Fading;
+        // YesResult가 팝업을 숨긴 뒤 호출하므로 ResetPopup이 캔버스 복원 참조도 해제한다.
+        PopupUI.Instance.ResetPopup();
+        menuBox.SetActive(false);
+        menuCanvas.interactable = false;
+        allCanvas.interactable = false;
+        EventSystem.current?.SetSelectedGameObject(null);
+        FadeIn(fadeDuration, CompleteLastDayRest);
+    }
+
+    private void CompleteLastDayRest()
+    {
+        if (lastDayRestState != LastDayRestState.Fading) return;
+        lastDayRestState = LastDayRestState.Completed;
+        WorldTime.WorldTime.Instance.NextMorning();
+        WorldTime.WorldTime.Instance.TryEndExpiredPeriod(skipFieldSequence: true);
+    }
+
+    private void OnLastDayRestNo()
+    {
+        if (lastDayRestState != LastDayRestState.Confirming) return;
+        lastDayRestState = LastDayRestState.None;
+        OnRestNo();
     }
 
     private void OnRestYes()
@@ -283,6 +329,7 @@ public class InnManager : MonoBehaviour
 
     public void OnLeave()
     {
+        if (lastDayRestState != LastDayRestState.None) return;
         menuCanvas.interactable = false;
         menuBox.SetActive(false);
         InGameUIManager.Instance.tutorialTextManager.PrepareTutorial(WorldTime.WorldTime.Instance.currentTime.days);

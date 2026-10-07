@@ -76,6 +76,7 @@
 2064|BTN_CANCEL|CANCEL|キャンセル|취소|取消|取消
 2065|TXT_SAVE_SLOT_LEVEL|LEVEL {0}|レベル {0}|레벨 {0}|等級 {0}|等级 {0}
 2066|BTN_CLOSE|CLOSE|閉じる|닫기|關閉|关闭
+2067|TXT_INN_QUESTION_LASTDAY|The next day will bring your journey to an end.\nThis stay will not be saved. Do you want to continue?|翌日になると旅が終わります。\n今回の宿泊はセーブされません。続けますか？|다음 날이 되면 여정이 끝납니다.\n이번 숙박은 저장되지 않습니다. 계속하시겠어요?|到了明天，旅程就會結束。\n這次住宿不會儲存遊戲進度。要繼續嗎？|到了明天，旅程就会结束。\n这次住宿不会保存游戏进度。要继续吗？
 3001|BTN_YES|YES|YES|YES|是|是
 3002|BTN_NO|NO|NO|NO|否|否
 3003|BTN_OK|OK|OK|OK|確定|确定
