@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using System;
 using TMPro;
 
@@ -34,6 +35,11 @@ public class DayDisplayManager : MonoBehaviour
     }
     public void DayDisplay()
     {
+        if (SceneManager.GetActiveScene().name == "Inn")
+        {
+            return;
+        }
+
         int days = WorldTime.WorldTime.Instance.currentTime.days;
         // 5, 10, 15일에만 경고색
         bool isAlertDay = (days == 5 || days == 10 || days == 15 || days == 20 || days == 25);
