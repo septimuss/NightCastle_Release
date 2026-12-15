@@ -5,6 +5,7 @@ using UI.Dialogs;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class TransmissionManager : MonoBehaviour
 {
@@ -15,6 +16,8 @@ public class TransmissionManager : MonoBehaviour
     [SerializeField] private Button transmissionButton;
     [SerializeField] private Button talkButton;
     [SerializeField] private Button leaveButton;
+    [SerializeField] private Button difficultyButton;
+    private DifficultySelectionUI difficultyUI;
 
     [Header("Dialog ID")]
     [SerializeField] private string dialogContextKey = "Rebecca";
@@ -42,6 +45,8 @@ public class TransmissionManager : MonoBehaviour
     private void Awake()
     {
         SetupButtonTexts();
+        if (difficultyButton != null)
+            difficultyButton.onClick.AddListener(OnDifficultyButtonClicked);
         TryGetComponent(out interactionManager);
         TryGetComponent(out animator);
     }
@@ -77,6 +82,9 @@ public class TransmissionManager : MonoBehaviour
 
     private void SetupButtonTexts()
     {
+        if (difficultyButton != null)
+            difficultyButton.GetComponentInChildren<TMP_Text>().text =
+                Parser.Instance.FindStringByEnum("BTN_DIFFICULTY_CHANGE");
         transmissionButton.GetComponentInChildren<TMP_Text>().text = Parser.Instance.FindStringByEnum("BTN_REBECCA_TRANS");
         talkButton.GetComponentInChildren<TMP_Text>().text = Parser.Instance.FindStringByEnum("BTN_TALK");
         leaveButton.GetComponentInChildren<TMP_Text>().text = Parser.Instance.FindStringByEnum("BTN_LEAVE");
@@ -211,10 +219,57 @@ public class TransmissionManager : MonoBehaviour
 
     private void ShowTransmissionMenu()
     {
+        SetupButtonTexts();
+        if (difficultyButton != null)
+            difficultyButton.gameObject.SetActive(CanChangeDifficulty());
+        ConfigureMenuNavigation();
         canvas.interactable = true;
         menuBox.SetActive(true);
         rebbecaStand.SetActive(true);
         transmissionButton.Select();
+    }
+
+    private bool CanChangeDifficulty()
+    {
+        return DataBase.Instance.transmissionActive &&
+            SceneManager.GetActiveScene().name == "Chapel";
+    }
+
+    public void OnDifficultyButtonClicked()
+    {
+        if (!CanChangeDifficulty() || !menuBox.activeInHierarchy || !canvas.interactable) return;
+        if (difficultyUI == null) difficultyUI = DifficultySelectionUI.GetOrCreate(canvas);
+        if (difficultyUI == null) return;
+        difficultyUI.Open(DataBase.Instance.CurrentDifficulty, canvas, difficulty =>
+        {
+            if (CanChangeDifficulty() && DataBase.Instance.CurrentDifficulty != difficulty)
+                DataBase.Instance.SetDifficulty(difficulty);
+            ReturnFromDifficulty();
+        }, ReturnFromDifficulty, true);
+        menuBox.SetActive(false);
+    }
+
+    private void ReturnFromDifficulty()
+    {
+        ShowTransmissionMenu();
+        if (difficultyButton != null && difficultyButton.gameObject.activeInHierarchy)
+            difficultyButton.Select();
+    }
+
+    private void ConfigureMenuNavigation()
+    {
+        Button[] buttons = difficultyButton != null && difficultyButton.gameObject.activeSelf
+            ? new[] { transmissionButton, talkButton, difficultyButton, leaveButton }
+            : new[] { transmissionButton, talkButton, leaveButton };
+        for (int i = 0; i < buttons.Length; i++)
+        {
+            buttons[i].navigation = new Navigation
+            {
+                mode = Navigation.Mode.Explicit,
+                selectOnUp = buttons[(i + buttons.Length - 1) % buttons.Length],
+                selectOnDown = buttons[(i + 1) % buttons.Length],
+            };
+        }
     }
 
     public void OnTransmissionButtonClicked()

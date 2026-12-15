@@ -182,3 +182,10 @@
 6028|ITEM_DESC_28|Creates 4 protective shields around the user during the effect duration. Shields deal damage to enemies upon contact and then disappear.|効果時間中、周囲に4つの盾が生成される。盾は敵に接触するとダメージを与え消滅する。|효과 시간동안 주변에 4개의 방패가 생성된다. 방패는 적에게 닿으면 피해를 입히고 사라진다.|在效果持續期間，於周身生成 4 枚防護盾。盾牌碰觸敵人時會造成傷害，之後消失。|在效果持续期间，于身边生成 4 枚防护盾。护盾接触敌人时会造成伤害，随后消失。
 6029|ITEM_DESC_29|Fires glowing orbs in 4 diagonal directions. Orbs reflect off walls and deal damage to enemies.|対角線上の4方向に輝く球体を発射する。球体は壁に接触すると反射し、敵にダメージを与える。|대각선 4방향으로 빛나는 구체를 발사. 구체는 벽에 닿으면 반사되며 적에게 피해를 입힌다.|向四個對角方向發射發光球體。球體會在牆壁上反彈，並對敵人造成傷害。|向四个对角方向发射发光球体。球体会在墙壁上反弹，并对敌人造成伤害。
 6030|ITEM_DESC_30|Attack power increases during the effect duration, but defense power decreases.|効果時間中、攻撃力が上昇するが、防御力が低下する。|효과 시간동안 공격력이 증가하지만, 방어력이 감소한다.|在效果持續期間提升攻擊力，但防禦力會下降。|在效果持续期间提升攻击力，但防御力会降低。
+2068|TXT_DIFFICULTY_SELECT|Select difficulty|難易度を選んでください。|난이도를 선택하세요.|請選擇難度。|请选择难度。
+2069|BTN_DIFFICULTY_CHANGE|DIFFICULTY|難易度変更|난이도 변경|變更難度|更改难度
+2070|DIFFICULTY_EASY|EASY|かんたん|쉬움|簡單|简单
+2071|DIFFICULTY_NORMAL|NORMAL|ふつう|보통|普通|普通
+2072|DIFFICULTY_HARD|HARD|むずかしい|어려움|困難|困难
+2073|TXT_DIFFICULTY_CURRENT|Current difficulty: {0}|現在の難易度：{0}|현재 난이도: {0}|目前難度：{0}|当前难度：{0}
+2074|TXT_DIFFICULTY_SAVE_NOTICE|Difficulty changes will be recorded the next time you save.|変更した難易度は次のゲーム保存時に記録されます。|변경한 난이도는 다음 게임 저장 시 기록됩니다.|變更後的難度會在下次儲存遊戲時記錄。|更改后的难度将在下次保存游戏时记录。

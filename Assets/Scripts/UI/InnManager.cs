@@ -21,6 +21,7 @@ public class InnManager : MonoBehaviour
     [SerializeField] private TMP_Text leaveText;
     [SerializeField] private TMP_Text top;
     [SerializeField] private SaveSlotUI saveSlotUI;
+    [SerializeField] private ShopNpcController shopNpcController;
 
     [Header("Dialog")]
     [SerializeField] private string dialogContextKey = "Venka";
@@ -78,6 +79,7 @@ public class InnManager : MonoBehaviour
     private IEnumerator WaitForDialog(float _wait, int _dialogid, Action? _action = null)
     {
         yield return new WaitForSecondsRealtime(_wait);
+        shopNpcController.SetTalking(true);
         NPCDialogManager.ShowUIDialog(_dialogid, false, _action, dialogContextKey);
     }
 
@@ -286,14 +288,16 @@ public class InnManager : MonoBehaviour
     {
         pendingSaveSlot = slot;
         menuBox.SetActive(false);
-        StartCoroutine(WaitForDialog(waitDuration, 0, Stay));
+        Stay();
+        //StartCoroutine(WaitForDialog(waitDuration, 0, Stay));
     }
 
     private void BeginRest(int slot)
     {
         pendingSaveSlot = slot;
         menuBox.SetActive(false);
-        StartCoroutine(WaitForDialog(waitDuration, 0, Rest));
+        Rest();
+        //StartCoroutine(WaitForDialog(waitDuration, 0, Rest));
     }
 
     private void CancelSaveSlotSelection()
@@ -329,6 +333,7 @@ public class InnManager : MonoBehaviour
 
     public void OnLeave()
     {
+        shopNpcController.SetSmiling(true);
         if (lastDayRestState != LastDayRestState.None) return;
         menuCanvas.interactable = false;
         menuBox.SetActive(false);
@@ -337,6 +342,7 @@ public class InnManager : MonoBehaviour
     }
     private void Leave()
     {
+        shopNpcController.SetTalking(false);
         LoadingSceneController.Instance.LoadScene("Chapel", LeaveToGame);
     }
     private void LeaveToGame()
@@ -355,6 +361,7 @@ public class InnManager : MonoBehaviour
         menuCanvas.interactable = true;
         menuBox.SetActive(true);
         restButton.Select();
+        shopNpcController.ResetExpression();
     }
     public void FadeIn(float fadeOutTime, Action? nextEvent = null)
     {

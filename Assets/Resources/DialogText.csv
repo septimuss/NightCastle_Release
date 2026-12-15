@@ -277,10 +277,7 @@
 3202|3200|901|normal|I'll formally introduce myself./I'm Venka, in charge of managing the accommodations.|正式にご挨拶申し上げます。/私は宿泊施設管理を担当するベンカです。|정식으로 인사드릴게요./저는 숙소관리를 담당하는 벤카입니다.|正式向您問候。/我是負責管理宿所的溫卡。|正式向您问候。/我是负责管理宿所的文卡。
 3203|3200|901|normal|I'll do my best to ensure this mission is completed safely!|今回の任務が無事に完了できるよう最善を尽くします！|이번 임무가 무사히 완료될 수 있도록 최선을 다할게요!|為了能平安完成這次任務，我會盡全力的！|为了能平安完成这次任务，我会尽全力的！
 4001|4000|902|normal|Which weapon are you planning to upgrade this time?|今度はどの武器を強化するつもりだ？|이번엔 어떤 무기를 강화할 셈이지?|這次打算強化什麼武器？|这次打算强化什么武器？
-4002|4000|902|normal|Each weapon has different characteristics, so think carefully before deciding.|武器ごとに特徴が異なるので、よく考えて決めるように。|무기마다 특징이 다르니까 잘 생각해서 결정하도록.|每個武器特徵不同，好好考慮再決定。|每个武器特征不同，好好考虑再决定。
-4011|4010|902|normal|The higher a weapon’s level gets, the more Souls it takes to upgrade.|武器レベルが上がるほど、強化に必要なソウルは多くなる。|무기 레벨이 증가할수록 강화할 때 더 많은 소울이 필요해져.||
-4012|4010|902|normal|But the amount its attack power increases stays the same.|だが、攻撃力の上昇幅は一定だ。|하지만 공격력이 증가하는 폭은 일정하다.||
-4013|4010|902|normal|So focusing on a single weapon is inefficient./It’s better to raise the levels of various weapons.|だから一つの武器だけに偏るのは効率が悪い。/さまざまな武器のレベルを上げておくといい。|그러니 한가지 무기에만 치중하는건 효율이 떨어져./다양한 무기의 레벨을 올려두는게 좋아.||
+4011|4010|902|normal|Each weapon has different characteristics, so think carefully before deciding.|武器ごとに特徴が異なるので、よく考えて決めるように。|무기마다 특징이 다르니까 잘 생각해서 결정하도록.||
 4101|4100|101|normal|Are you the forgemaster Serene? / I heard about you from Venka.|あなたが製錬師セレネか？ / ベンカから聞いた。|네가 제련사 세레네인가?/벤카에게서 들었다.|你是鍛造師賽琳嗎？/聽溫卡說了。|你是锻造师赛琳吗？/听文卡说了。
 4102|4100|902|normal|Ah… Venka is safe as well? / Thank you, O God.|ああ……ベンカも無事なのか。/ 感謝します、神よ。|아아.. 벤카도 무사했나./감사합니다. 신이시여.|啊啊……溫卡也沒事嗎。/感謝神。|啊啊……文卡也没事吗。/感谢神。
 4103|4100|101|normal|I am Enoch Lestard, here to investigate the castle.|俺は城を調査しに来たエノク レスタードだ。|나는 성을 조사하러온 에녹 레스타드다.|我是來調查城堡的伊諾克·萊斯塔德。|我是来调查城堡的伊诺克·莱斯塔德。
@@ -295,12 +292,12 @@
 4202|4200|101|normal|… …|…… ……|... ...|…… ……|…… ……
 4203|4200|902|normal|What’s with that face…? / A situation like that—I could’ve handled it without your help…|なんだ、その顔は…… / その程度の状況、お前の助けがなくても……|뭐냐. 그 얼굴은.../그 정도 상황은 네가 도와주지 않았어도...|什麼啊。那張臉……/那種情況就算你不幫忙也……|什么啊。那张脸……/那种情况就算你不帮忙也……
 4204|4200|902|normal|Anyway, I’m the Order’s arcane forgemaster. / My skills are proven—trust me and leave it to me.|とにかく、私は教団の魔法製錬師だ。/ 腕は確かだ、任せてくれ。|아무튼 나는 교단의 마법제련사다./실력은 확실하니 믿고 맡겨봐.|總之我是教團的魔法鍛造師。/實力是確定的，儘管交給我吧。|总之我是教团的魔法锻造师。/实力是确定的，尽管交给我吧。
+4301|4300|902|normal|The higher a weapon’s level gets, the more Souls it takes to upgrade.|武器レベルが上がるほど、強化に必要なソウルは多くなる。|무기 레벨이 증가할수록 강화할 때 더 많은 소울이 필요해져.||
+4302|4300|902|normal|But the amount its attack power increases stays the same.|だが、攻撃力の上昇幅は一定だ。|하지만 공격력이 증가하는 폭은 일정하다.||
+4303|4300|902|normal|So focusing on a single weapon is inefficient./It’s better to raise the levels of various weapons.|だから一つの武器だけに偏るのは効率が悪い。/さまざまな武器のレベルを上げておくといい。|그러니 한가지 무기에만 치중하는건 효율이 떨어져./다양한 무기의 레벨을 올려두는게 좋아.||
+4311|4310|902|normal|weapon level 5 test|weapon level 5 test|weapon level 5 test||
 5001|5000|903|normal|Hmm… that Bible is truly interesting. / Could you let me see it for a moment?|ふむ……そのバイブルは実に興味深いな。/ 少し見せてもらえるか？|흠... 그 바이블은 흥미롭군./잠시 보여주겠나?|嗯……那本聖典真有趣。/能借我看一下嗎？|嗯……那本圣典真有趣。/能借我看一下吗？
-5021|5020|903|normal|Most Bibles deal more damage to enemies when upgraded, but...|ほとんどのバイブルは強化すれば敵に与えるダメージが増えるが……|대부분의 바이블은 강화하면 적에게 입히는 피해량이 증가하지만...|DUMMY|DUMMY
-5022|5020|903|normal|In the case of Healing Prayer, its healing amount and recovery speed increase.|癒しの祈りの場合は、回復量と回復速度が上がる。|치유의 기도같은 경우는 회복량과 회복속도가 증가해.|DUMMY|DUMMY
-5023|5020|903|normal|It’s your only means of healing, so you’d do well to strengthen it properly, sir knight.|唯一の回復手段だから、しっかり強化しておくといいと思うぜ、騎士殿。|유일한 치유수단이니까 확실히 강화해두는게 좋을거라고 기사양반.|DUMMY|DUMMY
-5061|5060|903|normal|In the case of Immolation, upgrading it grants a larger attack power increase when activated.|犠牲の場合は、強化すると発動時により大きな攻撃力上昇を得られる。|희생같은 경우는 강화하면 발동 시 더 큰 공격력증가를 얻을 수 있어.|DUMMY|DUMMY
-5062|5060|903|normal|It lowers your defense, so there is risk, but if you’re confident in your skill, it’s an appealing Bible.|防御力が下がるからリスクはあるが、腕に自信があるなら魅力的なバイブルだな。|방어력이 감소하니 리스크는 있지만, 실력에 자신있다면 매력적인 바이블이지.|DUMMY|DUMMY
+5011|5010|903|normal|This castle is truly a dreadful place. / Let’s finish whatever mission you’ve got and get out.|この城は本当にひどい場所だ。/ さっさと任務とやらを片付けて出よう。|이 성은 정말 끔찍한 곳이야./얼른 임무인지를 해결하고 떠나자고.||
 5101|5100|903|normal|Whoa there, you, sir knight. / Mind giving me a hand?|おっと、そこの騎士殿。/ ちょっと手を貸してくれないか？|어이쿠. 거기 기사양반./나 좀 도와달라고?|哎呀。那邊的騎士老爺。/能不能幫幫我？|哎呀。那边的骑士老爷。/能不能帮帮我？
 5102|5100|101|normal|Are you Rashid? / Why did you come all the way to such a dangerous place?|お前がラシードか？/ なぜこんな危険な場所まで来た？|네가 라시드인가?/왜 이런 위험한 곳까지 왔지?|你是拉希德嗎？/為什麼來這種危險的地方？|你是拉希德吗？/为什么来这种危险的地方？
 5103|5100|903|normal|I was trying to look into the golems around here… / and before long I was cornered.|この辺りのゴーレムを調べようとしたら……/ すぐに窮地に追い込まれてしまってね。|이 근처 골렘들을 살펴보려 했더니.../금새 궁지에 몰렸지 뭐야?|我想調查這附近的魔像……/馬上就陷入困境了不是嗎？|我想调查这附近的魔像……/马上就陷入困境了不是吗？
@@ -313,6 +310,12 @@
 5201|5200|903|normal|There you are, sir knight. / We both had a rough time back there.|来たな、騎士殿。/ さっきはお互い大変だったな。|오셨구만 기사양반./아까는 서로 고생이였지.|來了啊騎士老爺。/剛才彼此都辛苦了。|来了啊骑士老爷。/刚才彼此都辛苦了。
 5202|5200|903|normal|As you can see, I don’t belong to the Order. / But the same goes for you, doesn’t it?|見てのとおり、俺は教団の所属じゃない。/ だが、それはあんたも同じだろ？|나는 보시다시피 교단 소속은 아니야./하지만 그건 댁도 마찬가지지?|如你所見我不是教團的人。/不過你也一樣吧？|如你所见我不是教团的人。/不过你也一样吧？
 5203|5200|903|normal|This castle is truly a dreadful place. / Let’s finish whatever mission you’ve got and get out.|この城は本当にひどい場所だ。/ さっさと任務とやらを片付けて出よう。|이 성은 정말 끔찍한 곳이야./얼른 임무인지를 해결하고 떠나자고.|這座城真是個可怕的地方。/快點解決什麼任務離開吧。|这座城真是个可怕的地方。/快点解决什么任务离开吧。
+5301|5300|903|normal|talk base|talk base|talk base||
+5311|5310|903|normal|Most Bibles deal more damage to enemies when upgraded, but...|ほとんどのバイブルは強化すれば敵に与えるダメージが増えるが……|대부분의 바이블은 강화하면 적에게 입히는 피해량이 증가하지만...||
+5312|5310|903|normal|In the case of Healing Prayer, its healing amount and recovery speed increase.|癒しの祈りの場合は、回復量と回復速度が上がる。|치유의 기도같은 경우는 회복량과 회복속도가 증가해.||
+5351|5350|903|normal|It’s your only means of healing, so you’d do well to strengthen it properly, sir knight.|唯一の回復手段だから、しっかり強化しておくといいと思うぜ、騎士殿。|유일한 치유수단이니까 확실히 강화해두는게 좋을거라고 기사양반.||
+5352|5350|903|normal|In the case of Immolation, upgrading it grants a larger attack power increase when activated.|犠牲の場合は、強化すると発動時により大きな攻撃力上昇を得られる。|희생같은 경우는 강화하면 발동 시 더 큰 공격력증가를 얻을 수 있어.||
+5353|5350|903|normal|It lowers your defense, so there is risk, but if you’re confident in your skill, it’s an appealing Bible.|防御力が下がるからリスクはあるが、腕に自信があるなら魅力的なバイブルだな。|방어력이 감소하니 리스크는 있지만, 실력에 자신있다면 매력적인 바이블이지.||
 6001|6000|306|normal|Oh… knight of the God-King. / All is already too late.|おお……神王の騎士よ。/ すべては手遅れだ。|오오... 신왕의 기사여./이미 모든 것이 늦었도다.|喔喔……神王的騎士啊。/一切都已經太遲了。|喔喔……神王的骑士啊。/一切都已经太迟了。
 6002|6000|306|normal|Return to whence you came.|来たるべき所へ帰るがよい。|그대가 온 곳으로 돌아갈지어다.|回到你來的地方去吧。|回到你来的地方去吧。
 6101|6100|306|normal|M-my… my daughter… / D-don’t you lay a hand on her!|わ、我が……娘に…/さ、触れるなぁぁっ！！|내... 내 딸에 /손...손대지마아아앗!!|對……對我的女兒 /不……不許出手啊啊啊！！|对……对我的女儿 /不……不许出手啊啊啊！！

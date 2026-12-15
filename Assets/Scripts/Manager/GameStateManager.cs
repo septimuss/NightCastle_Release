@@ -30,6 +30,23 @@ namespace Asset.Scripts.Manager
 
         // 타이틀 화면에서 신규 게임을 선택했는지 체크한다.
         private bool newGame;
+        private GameDifficulty pendingNewGameDifficulty = GameDifficulty.Normal;
+
+        public void SetNewGameDifficulty(GameDifficulty difficulty)
+        {
+            pendingNewGameDifficulty = DifficultySettings.Normalize(difficulty);
+        }
+
+        public void ClearNewGameDifficulty()
+        {
+            pendingNewGameDifficulty = GameDifficulty.Normal;
+        }
+
+        public void ApplyNewGameDifficulty()
+        {
+            DataBase.Instance.SetDifficulty(pendingNewGameDifficulty);
+            ClearNewGameDifficulty();
+        }
         // 테스트 맵으로 진입할때 true로 변경
         public bool testmap;
 
@@ -85,6 +102,7 @@ namespace Asset.Scripts.Manager
 
         public void TitleLoaded()
         {
+            ClearNewGameDifficulty();
             ResetGame();
         }
         public void GameoverLoaded()

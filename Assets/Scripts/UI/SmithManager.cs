@@ -18,6 +18,7 @@ public class SmithManager : MonoBehaviour
     [SerializeField] private Button talkButton;
     [SerializeField] private Button leaveButton;
     [SerializeField] private TMP_Text top;
+    [SerializeField] private ShopNpcController shopNpcController;
 
     [Header("Enhancement UI")]
     [SerializeField] private Transform weaponContainer;
@@ -98,12 +99,14 @@ public class SmithManager : MonoBehaviour
     {
         menuBox.SetActive(false);
         enhanceUI.SetActive(false);
-        StartCoroutine(WaitForDialog(1f, helloDialogId, ShowMainMenu));
+        ShowMainMenu();
+        //StartCoroutine(WaitForDialog(1f, helloDialogId, ShowMainMenu));
     }
 
     private IEnumerator WaitForDialog(float wait, int dialogId, Action action)
     {
         yield return new WaitForSecondsRealtime(wait);
+        shopNpcController.SetTalking(true);
         NPCDialogManager.ShowUIDialog(dialogId, false, action, dialogContextKey);
     }
 
@@ -113,6 +116,7 @@ public class SmithManager : MonoBehaviour
         menuBox.SetActive(true);
         enhanceUI.SetActive(false);
         enhanceButton.Select();
+        shopNpcController.ResetExpression();
     }
 
     public void OnEnhanceButtonClicked()
@@ -131,6 +135,7 @@ public class SmithManager : MonoBehaviour
     {
         canvas.interactable = false;
         menuBox.SetActive(false);
+        shopNpcController.SetSmiling(true);
         StartCoroutine(WaitForDialog(1f, byeDialogId, LeaveToGame));
     }
 
@@ -394,6 +399,7 @@ public class SmithManager : MonoBehaviour
 
     private void LeaveToGame()
     {
+        shopNpcController.SetTalking(false);
         LoadingSceneController.Instance.LoadScene("Chapel", OnLeaveComplete);
     }
 

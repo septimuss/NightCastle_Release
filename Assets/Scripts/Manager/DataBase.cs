@@ -18,6 +18,13 @@ public class DataBase : Singleton<DataBase>
     [HideInInspector] public Animator animator;
     [HideInInspector] public ReviveController reviveController;
     [HideInInspector] public Stats playerStats = new Stats();
+    private GameDifficulty currentDifficulty = GameDifficulty.Normal;
+    public GameDifficulty CurrentDifficulty => currentDifficulty;
+
+    public void SetDifficulty(GameDifficulty difficulty)
+    {
+        currentDifficulty = DifficultySettings.Normalize(difficulty);
+    }
     // 다음 레벨에 필요한 소울 = 최대 보유 가능한 소울 (maxSoul)
     [HideInInspector] public RequiredExp nextExp;
     // 소울 관련 변수
@@ -130,6 +137,7 @@ public class DataBase : Singleton<DataBase>
 
     public void ResetGameData()
     {
+        SetDifficulty(GameDifficulty.Normal);
         ResetLastDayTransition();
         PlayerReset();
         // 일단 인벤토리를 다 비움
@@ -305,6 +313,7 @@ public class DataBase : Singleton<DataBase>
     private SaveData CreateSaveData()
     {
         SaveData savedata = new SaveData();
+        savedata.saveDifficulty = (int)CurrentDifficulty;
         savedata.saveCurrentSoul = currentSoul;
         savedata.saveCharacterId = playerStats.id;
         savedata.saveCurrentLevel = playerStats.level;
@@ -454,6 +463,7 @@ public class DataBase : Singleton<DataBase>
 
     private void ApplySaveData(SaveData savedata)
     {
+        SetDifficulty((GameDifficulty)savedata.saveDifficulty);
         currentSoul = savedata.saveCurrentSoul;
         playerStats.id = savedata.saveCharacterId;
         playerStats.level = savedata.saveCurrentLevel;

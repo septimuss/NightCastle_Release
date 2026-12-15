@@ -230,6 +230,14 @@ public class StatsManager : MonoBehaviour
             stats.def = statData.def;
             stats.maxHp = statData.maxHp;
             stats.maxSp = statData.maxSp;
+            // Always scale freshly copied CSV values, including pooled enemies.
+            if (!isPlayer && TryGetComponent<EnemyController>(out _))
+            {
+                GameDifficulty difficulty = DataBase.Instance != null
+                    ? DataBase.Instance.CurrentDifficulty : GameDifficulty.Normal;
+                stats.maxHp = DifficultySettings.ScaleMaxHp(statData.maxHp, difficulty);
+                stats.atk = DifficultySettings.ScaleAttack(statData.atk, difficulty);
+            }
             FullHealNotPlayer();
         }
 

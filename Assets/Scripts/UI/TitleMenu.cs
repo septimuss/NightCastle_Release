@@ -30,6 +30,7 @@ public class TitleMenu : MonoBehaviour
     [SerializeField] private SaveSlotUI saveSlotUI;
 
     private bool fileExists;
+    private DifficultySelectionUI difficultyUI;
 
 
     private void Awake()
@@ -133,15 +134,34 @@ public class TitleMenu : MonoBehaviour
     }
     public void OnStart()
     {
-        if (!EnsureSaveSlotUI()) return;
-        saveSlotUI.Open(
-            SaveSlotUIMode.NewGame,
-            menuCanvas,
-            OnNewGameSlotSelected,
-            RestoreTitleMenuSelection);
+        GameStateManager.Instance.ClearNewGameDifficulty();
+        if (difficultyUI == null) difficultyUI = DifficultySelectionUI.GetOrCreate(this);
+        if (difficultyUI == null) return;
+        difficultyUI.Open(GameDifficulty.Normal, menuCanvas, OnNewGameDifficultySelected,
+            CancelNewGameSelection, false);
+    }
+
+    private void OnNewGameDifficultySelected(GameDifficulty difficulty)
+    {
+        GameStateManager.Instance.SetNewGameDifficulty(difficulty);
+        if (!EnsureSaveSlotUI())
+        {
+            CancelNewGameSelection();
+            return;
+        }
+        saveSlotUI.Open(SaveSlotUIMode.NewGame, menuCanvas,
+            OnNewGameSlotSelected, CancelNewGameSelection);
+    }
+
+    private void CancelNewGameSelection()
+    {
+        GameStateManager.Instance.ClearNewGameDifficulty();
+        menuCanvas.interactable = true;
+        startBtn.Select();
     }
     public void OnContinue()
     {
+        GameStateManager.Instance.ClearNewGameDifficulty();
         if (!EnsureSaveSlotUI()) return;
         fileExists = SaveSlotManager.AnySlotExists();
         if (!fileExists)
@@ -170,6 +190,7 @@ public class TitleMenu : MonoBehaviour
     {
         if (!SaveSlotManager.TryDeleteSlot(slot, out string error))
         {
+            GameStateManager.Instance.ClearNewGameDifficulty();
             Debug.LogError(error);
             ShowError("TXT_SAVE_FAILED", "Failed to save the game.", startBtn);
             return;
@@ -274,6 +295,8 @@ public class TitleMenu : MonoBehaviour
 
     public void OnTest()
     {
+        GameStateManager.Instance.ClearNewGameDifficulty();
+        DataBase.Instance.SetDifficulty(GameDifficulty.Normal);
         GameStateManager.Instance.testmap = true;
         GameStateManager.Instance.NewGameStart(true);
         GameStateManager.Instance.activeState.SwitchState();

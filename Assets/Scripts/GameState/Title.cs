@@ -36,6 +36,7 @@ namespace Asset.Scripts.Scene
                 if (manager.NewGame)
                 {
                     manager.ResetGame();
+                    manager.ApplyNewGameDifficulty();
                     LoadingSceneController.Instance.LoadScene("Start", manager.NewGameSetting);
                 }
                 else

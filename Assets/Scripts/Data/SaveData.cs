@@ -101,6 +101,7 @@ public struct TriggerMoverData
 [System.Serializable]
 public class SaveData
 {
+    public int saveDifficulty; // Missing in older saves: Normal = 0.
     public int saveCharacterId;
     public int saveCurrentLevel;
     public int saveCurrentSoul;
