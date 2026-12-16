@@ -72,6 +72,12 @@ public class Inventory :MonoBehaviour
 
     public void ShowWeaponSlotItem()
     {
+        TutorialInputGate gate = TutorialManager.ActiveInputGate;
+        if (gate != null && gate.IsActive && (menu == null || !menu.inSubMenu))
+        {
+            return;
+        }
+
         for(int i =0; i< weaponSlots.Length; i++)
         {
             if (DataBase.Instance.inventoryItems.TryGetValue(weaponSlots[i].weaponSlotIndex, out Item weapon))
@@ -88,6 +94,12 @@ public class Inventory :MonoBehaviour
     }
     public void ShowBibleSlotItem()
     {
+        TutorialInputGate gate = TutorialManager.ActiveInputGate;
+        if (gate != null && gate.IsActive && (menu == null || !menu.inSubMenu))
+        {
+            return;
+        }
+
         for (int i = 0; i < bibleSlots.Length; i++)
         {
            if (DataBase.Instance.inventoryItems.TryGetValue(bibleSlots[i].bibleSlotIndex, out Item bible))
@@ -113,6 +125,12 @@ public class Inventory :MonoBehaviour
     }
     public void ShowBibleEquipSlotItem()
     {
+        TutorialInputGate gate = TutorialManager.ActiveInputGate;
+        if (gate != null && gate.IsActive && (menu == null || !menu.inSubMenu))
+        {
+            return;
+        }
+
         for (int i = 0; i < DataBase.Instance.equippedBible.Length; i++)
         {
             // 초기화 할떄 new item을 equippedBible에 넣기때문에, itemName값이 실재로 있는지를 체크해야한다.
@@ -131,6 +149,12 @@ public class Inventory :MonoBehaviour
 
     public void ShowInventoryItem()
     {
+        TutorialInputGate gate = TutorialManager.ActiveInputGate;
+        if (gate != null && gate.IsActive && (menu == null || !menu.inSubMenu))
+        {
+            return;
+        }
+
         for (int i = 0; i < itemSlots.Length; i++)
         {
             // 인벤토리 슬롯에 넘버링한다. 각 슬롯에 들어갈 stone이 고정되어 있으므로, 데이터랑 매칭 시킴.
@@ -149,6 +173,12 @@ public class Inventory :MonoBehaviour
 
     public void SetSelectDefaultSlot()  // 창 열때 커서를 초기 위치로 세팅
     {
+        TutorialInputGate gate = TutorialManager.ActiveInputGate;
+        if (gate != null && gate.IsActive && (menu == null || !menu.inSubMenu))
+        {
+            return;
+        }
+
         // 메뉴 열때 선택된 오브젝트를 비운다.
         EventSystem.current.SetSelectedGameObject(null);
         // 만약 활성화된게 인벤토리라면 첫번째 스톤 슬롯 활성화, 장비창이라면 아슈칼론 슬롯 활성화

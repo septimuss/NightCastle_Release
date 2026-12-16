@@ -123,11 +123,12 @@ public class SaveData
     public bool saveTransmissionActive;
     public bool saveNightBossMeet;
     public List<BodyItemData> saveBodyItemCounts;
-    public List<int> saveConsumedBodyItems; // ½Å±Ô: ÇöÀç ¼Ò¸ğµÇ¾î ºñÈ°¼º »óÅÂÀÎ ¹Ùµğ¾ÆÀÌÅÛ ID ¸ñ·Ï (¾øÀ¸¸é ÀüºÎ ½ºÆù)
+    public List<int> saveConsumedBodyItems; // ì‹ ê·œ: í˜„ì¬ ì†Œëª¨ë˜ì–´ ë¹„í™œì„± ìƒíƒœì¸ ë°”ë””ì•„ì´í…œ ID ëª©ë¡ (ì—†ìœ¼ë©´ ì „ë¶€ ìŠ¤í°)
     public List<BossData> saveDefeatedBosses;
     public List<WaveClearData> saveClearedWaves;
     public List<ShopData> saveOpenedShops;
-    public List<BibleLevelData> saveBibleLevels; // Bible Level Á¤º¸
-    public List<WeaponLevelData> saveWeaponLevels; // Weapon Level Á¤º¸
+    public List<BibleLevelData> saveBibleLevels; // Bible Level ì •ë³´
+    public List<WeaponLevelData> saveWeaponLevels; // Weapon Level ì •ë³´
     public List<TriggerMoverData> saveTriggeredMovers;
+    public List<string> saveShownTutorialIds;
 }

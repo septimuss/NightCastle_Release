@@ -14,6 +14,7 @@ public class BehaviourEnochBible : StateMachineBehaviour
             entry = animator.GetBehaviour<BehaviourEnochEntry>();
         }
         entry.controller.castFinished = false;
+        entry.controller.NotifyBibleAnimationEntered(magicId);
         entry.effect.PlayFX(fxName, entry.controller.castFXTransform);
     }
 
@@ -26,6 +27,7 @@ public class BehaviourEnochBible : StateMachineBehaviour
     override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
         entry.controller.MagicCast(magicId);
+        entry.controller.NotifyBibleAnimationExited(magicId);
     }
 
     // OnStateMove is called right after Animator.OnAnimatorMove()

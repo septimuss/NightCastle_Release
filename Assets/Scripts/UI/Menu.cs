@@ -38,6 +38,38 @@ public class Menu : MonoBehaviour
     public bool inSystemMenu = false;
     private int selectedButton;
 
+    public event Action OnMenuOpened;
+    public event Action<int> OnSubMenuEntered;
+    public event Action OnSubMenuExited;
+    public event Action OnMenuClosed;
+
+    public RectTransform GetMenuButtonRect(int index)
+    {
+        if (menuButtons == null || index < 0 || index >= menuButtons.Length || menuButtons[index] == null)
+        {
+            return null;
+        }
+        return menuButtons[index].GetComponent<RectTransform>();
+    }
+
+    public GameObject GetMenuButton(int index)
+    {
+        if (menuButtons == null || index < 0 || index >= menuButtons.Length)
+        {
+            return null;
+        }
+        return menuButtons[index];
+    }
+
+    public GameObject GetSubMenuWindow(int index)
+    {
+        if (subMenuWindows == null || index < 0 || index >= subMenuWindows.Length)
+        {
+            return null;
+        }
+        return subMenuWindows[index];
+    }
+
     private string enochName;
     private string level;
     private string hp;
@@ -169,6 +201,12 @@ public class Menu : MonoBehaviour
 
     public void EnterSubMenu(int _menuIndex)
     {
+        TutorialInputGate gate = TutorialManager.ActiveInputGate;
+        if (gate != null && gate.IsActive && !gate.CanEnterSubMenu(_menuIndex))
+        {
+            return;
+        }
+
         SoundManager.Instance.PlaySound2D("cancel", 0f, false, SoundType.SFX);
         statsBox.SetActive(false);
         inSubMenu = true;
@@ -204,9 +242,16 @@ public class Menu : MonoBehaviour
                 subMenuWindows[i].SetActive(false);
             }
         }
+        OnSubMenuEntered?.Invoke(_menuIndex);
     }
     public void OutSubMenu()
     {
+        TutorialInputGate gate = TutorialManager.ActiveInputGate;
+        if (gate != null && gate.IsActive && !gate.CanOutSubMenu())
+        {
+            return;
+        }
+
         if(PopupUI.Instance.messagePopup.activeInHierarchy || PopupUI.Instance.selectPopup.activeInHierarchy)
         {
             return;
@@ -234,10 +279,17 @@ public class Menu : MonoBehaviour
             subMenuWindows[i].SetActive(false);
         }
         statsBox.SetActive(true);
+        OnSubMenuExited?.Invoke();
     }
 
     public void OpenMenu()
     {
+        TutorialInputGate gate = TutorialManager.ActiveInputGate;
+        if (gate != null && gate.IsActive && !gate.IsAllowed(TutorialAllowedInput.OpenMenu))
+        {
+            return;
+        }
+
         SoundManager.Instance.PlaySound2D("menu", 0f, false, SoundType.SFX);
         uiObject.SetActive(true);
         statsBox.SetActive(true);
@@ -251,14 +303,22 @@ public class Menu : MonoBehaviour
         EventSystem.current.SetSelectedGameObject(null);
         // 항상 첫번째인 Equip버튼이 선택되도록 설정 (기본값)
         EventSystem.current.SetSelectedGameObject(menuButtons[0]);
+        OnMenuOpened?.Invoke();
     }
     public void CloseMenu()
     {
+        TutorialInputGate gate = TutorialManager.ActiveInputGate;
+        if (gate != null && gate.IsActive && !gate.CanCloseMenu())
+        {
+            return;
+        }
+
         SoundManager.Instance.PlaySound2D("menu", 0f, false, SoundType.SFX);
         uiObject.SetActive(false);
         inMenu = false;
         EventSystem.current.SetSelectedGameObject(null);
         InputManager.Instance.SwitchActionMap("Player");
         DataBase.Instance.PauseGame(false);
+        OnMenuClosed?.Invoke();
     }
 }

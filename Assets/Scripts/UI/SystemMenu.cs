@@ -19,7 +19,7 @@ public class SystemMenu : MonoBehaviour
     [SerializeField] private OptionManager optionManager;
     [SerializeField] private KeySettingManager keyboardManager;
     [SerializeField] private KeySettingManager gamepadManager;
-    [SerializeField] private CanvasGroup menuCanvas; // ¸Ş´º Äµ¹ö½º ÂüÁ¶ Ãß°¡
+    [SerializeField] private CanvasGroup menuCanvas; // ë©”ë‰´ ìº”ë²„ìŠ¤ ì°¸ì¡° ì¶”ê°€
 
     [Header("Labels")]
     [SerializeField] private TMP_Text gameConfig;
@@ -54,6 +54,12 @@ public class SystemMenu : MonoBehaviour
     }
     public void OnSystemOpen()
     {
+        TutorialInputGate gate = TutorialManager.ActiveInputGate;
+        if (gate != null && gate.IsActive && (menu == null || !menu.inSubMenu))
+        {
+            return;
+        }
+
         OptionBtnToggle(true);
         LabelTextSetting();
         configBtn.Select();
@@ -78,13 +84,13 @@ public class SystemMenu : MonoBehaviour
     }
     public void OnReturnToTitle()
     {
-        // ¸Ş´º Äµ¹ö½º°¡ ÀÖ´Ù¸é »óÈ£ÀÛ¿ë ºñÈ°¼ºÈ­
+        // ë©”ë‰´ ìº”ë²„ìŠ¤ê°€ ìˆë‹¤ë©´ ìƒí˜¸ì‘ìš© ë¹„í™œì„±í™”
         if (menuCanvas != null)
         {
             menuCanvas.interactable = false;
         }
 
-        PopupUI.Instance.SetCanvas(menuCanvas) // Äµ¹ö½º Àü´Ş
+        PopupUI.Instance.SetCanvas(menuCanvas) // ìº”ë²„ìŠ¤ ì „ë‹¬
             .PopupType(PopupType.select)
             .SetMessage(menu.returnTitlePopup)
             .OnYes(OnSelectYes)
@@ -104,10 +110,10 @@ public class SystemMenu : MonoBehaviour
     {
         if (menuCanvas != null)
         {
-            menuCanvas.interactable = true; // Äµ¹ö½º »óÈ£ÀÛ¿ë º¹¿ø
+            menuCanvas.interactable = true; // ìº”ë²„ìŠ¤ ìƒí˜¸ì‘ìš© ë³µì›
         }
         PopupUI.Instance.ResetPopup();
         returnBtn.Select();
-        // quitBtnÀº PopupUI°¡ ÀÚµ¿À¸·Î º¹¿ø (lastSelectedObject¸¦ ÅëÇØ)
+        // quitBtnì€ PopupUIê°€ ìë™ìœ¼ë¡œ ë³µì› (lastSelectedObjectë¥¼ í†µí•´)
     }
 }

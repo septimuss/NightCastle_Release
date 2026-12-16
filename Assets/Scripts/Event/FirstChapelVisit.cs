@@ -16,12 +16,16 @@ public class FirstChapelVisit : MonoBehaviour
     [SerializeField] private int groupidA;
     [SerializeField] private int groupidB;
 
+    [Header("Tutorial")]
+    [SerializeField] private BibleTutorialController bibleTutorialController = null;
+
     // === Guards ===
-    private bool started;                     // EventStart ÀçÈ£Ãâ ¹æÁö
-    private bool routineRunning;              // ÄÚ·çÆ¾ ÀçÁøÀÔ ¹æÁö
-    private bool lastTalkQueued;              // LastTalk 1È¸ º¸Àå
-    private bool tutorialShown;               // TutorialPopup 1È¸ º¸Àå
-    private Coroutine runningRoutine;         // ÇöÀç ½ÇÇà Áß ÄÚ·çÆ¾ ÇÚµé
+    private bool started;                     // EventStart ì¬í˜¸ì¶œ ë°©ì§€
+    private bool routineRunning;              // ì½”ë£¨í‹´ ì¬ì§„ì… ë°©ì§€
+    private bool lastTalkQueued;              // LastTalk 1íšŒ ë³´ì¥
+    private bool bibleTutorialStarted;        // ë°”ì´ë¸” ì‹¤ìŠµ 1íšŒ ë³´ì¥
+    private bool saveIntroStarted;            // SaveIntro 1íšŒ ë³´ì¥
+    private Coroutine runningRoutine;         // í˜„ì¬ ì‹¤í–‰ ì¤‘ ì½”ë£¨í‹´ í•¸ë“¤
     private NpcController npcController;
 
     private void Awake()
@@ -37,16 +41,16 @@ public class FirstChapelVisit : MonoBehaviour
         {
             return;
         }
-        npcController.NPCAnimatorSetBool("pray", true);
-        string tuto = Parser.Instance.FindStringByEnum("TXT_TUTO_MENU");
-        InGameUIManager.Instance.tutorialCanvas.alpha = 0f;
-        InGameUIManager.Instance.tutorialText.text = tuto;
+        if (npcController != null)
+        {
+            npcController.NPCAnimatorSetBool("pray", true);
+        }
         //WorldTime.WorldTime.Instance.TimeStop();
     }
 
     private void OnDisable()
     {
-        // ¾À ÀüÈ¯/ºñÈ°¼º ½Ã ¾ÈÀü Á¾·á
+        // ì”¬ ì „í™˜/ë¹„í™œì„± ì‹œ ì•ˆì „ ì¢…ë£Œ
         if (runningRoutine != null)
         {
             StopCoroutine(runningRoutine);
@@ -57,19 +61,19 @@ public class FirstChapelVisit : MonoBehaviour
 
     public void EventStart()
     {
-        if (started) return;                  // ÀçÈ£Ãâ °¡µå
+        if (started) return;                  // ì¬í˜¸ì¶œ ê°€ë“œ
         started = true;
         npcController.NPCAnimatorSetBool("pray", false);
         DataBase.Instance.PauseGame(true);
         DialogUI.Instance.DialogDataGenerete(groupidA, false, GiveBible);
 
-        // ¾ÆÀÌÅÛ ÂüÁ¶ ¾ÈÀüÇÏ°Ô º¸Á¤
+        // ì•„ì´í…œ ì°¸ì¡° ì•ˆì „í•˜ê²Œ ë³´ì •
         if (Parser.Instance.itemDict.TryGetValue(bible.itemId, out Item _bible))
             bible = _bible;
         if (Parser.Instance.itemDict.TryGetValue(stone.itemId, out Item _stone))
             stone = _stone;
 
-        // ÄÚ·çÆ¾ 1°³¸¸
+        // ì½”ë£¨í‹´ 1ê°œë§Œ
         if (runningRoutine != null)
         {
             StopCoroutine(runningRoutine);
@@ -80,7 +84,7 @@ public class FirstChapelVisit : MonoBehaviour
 
     private IEnumerator FirstChapelCouroutine()
     {
-        if (routineRunning) yield break;      // ÀçÁøÀÔ ¹æÁö
+        if (routineRunning) yield break;      // ì¬ì§„ì… ë°©ì§€
         routineRunning = true;
 
         InGameUIManager.Instance.ToggleBox(false, false, 1f, 3f);
@@ -88,38 +92,17 @@ public class FirstChapelVisit : MonoBehaviour
         yield return new WaitForSeconds(talkDelay);
         npcController.Rotation();
         InputManager.Instance.SwitchActionMap("UI");
-        // Ã¹ ´ë»ç ½ÃÀÛ (ÀÌ È£ÃâÀÌ Áßº¹µÇ¸é ¹®Á¦°¡ µÊ ¡æ ¿©±â¼­ 1È¸¸¸ º¸Àå)
-        DialogUI.Instance.ShowDialog();       // ±âÁ¸: :contentReference[oaicite:2]{index=2}
+        // ì²« ëŒ€ì‚¬ ì‹œì‘ (ì´ í˜¸ì¶œì´ ì¤‘ë³µë˜ë©´ ë¬¸ì œê°€ ë¨ â†’ ì—¬ê¸°ì„œ 1íšŒë§Œ ë³´ì¥)
+        DialogUI.Instance.ShowDialog();       // ê¸°ì¡´: :contentReference[oaicite:2]{index=2}
         Debug.Log("[FirstChapelVisit] ShowDialog (FirstChapelCouroutine)");
 
         routineRunning = false;
         runningRoutine = null;
     }
 
-    private IEnumerator FadeDuration(float _duration, float _pauseDuration)
-    {
-        float process = 0f;
-        while (process < 1.0f)
-        {
-            process += Time.deltaTime / _duration;
-            InGameUIManager.Instance.tutorialCanvas.alpha = Mathf.Lerp(0.0f, 1.0f, process);
-            yield return null;
-        }
-        yield return new WaitForSeconds(_pauseDuration);
-
-        process = 0f;
-        while (process < 1.0f)
-        {
-            process += Time.deltaTime / _duration;
-            InGameUIManager.Instance.tutorialCanvas.alpha = Mathf.Lerp(1.0f, 0.0f, process);
-            yield return null;
-        }
-        gameObject.SetActive(false);
-    }
-
     private void GiveBible()
     {
-        // ¾ÆÀÌÅÛ Áö±Ş 1È¸¼º: inventory¿¡ ÀÌ¹Ì ÀÖÀ¸¸é Áßº¹ Ãß°¡ ¹æÁö(¼±ÅÃ)
+        // ì•„ì´í…œ ì§€ê¸‰ 1íšŒì„±: inventoryì— ì´ë¯¸ ìˆìœ¼ë©´ ì¤‘ë³µ ì¶”ê°€ ë°©ì§€(ì„ íƒ)
         if (!DataBase.Instance.inventoryItems.ContainsKey(bible.itemId))
             DataBase.Instance.inventoryItems.Add(bible.itemId, bible);
 
@@ -142,22 +125,89 @@ public class FirstChapelVisit : MonoBehaviour
 
     private void LastTalk()
     {
-        if (lastTalkQueued) return;           // 1È¸ º¸Àå
+        if (lastTalkQueued) return;           // 1íšŒ ë³´ì¥
         lastTalkQueued = true;
         InputManager.Instance.SwitchActionMap("UI");
-        DialogUI.Instance.DialogDataGenerete(groupidB, true, SaveIntro);
-        DialogUI.Instance.ShowDialog();       // ±âÁ¸: :contentReference[oaicite:3]{index=3}
+        DialogUI.Instance.DialogDataGenerete(groupidB, true, StartBibleTutorial);
+        DialogUI.Instance.ShowDialog();       // ê¸°ì¡´: :contentReference[oaicite:3]{index=3}
     }
 
-    private void TutorialPopup()
+    private void StartBibleTutorial()
     {
-        if (tutorialShown) return;            // 1È¸ º¸Àå
-        tutorialShown = true;
-        string popupString = Parser.Instance.FindStringByEnum("TXT_TUTO_BIBLE");
-        PopupUI.Instance.PopupType(PopupType.message)
-                        .SetMessage(popupString)
-                        .OnClose(OnPopupClose)
-                        .Show();
+        if (bibleTutorialStarted) return;     // 1íšŒ ë³´ì¥
+        bibleTutorialStarted = true;
+
+        if (!isActiveAndEnabled || !gameObject.activeInHierarchy)
+        {
+            return;
+        }
+
+        DataBase db = DataBase.Instance;
+        InputManager input = InputManager.Instance;
+        Inventory inventory = Inventory.Instance;
+        Menu menu = inventory != null && inventory.menu != null
+            ? inventory.menu
+            : FindFirstObjectByType<Menu>();
+        PlayerController playerController = db != null && db.playerController != null
+            ? db.playerController
+            : (input != null && input.pc != null ? input.pc : FindFirstObjectByType<PlayerController>());
+
+        bool hasTargetBible = db != null &&
+                              db.inventoryItems != null &&
+                              db.inventoryItems.ContainsKey(BibleTutorialController.TargetBibleId);
+
+        if (db == null || input == null || inventory == null || menu == null || playerController == null || !hasTargetBible)
+        {
+            Debug.LogWarning("[FirstChapelVisit] ë°”ì´ë¸” íŠœí† ë¦¬ì–¼ í•„ìˆ˜ ì°¸ì¡°ê°€ ëˆ„ë½ë˜ì–´ ì €ì¥ íë¦„ìœ¼ë¡œ ì•ˆì „ í´ë°±í•©ë‹ˆë‹¤.");
+            if (TutorialManager.HasInstance)
+            {
+                TutorialManager.Instance.ForceAbortActiveTutorial();
+            }
+            EnterSaveFlow();
+            return;
+        }
+
+        if (bibleTutorialController == null)
+        {
+            TryGetComponent(out bibleTutorialController);
+        }
+        if (bibleTutorialController == null)
+        {
+            bibleTutorialController = gameObject.AddComponent<BibleTutorialController>();
+        }
+
+        if (!bibleTutorialController.Begin(menu, playerController, OnBibleTutorialCompleted))
+        {
+            Debug.LogWarning("[FirstChapelVisit] ë°”ì´ë¸” íŠœí† ë¦¬ì–¼ ì‹œì‘ì— ì‹¤íŒ¨í•˜ì—¬ ì €ì¥ íë¦„ìœ¼ë¡œ ì•ˆì „ í´ë°±í•©ë‹ˆë‹¤.");
+            if (TutorialManager.HasInstance)
+            {
+                TutorialManager.Instance.InputGate.ClearGate();
+                if (InGameUIManager.HasInstance && InGameUIManager.Instance.TutorialOverlayUI != null)
+                {
+                    InGameUIManager.Instance.TutorialOverlayUI.Hide();
+                }
+            }
+            EnterSaveFlow();
+        }
+    }
+
+    private void OnBibleTutorialCompleted()
+    {
+        EnterSaveFlow();
+    }
+
+    private void EnterSaveFlow()
+    {
+        if (saveIntroStarted) return;         // 1íšŒ ë³´ì¥
+        if (this == null || !isActiveAndEnabled || !gameObject.activeInHierarchy)
+        {
+            return;
+        }
+
+        saveIntroStarted = true;
+        DataBase.Instance.PauseGame(true);
+        InputManager.Instance.SwitchActionMap("UI");
+        SaveIntro();
     }
     private void SaveIntro()
     {
@@ -193,7 +243,6 @@ public class FirstChapelVisit : MonoBehaviour
         InputManager.Instance.SwitchActionMap("Player");
         DataBase.Instance.PauseGame(false);
         //WorldTime.WorldTime.Instance.StartWorldTime();
-        InGameUIManager.Instance.ToggleTutorialText(true);
-        StartCoroutine(FadeDuration(2f, 8f));
+        gameObject.SetActive(false);
     }
 }

@@ -51,6 +51,7 @@ public class BehaviourEnochCasting : StateMachineBehaviour
         entry.controller.castFinished = false;
         entry.controller.CastingBarSwitch(false);
         entry.controller.currentCastTime = 0f;
+        entry.controller.NotifyCastingStateExited();
     }
 
     // OnStateMove is called right after Animator.OnAnimatorMove()

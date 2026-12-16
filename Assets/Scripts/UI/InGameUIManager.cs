@@ -4,11 +4,13 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// ·¹ÅÍ¹Ú½º °ÔÀÓ¿ÀºêÀèÆ®¸¦ ²ô¸é ¾ÈµÊ. setactive·Î ²°´ÙÄ×´ÙÇÏ´Â°Ô ¾Æ´Ï¶ó »çÀÌÁî¸¦ Á¶Á¤ÇÏ´Â °Í.
+// ë ˆí„°ë°•ìŠ¤ ê²Œì„ì˜¤ë¸Œì­íŠ¸ë¥¼ ë„ë©´ ì•ˆë¨. setactiveë¡œ ê»ë‹¤ì¼°ë‹¤í•˜ëŠ”ê²Œ ì•„ë‹ˆë¼ ì‚¬ì´ì¦ˆë¥¼ ì¡°ì •í•˜ëŠ” ê²ƒ.
 public class InGameUIManager : MonoBehaviour
 {
     #region Singleton
     private static InGameUIManager instance;
+
+    public static bool HasInstance => instance != null;
 
     public static InGameUIManager Instance
     {
@@ -47,41 +49,51 @@ public class InGameUIManager : MonoBehaviour
         }
     }
 
-    [Header("À§ÂÊ ·¹ÅÍ¹Ú½º Æ®·»½ºÆû")]
+    [Header("ìœ„ìª½ ë ˆí„°ë°•ìŠ¤ íŠ¸ë ŒìŠ¤í¼")]
     [SerializeField] private RectTransform mTopBoxTransform;
-    [Header("¾Æ·¡ÂÊ ·¹ÅÍ¹Ú½º Æ®·£½ºÆû")]
+    [Header("ì•„ë˜ìª½ ë ˆí„°ë°•ìŠ¤ íŠ¸ëœìŠ¤í¼")]
     [SerializeField] private RectTransform mBottomBoxTransform;
 
-    [Header("·¹ÅÍ¹Ú½º È°¼ºÈ­ ½Ã ¼³Á¤ÇÒ ³ôÀÌ(Scale With Screen Size 800*600 ±âÁØ)")]
-    [SerializeField] [Range(0f, 500f)] private float mBoxHeight = 200f; //È°¼ºÈ­ ½Ã »ç¿ëÇÒ ¹Ú½ºÀÇ ³ôÀÌ
+    [Header("ë ˆí„°ë°•ìŠ¤ í™œì„±í™” ì‹œ ì„¤ì •í•  ë†’ì´(Scale With Screen Size 800*600 ê¸°ì¤€)")]
+    [SerializeField] [Range(0f, 500f)] private float mBoxHeight = 200f; //í™œì„±í™” ì‹œ ì‚¬ìš©í•  ë°•ìŠ¤ì˜ ë†’ì´
 
-    [Header("·¹ÅÍ¹Ú½º¸¦ Åä±ÛÇÒ ¶§ È°¼ºÈ­/ºñÈ°¼ºÈ­ ÇÒ UI¿ä¼Òµé")]
+    [Header("ë ˆí„°ë°•ìŠ¤ë¥¼ í† ê¸€í•  ë•Œ í™œì„±í™”/ë¹„í™œì„±í™” í•  UIìš”ì†Œë“¤")]
     [SerializeField] private CanvasGroup[] mToggleObjects;
 
-    [Header("Æ©Åä¸®¾ó ÅØ½ºÆ®")]
+    [Header("íŠœí† ë¦¬ì–¼ í…ìŠ¤íŠ¸")]
     [SerializeField] public TutorialTextManager tutorialTextManager;
     [SerializeField] public CanvasGroup tutorialCanvas;
     [SerializeField] public TextMeshProUGUI tutorialText;
 
-    [Header("º¸½º HP°ÔÀÌÁö")]
+    [Header("íŠœí† ë¦¬ì–¼ ì˜¤ë²„ë ˆì´")]
+    [SerializeField] private TutorialOverlayUI tutorialOverlayUI;
+
+    [Header("íŠœí† ë¦¬ì–¼ ì˜ìƒ")]
+    [SerializeField] private TutorialVideoUI tutorialVideoUI;
+
+    public TutorialOverlayUI TutorialOverlayUI => tutorialOverlayUI;
+    public TutorialVideoUI TutorialVideoUI => tutorialVideoUI;
+    public bool IsTutorialVideoActive => tutorialVideoUI != null && tutorialVideoUI.IsActive;
+
+    [Header("ë³´ìŠ¤ HPê²Œì´ì§€")]
     [SerializeField] public BossHpBar bossUI;
 
-    [Header("¿şÀÌºê Å¸ÀÌ¸Ó")]
+    [Header("ì›¨ì´ë¸Œ íƒ€ì´ë¨¸")]
     [SerializeField] public WaveTimerNeedleUI waveUI;
 
-    [Header("Item È¹µæÃ¢")]
+    [Header("Item íšë“ì°½")]
     [SerializeField] public ItemDisplay ItemUI;
 
-    [Header("³¯ÀÚ º¯°æÃ¢")]
+    [Header("ë‚ ì ë³€ê²½ì°½")]
     [SerializeField] public DayDisplayManager dayDisplay;
 
     [Header("Status Icons")]
-    [SerializeField] private Image reviveIcon; // ºÎÈ° ¾ÆÀÌÄÜ
-    [SerializeField] private Image regeneIcon; // È¸º¹ ¾ÆÀÌÄÜ
-    [SerializeField] private Image exileIcon; // ¿¢ÀÚÀÏ ¾ÆÀÌÄÜ
+    [SerializeField] private Image reviveIcon; // ë¶€í™œ ì•„ì´ì½˜
+    [SerializeField] private Image regeneIcon; // íšŒë³µ ì•„ì´ì½˜
+    [SerializeField] private Image exileIcon; // ì—‘ìì¼ ì•„ì´ì½˜
 
-    private Vector2 mEnableBoxSize; //È°¼ºÈ­ ½Ã »ç¿ëÇÒ ¹Ú½ºÀÇ Å©±â
-    private Coroutine mToggleCoroutine; //Åä±Û¿¡ »ç¿ëÇÒ ÄÚ·çÆ¾
+    private Vector2 mEnableBoxSize; //í™œì„±í™” ì‹œ ì‚¬ìš©í•  ë°•ìŠ¤ì˜ í¬ê¸°
+    private Coroutine mToggleCoroutine; //í† ê¸€ì— ì‚¬ìš©í•  ì½”ë£¨í‹´
 
     private void Awake()
     {
@@ -92,10 +104,10 @@ public class InGameUIManager : MonoBehaviour
         }
 
         DontDestroyOnLoad(gameObject);
-        //ÃÊ±â »çÀÌÁî´Â 0À¸·Î ¼³Á¤
+        //ì´ˆê¸° ì‚¬ì´ì¦ˆëŠ” 0ìœ¼ë¡œ ì„¤ì •
         mBottomBoxTransform.sizeDelta = mTopBoxTransform.sizeDelta = Vector2.zero;
 
-        //¹Ú½º ³ôÀÌ ÀúÀå
+        //ë°•ìŠ¤ ë†’ì´ ì €ì¥
         mEnableBoxSize = new Vector2(0f, mBoxHeight);
     }
 
@@ -105,12 +117,12 @@ public class InGameUIManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ·¹ÅÍ¹Ú½º¿Í UI¿ä¼Ò¸¦ Åä±ÛÇÑ´Ù.
+    /// ë ˆí„°ë°•ìŠ¤ì™€ UIìš”ì†Œë¥¼ í† ê¸€í•œë‹¤.
     /// </summary>
-    /// <param name="isEnable">·¹ÅÍ¹Ú½º¸¦ È°¼ºÈ­ ÇÒ°ÍÀÎ°¡?</param>
-    /// <param name="toggle"> ÀÎ°ÔÀÓ UI Ç¥½Ã ¿©ºÎ. true = Ç¥½Ã / false = ºñÇ¥½Ã </param>
-    /// <param name="delayTime">·¹ÅÍ¹Ú½º Åä±ÛÀ» ½ÃÀÛÇÒ µô·¹ÀÌ ½Ã°£</param>
-    /// <param name="duration">·¹ÅÍ¹Ú½º Åä±Û¿¡ °É¸®´Â ¼Ò¿ä½Ã°£</param>
+    /// <param name="isEnable">ë ˆí„°ë°•ìŠ¤ë¥¼ í™œì„±í™” í• ê²ƒì¸ê°€?</param>
+    /// <param name="toggle"> ì¸ê²Œì„ UI í‘œì‹œ ì—¬ë¶€. true = í‘œì‹œ / false = ë¹„í‘œì‹œ </param>
+    /// <param name="delayTime">ë ˆí„°ë°•ìŠ¤ í† ê¸€ì„ ì‹œì‘í•  ë”œë ˆì´ ì‹œê°„</param>
+    /// <param name="duration">ë ˆí„°ë°•ìŠ¤ í† ê¸€ì— ê±¸ë¦¬ëŠ” ì†Œìš”ì‹œê°„</param>
     public void ToggleBox(bool isEnable, bool toggle, float delayTime = 0f, float duration = 1.0f)
     {
         if (mToggleCoroutine != null) { StopCoroutine(mToggleCoroutine); }
@@ -118,32 +130,32 @@ public class InGameUIManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ·¹ÅÍ¹Ú½º¿Í UI¿ä¼Ò¸¦ Åä±ÛÇÑ´Ù.
+    /// ë ˆí„°ë°•ìŠ¤ì™€ UIìš”ì†Œë¥¼ í† ê¸€í•œë‹¤.
     /// </summary>
     private IEnumerator ToggleLetteringBox(bool isEnable, bool toggle, float delayTime, float duration)
     {
-        //µô·¹ÀÌ°¡ ÀÖ´Ù¸é ´ë±â
+        //ë”œë ˆì´ê°€ ìˆë‹¤ë©´ ëŒ€ê¸°
         if (delayTime > 0f) { yield return new WaitForSeconds(delayTime); }
 
-        //Äµ¹ö½º ±×·ì Åä±Û
+        //ìº”ë²„ìŠ¤ ê·¸ë£¹ í† ê¸€
         UISetActive(toggle);
 
-        float process = 0f; //ÇÁ·Î¼¼½º »ı¼º
-        Vector2 currentSize = mTopBoxTransform.sizeDelta; //ÇöÀç »çÀÌÁî °¡Á®¿À±â
+        float process = 0f; //í”„ë¡œì„¸ìŠ¤ ìƒì„±
+        Vector2 currentSize = mTopBoxTransform.sizeDelta; //í˜„ì¬ ì‚¬ì´ì¦ˆ ê°€ì ¸ì˜¤ê¸°
 
-        if (isEnable) { mIsEnable = true; } //È°¼ºÈ­ »óÅÂ µî·Ï
+        if (isEnable) { mIsEnable = true; } //í™œì„±í™” ìƒíƒœ ë“±ë¡
 
         while (process < 1.0f)
         {
-            //durationÀ» Àû¿ëÇÏ¿© process Áõ°¡
+            //durationì„ ì ìš©í•˜ì—¬ process ì¦ê°€
             process += Time.unscaledDeltaTime / duration;
 
-            //·¹ÅÍ¹Ú½º Å©±â ¼³Á¤
+            //ë ˆí„°ë°•ìŠ¤ í¬ê¸° ì„¤ì •
             mTopBoxTransform.sizeDelta = mBottomBoxTransform.sizeDelta = Vector2.Lerp(currentSize, isEnable ? mEnableBoxSize : Vector2.zero, process);
             yield return null;
         }
 
-        if (!isEnable) { mIsEnable = false; } //ºñÈ°¼ºÈ­ »óÅÂ µî·Ï
+        if (!isEnable) { mIsEnable = false; } //ë¹„í™œì„±í™” ìƒíƒœ ë“±ë¡
     }
     public void ShowReviveIcon(bool show)
     {
@@ -201,5 +213,46 @@ public class InGameUIManager : MonoBehaviour
             yield return null;
         }
         ToggleTutorialText(false);
+    }
+
+    public TutorialOverlayUI GetOrCreateTutorialOverlayUI()
+    {
+        if (tutorialOverlayUI == null)
+        {
+            tutorialOverlayUI = GetComponentInChildren<TutorialOverlayUI>(true);
+        }
+
+        if (tutorialOverlayUI == null)
+        {
+            var overlayObject = new GameObject("TutorialOverlayUI_Runtime", typeof(RectTransform));
+            overlayObject.transform.SetParent(transform, false);
+            tutorialOverlayUI = overlayObject.AddComponent<TutorialOverlayUI>();
+        }
+
+        tutorialOverlayUI.EnsureInitialized();
+        return tutorialOverlayUI;
+    }
+
+    public TutorialVideoUI GetOrCreateTutorialVideoUI()
+    {
+        if (tutorialVideoUI == null)
+        {
+            tutorialVideoUI = GetComponentInChildren<TutorialVideoUI>(true);
+        }
+
+        if (tutorialVideoUI == null)
+        {
+            var videoObject = new GameObject("TutorialVideoUI_Runtime", typeof(RectTransform));
+            videoObject.transform.SetParent(transform, false);
+            tutorialVideoUI = videoObject.AddComponent<TutorialVideoUI>();
+        }
+
+        tutorialVideoUI.EnsureInitialized();
+        return tutorialVideoUI;
+    }
+
+    public bool TryConfirmTutorialVideo()
+    {
+        return tutorialVideoUI != null && tutorialVideoUI.TryHandleConfirmInput();
     }
 }

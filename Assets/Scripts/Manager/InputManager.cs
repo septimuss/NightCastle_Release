@@ -1,5 +1,7 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 
 [RequireComponent(typeof(PlayerInput))]
 public class InputManager : MonoBehaviour
@@ -25,8 +27,13 @@ public class InputManager : MonoBehaviour
     private Vector2 mapPanInput = Vector2.zero;          // -1..1 (기본 WASD/스틱)
     private float mapZoomInput = 0f;                     // -1 = ZoomIn, +1 = ZoomOut
 
+    public TutorialDeviceKind LastUsedDevice { get; private set; } = TutorialDeviceKind.Keyboard;
+    public event Action<TutorialDeviceKind> OnDeviceChanged;
+
     #region Singleton
     private static InputManager instance;
+
+    public static bool HasInstance => instance != null;
 
     public static InputManager Instance
     {
@@ -82,8 +89,151 @@ public class InputManager : MonoBehaviour
         playerInput.SwitchCurrentActionMap(defaultMapName);
         activeActionMap = playerInput.currentActionMap;
 
+        HandleControlsChanged(playerInput);
+        SubscribeDeviceTracking();
+
         // 필요하면 현재 맵 참조
         // var activeMap = playerInput.currentActionMap;
+    }
+
+    private void OnEnable()
+    {
+        if (instance == this)
+        {
+            SubscribeDeviceTracking();
+        }
+    }
+
+    private void OnDisable()
+    {
+        UnsubscribeDeviceTracking();
+    }
+
+    private void OnDestroy()
+    {
+        UnsubscribeDeviceTracking();
+    }
+
+    private void SubscribeDeviceTracking()
+    {
+        InputSystem.onActionChange -= HandleActionChange;
+        InputSystem.onActionChange += HandleActionChange;
+
+        if (playerInput != null)
+        {
+            playerInput.onControlsChanged -= HandleControlsChanged;
+            playerInput.onControlsChanged += HandleControlsChanged;
+        }
+    }
+
+    private void UnsubscribeDeviceTracking()
+    {
+        InputSystem.onActionChange -= HandleActionChange;
+
+        if (playerInput != null)
+        {
+            playerInput.onControlsChanged -= HandleControlsChanged;
+        }
+    }
+
+    private void HandleActionChange(object obj, InputActionChange change)
+    {
+        if (change != InputActionChange.ActionPerformed) return;
+
+        if (obj is InputAction action && action.activeControl != null)
+        {
+            TrackControlDevice(action.activeControl);
+        }
+    }
+
+    private void HandleControlsChanged(PlayerInput input)
+    {
+        if (input == null) return;
+
+        string scheme = input.currentControlScheme;
+        if (!string.IsNullOrEmpty(scheme))
+        {
+            if (scheme.IndexOf("gamepad", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                SetLastUsedDevice(TutorialDeviceKind.Gamepad);
+                return;
+            }
+
+            if (scheme.IndexOf("keyboard", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                SetLastUsedDevice(TutorialDeviceKind.Keyboard);
+                return;
+            }
+        }
+
+        var devices = input.devices;
+        for (int i = 0; i < devices.Count; i++)
+        {
+            if (devices[i] is Gamepad)
+            {
+                SetLastUsedDevice(TutorialDeviceKind.Gamepad);
+                return;
+            }
+
+            if (devices[i] is Keyboard || devices[i] is Mouse)
+            {
+                SetLastUsedDevice(TutorialDeviceKind.Keyboard);
+                return;
+            }
+        }
+    }
+
+    private void TrackInputDevice(InputAction.CallbackContext context)
+    {
+        if (!context.started && !context.performed) return;
+        TrackControlDevice(context.control);
+    }
+
+    private void TrackControlDevice(InputControl control)
+    {
+        if (control == null) return;
+
+        InputDevice device = control.device;
+        if (device == null) return;
+
+        if (device is Mouse && !(control is ButtonControl))
+        {
+            return;
+        }
+
+        float magnitude = control.EvaluateMagnitude();
+        if (magnitude >= 0f && magnitude < moveDeadzone)
+        {
+            return;
+        }
+
+        if (device is Gamepad)
+        {
+            SetLastUsedDevice(TutorialDeviceKind.Gamepad);
+        }
+        else if (device is Keyboard || device is Mouse)
+        {
+            SetLastUsedDevice(TutorialDeviceKind.Keyboard);
+        }
+    }
+
+    private void SetLastUsedDevice(TutorialDeviceKind deviceKind)
+    {
+        if (LastUsedDevice == deviceKind) return;
+
+        LastUsedDevice = deviceKind;
+        OnDeviceChanged?.Invoke(LastUsedDevice);
+    }
+
+    private static TutorialInputGate GetTutorialInputGate()
+    {
+        return TutorialManager.ActiveInputGate;
+    }
+
+    private static bool IsTutorialGateActive()
+    {
+        TutorialInputGate gate = TutorialManager.ActiveInputGate;
+        return gate != null && gate.IsActive;
     }
 
     private void Update()
@@ -194,6 +344,8 @@ public class InputManager : MonoBehaviour
     // ChapelSelection 액션맵용 입력 처리
     public void OnChapelNavigate(InputAction.CallbackContext context)
     {
+        TrackInputDevice(context);
+        if (IsTutorialGateActive()) return;
         if (!chapelSelectionUI.IsChapelSelectionActive) return;
 
         if (context.performed)
@@ -209,6 +361,8 @@ public class InputManager : MonoBehaviour
 
     public void OnChapelConfirm(InputAction.CallbackContext context)
     {
+        TrackInputDevice(context);
+        if (IsTutorialGateActive()) return;
         if (context.performed && chapelSelectionUI.IsChapelSelectionActive)
         {
             chapelSelectionUI.ConfirmSelection();
@@ -217,6 +371,8 @@ public class InputManager : MonoBehaviour
 
     public void OnChapelCancel(InputAction.CallbackContext context)
     {
+        TrackInputDevice(context);
+        if (IsTutorialGateActive()) return;
         if (context.performed && chapelSelectionUI != null && chapelSelectionUI.IsChapelSelectionActive)
         {
             chapelSelectionUI.HideChapelSelection();
@@ -224,11 +380,18 @@ public class InputManager : MonoBehaviour
     }
     public void OnMove(InputAction.CallbackContext context)
     {
+        TrackInputDevice(context);
         if (animator == null) return;
 
         if (context.canceled)
         {
-            pc.inputmove = 0f;
+            if (pc != null) pc.inputmove = 0f;
+            return;
+        }
+
+        if (IsTutorialGateActive())
+        {
+            if (pc != null) pc.inputmove = 0f;
             return;
         }
 
@@ -248,9 +411,12 @@ public class InputManager : MonoBehaviour
 
     public void OnJump(InputAction.CallbackContext context)
     {
+        TrackInputDevice(context);
         if (animator == null) return;
         if (context.performed)
         {
+            if (IsTutorialGateActive()) return;
+
             if (animator.GetBool("sitdown") && pc.platform)
             {
                 pc.inputplatform = true;
@@ -268,9 +434,21 @@ public class InputManager : MonoBehaviour
     }
     public void OnUp(InputAction.CallbackContext context)
     {
+        TrackInputDevice(context);
         if (animator == null) return;
         if (context.performed)
         {
+            TutorialInputGate gate = GetTutorialInputGate();
+            if (gate != null && gate.IsActive)
+            {
+                if (gate.IsAllowed(TutorialAllowedInput.BibleDirectionUp) && pc != null && pc.castFinished && pc.castable[0])
+                {
+                    upPressed = true;
+                    animator.SetTrigger(DataBase.Instance.currentMagic[0].magicName);
+                }
+                return;
+            }
+
             upPressed = true;
 
             if (pc.castFinished && pc.castable[0])
@@ -290,9 +468,21 @@ public class InputManager : MonoBehaviour
     }
     public void OnDown(InputAction.CallbackContext context)
     {
+        TrackInputDevice(context);
         if (animator == null) return;
         if (context.performed)
         {
+            TutorialInputGate gate = GetTutorialInputGate();
+            if (gate != null && gate.IsActive)
+            {
+                if (gate.IsAllowed(TutorialAllowedInput.BibleDirectionDown) && pc != null && pc.castFinished && pc.castable[2])
+                {
+                    downPressed = true;
+                    animator.SetTrigger(DataBase.Instance.currentMagic[2].magicName);
+                }
+                return;
+            }
+
             downPressed = true;
 
             if (pc.castFinished && pc.castable[2])
@@ -312,9 +502,16 @@ public class InputManager : MonoBehaviour
     }
     public void OnRight(InputAction.CallbackContext context)
     {
+        TrackInputDevice(context);
         if (animator == null) return;
         if (context.performed)
         {
+            TutorialInputGate gate = GetTutorialInputGate();
+            if (gate != null && gate.IsActive && !gate.IsAllowed(TutorialAllowedInput.BibleDirectionRight))
+            {
+                return;
+            }
+
             if (pc.castFinished && pc.castable[1])
             {
                 animator.SetTrigger(DataBase.Instance.currentMagic[1].magicName);
@@ -323,9 +520,16 @@ public class InputManager : MonoBehaviour
     }
     public void OnLeft(InputAction.CallbackContext context)
     {
+        TrackInputDevice(context);
         if (animator == null) return;
         if (context.performed)
         {
+            TutorialInputGate gate = GetTutorialInputGate();
+            if (gate != null && gate.IsActive && !gate.IsAllowed(TutorialAllowedInput.BibleDirectionLeft))
+            {
+                return;
+            }
+
             if (pc.castFinished && pc.castable[3])
             {
                 animator.SetTrigger(DataBase.Instance.currentMagic[3].magicName);
@@ -334,9 +538,12 @@ public class InputManager : MonoBehaviour
     }
     public void OnAttack(InputAction.CallbackContext context)
     {
+        TrackInputDevice(context);
         if (animator == null) return;
         if (context.performed)
         {
+            if (IsTutorialGateActive()) return;
+
             if (!pc.dashing)
             {
                 if (pc.isBowMode)
@@ -364,9 +571,12 @@ public class InputManager : MonoBehaviour
 
     public void OnDash(InputAction.CallbackContext context)
     {
+        TrackInputDevice(context);
         if (animator == null) return;
         if (context.performed)
         {
+            if (IsTutorialGateActive()) return;
+
             if (pc.EnoughDashCost() && pc.CheckDashable())
             {
                 animator.SetTrigger("dash");
@@ -379,9 +589,16 @@ public class InputManager : MonoBehaviour
     }
     public void OnMagicUse(InputAction.CallbackContext context)
     {
+        TrackInputDevice(context);
         if (animator == null) return;
         if (context.performed)
         {
+            TutorialInputGate gate = GetTutorialInputGate();
+            if (gate != null && gate.IsActive && !gate.IsAllowed(TutorialAllowedInput.BibleCastHold))
+            {
+                return;
+            }
+
             animator.SetBool("cast", true);
         }
         else
@@ -391,13 +608,30 @@ public class InputManager : MonoBehaviour
     }
     public void OnOpenMenu(InputAction.CallbackContext context)
     {
+        TrackInputDevice(context);
         if (context.performed)
         {
-            menu.OpenMenu();
+            TutorialInputGate gate = GetTutorialInputGate();
+            if (gate != null && gate.IsActive && !gate.IsAllowed(TutorialAllowedInput.OpenMenu))
+            {
+                return;
+            }
+
+            if (menu == null) menu = FindFirstObjectByType<Menu>();
+            if (menu != null)
+            {
+                menu.OpenMenu();
+            }
         }
     }
     public void OnNavigateMap(InputAction.CallbackContext context)
     {
+        TrackInputDevice(context);
+        if (IsTutorialGateActive())
+        {
+            mapPanInput = Vector2.zero;
+            return;
+        }
         if (!MapUI.Instance.isMapVisible) return;
 
         if (context.started || context.performed)
@@ -407,6 +641,8 @@ public class InputManager : MonoBehaviour
     }
     public void OnToggleMap(InputAction.CallbackContext context)
     {
+        TrackInputDevice(context);
+        if (IsTutorialGateActive()) return;
         if (!context.performed) return;
         if (Time.unscaledTime - _lastMapToggleTime < mapToggleDebounce) return;
         _lastMapToggleTime = Time.unscaledTime;
@@ -422,6 +658,12 @@ public class InputManager : MonoBehaviour
     }
     public void OnMapZoomIn(InputAction.CallbackContext context)
     {
+        TrackInputDevice(context);
+        if (IsTutorialGateActive())
+        {
+            mapZoomInput = 0f;
+            return;
+        }
         if (!MapUI.Instance.isMapVisible) return;
 
         if (context.started || context.performed)
@@ -432,6 +674,12 @@ public class InputManager : MonoBehaviour
 
     public void OnMapZoomOut(InputAction.CallbackContext context)
     {
+        TrackInputDevice(context);
+        if (IsTutorialGateActive())
+        {
+            mapZoomInput = 0f;
+            return;
+        }
         if (!MapUI.Instance.isMapVisible) return;
 
         if (context.started || context.performed)
@@ -441,6 +689,8 @@ public class InputManager : MonoBehaviour
     }
     public void OnMapCenter(InputAction.CallbackContext context)
     {
+        TrackInputDevice(context);
+        if (IsTutorialGateActive()) return;
         if (MapUI.Instance.isMapVisible && context.performed)
         {
             MapUI.Instance.CenterOnPlayer();
@@ -450,6 +700,7 @@ public class InputManager : MonoBehaviour
 
     public void OnNavigate(InputAction.CallbackContext context)
     {
+        TrackInputDevice(context);
         if (context.performed)
         {
 
@@ -457,9 +708,19 @@ public class InputManager : MonoBehaviour
     }
     public void OnConfirm(InputAction.CallbackContext context)
     {
+        TrackInputDevice(context);
+        if (context.performed && InGameUIManager.HasInstance && InGameUIManager.Instance.IsTutorialVideoActive)
+        {
+            InGameUIManager.Instance.TryConfirmTutorialVideo();
+            return;
+        }
         if (context.performed)
         {
-
+            TutorialInputGate gate = GetTutorialInputGate();
+            if (gate != null && gate.IsActive && !gate.IsAllowed(TutorialAllowedInput.UiConfirm))
+            {
+                return;
+            }
         }
         if (context.performed && DialogUI.Instance != null)
         {
@@ -472,8 +733,38 @@ public class InputManager : MonoBehaviour
 
     public void OnCancle(InputAction.CallbackContext context)
     {
+        TrackInputDevice(context);
         if (context.performed)
         {
+            TutorialInputGate gate = GetTutorialInputGate();
+            if (gate != null && gate.IsActive)
+            {
+                if (!gate.IsAllowed(TutorialAllowedInput.UiCancel))
+                {
+                    return;
+                }
+
+                if (menu == null) menu = FindFirstObjectByType<Menu>();
+                if (menu != null)
+                {
+                    if (menu.inSubMenu)
+                    {
+                        if (gate.CanOutSubMenu())
+                        {
+                            menu.OutSubMenu();
+                        }
+                    }
+                    else if (menu.inMenu)
+                    {
+                        if (gate.CanCloseMenu())
+                        {
+                            menu.CloseMenu();
+                        }
+                    }
+                }
+                return;
+            }
+
             // LaboratoryManager가 활성화되어 있고 enhanceUI가 열려있는 경우
             LaboratoryManager labManager = FindFirstObjectByType<LaboratoryManager>();
             if (labManager != null && labManager.IsEnhanceUIActive() && !labManager.IsPopupActive())
@@ -501,6 +792,8 @@ public class InputManager : MonoBehaviour
     }
     public void OnSkip(InputAction.CallbackContext context)
     {
+        TrackInputDevice(context);
+        if (IsTutorialGateActive()) return;
         if (context.performed && DialogUI.Instance != null)
         {
             if (DialogUI.Instance.gameObject.activeSelf)
@@ -512,6 +805,8 @@ public class InputManager : MonoBehaviour
 
     public void OnSkipDialogId(InputAction.CallbackContext context)
     {
+        TrackInputDevice(context);
+        if (IsTutorialGateActive()) return;
         if (context.performed && DialogUI.Instance != null)
         {
             if (DialogUI.Instance.gameObject.activeSelf)

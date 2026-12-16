@@ -44,7 +44,17 @@ public class PlayerController : MonoBehaviour
     [HideInInspector] public bool damaged;
     [HideInInspector] public bool dead;
     [HideInInspector] public bool castFinished;
+    [HideInInspector] public bool tutorialIgnoreSpCost;
     [HideInInspector] public float gravity;
+
+    public event Action<int> OnBibleAnimationEntered;
+    public event Action<int> OnBibleAnimationExited;
+    public event Action OnCastingStateExited;
+    public event Action<int> OnMagicCastSucceeded;
+
+    public void NotifyBibleAnimationEntered(int magicId) => OnBibleAnimationEntered?.Invoke(magicId);
+    public void NotifyBibleAnimationExited(int magicId) => OnBibleAnimationExited?.Invoke(magicId);
+    public void NotifyCastingStateExited() => OnCastingStateExited?.Invoke();
     [HideInInspector] public float mass;
     public float castTime;
     public float currentCastTime;
@@ -804,7 +814,8 @@ public class PlayerController : MonoBehaviour
                 if (DataBase.Instance.currentMagic[i].magicName != null && DataBase.Instance.currentMagic[i].magicName != "")
                 {
                     magicIcons[i].SetActive(true);
-                    if (DataBase.Instance.currentMagic[i].cost < statsManager.stats.currentSp)
+                    bool enoughSp = tutorialIgnoreSpCost || (DataBase.Instance.currentMagic[i].cost < statsManager.stats.currentSp);
+                    if (enoughSp)
                     {
                         ShowCastableMagic(i);
                         castable[i] = true;
@@ -907,6 +918,7 @@ public class PlayerController : MonoBehaviour
                     break;
             }
             DataBase.Instance.CalculateCurrentSp(-magic.cost);
+            OnMagicCastSucceeded?.Invoke(_id);
         }
     }
     private void RegeneClear()

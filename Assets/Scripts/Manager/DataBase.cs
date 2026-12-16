@@ -48,6 +48,30 @@ public class DataBase : Singleton<DataBase>
     public Dictionary<string, bool> openedShops = new Dictionary<string, bool>();
     [Header("공격 트리거 상태")]
     public Dictionary<int, bool> triggeredMovers = new Dictionary<int, bool>();
+    [Header("시청 완료 튜토리얼 ID")]
+    public HashSet<string> shownTutorialIds = new HashSet<string>();
+
+    public bool HasShownTutorial(string tutorialId)
+    {
+        return !string.IsNullOrEmpty(tutorialId) &&
+               shownTutorialIds != null &&
+               shownTutorialIds.Contains(tutorialId);
+    }
+
+    public void MarkTutorialShown(string tutorialId)
+    {
+        if (string.IsNullOrEmpty(tutorialId))
+        {
+            return;
+        }
+
+        if (shownTutorialIds == null)
+        {
+            shownTutorialIds = new HashSet<string>();
+        }
+
+        shownTutorialIds.Add(tutorialId);
+    }
 
 
     [SerializeField] public EffectManager effectManager;
@@ -183,6 +207,10 @@ public class DataBase : Singleton<DataBase>
         defeatedBosses.Clear();                               // 보스 처치 목록 초기화 :contentReference[oaicite:10]{index=10}
         clearedWaves.Clear();                                 // 웨이브 클리어 목록 초기화 :contentReference[oaicite:11]{index=11}
         openedShops.Clear();                                  // 상점 개방 목록 초기화 :contentReference[oaicite:12]{index=12}
+        if (shownTutorialIds == null)
+            shownTutorialIds = new HashSet<string>();
+        else
+            shownTutorialIds.Clear();
 
         transmissionActive = false;                           // 전송 시스템 비활성화 :contentReference[oaicite:13]{index=13}
         nightBossMeet = false;                                // 나이트 보스 조우 플래그 초기화 :contentReference[oaicite:14]{index=14}
@@ -402,6 +430,9 @@ public class DataBase : Singleton<DataBase>
                 savedata.saveTriggeredMovers.Add(new TriggerMoverData(trigger.Key, trigger.Value));
             }
         }
+        savedata.saveShownTutorialIds = shownTutorialIds != null
+            ? new List<string>(shownTutorialIds)
+            : new List<string>();
         return savedata;
     }
 
@@ -561,6 +592,9 @@ public class DataBase : Singleton<DataBase>
                 triggeredMovers[trigger.triggerId] = trigger.isActivated;
             }
         }
+        shownTutorialIds = savedata.saveShownTutorialIds != null
+            ? new HashSet<string>(savedata.saveShownTutorialIds)
+            : new HashSet<string>();
         MigrateSavedRuntimeDataFromMaster();
         // 로드 후 UI 동기화 (게임 시작 시 부활 효과가 있다면 아이콘 표시)
         StartCoroutine(SyncReviveUIAfterLoad());

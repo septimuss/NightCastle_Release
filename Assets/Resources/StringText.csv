@@ -189,3 +189,16 @@
 2072|DIFFICULTY_HARD|HARD|むずかしい|어려움|困難|困难
 2073|TXT_DIFFICULTY_CURRENT|Current difficulty: {0}|現在の難易度：{0}|현재 난이도: {0}|目前難度：{0}|当前难度：{0}
 2074|TXT_DIFFICULTY_SAVE_NOTICE|Difficulty changes will be recorded the next time you save.|変更した難易度は次のゲーム保存時に記録されます。|변경한 난이도는 다음 게임 저장 시 기록됩니다.|變更後的難度會在下次儲存遊戲時記錄。|更改后的难度将在下次保存游戏时记录。
+2101|TXT_TUTO_BIBLE_STEP_1|Press [{key}] to open the menu.|[{key}]を押してメニューを開いてください。|[{key}] 키를 눌러 메뉴를 여세요.|按下 [{key}] 開啟選單。|按下 [{key}] 打开菜单。
+2102|TXT_TUTO_BIBLE_STEP_2|Open the Bible menu.|バイブルメニューを開いてください。|바이블 메뉴를 여세요.|開啟聖典選單。|打开圣典菜单。
+2103|TXT_TUTO_BIBLE_STEP_3|Select {item}.|{item}を選択してください。|{item}을(를) 선택하세요.|選擇 {item}。|选择 {item}。
+2104|TXT_TUTO_BIBLE_STEP_4|Equip it to any direction slot.|好きな方向スロットに装備してください。|원하는 방향에 장착하세요.|將其裝備至任意方向欄位。|将其装备到任意方向栏位。
+2105|TXT_TUTO_BIBLE_STEP_5|Press [{key}] to return to the previous screen.|[{key}]を押して前の画面に戻ってください。|[{key}] 키를 눌러 이전 화면으로 돌아가세요.|按下 [{key}] 返回上一畫面。|按下 [{key}] 返回上一画面。
+2106|TXT_TUTO_BIBLE_STEP_6|Press [{key}] to close the menu.|[{key}]を押してメニューを閉じてください。|[{key}] 키를 눌러 메뉴를 닫으세요.|按下 [{key}] 關閉選單。|按下 [{key}] 关闭菜单。
+2107|TXT_TUTO_BIBLE_STEP_7|Hold [{key}] to begin casting.|[{key}]を長押しして詠唱してください。|[{key}] 버튼을 길게 눌러 영창하세요.|按住 [{key}] 開始詠唱。|按住 [{key}] 开始咏唱。
+2108|TXT_TUTO_BIBLE_STEP_8|While holding [{key}], press {dir} to cast.|[{key}]を押したまま{dir}を入力して発動してください。|[{key}] 버튼을 누른 채 {dir} 방향을 입력하세요.|按住 [{key}] 的同時輸入 {dir} 方向鍵即可發動。|按住 [{key}] 的同时输入 {dir} 方向即可发动。
+2109|TXT_TUTO_DIR_UP|Up (↑)|上 (↑)|위 (↑)|上 (↑)|上 (↑)
+2110|TXT_TUTO_DIR_RIGHT|Right (→)|右 (→)|오른쪽 (→)|右 (→)|右 (→)
+2111|TXT_TUTO_DIR_DOWN|Down (↓)|下 (↓)|아래 (↓)|下 (↓)|下 (↓)
+2112|TXT_TUTO_DIR_LEFT|Left (←)|左 (←)|왼쪽 (←)|左 (←)|左 (←)
+2113|TXT_TUTO_VIDEO_CONFIRM|Press [{key}] to continue.|[{key}]を押して続行してください。|[{key}] 키를 눌러 계속하세요.|按下 [{key}] 繼續。|按下 [{key}] 继续。
