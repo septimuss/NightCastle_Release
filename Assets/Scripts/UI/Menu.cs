@@ -27,6 +27,7 @@ public class Menu : MonoBehaviour
     [SerializeField] private TMP_Text bowNameText;
     [SerializeField] private TMP_Text spearNameText;
     [SerializeField] private TMP_Text uiKeyText;
+    [SerializeField] private TMP_Text uiKeyIconText;
 
     [SerializeField] private GameObject[] menuButtons;
     [SerializeField] private GameObject[] subMenuWindows;
@@ -91,8 +92,18 @@ public class Menu : MonoBehaviour
     private string descSystem;
     [HideInInspector] public string returnTitlePopup;
 
+    private InputGlyphLabel uiKeyGlyphLabel;
+    private InputGlyphLabel uiKeyIconGlyphLabel;
+    private bool keyGuideInitialized;
+
+    private void Awake()
+    {
+        EnsureKeyGuideLabels();
+    }
+
     void Start()
     {
+        EnsureKeyGuideLabels();
         StringParsing();
     }
     public void StringParsing()
@@ -122,10 +133,60 @@ public class Menu : MonoBehaviour
         daggerNameText.text = Parser.Instance.FindStringByEnum("ITEM_NAME_16");
         bowNameText.text = Parser.Instance.FindStringByEnum("ITEM_NAME_17");
         spearNameText.text = Parser.Instance.FindStringByEnum("ITEM_NAME_14");
-        string confirm = Parser.Instance.FindStringByEnum("KEY_CONFIRM");
-        string cancel = Parser.Instance.FindStringByEnum("KEY_CANCEL");
-        uiKeyText.text = confirm + "\n" + cancel;
+        RefreshKeyGuideLabels();
         UpdateAllTextBox();
+    }
+
+    private void EnsureKeyGuideLabels()
+    {
+        if (keyGuideInitialized || uiKeyText == null)
+        {
+            return;
+        }
+
+        if (uiKeyIconText == null && uiKeyText.transform.parent != null)
+        {
+            Transform iconTransform = uiKeyText.transform.parent.Find("MenuKeyIcon");
+            if (iconTransform != null)
+            {
+                iconTransform.TryGetComponent(out uiKeyIconText);
+            }
+        }
+
+        if (uiKeyIconText != null)
+        {
+            uiKeyIconGlyphLabel = InputGlyphLabel.AttachOrGet(uiKeyIconText);
+            uiKeyIconGlyphLabel.SetEntries(new[]
+            {
+                InputGlyphLabel.GlyphEntry.ForAction("UI/Confirm"),
+                InputGlyphLabel.GlyphEntry.ForAction("UI/Cancle")
+            }, "\n", refreshNow: false);
+
+            uiKeyGlyphLabel = InputGlyphLabel.AttachOrGet(uiKeyText);
+            uiKeyGlyphLabel.SetEntries(new[]
+            {
+                InputGlyphLabel.GlyphEntry.ForTextOnly("KEY_CONFIRM", "Confirm"),
+                InputGlyphLabel.GlyphEntry.ForTextOnly("KEY_CANCEL", "Cancel")
+            }, "\n", refreshNow: false);
+        }
+        else
+        {
+            uiKeyGlyphLabel = InputGlyphLabel.AttachOrGet(uiKeyText);
+            uiKeyGlyphLabel.SetEntries(new[]
+            {
+                InputGlyphLabel.GlyphEntry.ForAction("UI/Confirm", "KEY_CONFIRM", "Confirm"),
+                InputGlyphLabel.GlyphEntry.ForAction("UI/Cancle", "KEY_CANCEL", "Cancel")
+            }, "\n", refreshNow: false);
+        }
+
+        keyGuideInitialized = true;
+    }
+
+    public void RefreshKeyGuideLabels()
+    {
+        EnsureKeyGuideLabels();
+        uiKeyIconGlyphLabel?.Refresh();
+        uiKeyGlyphLabel?.Refresh();
     }
     private void UpdateAllTextBox()
     {
@@ -292,6 +353,7 @@ public class Menu : MonoBehaviour
 
         SoundManager.Instance.PlaySound2D("menu", 0f, false, SoundType.SFX);
         uiObject.SetActive(true);
+        RefreshKeyGuideLabels();
         statsBox.SetActive(true);
         Inventory.Instance.TextBoxReset();
         inMenu = true;

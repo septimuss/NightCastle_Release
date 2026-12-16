@@ -31,8 +31,9 @@ public class ChapelSelectionUI : MonoBehaviour
         {
             MapUI.Instance.ZoomMap(-1f);
             MapUI.Instance.ToggleMap();
-            MapUI.Instance.ShowChapelControl();
         }
+
+        MapUI.Instance.ShowChapelControl();
 
         MapUI.Instance.CenterOnWholeMap();
 
@@ -57,9 +58,14 @@ public class ChapelSelectionUI : MonoBehaviour
         isChapelSelectionActive = false;
         chapelSelectionPanel.SetActive(false);
 
-        if (MapUI.Instance.isMapVisible)
+        if (MapUI.Instance != null && MapUI.Instance.isMapVisible)
         {
             MapUI.Instance.ToggleMap();
+        }
+
+        if (MapUI.Instance != null && MapUI.Instance.isMapVisible)
+        {
+            MapUI.Instance.ShowMapControl();
         }
 
         var transmissionManager = FindFirstObjectByType<TransmissionManager>();

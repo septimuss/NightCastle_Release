@@ -11,6 +11,7 @@ public class InputManager : MonoBehaviour
     private Menu menu;
     [HideInInspector] public PlayerInput playerInput;
     [HideInInspector] public RebindUI rebindUI;
+    [HideInInspector] public InputGlyphManager glyphManager;
     private InputActionMap savedActionMap;
     private InputActionMap activeActionMap;
     private ChapelSelectionUI chapelSelectionUI;
@@ -72,6 +73,7 @@ public class InputManager : MonoBehaviour
         menu = FindFirstObjectByType<Menu>();
         TryGetComponent(out playerInput);
         TryGetComponent(out rebindUI);
+        glyphManager = GetComponent<InputGlyphManager>() ?? gameObject.AddComponent<InputGlyphManager>();
         // 저장된 키 설정 복원
         LoadKeyConfig(playerInput.actions);
 
@@ -79,6 +81,7 @@ public class InputManager : MonoBehaviour
         if (string.IsNullOrEmpty(defaultMapName))
         {
             Debug.LogWarning("[Input] Default Action Map이 비어 있습니다.");
+            glyphManager.Initialize(this);
             return;
         }
         // 1) 전체 끄기 (맵/액션 전부)
@@ -91,6 +94,7 @@ public class InputManager : MonoBehaviour
 
         HandleControlsChanged(playerInput);
         SubscribeDeviceTracking();
+        glyphManager.Initialize(this);
 
         // 필요하면 현재 맵 참조
         // var activeMap = playerInput.currentActionMap;
@@ -297,6 +301,15 @@ public class InputManager : MonoBehaviour
         {
             // 기존 오버라이드 제거 후 JSON 적용(기본값: removeExisting=true)
             InputActionRebindingExtensions.LoadBindingOverridesFromJson(actions, option.bindingsJson, true);
+        }
+
+        if (glyphManager != null)
+        {
+            glyphManager.NotifyBindingsChanged();
+        }
+        else if (InputGlyphManager.HasInstance)
+        {
+            InputGlyphManager.Instance.NotifyBindingsChanged();
         }
 
         return option;

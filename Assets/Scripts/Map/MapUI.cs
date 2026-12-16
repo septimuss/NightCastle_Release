@@ -36,7 +36,7 @@ public class MapUI : MonoBehaviour
         return Instantiate(Resources.Load<MapUI>("Prefabs/UI/MapUI"));
     }
     [Header("Chapel Selection")]
-    public ChapelSelectionUI chapelSelectionUI; // Inspector¿¡¼­ ¿¬°á
+    public ChapelSelectionUI chapelSelectionUI; // Inspectorì—ì„œ ì—°ê²°
     [Header("UI Components")]
     public GameObject mapUIPanel;
     public RectTransform mapContainer;
@@ -44,20 +44,20 @@ public class MapUI : MonoBehaviour
     [SerializeField] private CanvasGroup mapControl;
     [SerializeField] private CanvasGroup chapelControl;
     [Header("Cell Visuals")]
-    public Color[] cellColors;  // CellTypeº° »ö»ó
-    public Sprite[] cellIcons;  // CellTypeº° ¾ÆÀÌÄÜ
-    public Sprite[] sideSprites; // SideTypeº° ½ºÇÁ¶óÀÌÆ®
+    public Color[] cellColors;  // CellTypeë³„ ìƒ‰ìƒ
+    public Sprite[] cellIcons;  // CellTypeë³„ ì•„ì´ì½˜
+    public Sprite[] sideSprites; // SideTypeë³„ ìŠ¤í”„ë¼ì´íŠ¸
 
     [Header("Map Settings")]
     public float cellSize = 50f;
     public float refreshInterval = 0.2f;
-    public string mapPrefabName = "MapPrefab"; // ObjectPool¿¡ µî·ÏµÈ ÀÌ¸§
+    public string mapPrefabName = "MapPrefab"; // ObjectPoolì— ë“±ë¡ëœ ì´ë¦„
 
     [Header("World Grid Settings")]
-    private const float GRID_CELL_WIDTH = 20f;   // ´ÜÀÏ ±×¸®µå ¼¿ÀÇ ³Êºñ
-    private const float GRID_CELL_HEIGHT = 11f;  // ´ÜÀÏ ±×¸®µå ¼¿ÀÇ ³ôÀÌ
+    private const float GRID_CELL_WIDTH = 20f;   // ë‹¨ì¼ ê·¸ë¦¬ë“œ ì…€ì˜ ë„ˆë¹„
+    private const float GRID_CELL_HEIGHT = 11f;  // ë‹¨ì¼ ê·¸ë¦¬ë“œ ì…€ì˜ ë†’ì´
     [Header("Map Zoom")]
-    [SerializeField] private float defaultZoom = 1f; // 0.5f~2f ¹üÀ§ ±ÇÀå
+    [SerializeField] private float defaultZoom = 1f; // 0.5f~2f ë²”ìœ„ ê¶Œì¥
     [Header("Labels")]
     [SerializeField] private TMP_Text mapTitle;
     [SerializeField] private TMP_Text navigationLabel;
@@ -73,11 +73,23 @@ public class MapUI : MonoBehaviour
     [SerializeField] private TMP_Text sunGate;
     [SerializeField] private TMP_Text moonGate;
 
+    [Header("Optional Dynamic Glyph References")]
+    [SerializeField] private TMP_Text navigationIconText;
+    [SerializeField] private TMP_Text zoomIconText;
+    [SerializeField] private TMP_Text closeIconText;
+    [SerializeField] private TMP_Text chapelNavigateText;
+    [SerializeField] private TMP_Text chapelConfirmText;
+    [SerializeField] private TMP_Text chapelCloseText;
+
+    private readonly List<InputGlyphLabel> mapControlLabels = new List<InputGlyphLabel>();
+    private readonly List<InputGlyphLabel> chapelControlLabels = new List<InputGlyphLabel>();
+    private bool glyphLabelsInitialized;
+
     private Dictionary<Vector2Int, GameObject> mapCells = new Dictionary<Vector2Int, GameObject>();
     private Coroutine refreshCoroutine;
     private Transform playerTransform;
     private CameraBoundaryManager currentBoundary;
-    private CanvasGroup mapCanvasGroup; // CanvasGroup Ãß°¡
+    private CanvasGroup mapCanvasGroup; // CanvasGroup ì¶”ê°€
     public bool isMapVisible = false;
 
     private void Awake()
@@ -89,13 +101,14 @@ public class MapUI : MonoBehaviour
         }
 
         DontDestroyOnLoad(gameObject);
-        // CanvasGroup ÄÄÆ÷³ÍÆ® °¡Á®¿À±â ¶Ç´Â Ãß°¡
+        // CanvasGroup ì»´í¬ë„ŒíŠ¸ ê°€ì ¸ì˜¤ê¸° ë˜ëŠ” ì¶”ê°€
         TryGetComponent(out mapCanvasGroup);
+        EnsureGlyphLabels();
 
     }
     private void Start()
     {
-        // ÃÊ±â »óÅÂ¸¦ ºñÈ°¼ºÈ­·Î ¼³Á¤
+        // ì´ˆê¸° ìƒíƒœë¥¼ ë¹„í™œì„±í™”ë¡œ ì„¤ì •
         mapCanvasGroup.alpha = 0f;
         mapCanvasGroup.interactable = false;
         mapCanvasGroup.blocksRaycasts = false;
@@ -113,9 +126,6 @@ public class MapUI : MonoBehaviour
     private void LabelTextSetting()
     {
         string map = Parser.Instance.FindStringByEnum("MAP_MAP_INFO");
-        string navi = Parser.Instance.FindStringByEnum("MAP_NAVIGATION");
-        string zoom = Parser.Instance.FindStringByEnum("MAP_ZOOM");
-        string close = Parser.Instance.FindStringByEnum("MAP_CLOSE");
         string chapel = Parser.Instance.FindStringByEnum("MAP_CHAPEL");
         string hidden = Parser.Instance.FindStringByEnum("MAP_CHAPEL_HIDDEN");
         string boss = Parser.Instance.FindStringByEnum("MAP_BOSS_ROOM");
@@ -126,9 +136,6 @@ public class MapUI : MonoBehaviour
         string sungate = Parser.Instance.FindStringByEnum("MAP_SUN_GATE");
         string moongate = Parser.Instance.FindStringByEnum("MAP_MOON_GATE");
         mapTitle.text = map;
-        navigationLabel.text = navi;
-        zoomLabel.text = zoom;
-        closeLabel.text = close;
         currentChapel.text = chapel;
         abandonedChapel.text = hidden;
         bossRoom.text = boss;
@@ -138,6 +145,215 @@ public class MapUI : MonoBehaviour
         breakableDoor.text = breakable;
         sunGate.text = sungate;
         moonGate.text = moongate;
+
+        RefreshAllControlLabels();
+    }
+
+    private void EnsureGlyphLabels()
+    {
+        if (glyphLabelsInitialized)
+        {
+            return;
+        }
+
+        mapControlLabels.Clear();
+        chapelControlLabels.Clear();
+
+        if (mapControl != null)
+        {
+            Transform mapRoot = mapControl.transform;
+            if (navigationIconText == null)
+            {
+                navigationIconText = FindChildTmp(mapRoot, "Navigate/Icon") ?? FindSiblingTmp(navigationLabel, "Icon");
+            }
+            if (zoomIconText == null)
+            {
+                zoomIconText = FindChildTmp(mapRoot, "ZoomIn/Icon") ?? FindSiblingTmp(zoomLabel, "Icon");
+            }
+            if (closeIconText == null)
+            {
+                closeIconText = FindChildTmp(mapRoot, "CloseMap/Icon") ?? FindSiblingTmp(closeLabel, "Icon");
+            }
+
+            RegisterControlLabel(
+                mapControlLabels,
+                navigationIconText,
+                InputGlyphLabel.GlyphEntry.ForAction("Map/Navigate"));
+
+            RegisterControlLabel(
+                mapControlLabels,
+                navigationLabel,
+                navigationIconText != null
+                    ? InputGlyphLabel.GlyphEntry.ForTextOnly("MAP_NAVIGATION", "Navigation")
+                    : InputGlyphLabel.GlyphEntry.ForAction("Map/Navigate", "MAP_NAVIGATION", "Navigation"));
+
+            RegisterControlLabel(
+                mapControlLabels,
+                zoomIconText,
+                InputGlyphLabel.GlyphEntry.ForActions(new[] { "Map/ZoomIn", "Map/ZoomOut" }, " / "));
+
+            RegisterControlLabel(
+                mapControlLabels,
+                zoomLabel,
+                zoomIconText != null
+                    ? InputGlyphLabel.GlyphEntry.ForTextOnly("MAP_ZOOM", "Zoom In / Zoom Out")
+                    : InputGlyphLabel.GlyphEntry.ForActions(new[] { "Map/ZoomIn", "Map/ZoomOut" }, " / ", "MAP_ZOOM", "Zoom In / Zoom Out"));
+
+            RegisterControlLabel(
+                mapControlLabels,
+                closeIconText,
+                InputGlyphLabel.GlyphEntry.ForAction("Map/Cancle"));
+
+            RegisterControlLabel(
+                mapControlLabels,
+                closeLabel,
+                closeIconText != null
+                    ? InputGlyphLabel.GlyphEntry.ForTextOnly("MAP_CLOSE", "Close")
+                    : InputGlyphLabel.GlyphEntry.ForAction("Map/Cancle", "MAP_CLOSE", "Close"));
+        }
+
+        if (chapelControl != null)
+        {
+            Transform chapelRoot = chapelControl.transform;
+            if (chapelNavigateText == null)
+            {
+                chapelNavigateText = FindChildTmp(chapelRoot, "Navigate/Text") ?? FindChildTmp(chapelRoot, "Navigate");
+            }
+            if (chapelCloseText == null)
+            {
+                chapelCloseText = FindChildTmp(chapelRoot, "CloseMenu/Text") ?? FindChildTmp(chapelRoot, "CloseMenu");
+            }
+            if (chapelConfirmText == null)
+            {
+                chapelConfirmText = FindChildTmp(chapelRoot, "Confirm/Text")
+                    ?? FindChildTmp(chapelRoot, "Confirm")
+                    ?? CreateRuntimeChapelConfirmText(chapelRoot);
+            }
+
+            RegisterControlLabel(
+                chapelControlLabels,
+                chapelNavigateText,
+                InputGlyphLabel.GlyphEntry.ForAction("ChapelSelection/Navigate", "MAP_NAVIGATION", "Navigation"));
+
+            RegisterControlLabel(
+                chapelControlLabels,
+                chapelConfirmText,
+                InputGlyphLabel.GlyphEntry.ForAction("ChapelSelection/Confirm", "KEY_CONFIRM", "Confirm"));
+
+            RegisterControlLabel(
+                chapelControlLabels,
+                chapelCloseText,
+                InputGlyphLabel.GlyphEntry.ForAction("ChapelSelection/Cancle", "KEY_CANCEL", "Cancel"));
+        }
+
+        glyphLabelsInitialized = true;
+    }
+
+    private static TMP_Text FindChildTmp(Transform root, string relativePath)
+    {
+        if (root == null || string.IsNullOrEmpty(relativePath))
+        {
+            return null;
+        }
+
+        Transform found = root.Find(relativePath);
+        return found != null ? found.GetComponent<TMP_Text>() : null;
+    }
+
+    private static TMP_Text FindSiblingTmp(TMP_Text reference, string siblingName)
+    {
+        if (reference == null || reference.transform.parent == null || string.IsNullOrEmpty(siblingName))
+        {
+            return null;
+        }
+
+        Transform found = reference.transform.parent.Find(siblingName);
+        return found != null ? found.GetComponent<TMP_Text>() : null;
+    }
+
+    private static TMP_Text CreateRuntimeChapelConfirmText(Transform chapelRoot)
+    {
+        if (chapelRoot == null)
+        {
+            return null;
+        }
+
+        Transform template = chapelRoot.Find("CloseMenu") ?? chapelRoot.Find("Navigate");
+        if (template == null)
+        {
+            return null;
+        }
+
+        GameObject confirmObj = Instantiate(template.gameObject, chapelRoot, false);
+        confirmObj.name = "Confirm";
+
+        if (confirmObj.TryGetComponent(out RectTransform confirmRect))
+        {
+            confirmRect.anchorMin = new Vector2(0.5f, 1f);
+            confirmRect.anchorMax = new Vector2(0.5f, 1f);
+            confirmRect.pivot = new Vector2(0.5f, 1f);
+            confirmRect.anchoredPosition = Vector2.zero;
+        }
+
+        TMP_Text tmp = confirmObj.GetComponentInChildren<TMP_Text>(true);
+        if (tmp != null)
+        {
+            if (tmp.TryGetComponent(out RectTransform textRect))
+            {
+                textRect.anchorMin = new Vector2(0.5f, 0.5f);
+                textRect.anchorMax = new Vector2(0.5f, 0.5f);
+                textRect.pivot = new Vector2(0.5f, 0.5f);
+                textRect.anchoredPosition = Vector2.zero;
+            }
+            tmp.horizontalAlignment = HorizontalAlignmentOptions.Center;
+        }
+
+        return tmp;
+    }
+
+    private static void RegisterControlLabel(List<InputGlyphLabel> targetList, TMP_Text targetText, InputGlyphLabel.GlyphEntry entry)
+    {
+        if (targetText == null)
+        {
+            return;
+        }
+
+        InputGlyphLabel label = InputGlyphLabel.AttachOrGet(targetText);
+        label.SetEntry(entry, refreshNow: false);
+        if (!targetList.Contains(label))
+        {
+            targetList.Add(label);
+        }
+    }
+
+    public void RefreshMapControlLabels()
+    {
+        EnsureGlyphLabels();
+        for (int i = 0; i < mapControlLabels.Count; i++)
+        {
+            if (mapControlLabels[i] != null)
+            {
+                mapControlLabels[i].Refresh();
+            }
+        }
+    }
+
+    public void RefreshChapelControlLabels()
+    {
+        EnsureGlyphLabels();
+        for (int i = 0; i < chapelControlLabels.Count; i++)
+        {
+            if (chapelControlLabels[i] != null)
+            {
+                chapelControlLabels[i].Refresh();
+            }
+        }
+    }
+
+    public void RefreshAllControlLabels()
+    {
+        RefreshMapControlLabels();
+        RefreshChapelControlLabels();
     }
 
     public void ShowChapelSelectionMode()
@@ -149,8 +365,8 @@ public class MapUI : MonoBehaviour
     }
     // MapUI.cs
     /// <summary>
-    /// ÀüÃ¼ ¸Ê(= mapContainer)ÀÇ Áß½ÉÀÌ ºä(ºÎ¸ğ RectTransform) Áß¾Ó¿¡ ¿Àµµ·Ï Á¤·Ä.
-    /// ÁÜ ¹èÀ²Àº À¯ÁöÇÏ°í, anchoredPosition¸¸ º¸Á¤.
+    /// ì „ì²´ ë§µ(= mapContainer)ì˜ ì¤‘ì‹¬ì´ ë·°(ë¶€ëª¨ RectTransform) ì¤‘ì•™ì— ì˜¤ë„ë¡ ì •ë ¬.
+    /// ì¤Œ ë°°ìœ¨ì€ ìœ ì§€í•˜ê³ , anchoredPositionë§Œ ë³´ì •.
     /// </summary>
     public void CenterOnWholeMap()
     {
@@ -158,14 +374,14 @@ public class MapUI : MonoBehaviour
         RectTransform parent = mapContainer.parent as RectTransform;
         if (parent == null) return;
 
-        // mapContainerÀÇ "ÇöÀç Áß½É"À» ºÎ¸ğ ·ÎÄÃÁÂÇ¥·Î È¯»ê
+        // mapContainerì˜ "í˜„ì¬ ì¤‘ì‹¬"ì„ ë¶€ëª¨ ë¡œì»¬ì¢Œí‘œë¡œ í™˜ì‚°
         Vector3 containerCenterWorld = mapContainer.TransformPoint(mapContainer.rect.center);
         Vector3 containerCenterLocalInParent = parent.InverseTransformPoint(containerCenterWorld);
 
-        // ºÎ¸ğ RectÀÇ Áß¾Ó(·ÎÄÃÁÂÇ¥)
+        // ë¶€ëª¨ Rectì˜ ì¤‘ì•™(ë¡œì»¬ì¢Œí‘œ)
         Vector2 parentCenterLocal = parent.rect.center;
 
-        // Áß½ÉÀ» ¸ÂÃßµµ·Ï anchoredPosition¸¸ º¸Á¤
+        // ì¤‘ì‹¬ì„ ë§ì¶”ë„ë¡ anchoredPositionë§Œ ë³´ì •
         Vector2 deltaLocal = parentCenterLocal - (Vector2)containerCenterLocalInParent;
         mapContainer.anchoredPosition += deltaLocal;
     }
@@ -174,18 +390,20 @@ public class MapUI : MonoBehaviour
     {
         if (playerMarker == null || mapContainer == null) return;
 
-        // ÇÃ·¹ÀÌ¾î ¸¶Ä¿ À§Ä¡ÀÇ ¹İ´ë °ªÀ» ¸Ê ÄÁÅ×ÀÌ³Ê À§Ä¡·Î ¼³Á¤ÇÏ¿© È­¸é Áß¾Ó¿¡ ¿Àµµ·Ï ÇÔ
+        // í”Œë ˆì´ì–´ ë§ˆì»¤ ìœ„ì¹˜ì˜ ë°˜ëŒ€ ê°’ì„ ë§µ ì»¨í…Œì´ë„ˆ ìœ„ì¹˜ë¡œ ì„¤ì •í•˜ì—¬ í™”ë©´ ì¤‘ì•™ì— ì˜¤ë„ë¡ í•¨
         mapContainer.anchoredPosition = -playerMarker.rectTransform.anchoredPosition;
     }
     public void ShowMapControl()
     {
         mapControl.alpha = 1f;
         chapelControl.alpha = 0f;
+        RefreshMapControlLabels();
     }
     public void ShowChapelControl()
     {
         mapControl.alpha = 0f;
         chapelControl.alpha = 1f;
+        RefreshChapelControlLabels();
     }
 
     public void ToggleMap()
@@ -196,9 +414,17 @@ public class MapUI : MonoBehaviour
         {
             LabelTextSetting();
             mapUIPanel.SetActive(true);
+            if (chapelSelectionUI == null || !chapelSelectionUI.IsChapelSelectionActive)
+            {
+                ShowMapControl();
+            }
+            else
+            {
+                ShowChapelControl();
+            }
             StartCoroutine(FadeIn());
             RefreshMap();
-            // ¸ÊÀÌ Ç¥½ÃµÈ Á÷ÈÄ ÇÃ·¹ÀÌ¾î À§Ä¡ °»½ÅÇÏ°í ¸Ê Áß¾Ó¿¡ ¹èÄ¡
+            // ë§µì´ í‘œì‹œëœ ì§í›„ í”Œë ˆì´ì–´ ìœ„ì¹˜ ê°±ì‹ í•˜ê³  ë§µ ì¤‘ì•™ì— ë°°ì¹˜
             UpdatePlayerPosition();
             CenterMapOnPlayer();
             if (refreshCoroutine == null)
@@ -210,11 +436,11 @@ public class MapUI : MonoBehaviour
         }
         else
         {
-            // ¸ÊÀ» ´İÀ» ¶§ ChapelSelectionUIµµ ÇÔ²² Á¤¸®
+            // ë§µì„ ë‹«ì„ ë•Œ ChapelSelectionUIë„ í•¨ê»˜ ì •ë¦¬
             if (chapelSelectionUI != null && chapelSelectionUI.IsChapelSelectionActive)
             {
                 chapelSelectionUI.HideChapelSelection();
-                return; // ChapelSelectionUI¿¡¼­ ´Ù½Ã ToggleMapÀ» È£ÃâÇÏ¹Ç·Î ¿©±â¼­ Á¾·á
+                return; // ChapelSelectionUIì—ì„œ ë‹¤ì‹œ ToggleMapì„ í˜¸ì¶œí•˜ë¯€ë¡œ ì—¬ê¸°ì„œ ì¢…ë£Œ
             }
             StartCoroutine(FadeOut());
             if (refreshCoroutine != null)
@@ -257,7 +483,7 @@ public class MapUI : MonoBehaviour
         var allMapData = MapManager.Instance.GetAllMapData();
         if (allMapData == null || allMapData.Count == 0) return;
 
-        // ±âÁ¸ ¼¿ Á¤¸®
+        // ê¸°ì¡´ ì…€ ì •ë¦¬
         foreach (var cell in mapCells.Values)
         {
             if (cell != null && cell.TryGetComponent<PoolAble>(out var poolable))
@@ -266,9 +492,9 @@ public class MapUI : MonoBehaviour
             }
         }
         mapCells.Clear();
-        // Chapel ¼±ÅÃ ¹öÆ°µéµµ ÇÔ²² Á¤¸®
+        // Chapel ì„ íƒ ë²„íŠ¼ë“¤ë„ í•¨ê»˜ ì •ë¦¬
         ClearChapelSelectionButtons();
-        // ¸ğµç RoomÀÇ ¼¿ »ı¼º
+        // ëª¨ë“  Roomì˜ ì…€ ìƒì„±
         foreach (var mapData in allMapData)
         {
             foreach (var gridData in mapData.gridDataList)
@@ -278,42 +504,42 @@ public class MapUI : MonoBehaviour
         }
 
         UpdatePlayerPosition();
-        // ¸Ê °»½Å ÈÄ ÇÃ·¹ÀÌ¾î¸¦ Áß¾Ó¿¡ ¹èÄ¡
+        // ë§µ ê°±ì‹  í›„ í”Œë ˆì´ì–´ë¥¼ ì¤‘ì•™ì— ë°°ì¹˜
         CenterMapOnPlayer();
     }
 
     void CreateMapCell(SavedGridData gridData)
     {
-        // ObjectPool¿¡¼­ MapPrefab °¡Á®¿À±â
+        // ObjectPoolì—ì„œ MapPrefab ê°€ì ¸ì˜¤ê¸°
         var cellObject = ObjectPoolManager.instance.GetGo(mapPrefabName, Vector3.zero);
         if (cellObject == null) return;
 
-        // UI ÄÁÅ×ÀÌ³Ê¿¡ ºÎ¸ğ ¼³Á¤
+        // UI ì»¨í…Œì´ë„ˆì— ë¶€ëª¨ ì„¤ì •
         cellObject.transform.SetParent(mapContainer, false);
 
         var mapCell = cellObject.GetComponent<MapCell>();
         if (mapCell == null) return;
 
-        // ¼¿ ÃÊ±âÈ­
+        // ì…€ ì´ˆê¸°í™”
         mapCell.ResetCell();
 
-        // À§Ä¡ ¼³Á¤ - SavedGridData¿¡ ÀúÀåµÈ ½ÇÁ¦ ¿ùµå ÁÂÇ¥ »ç¿ë
+        // ìœ„ì¹˜ ì„¤ì • - SavedGridDataì— ì €ì¥ëœ ì‹¤ì œ ì›”ë“œ ì¢Œí‘œ ì‚¬ìš©
         mapCell.rectTransform.anchoredPosition = new Vector2(
             gridData.position.x * cellSize,
             gridData.position.y * cellSize
         );
 
-        // Å©±â ¼³Á¤
+        // í¬ê¸° ì„¤ì •
         mapCell.rectTransform.sizeDelta = new Vector2(cellSize, cellSize);
 
-        // ¼¿ Å¸ÀÔ °áÁ¤: EmptyChapelÀÌ ÇöÀç ChapelÀÎÁö È®ÀÎ
+        // ì…€ íƒ€ì… ê²°ì •: EmptyChapelì´ í˜„ì¬ Chapelì¸ì§€ í™•ì¸
         CellType displayCellType = gridData.cellType;
         if (gridData.cellType == CellType.EmptyChapel && !string.IsNullOrEmpty(DataBase.Instance.chapelSceneName))
         {
-            // chapelSceneName¿¡¼­ roomId ÃßÃâ
+            // chapelSceneNameì—ì„œ roomId ì¶”ì¶œ
             string chapelRoomId = ExtractRoomIdFromChapelName(DataBase.Instance.chapelSceneName);
 
-            // ÇöÀç gridData°¡ ¼ÓÇÑ roomÀÇ id È®ÀÎ
+            // í˜„ì¬ gridDataê°€ ì†í•œ roomì˜ id í™•ì¸
             var mapData = MapManager.Instance.GetAllMapData()
                 .Find(data => data.gridDataList.Contains(gridData));
 
@@ -323,25 +549,25 @@ public class MapUI : MonoBehaviour
             }
         }
 
-         // »ö»ó ¼³Á¤ (Æó±â Å¸ÀÔ ¡æ ´ëÃ¼ Å¸ÀÔ º¸Á¤)
+         // ìƒ‰ìƒ ì„¤ì • (íê¸° íƒ€ì… â†’ ëŒ€ì²´ íƒ€ì… ë³´ì •)
         var safeColorIndex = CellTypeCompat.ToSafeIndex(gridData.cellType, cellColors.Length, 0);
         mapCell.cellImage.color = cellColors[safeColorIndex];
 
-        // »çÀÌµå ¼³Á¤
+        // ì‚¬ì´ë“œ ì„¤ì •
         SetupCellSides(mapCell, gridData);
 
-        // ¾ÆÀÌÄÜ ¼³Á¤
+        // ì•„ì´ì½˜ ì„¤ì •
         SetupCellIcon(mapCell, gridData);
 
         mapCells[gridData.position] = cellObject;
     }
 
-    // ÇïÆÛ ¸Ş¼­µå: chapelSceneName¿¡¼­ roomId ÃßÃâ
+    // í—¬í¼ ë©”ì„œë“œ: chapelSceneNameì—ì„œ roomId ì¶”ì¶œ
     string ExtractRoomIdFromChapelName(string chapelSceneName)
     {
         if (string.IsNullOrEmpty(chapelSceneName)) return "";
 
-        // "EmptyChapel1" -> "1" ÃßÃâ
+        // "EmptyChapel1" -> "1" ì¶”ì¶œ
         if (chapelSceneName.StartsWith("EmptyChapel"))
         {
             return chapelSceneName.Substring("EmptyChapel".Length);
@@ -352,26 +578,26 @@ public class MapUI : MonoBehaviour
 
     void SetupCellSides(MapCell mapCell, SavedGridData gridData)
     {
-        // ºÏÂÊ
+        // ë¶ìª½
         mapCell.northSide.gameObject.SetActive(true);
         mapCell.northSide.sprite = sideSprites[(int)gridData.northSide];
 
-        // µ¿ÂÊ
+        // ë™ìª½
         mapCell.eastSide.gameObject.SetActive(true);
         mapCell.eastSide.sprite = sideSprites[(int)gridData.eastSide];
 
-        // ³²ÂÊ
+        // ë‚¨ìª½
         mapCell.southSide.gameObject.SetActive(true);
         mapCell.southSide.sprite = sideSprites[(int)gridData.southSide];
 
-        // ¼­ÂÊ
+        // ì„œìª½
         mapCell.westSide.gameObject.SetActive(true);
         mapCell.westSide.sprite = sideSprites[(int)gridData.westSide];
     }
 
     void SetupCellIcon(MapCell mapCell, SavedGridData gridData)
     {
-        // ÇöÀç Ç¥½ÃÇÒ ¼¿ Å¸ÀÔ °áÁ¤ (Æó±â Å¸ÀÔ º¸Á¤)
+        // í˜„ì¬ í‘œì‹œí•  ì…€ íƒ€ì… ê²°ì • (íê¸° íƒ€ì… ë³´ì •)
         CellType displayCellType = CellTypeCompat.Sanitize(gridData.cellType);
 
         if (gridData.cellType == CellType.EmptyChapel && !string.IsNullOrEmpty(DataBase.Instance.chapelSceneName))
@@ -385,7 +611,7 @@ public class MapUI : MonoBehaviour
                 displayCellType = CellTypeCompat.Sanitize(CellType.Chapel);
             }
         }
-        // ¾ÆÀÌÄÜ ÀÎµ¦½Ìµµ ¾ÈÀüÇÏ°Ô
+        // ì•„ì´ì½˜ ì¸ë±ì‹±ë„ ì•ˆì „í•˜ê²Œ
         int safeIconIndex = CellTypeCompat.ToSafeIndex(displayCellType, cellIcons.Length, -1);
         if (safeIconIndex >= 0 && cellIcons[safeIconIndex] != null)
         {
@@ -402,12 +628,12 @@ public class MapUI : MonoBehaviour
             if (playerTransform == null) return;
         }
 
-        // RoomManagerÀÇ currentRoom »ç¿ë
+        // RoomManagerì˜ currentRoom ì‚¬ìš©
         if (RoomManager.Instance == null) return;
 
         int currentRoomId = RoomManager.Instance.currentRoom;
 
-        // ÇöÀç ·ë¿¡ ÇØ´çÇÏ´Â Boundary Ã£±â
+        // í˜„ì¬ ë£¸ì— í•´ë‹¹í•˜ëŠ” Boundary ì°¾ê¸°
         CameraBoundaryManager currentRoomBoundary = null;
         var boundaries = FindObjectsByType<CameraBoundaryManager>(FindObjectsSortMode.None);
 
@@ -420,17 +646,17 @@ public class MapUI : MonoBehaviour
             }
         }
 
-        // ÇöÀç ·ëÀÇ Boundary¸¦ Ã£¾Ò°í, ÀÌÀü°ú ´Ù¸¥ °æ¿ì¿¡¸¸ ¸Ê ¾÷µ¥ÀÌÆ®
+        // í˜„ì¬ ë£¸ì˜ Boundaryë¥¼ ì°¾ì•˜ê³ , ì´ì „ê³¼ ë‹¤ë¥¸ ê²½ìš°ì—ë§Œ ë§µ ì—…ë°ì´íŠ¸
         if (currentRoomBoundary != null && currentRoomBoundary != currentBoundary)
         {
             currentBoundary = currentRoomBoundary;
             MapManager.Instance.UpdateMapData(currentBoundary);
         }
-        // ÇöÀç ¾ÀÀÌ ChapelÀÎÁö È®ÀÎ
+        // í˜„ì¬ ì”¬ì´ Chapelì¸ì§€ í™•ì¸
         bool isInChapel = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "Chapel";
         if (isInChapel && !string.IsNullOrEmpty(DataBase.Instance.chapelSceneName))
         {
-            // Chapel¿¡¼­´Â ÇØ´ç EmptyChapelÀÇ Áß½É¿¡ ÇÃ·¹ÀÌ¾î ¸¶Ä¿ Ç¥½Ã
+            // Chapelì—ì„œëŠ” í•´ë‹¹ EmptyChapelì˜ ì¤‘ì‹¬ì— í”Œë ˆì´ì–´ ë§ˆì»¤ í‘œì‹œ
             string chapelRoomId = ExtractRoomIdFromChapelName(DataBase.Instance.chapelSceneName);
 
             var mapDataList = MapManager.Instance.GetAllMapData();
@@ -438,18 +664,18 @@ public class MapUI : MonoBehaviour
 
             if (chapelMapData != null && chapelMapData.gridDataList.Count > 0)
             {
-                // EmptyChapelÀÇ Áß½É ÁÂÇ¥ °è»ê
+                // EmptyChapelì˜ ì¤‘ì‹¬ ì¢Œí‘œ ê³„ì‚°
                 Vector2Int roomCenter = chapelMapData.gridDataList[0].position + chapelMapData.gridDataList[1].position;
                 playerMarker.rectTransform.anchoredPosition = new Vector2(
                     (roomCenter.x * (cellSize * 0.5f)),
                     (roomCenter.y * (cellSize * 0.5f))
                 );
                 playerMarker.transform.SetAsLastSibling();
-                return; // Chapel¿¡¼­´Â ¿©±â¼­ Á¾·á
+                return; // Chapelì—ì„œëŠ” ì—¬ê¸°ì„œ ì¢…ë£Œ
             }
         }
 
-        // ÇÃ·¹ÀÌ¾î ¸¶Ä¿ À§Ä¡ ¾÷µ¥ÀÌÆ®
+        // í”Œë ˆì´ì–´ ë§ˆì»¤ ìœ„ì¹˜ ì—…ë°ì´íŠ¸
         if (currentBoundary != null)
         {
             Vector2Int roomLeftBottomGrid = CalculateRoomLeftBottomGridPosition(currentBoundary);
@@ -483,43 +709,43 @@ public class MapUI : MonoBehaviour
         RectTransform parent = mapContainer.parent as RectTransform;
         if (parent == null) return;
 
-        // 1) ÇÃ·¹ÀÌ¾î ¸¶Ä¿ÀÇ "ÇöÀç À§Ä¡"¸¦ ºÎ¸ğ ·ÎÄÃÁÂÇ¥·Î ±¸ÇÔ
+        // 1) í”Œë ˆì´ì–´ ë§ˆì»¤ì˜ "í˜„ì¬ ìœ„ì¹˜"ë¥¼ ë¶€ëª¨ ë¡œì»¬ì¢Œí‘œë¡œ êµ¬í•¨
         Vector3 markerWorld = playerMarker.rectTransform.TransformPoint(playerMarker.rectTransform.rect.center);
         Vector3 markerLocalInParent = parent.InverseTransformPoint(markerWorld);
 
-        // 2) ºÎ¸ğ Rect Áß¾Ó(·ÎÄÃÁÂÇ¥)
+        // 2) ë¶€ëª¨ Rect ì¤‘ì•™(ë¡œì»¬ì¢Œí‘œ)
         Vector2 parentCenterLocal = parent.rect.center;
 
-        // 3) ¸¶Ä¿°¡ È­¸é Áß¾Ó¿¡ ¿Àµµ·Ï mapContainerÀÇ anchoredPosition¸¸ º¸Á¤
+        // 3) ë§ˆì»¤ê°€ í™”ë©´ ì¤‘ì•™ì— ì˜¤ë„ë¡ mapContainerì˜ anchoredPositionë§Œ ë³´ì •
         Vector2 deltaLocal = parentCenterLocal - (Vector2)markerLocalInParent;
         mapContainer.anchoredPosition += deltaLocal;
     }
 
-    // RoomÀÇ ¿ŞÂÊ ÇÏ´Ü Grid ÁÂÇ¥¸¦ °è»êÇÏ´Â ¸Ş¼­µå
+    // Roomì˜ ì™¼ìª½ í•˜ë‹¨ Grid ì¢Œí‘œë¥¼ ê³„ì‚°í•˜ëŠ” ë©”ì„œë“œ
     Vector2Int CalculateRoomLeftBottomGridPosition(CameraBoundaryManager boundary)
     {
         var boxCollider = boundary.GetComponent<BoxCollider2D>();
         if (boxCollider == null) return Vector2Int.zero;
 
-        // RoomÀÇ Áß½É À§Ä¡
+        // Roomì˜ ì¤‘ì‹¬ ìœ„ì¹˜
         Vector2 roomCenter = boundary.transform.position + (Vector3)boxCollider.offset;
 
-        // RoomÀÇ ¿ŞÂÊ ÇÏ´Ü ÄÚ³Ê À§Ä¡
+        // Roomì˜ ì™¼ìª½ í•˜ë‹¨ ì½”ë„ˆ ìœ„ì¹˜
         Vector2 roomLeftBottom = new Vector2(
             roomCenter.x - boxCollider.size.x / 2f,
             roomCenter.y - boxCollider.size.y / 2f
         );
 
-        // RoomÀÇ ¿ŞÂÊ ÇÏ´Ü ±×¸®µå ÁÂÇ¥
+        // Roomì˜ ì™¼ìª½ í•˜ë‹¨ ê·¸ë¦¬ë“œ ì¢Œí‘œ
         return new Vector2Int(
             Mathf.FloorToInt(roomLeftBottom.x / GRID_CELL_WIDTH),
             Mathf.FloorToInt(roomLeftBottom.y / GRID_CELL_HEIGHT)
         );
     }
-    // Chapel ¼±ÅÃ ¹öÆ°µéÀ» Á¤¸®ÇÏ´Â ¸Ş¼­µå Ãß°¡
+    // Chapel ì„ íƒ ë²„íŠ¼ë“¤ì„ ì •ë¦¬í•˜ëŠ” ë©”ì„œë“œ ì¶”ê°€
     private void ClearChapelSelectionButtons()
     {
-        // mapContainerÀÇ ÀÚ½Ä Áß ChapelSelectionButton Ã£¾Æ¼­ Á¦°Å
+        // mapContainerì˜ ìì‹ ì¤‘ ChapelSelectionButton ì°¾ì•„ì„œ ì œê±°
         var chapelButtons = mapContainer.GetComponentsInChildren<ChapelSelectionButton>();
         foreach (var button in chapelButtons)
         {
@@ -530,7 +756,7 @@ public class MapUI : MonoBehaviour
         }
     }
 
-    // ¸Ê ÀÌµ¿ ¹× ÁÜ ±â´É
+    // ë§µ ì´ë™ ë° ì¤Œ ê¸°ëŠ¥
     public void PanMap(Vector2 delta)
     {
         mapContainer.anchoredPosition += delta;
@@ -544,29 +770,29 @@ public class MapUI : MonoBehaviour
         RectTransform parent = mapContainer.parent as RectTransform;
         if (parent == null) return;
 
-        // (A) ÁÜ Àü: ¸¶Ä¿ÀÇ ºÎ¸ğ-·ÎÄÃ ÁÂÇ¥ ±â·Ï
+        // (A) ì¤Œ ì „: ë§ˆì»¤ì˜ ë¶€ëª¨-ë¡œì»¬ ì¢Œí‘œ ê¸°ë¡
         Vector3 beforeWorld = playerMarker.rectTransform.TransformPoint(playerMarker.rectTransform.rect.center);
         Vector3 beforeLocalInParent = parent.InverseTransformPoint(beforeWorld);
 
-        // (B) ½ºÄÉÀÏ º¯°æ
+        // (B) ìŠ¤ì¼€ì¼ ë³€ê²½
         float current = mapContainer.localScale.x;
         float newScale = Mathf.Clamp(current + delta, 0.5f, 2f);
         if (Mathf.Approximately(current, newScale)) return;
         mapContainer.localScale = Vector3.one * newScale;
 
-        // (C) ÁÜ ÈÄ: ¸¶Ä¿ À§Ä¡°¡ º¯ÇßÀ» °ÍÀÌ¹Ç·Î, ¹Ù²ï ÁÂÇ¥¸¦ ´Ù½Ã °è»ê
+        // (C) ì¤Œ í›„: ë§ˆì»¤ ìœ„ì¹˜ê°€ ë³€í–ˆì„ ê²ƒì´ë¯€ë¡œ, ë°”ë€ ì¢Œí‘œë¥¼ ë‹¤ì‹œ ê³„ì‚°
         Vector3 afterWorld = playerMarker.rectTransform.TransformPoint(playerMarker.rectTransform.rect.center);
         Vector3 afterLocalInParent = parent.InverseTransformPoint(afterWorld);
 
-        // (D) ¸¶Ä¿°¡ È­¸é¿¡¼­ ¿òÁ÷ÀÌÁö ¾Êµµ·Ï ¾ŞÄ¿¸¦ ¿ªÀ¸·Î º¸Á¤
+        // (D) ë§ˆì»¤ê°€ í™”ë©´ì—ì„œ ì›€ì§ì´ì§€ ì•Šë„ë¡ ì•µì»¤ë¥¼ ì—­ìœ¼ë¡œ ë³´ì •
         Vector2 keepMarkerFixedDelta = (Vector2)(beforeLocalInParent - afterLocalInParent);
         mapContainer.anchoredPosition += keepMarkerFixedDelta;
     }
     // MapUI.cs
     /// <summary>
-    /// ¸ÊÀ» ±âº» ÁÜ ¹èÀ²·Î ÃÊ±âÈ­.
-    /// centerOnPlayer=true¸é ÇÃ·¹ÀÌ¾î¸¦ È­¸é Áß¾Ó¿¡ ³õ°í ½ºÄÉÀÏ¸¸ ÃÊ±âÈ­.
-    /// false¸é ÇÃ·¹ÀÌ¾î ¸¶Ä¿ÀÇ È­¸é À§Ä¡¸¦ À¯ÁöÇÑ Ã¤ ½ºÄÉÀÏ¸¸ µ¹·Á³õÀ½.
+    /// ë§µì„ ê¸°ë³¸ ì¤Œ ë°°ìœ¨ë¡œ ì´ˆê¸°í™”.
+    /// centerOnPlayer=trueë©´ í”Œë ˆì´ì–´ë¥¼ í™”ë©´ ì¤‘ì•™ì— ë†“ê³  ìŠ¤ì¼€ì¼ë§Œ ì´ˆê¸°í™”.
+    /// falseë©´ í”Œë ˆì´ì–´ ë§ˆì»¤ì˜ í™”ë©´ ìœ„ì¹˜ë¥¼ ìœ ì§€í•œ ì±„ ìŠ¤ì¼€ì¼ë§Œ ëŒë ¤ë†“ìŒ.
     /// </summary>
     public void ResetZoomToDefault(bool centerOnPlayer = true)
     {
@@ -575,7 +801,7 @@ public class MapUI : MonoBehaviour
         float target = Mathf.Clamp(defaultZoom, 0.5f, 2f);
         float current = mapContainer.localScale.x;
 
-        // º¯°æ ÇÊ¿ä ¾øÀ¸¸é ¼±ÅÃ µ¿ÀÛ¸¸
+        // ë³€ê²½ í•„ìš” ì—†ìœ¼ë©´ ì„ íƒ ë™ì‘ë§Œ
         if (Mathf.Approximately(current, target))
         {
             if (centerOnPlayer) CenterMapOnPlayer();
@@ -586,41 +812,41 @@ public class MapUI : MonoBehaviour
 
         if (!centerOnPlayer && playerMarker != null && parent != null)
         {
-            // (1) ÁÜ Àü ¸¶Ä¿ÀÇ ºÎ¸ğ-·ÎÄÃ ÁÂÇ¥ º¸°ü
+            // (1) ì¤Œ ì „ ë§ˆì»¤ì˜ ë¶€ëª¨-ë¡œì»¬ ì¢Œí‘œ ë³´ê´€
             Vector3 beforeWorld = playerMarker.rectTransform.TransformPoint(playerMarker.rectTransform.rect.center);
             Vector3 beforeLocalInParent = parent.InverseTransformPoint(beforeWorld);
 
-            // (2) ½ºÄÉÀÏ º¯°æ
+            // (2) ìŠ¤ì¼€ì¼ ë³€ê²½
             mapContainer.localScale = Vector3.one * target;
 
-            // (3) ÁÜ ÈÄ ÁÂÇ¥ °è»ê
+            // (3) ì¤Œ í›„ ì¢Œí‘œ ê³„ì‚°
             Vector3 afterWorld = playerMarker.rectTransform.TransformPoint(playerMarker.rectTransform.rect.center);
             Vector3 afterLocalInParent = parent.InverseTransformPoint(afterWorld);
 
-            // (4) ¸¶Ä¿ È­¸é °íÁ¤ º¸Á¤
+            // (4) ë§ˆì»¤ í™”ë©´ ê³ ì • ë³´ì •
             Vector2 keepMarkerFixedDelta = (Vector2)(beforeLocalInParent - afterLocalInParent);
             mapContainer.anchoredPosition += keepMarkerFixedDelta;
         }
         else
         {
-            // ¼¾ÅÍ ±âÁØÀ¸·Î ±ò²û ÃÊ±âÈ­
+            // ì„¼í„° ê¸°ì¤€ìœ¼ë¡œ ê¹”ë” ì´ˆê¸°í™”
             mapContainer.localScale = Vector3.one * target;
-            CenterMapOnPlayer();  // ±âÁ¸ ³»ºÎ ÇïÆÛ È°¿ë
+            CenterMapOnPlayer();  // ê¸°ì¡´ ë‚´ë¶€ í—¬í¼ í™œìš©
         }
     }
     public void CenterOnMapAnchoredPosition(Vector2 anchoredPosInMap)
     {
         if (mapContainer == null) return;
 
-        // ºÎ¸ğ RectTransform
+        // ë¶€ëª¨ RectTransform
         RectTransform parent = mapContainer.parent as RectTransform;
         if (parent == null) return;
 
-        // (1) "¸Ê ·ÎÄÃ(anchored) ÁÂÇ¥" -> ¿ùµå ÁÂÇ¥ -> ºÎ¸ğ ·ÎÄÃ ÁÂÇ¥·Î È¯»ê
+        // (1) "ë§µ ë¡œì»¬(anchored) ì¢Œí‘œ" -> ì›”ë“œ ì¢Œí‘œ -> ë¶€ëª¨ ë¡œì»¬ ì¢Œí‘œë¡œ í™˜ì‚°
         Vector3 targetWorld = mapContainer.TransformPoint(new Vector3(anchoredPosInMap.x, anchoredPosInMap.y, 0f));
         Vector3 targetLocalInParent = parent.InverseTransformPoint(targetWorld);
 
-        // (2) ºÎ¸ğ Áß¾Ó(·ÎÄÃ)°úÀÇ Â÷ÀÌ¸¦ ¸Ê ÄÁÅ×ÀÌ³Ê À§Ä¡¿¡ ´õÇØ Áß¾Ó Á¤·Ä
+        // (2) ë¶€ëª¨ ì¤‘ì•™(ë¡œì»¬)ê³¼ì˜ ì°¨ì´ë¥¼ ë§µ ì»¨í…Œì´ë„ˆ ìœ„ì¹˜ì— ë”í•´ ì¤‘ì•™ ì •ë ¬
         Vector2 parentCenterLocal = parent.rect.center;
         Vector2 deltaLocal = parentCenterLocal - (Vector2)targetLocalInParent;
 
@@ -629,7 +855,7 @@ public class MapUI : MonoBehaviour
 
     void OnDestroy()
     {
-        // MapUI°¡ ÆÄ±«µÉ ¶§ ¸ğµç ¸Ê ¼¿ ÇØÁ¦
+        // MapUIê°€ íŒŒê´´ë  ë•Œ ëª¨ë“  ë§µ ì…€ í•´ì œ
         foreach (var cell in mapCells.Values)
         {
             if (cell != null && cell.TryGetComponent<PoolAble>(out var poolable))

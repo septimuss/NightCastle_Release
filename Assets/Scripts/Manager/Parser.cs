@@ -2,9 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System.IO;
-using System.Globalization; // [Áß¿ä] ÀÌ ³×ÀÓ½ºÆäÀÌ½º°¡ ¹İµå½Ã ÇÊ¿äÇÕ´Ï´Ù.
+using System.Globalization; // [ì¤‘ìš”] ì´ ë„¤ì„ìŠ¤í˜ì´ìŠ¤ê°€ ë°˜ë“œì‹œ í•„ìš”í•©ë‹ˆë‹¤.
 
-public static class ExtensionMethods  // stringÀ» EnumÀ¸·Î º¯È¯ÇØÁÖ´Â È®Àå ¸Ş¼Òµå. string.ToEnum<enum Å¸ÀÔ> À¸·Î »ç¿ë.
+public static class ExtensionMethods  // stringì„ Enumìœ¼ë¡œ ë³€í™˜í•´ì£¼ëŠ” í™•ì¥ ë©”ì†Œë“œ. string.ToEnum<enum íƒ€ì…> ìœ¼ë¡œ ì‚¬ìš©.
 {
     public static T ToEnum<T>(this string value)
     {
@@ -31,83 +31,83 @@ public static class ExtensionMethods  // stringÀ» EnumÀ¸·Î º¯È¯ÇØÁÖ´Â È®Àå ¸Ş¼Òµ
 public class Parser : Singleton<Parser>
 {
     //public static DataBase instance;
-    // ¾ÆÀÌÅÛ ¸ñ·ÏÀ» ltems¿¡ ¹è¿­·Î ÀúÀå
+    // ì•„ì´í…œ ëª©ë¡ì„ ltemsì— ë°°ì—´ë¡œ ì €ì¥
     public List<Item> items = new List<Item>();
     public Dictionary<int, Item> itemDict;
-    // ½ºÅÈ Á¤º¸¸¦ stats¿¡ ¹è¿­·Î ÀúÀå
+    // ìŠ¤íƒ¯ ì •ë³´ë¥¼ statsì— ë°°ì—´ë¡œ ì €ì¥
     public List<Stats> stats = new List<Stats>();
     public Dictionary<(int, int), Stats> statsDict;
 
-    // ÇÃ·¹ÀÌ¾î Ä³¸¯ÅÍ ·¹º§¾÷ Á¤º¸¸¦ exps ¹è¿­·Î ÀúÀå
+    // í”Œë ˆì´ì–´ ìºë¦­í„° ë ˆë²¨ì—… ì •ë³´ë¥¼ exps ë°°ì—´ë¡œ ì €ì¥
     public List<RequiredExp> exps = new List<RequiredExp>();
     public Dictionary<int, RequiredExp> expsDict;
 
-    // Àû Ä³¸¯ÅÍ Ã³Ä¡ ½Ã È¹µæÇÏ´Â exp ¹× drop item Á¤º¸¸¦ drops¿¡ ¹è¿­·Î ÀúÀå
+    // ì  ìºë¦­í„° ì²˜ì¹˜ ì‹œ íšë“í•˜ëŠ” exp ë° drop item ì •ë³´ë¥¼ dropsì— ë°°ì—´ë¡œ ì €ì¥
     public List<DropInfo> drops = new List<DropInfo>();
     public Dictionary<(int, int), DropInfo> dropsDict;
 
-    // ¼º´ç¿¡¼­ÀÇ ¾À¹«ºê Á¤º¸
+    // ì„±ë‹¹ì—ì„œì˜ ì”¬ë¬´ë¸Œ ì •ë³´
     public List<ChapelInfo> chapelInfos = new List<ChapelInfo>();
 
-    // ¾À ÀÌµ¿ ½Ã ÇÃ·¹ÀÌ¾î »ı¼º ÁÂÇ¥ Á¤º¸
+    // ì”¬ ì´ë™ ì‹œ í”Œë ˆì´ì–´ ìƒì„± ì¢Œí‘œ ì •ë³´
     public List<SceneMoveInfo> sceneMoves = new List<SceneMoveInfo>();
     public Dictionary<(int, int), SceneMoveInfo> sceneMovesDict;
 
-    // ¹ãÀÇ ¿¡³Ê¹ÌµéÀÇ ÇÁ¸®ÆÕ ÀÌ¸§ ¹× ¼ÒÈ¯ °ü·Ã Á¤º¸
+    // ë°¤ì˜ ì—ë„ˆë¯¸ë“¤ì˜ í”„ë¦¬íŒ¹ ì´ë¦„ ë° ì†Œí™˜ ê´€ë ¨ ì •ë³´
     public List<NightSpawn> nightSpawns = new List<NightSpawn>();
 
-    // Ä³¸¯ÅÍ Á¤º¸ (ÀÌ¸§, ÇÁ¸®ÆÕ ¹× ¾ó±¼ Ç¥Á¤ ½æ³×ÀÏ ½ºÇÁ¶óÀÌÆ® °æ·Î)
+    // ìºë¦­í„° ì •ë³´ (ì´ë¦„, í”„ë¦¬íŒ¹ ë° ì–¼êµ´ í‘œì • ì¸ë„¤ì¼ ìŠ¤í”„ë¼ì´íŠ¸ ê²½ë¡œ)
     public List<CharacterInfo> characterInfos = new List<CharacterInfo>();
     public Dictionary<int, CharacterInfo> characterInfosDict;
 
-    // ¸¶¹ı ¸ñ·ÏÀ» magics¿¡ ¹è¿­·Î ÀúÀå
+    // ë§ˆë²• ëª©ë¡ì„ magicsì— ë°°ì—´ë¡œ ì €ì¥
     public List<Magic> magics = new List<Magic>();
     public Dictionary<(int, int), Magic> magicsDict;
 
-    // ¹«±â ¸ñ·ÏÀ» weapons¿¡ ¹è¿­·Î ÀúÀå
+    // ë¬´ê¸° ëª©ë¡ì„ weaponsì— ë°°ì—´ë¡œ ì €ì¥
     public List<Weapon> weapons = new List<Weapon>();
     public Dictionary<(int, int), Weapon> weaponDict;
 
-    // ÅØ½ºÆ® ½ºÆ®¸µÀ» strings¿¡ ¹è¿­·Î ÀúÀå
+    // í…ìŠ¤íŠ¸ ìŠ¤íŠ¸ë§ì„ stringsì— ë°°ì—´ë¡œ ì €ì¥
     public List<StringText> strings = new List<StringText>();
 
-    // ´ë»çÃ¢¿¡ µé¾î°¥ ´ë»çÀ» dialogs¿¡ ¹è¿­·Î ÀúÀå
+    // ëŒ€ì‚¬ì°½ì— ë“¤ì–´ê°ˆ ëŒ€ì‚¬ì„ dialogsì— ë°°ì—´ë¡œ ì €ì¥
     public List<DialogText> dialogs = new List<DialogText>();
 
-    // °ÔÀÓ ÄÁÇÇ±×
+    // ê²Œì„ ì»¨í”¼ê·¸
     public List<Config> configs = new List<Config>();
 
-    // EnumÀ¸·Î ÅØ½ºÆ® Ã£À»¶§ °á°ú°ª ¸®ÅÏ¿ë
+    // Enumìœ¼ë¡œ í…ìŠ¤íŠ¸ ì°¾ì„ë•Œ ê²°ê³¼ê°’ ë¦¬í„´ìš©
     string findStringText;
-    // ÀÎÆ®·Î Ä³¸¯ÅÍid
+    // ì¸íŠ¸ë¡œ ìºë¦­í„°id
     public int introCharacterId;
-    // ÃÊ±â Ä³¸¯ÅÍid
+    // ì´ˆê¸° ìºë¦­í„°id
     public int startCharacterId;
-    // ÃÊ±â SP ¸®Á¨°ª
+    // ì´ˆê¸° SP ë¦¬ì  ê°’
     public float initSPRegenInterval;
-    // intro ¸ÊÀÇ ½ÃÀÛ ÁöÁ¡
+    // intro ë§µì˜ ì‹œì‘ ì§€ì 
     [System.NonSerialized]
     public Vector2 introPos = new Vector2(-38f,3.1f);
-    // Intro Á¾·á ÈÄ Ã¹ ½ÃÀÛ ÁöÁ¡
+    // Intro ì¢…ë£Œ í›„ ì²« ì‹œì‘ ì§€ì 
     [System.NonSerialized]
     public Vector2 startPos = new Vector2(-98f, -8.1f);
-    // °ÔÀÓÀ» ·ÎµåÇßÀ»¶§ chapelÀÇ ½ÃÀÛ ÁöÁ¡ (¼¼ÀÌºê°¡ chapel¹Û¿¡ ¾ÈµÇ¹Ç·Î Ç×»ó µ¿ÀÏ)
+    // ê²Œì„ì„ ë¡œë“œí–ˆì„ë•Œ chapelì˜ ì‹œì‘ ì§€ì  (ì„¸ì´ë¸Œê°€ chapelë°–ì— ì•ˆë˜ë¯€ë¡œ í•­ìƒ ë™ì¼)
     [System.NonSerialized]
     public Vector2 loadPos = new Vector2(-4f, 3.1f);
-    // chapel ³»ÀÇ ½Ã¼³ÀÎ ¿©°üÀÇ ÁÂÇ¥
+    // chapel ë‚´ì˜ ì‹œì„¤ì¸ ì—¬ê´€ì˜ ì¢Œí‘œ
     [System.NonSerialized]
     public Vector2 innPos = new Vector2(9f, 3.1f);
-    // chapel ³»ÀÇ ½Ã¼³ÀÎ ¿¬±¸¼ÒÀÇ ÁÂÇ¥
+    // chapel ë‚´ì˜ ì‹œì„¤ì¸ ì—°êµ¬ì†Œì˜ ì¢Œí‘œ
     [System.NonSerialized]
     public Vector2 labsPos = new Vector2(-9f, 3.1f);
-    // chapel ³»ÀÇ ½Ã¼³ÀÎ ¹«±â°­È­ÀÇ ÁÂÇ¥
+    // chapel ë‚´ì˜ ì‹œì„¤ì¸ ë¬´ê¸°ê°•í™”ì˜ ì¢Œí‘œ
     [System.NonSerialized]
     public Vector2 smithPos = new Vector2(-14f, 3.1f);
 
-    // resourceÆú´õ ³»ÀÇ item sprite¸¦ ¹è¿­·Î ÀúÀå
+    // resourceí´ë” ë‚´ì˜ item spriteë¥¼ ë°°ì—´ë¡œ ì €ì¥
     public string itemSpritePath;
     public Sprite[] itemSprites;
-    // resourceÆú´õ ³»ÀÇ face sprite¸¦ ¹è¿­·Î ÀúÀå
+    // resourceí´ë” ë‚´ì˜ face spriteë¥¼ ë°°ì—´ë¡œ ì €ì¥
     public string faceSpritePath;
     public Sprite[] faceSprites;
 
@@ -115,6 +115,7 @@ public class Parser : Singleton<Parser>
     private string config_Path;
     private bool fileExists;
     public int currentLanguage;
+    public static event System.Action<int> OnLanguageChanged;
 
     private void Awake()
     {
@@ -136,7 +137,7 @@ public class Parser : Singleton<Parser>
             StringTextParser(currentLanguage);
         }
 
-        // ¸ğµç Ä³¸¯ÅÍÀÇ ÀüÅõ ´É·ÂÄ¡
+        // ëª¨ë“  ìºë¦­í„°ì˜ ì „íˆ¬ ëŠ¥ë ¥ì¹˜
         TextAsset statsCSV = Resources.Load<TextAsset>("Stats");
         string[] statsData = statsCSV.text.Split(new char[] { '\n' });
         for (int i = 1; i < statsData.Length; i++)
@@ -156,7 +157,7 @@ public class Parser : Singleton<Parser>
             }
         }
         statsDict = DataUtils.ToDictionary(stats, s => (s.id, s.level));
-        // ÇÃ·¹ÀÌ¾î Ä³¸¯ÅÍ ·¹º§¾÷ ½Ã ÇÊ¿äÇÑ °æÇèÄ¡
+        // í”Œë ˆì´ì–´ ìºë¦­í„° ë ˆë²¨ì—… ì‹œ í•„ìš”í•œ ê²½í—˜ì¹˜
         TextAsset expCSV = Resources.Load<TextAsset>("RequiedExp");
         string[] expData = expCSV.text.Split(new char[] { '\n' });
         for (int i = 1; i < expData.Length; i++)
@@ -171,7 +172,7 @@ public class Parser : Singleton<Parser>
             }
         }
         expsDict = DataUtils.ToDictionary(exps, s => (s.level));
-        // Àû Ä³¸¯ÅÍ Ã³Ä¡ ½Ã È¹µæÇÏ´Â exp¿Í µå·Ó ¾ÆÀÌÅÛ
+        // ì  ìºë¦­í„° ì²˜ì¹˜ ì‹œ íšë“í•˜ëŠ” expì™€ ë“œë¡­ ì•„ì´í…œ
         TextAsset dropCSV = Resources.Load<TextAsset>("Drop");
         string[] dropData = dropCSV.text.Split(new char[] { '\n' });
         for (int i = 1; i < dropData.Length; i++)
@@ -188,7 +189,7 @@ public class Parser : Singleton<Parser>
             }
         }
         dropsDict = DataUtils.ToDictionary(drops, s => (s.id, s.level));
-        // Ä³¸¯ÅÍ Á¤º¸ (ÀÌ¸§, Ç¥Á¤ ½ºÇÁ¶óÀÌÆ®, ÇÁ¸®ÆÕ °æ·Î µîµî)
+        // ìºë¦­í„° ì •ë³´ (ì´ë¦„, í‘œì • ìŠ¤í”„ë¼ì´íŠ¸, í”„ë¦¬íŒ¹ ê²½ë¡œ ë“±ë“±)
         TextAsset characterInfoCSV = Resources.Load<TextAsset>("CharacterInfo");
         string[] characterInfoData = characterInfoCSV.text.Split(new char[] { '\n' });
         for (int i = 1; i < characterInfoData.Length; i++)
@@ -210,7 +211,7 @@ public class Parser : Singleton<Parser>
             }
         }
         characterInfosDict = DataUtils.ToDictionary(characterInfos, s => (s.id));
-        // ¸ğµç ¾ÆÀÌÅÛ Á¤º¸
+        // ëª¨ë“  ì•„ì´í…œ ì •ë³´
         TextAsset itemCSV = Resources.Load<TextAsset>("Item");
         string[] ItemData = itemCSV.text.Split(new char[] { '\n' });
         for (int i = 1; i < ItemData.Length; i++)
@@ -240,7 +241,7 @@ public class Parser : Singleton<Parser>
         }
         itemDict = DataUtils.ToDictionary(items, s => (s.itemId));
 
-        // ¸¶¹ı(¹ÙÀÌºí) Á¤º¸
+        // ë§ˆë²•(ë°”ì´ë¸”) ì •ë³´
         TextAsset magicCsv = Resources.Load<TextAsset>("Magic");
         string[] magicData = magicCsv.text.Split(new char[] { '\n' });
         for (int i = 1; i < magicData.Length; i++)
@@ -255,7 +256,7 @@ public class Parser : Singleton<Parser>
                 int.TryParse(row[3], NumberStyles.Integer, CultureInfo.InvariantCulture, out _magic.level);
                 int.TryParse(row[4], NumberStyles.Integer, CultureInfo.InvariantCulture, out _magic.cost);
 
-                // [¼öÁ¤] float ÆÄ½Ì¿¡ CultureInfo.InvariantCulture Àû¿ë
+                // [ìˆ˜ì •] float íŒŒì‹±ì— CultureInfo.InvariantCulture ì ìš©
                 float.TryParse(row[5], NumberStyles.Float, CultureInfo.InvariantCulture, out _magic.damageRatio);
                 float.TryParse(row[6], NumberStyles.Float, CultureInfo.InvariantCulture, out _magic.atkRatio);
                 float.TryParse(row[7], NumberStyles.Float, CultureInfo.InvariantCulture, out _magic.defRatio);
@@ -263,7 +264,7 @@ public class Parser : Singleton<Parser>
                 int.TryParse(row[8], NumberStyles.Integer, CultureInfo.InvariantCulture, out _magic.hpRecovery);
                 int.TryParse(row[9], NumberStyles.Integer, CultureInfo.InvariantCulture, out _magic.spRecovery);
 
-                // [¼öÁ¤]
+                // [ìˆ˜ì •]
                 float.TryParse(row[10], NumberStyles.Float, CultureInfo.InvariantCulture, out _magic.duration);
                 float.TryParse(row[11], NumberStyles.Float, CultureInfo.InvariantCulture, out _magic.tick);
 
@@ -272,7 +273,7 @@ public class Parser : Singleton<Parser>
         }
         magicsDict = DataUtils.ToDictionary(magics, s => (s.magicId, s.level));
 
-        // ¹«±â Á¤º¸
+        // ë¬´ê¸° ì •ë³´
         TextAsset weaponCsv = Resources.Load<TextAsset>("Weapon");
         string[] weaponData = weaponCsv.text.Split(new char[] { '\n' });
         for (int i = 1; i < weaponData.Length; i++)
@@ -292,7 +293,7 @@ public class Parser : Singleton<Parser>
         }
         weaponDict = DataUtils.ToDictionary(weapons, s => (s.weaponID, s.level));
 
-        // chapel ¾À ¹«ºê Á¤º¸ (empty chapelÀ» Á¤È­ÇßÀ»¶§ chapelÀÇ sceneMove°ªÀÌ ¾î¶»°Ô º¯ÇÏ´ÂÁö)
+        // chapel ì”¬ ë¬´ë¸Œ ì •ë³´ (empty chapelì„ ì •í™”í–ˆì„ë•Œ chapelì˜ sceneMoveê°’ì´ ì–´ë–»ê²Œ ë³€í•˜ëŠ”ì§€)
         TextAsset chapelCsv = Resources.Load<TextAsset>("ChapelInfo");
         string[] chapelData = chapelCsv.text.Split(new char[] { '\n' });
         for (int i = 1; i < chapelData.Length; i++)
@@ -347,7 +348,7 @@ public class Parser : Singleton<Parser>
             }
         }
 
-        // °ÔÀÓ ÄÁÇÇ±×
+        // ê²Œì„ ì»¨í”¼ê·¸
         TextAsset configCSV = Resources.Load<TextAsset>("Config");
         string[] configData = configCSV.text.Split(new char[] { '\n' });
         for (int i = 1; i < configData.Length; i++)
@@ -361,7 +362,7 @@ public class Parser : Singleton<Parser>
                 configs.Add(_config);
             }
         }
-        // ÄÁÇÇ±×ÀÇ enumÇü key°ª¿¡ µû¶ó Ã³¸®ÇØÁÖ´Â ³»¿ë
+        // ì»¨í”¼ê·¸ì˜ enumí˜• keyê°’ì— ë”°ë¼ ì²˜ë¦¬í•´ì£¼ëŠ” ë‚´ìš©
         Config[] configArray = configs.ToArray();
         for (int i = 0; i < configArray.Length; i++)
         {
@@ -393,7 +394,7 @@ public class Parser : Singleton<Parser>
     {
         strings.Clear();
         dialogs.Clear();
-        //°ÔÀÓ ³» UI¿¡¼­ Ãâ·ÂµÇ´Â ÅØ½ºÆ® Á¤º¸ (stringIndex·Î ¸ÅÄª)
+        //ê²Œì„ ë‚´ UIì—ì„œ ì¶œë ¥ë˜ëŠ” í…ìŠ¤íŠ¸ ì •ë³´ (stringIndexë¡œ ë§¤ì¹­)
         TextAsset stringTextCsv = Resources.Load<TextAsset>("StringText");
         string[] stringTextData = stringTextCsv.text.Split(new char[] { '\n' });
         for (int i = 1; i < stringTextData.Length; i++)
@@ -427,7 +428,7 @@ public class Parser : Singleton<Parser>
             }
         }
 
-        //´ë»çÃ¢¿¡ Ãâ·ÂµÇ´Â ÅØ½ºÆ® Á¤º¸ (dialogGroupId·Î ¸ÅÄª)
+        //ëŒ€ì‚¬ì°½ì— ì¶œë ¥ë˜ëŠ” í…ìŠ¤íŠ¸ ì •ë³´ (dialogGroupIdë¡œ ë§¤ì¹­)
         TextAsset dialogTextCsv = Resources.Load<TextAsset>("DialogText");
         string[] dialogTextData = dialogTextCsv.text.Split(new char[] { '\n' });
         for (int i = 1; i < dialogTextData.Length; i++)
@@ -461,6 +462,8 @@ public class Parser : Singleton<Parser>
                 dialogs.Add(_dialog);
             }
         }
+
+        OnLanguageChanged?.Invoke(_language);
     }
     public void SaveGameConfig(int _language, float _bgmVolume, float _sfxVolume)
     {
@@ -472,7 +475,7 @@ public class Parser : Singleton<Parser>
         option.bgmVolume = _bgmVolume;
         option.sfxVolume = _sfxVolume;
 
-        // bindingsJsonÀº ±âÁ¸ °ª À¯Áö
+        // bindingsJsonì€ ê¸°ì¡´ ê°’ ìœ ì§€
         Serializer.Save<Option>("option", option);
     }
 
@@ -480,12 +483,12 @@ public class Parser : Singleton<Parser>
     {
         Option option = Serializer.Load<Option>("option");
         currentLanguage = option.language;
-        // º¼·ı ¼³Á¤ Àû¿ë
+        // ë³¼ë¥¨ ì„¤ì • ì ìš©
         SoundManager.Instance.SetVolume(SoundType.BGM, option.bgmVolume);
         SoundManager.Instance.SetVolume(SoundType.SFX, option.sfxVolume);
         StringTextParser(currentLanguage);
     }
-    // ½ºÆ®¸µÀ» ½ºÇÁ¶óÀÌÆ® ÆÄÀÏ¸íÀ¸·Î º¯È¯
+    // ìŠ¤íŠ¸ë§ì„ ìŠ¤í”„ë¼ì´íŠ¸ íŒŒì¼ëª…ìœ¼ë¡œ ë³€í™˜
     public Sprite GetSprite(string _name, Sprite[] _sprites)
     {
         for (int i = 0; i < _sprites.Length; i++)
@@ -498,7 +501,7 @@ public class Parser : Singleton<Parser>
         return null;
     }
 
-    //EnumÀ¸·Î ½ºÆ®¸µ Ã£±â
+    //Enumìœ¼ë¡œ ìŠ¤íŠ¸ë§ ì°¾ê¸°
     public string FindStringByEnum(string enumTxt)
     {
         StringText _string;
@@ -517,7 +520,7 @@ public class Parser : Singleton<Parser>
             return true;
         }
 
-        item = null;   // ½ÇÆĞ °æ·Î¿¡¼­ ¹İµå½Ã ´ëÀÔ
+        item = null;   // ì‹¤íŒ¨ ê²½ë¡œì—ì„œ ë°˜ë“œì‹œ ëŒ€ì…
         return false;
     }
 }

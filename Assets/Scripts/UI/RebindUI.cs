@@ -49,6 +49,11 @@ public class RebindUI : MonoBehaviour
     [Tooltip("리바인드 완료/취소 시 액션 경로를 알립니다. (UI 라벨 갱신 등에 사용)")]
     public event Action<string> OnBindingChanged;
 
+    public static event Action<RebindUI, string> OnAnyBindingChanged;
+    public static event Action<RebindUI, bool> OnAnyRebindStateChanged;
+
+    public bool IsRebinding => _rebindingInProgress;
+
     [Header("Auto Refresh")]
     [Tooltip("리바인드 완료/취소 시 하위의 모든 BindingButton 라벨을 자동으로 갱신합니다.")]
     [SerializeField] private bool autoRefreshAll = true;
@@ -105,7 +110,7 @@ public class RebindUI : MonoBehaviour
             return;
 
         _prevBindingPath = action.bindings[index].effectivePath;
-        _rebindingInProgress = true;
+        SetRebindingState(true);
         StartWaitingOverlay();
 
         DisableOppositeDevicesFor(deviceFilter);
@@ -131,6 +136,7 @@ public class RebindUI : MonoBehaviour
             {
                 try { op.Dispose(); } catch { }
                 _rebindOp = null;
+                SetRebindingState(false);
                 return;
             }
 
@@ -164,14 +170,14 @@ public class RebindUI : MonoBehaviour
             if (this != null && !_isShuttingDown)
             {
                 if (autoRefreshAll) RefreshAllUnder(autoRefreshRoot);
-                OnBindingChanged?.Invoke(_currentActionPath);
+                NotifyBindingChanged(_currentActionPath);
             }
 
             _currentActionPath = null;
             _currentFilter = DeviceFilter.Unknown;
             _currentLinkedPaths = null;
 
-            _rebindingInProgress = false;
+            SetRebindingState(false);
             StopWaitingOverlay(hide: true);
         })
         .OnCancel(op =>
@@ -181,6 +187,7 @@ public class RebindUI : MonoBehaviour
             {
                 try { op.Dispose(); } catch { }
                 _rebindOp = null;
+                SetRebindingState(false);
                 return;
             }
 
@@ -192,14 +199,14 @@ public class RebindUI : MonoBehaviour
             if (this != null && !_isShuttingDown)
             {
                 if (autoRefreshAll) RefreshAllUnder(autoRefreshRoot);
-                OnBindingChanged?.Invoke(_currentActionPath);
+                NotifyBindingChanged(_currentActionPath);
             }
 
             _currentActionPath = null;
             _currentFilter = DeviceFilter.Unknown;
             _currentLinkedPaths = null;
 
-            _rebindingInProgress = false;
+            SetRebindingState(false);
             StopWaitingOverlay(hide: true);
         })
         .Start();
@@ -223,7 +230,7 @@ public class RebindUI : MonoBehaviour
             try
             {
                 linkedAction.ApplyBindingOverride(linkedIndex, selectedPath);
-                OnBindingChanged?.Invoke(linkedPath);
+                NotifyBindingChanged(linkedPath);
             }
             catch { }
         }
@@ -277,7 +284,7 @@ public class RebindUI : MonoBehaviour
                 try
                 {
                     other.ApplyBindingOverride(otherIdx, previousPathOfOwner);
-                    OnBindingChanged?.Invoke($"{map.name}/{other.name}");
+                    NotifyBindingChanged($"{map.name}/{other.name}");
 
                     IReadOnlyList<string> otherLinked =
                         LinkedResolver != null ? LinkedResolver($"{map.name}/{other.name}") : null;
@@ -301,7 +308,7 @@ public class RebindUI : MonoBehaviour
     private void SafeAbortRebind(string reason)
     {
         _isShuttingDown = true;
-        _rebindingInProgress = false;
+        SetRebindingState(false);
 
         // 진행 중인 리바인드 안전 취소/Dispose
         if (_rebindOp != null)
@@ -540,7 +547,7 @@ public class RebindUI : MonoBehaviour
             try
             {
                 act.ApplyBindingOverride(idx, newPath);
-                OnBindingChanged?.Invoke(link);
+                NotifyBindingChanged(link);
             }
             catch { }
         }
@@ -615,12 +622,28 @@ public class RebindUI : MonoBehaviour
             RefreshAllUnder(autoRefreshRoot);
 
         // 변경 알림(각 액션 풀경로로 이벤트 발행)
-        if (OnBindingChanged != null)
+        if (OnBindingChanged != null || OnAnyBindingChanged != null)
         {
             foreach (var map in actions.actionMaps)
                 foreach (var act in map.actions)
-                    OnBindingChanged($"{map.name}/{act.name}");
+                    NotifyBindingChanged($"{map.name}/{act.name}");
         }
+    }
+
+    private void SetRebindingState(bool isActive)
+    {
+        bool changed = _rebindingInProgress != isActive;
+        _rebindingInProgress = isActive;
+        if (changed || !isActive)
+        {
+            OnAnyRebindStateChanged?.Invoke(this, isActive);
+        }
+    }
+
+    private void NotifyBindingChanged(string changedActionPath)
+    {
+        OnBindingChanged?.Invoke(changedActionPath);
+        OnAnyBindingChanged?.Invoke(this, changedActionPath);
     }
     public void ResetAllBindingsAndClearSaved(Func<Option> loadOption, Action<Option> saveOption, bool refreshUI = true)
     {
