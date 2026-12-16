@@ -622,11 +622,23 @@ public class TutorialVideoUI : MonoBehaviour
     {
         if (confirmPromptText == null) return;
 
-        TutorialDeviceKind device = InputManager.HasInstance
-            ? InputManager.Instance.LastUsedDevice
-            : TutorialDeviceKind.Keyboard;
+        confirmPromptText.richText = true;
+        if (confirmPromptText.spriteAsset == null && TMP_Settings.defaultSpriteAsset == null)
+        {
+            InputGlyphManager glyphManager = InputGlyphManager.EnsureInstance();
+            if (glyphManager != null)
+            {
+                TMP_SpriteAsset spriteAsset = glyphManager.GetSpriteAsset();
+                if (spriteAsset != null)
+                {
+                    confirmPromptText.spriteAsset = spriteAsset;
+                }
+            }
+        }
 
-        confirmPromptText.text = TutorialTextFormatter.GetVideoConfirmText(device);
+        InputGlyphText.AttachOrGet(confirmPromptText).SetLocalizationKey(
+            "TXT_TUTO_VIDEO_CONFIRM",
+            TutorialTextFormatter.GetVideoConfirmTemplate());
     }
 
     private void SetConfirmPromptVisible(bool visible)
@@ -858,6 +870,11 @@ public class TutorialVideoUI : MonoBehaviour
         else if (confirmPromptText.font == null)
         {
             confirmPromptText.font = ResolveFallbackFontAsset();
+        }
+
+        if (confirmPromptText != null)
+        {
+            confirmPromptText.richText = true;
         }
     }
 

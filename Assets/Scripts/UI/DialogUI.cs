@@ -116,14 +116,42 @@ public class DialogUI : MonoBehaviour
         }
         isTyping = true;
         currentText = _text;
-        currentFullSentence = _dialog;
+        currentFullSentence = _dialog ?? string.Empty;
 
         nextButtonCanvas.alpha = 0f;
         nextButtonCanvas.interactable = true;
         nextButton.Select();
 
-        _text.text = "";
-        typingRoutine = StartCoroutine(TypeSentence(_dialog, _text));
+        if (_text == null)
+        {
+            isTyping = false;
+            return;
+        }
+
+        _text.richText = true;
+        string raw = currentFullSentence;
+        bool hasGlyphToken = raw.IndexOf("{GLYPH:", StringComparison.Ordinal) >= 0;
+
+        if (hasGlyphToken)
+        {
+            string lineBrokenTemplate = ReplaceDialogLineBreaksOutsideGlyphTokens(raw);
+            InputGlyphText glyphText = InputGlyphText.AttachOrGet(_text);
+            glyphText.SetTemplate(lineBrokenTemplate);
+            _text.ForceMeshUpdate();
+            int totalVisibleChars = _text.textInfo.characterCount;
+            _text.maxVisibleCharacters = 0;
+            typingRoutine = StartCoroutine(TypeGlyphSentence(_text, totalVisibleChars));
+        }
+        else
+        {
+            if (_text.TryGetComponent(out InputGlyphText existingGlyphText))
+            {
+                existingGlyphText.Clear();
+            }
+            _text.maxVisibleCharacters = int.MaxValue;
+            _text.text = "";
+            typingRoutine = StartCoroutine(TypeSentence(raw, _text));
+        }
     }
 
     private IEnumerator TypeSentence(string sentence, TMP_Text _text)
@@ -140,6 +168,55 @@ public class DialogUI : MonoBehaviour
         nextButtonCanvas.alpha = 1f;
         nextButtonCanvas.interactable = true;
         nextButton.Select();
+    }
+
+    private IEnumerator TypeGlyphSentence(TMP_Text _text, int totalVisibleChars)
+    {
+        for (int i = 1; i <= totalVisibleChars; i++)
+        {
+            _text.maxVisibleCharacters = i;
+            yield return new WaitForSecondsRealtime(typingSpeed);
+        }
+
+        _text.maxVisibleCharacters = int.MaxValue;
+        isTyping = false;
+        typingRoutine = null;
+
+        nextButtonCanvas.alpha = 1f;
+        nextButtonCanvas.interactable = true;
+        nextButton.Select();
+    }
+
+    private static string ReplaceDialogLineBreaksOutsideGlyphTokens(string raw)
+    {
+        if (string.IsNullOrEmpty(raw))
+        {
+            return string.Empty;
+        }
+
+        var sb = new System.Text.StringBuilder(raw.Length);
+        const string TokenPrefix = "{GLYPH:";
+        int i = 0;
+        while (i < raw.Length)
+        {
+            if (i + TokenPrefix.Length <= raw.Length &&
+                string.CompareOrdinal(raw, i, TokenPrefix, 0, TokenPrefix.Length) == 0)
+            {
+                int closeIdx = raw.IndexOf('}', i + TokenPrefix.Length);
+                if (closeIdx >= 0)
+                {
+                    sb.Append(raw, i, closeIdx - i + 1);
+                    i = closeIdx + 1;
+                    continue;
+                }
+            }
+
+            char c = raw[i];
+            sb.Append(c == '/' ? '\n' : c);
+            i++;
+        }
+
+        return sb.ToString();
     }
 
     public void ShowDialog()
@@ -215,7 +292,17 @@ public class DialogUI : MonoBehaviour
         if (currentText != null)
         {
             // 남은 글자 즉시 완성
-            currentText.text = currentFullSentence.Replace("/", "\n");
+            if (currentFullSentence != null && currentFullSentence.IndexOf("{GLYPH:", StringComparison.Ordinal) >= 0)
+            {
+                string lineBrokenTemplate = ReplaceDialogLineBreaksOutsideGlyphTokens(currentFullSentence);
+                InputGlyphText.AttachOrGet(currentText).SetTemplate(lineBrokenTemplate);
+                currentText.maxVisibleCharacters = int.MaxValue;
+            }
+            else
+            {
+                currentText.maxVisibleCharacters = int.MaxValue;
+                currentText.text = currentFullSentence.Replace("/", "\n");
+            }
         }
         isTyping = false;
 

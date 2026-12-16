@@ -327,12 +327,41 @@ public class TutorialOverlayUI : MonoBehaviour
     {
         if (messageText == null) return;
 
+        messageText.richText = true;
+        EnsureMessageSpriteAsset();
+
         bool hasMessage = !string.IsNullOrEmpty(message);
-        messageText.text = hasMessage ? message : string.Empty;
+        InputGlyphText glyphText = InputGlyphText.AttachOrGet(messageText);
+        if (hasMessage)
+        {
+            glyphText.SetTemplate(message);
+        }
+        else
+        {
+            glyphText.Clear();
+        }
 
         if (messageBoxRect != null)
         {
             messageBoxRect.gameObject.SetActive(isVisible && hasMessage);
+        }
+    }
+
+    private void EnsureMessageSpriteAsset()
+    {
+        if (messageText == null || messageText.spriteAsset != null || TMP_Settings.defaultSpriteAsset != null)
+        {
+            return;
+        }
+
+        InputGlyphManager glyphManager = InputGlyphManager.EnsureInstance();
+        if (glyphManager != null)
+        {
+            TMP_SpriteAsset spriteAsset = glyphManager.GetSpriteAsset();
+            if (spriteAsset != null)
+            {
+                messageText.spriteAsset = spriteAsset;
+            }
         }
     }
 
@@ -815,6 +844,12 @@ public class TutorialOverlayUI : MonoBehaviour
         else if (messageText.font == null)
         {
             messageText.font = ResolveFallbackFontAsset();
+        }
+
+        if (messageText != null)
+        {
+            messageText.richText = true;
+            EnsureMessageSpriteAsset();
         }
     }
 

@@ -15,6 +15,133 @@ public static class TutorialBindingFormatter
 
     private static readonly char[] GroupSeparators = { ';', ',', '|' };
 
+    public static InputDeviceType ToGlyphDeviceType(TutorialDeviceKind device)
+    {
+        return device == TutorialDeviceKind.Gamepad
+            ? InputDeviceType.Gamepad
+            : InputDeviceType.Keyboard;
+    }
+
+    public static string GetMenuGlyphToken()
+    {
+        return BuildGlyphToken(MenuActionPaths, "Player/Menu");
+    }
+
+    public static string GetBibleCastGlyphToken()
+    {
+        return BuildGlyphToken(BibleCastActionPaths, "Player/Bible");
+    }
+
+    public static string GetCancelGlyphToken()
+    {
+        return BuildGlyphToken(CancelActionPaths, "UI/Cancle");
+    }
+
+    public static string GetConfirmGlyphToken()
+    {
+        return BuildGlyphToken(ConfirmActionPaths, "UI/Confirm");
+    }
+
+    public static string GetDirectionGlyphToken(int slotIndex)
+    {
+        string[] paths = GetDirectionActionPaths(slotIndex);
+        if (paths == null || paths.Length == 0)
+        {
+            return string.Empty;
+        }
+
+        return BuildGlyphToken(paths, paths[0]);
+    }
+
+    public static string GetMenuGlyph(TutorialDeviceKind device, string fallbackLabel = "Menu")
+    {
+        return GetGlyphMarkup(MenuActionPaths, device, fallbackLabel);
+    }
+
+    public static string GetBibleCastGlyph(TutorialDeviceKind device, string fallbackLabel = "Bible")
+    {
+        return GetGlyphMarkup(BibleCastActionPaths, device, fallbackLabel);
+    }
+
+    public static string GetCancelGlyph(TutorialDeviceKind device, string fallbackLabel = "Cancel")
+    {
+        return GetGlyphMarkup(CancelActionPaths, device, fallbackLabel);
+    }
+
+    public static string GetConfirmGlyph(TutorialDeviceKind device, string fallbackLabel = "Confirm")
+    {
+        return GetGlyphMarkup(ConfirmActionPaths, device, fallbackLabel);
+    }
+
+    public static string GetDirectionGlyph(int slotIndex, TutorialDeviceKind device, string fallbackLabel = "")
+    {
+        string[] paths = GetDirectionActionPaths(slotIndex);
+        if (paths == null)
+        {
+            return fallbackLabel ?? string.Empty;
+        }
+
+        return GetGlyphMarkup(paths, device, fallbackLabel);
+    }
+
+    public static string GetGlyphMarkup(
+        string[] candidateActionPaths,
+        TutorialDeviceKind device,
+        string fallbackLabel)
+    {
+        InputGlyphManager glyphManager = InputGlyphManager.EnsureInstance();
+        string resolvedPath = ResolveFirstExistingActionPath(candidateActionPaths);
+
+        if (glyphManager != null && !string.IsNullOrEmpty(resolvedPath))
+        {
+            string markup = glyphManager.GetGlyphMarkup(resolvedPath, ToGlyphDeviceType(device));
+            if (!string.IsNullOrEmpty(markup))
+            {
+                return markup;
+            }
+        }
+
+        string display = GetDisplayString(candidateActionPaths, device, fallbackLabel);
+        return string.IsNullOrEmpty(display) ? string.Empty : "<noparse>[" + display + "]</noparse>";
+    }
+
+    private static string BuildGlyphToken(string[] candidateActionPaths, string defaultPath)
+    {
+        string resolvedPath = ResolveFirstExistingActionPath(candidateActionPaths);
+        string path = !string.IsNullOrEmpty(resolvedPath) ? resolvedPath : defaultPath;
+        return string.IsNullOrEmpty(path) ? string.Empty : "{GLYPH:" + path + "}";
+    }
+
+    private static string ResolveFirstExistingActionPath(string[] candidateActionPaths)
+    {
+        if (candidateActionPaths == null || candidateActionPaths.Length == 0)
+        {
+            return null;
+        }
+
+        InputActionAsset actions = null;
+        if (InputManager.HasInstance && InputManager.Instance != null && InputManager.Instance.playerInput != null)
+        {
+            actions = InputManager.Instance.playerInput.actions;
+        }
+
+        if (actions != null)
+        {
+            for (int i = 0; i < candidateActionPaths.Length; i++)
+            {
+                string path = candidateActionPaths[i];
+                if (string.IsNullOrEmpty(path)) continue;
+
+                if (actions.FindAction(path, throwIfNotFound: false) != null)
+                {
+                    return path;
+                }
+            }
+        }
+
+        return candidateActionPaths[0];
+    }
+
     public static string GetMenuKey(TutorialDeviceKind device, string fallbackLabel = "Menu")
     {
         return GetDisplayString(MenuActionPaths, device, fallbackLabel);

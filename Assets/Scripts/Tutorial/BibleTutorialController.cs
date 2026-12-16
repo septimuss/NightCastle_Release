@@ -610,6 +610,11 @@ public class BibleTutorialController : MonoBehaviour
         RefreshCurrentStepMessage();
     }
 
+    private void HandleLanguageChanged(int language)
+    {
+        RefreshCurrentStepMessage();
+    }
+
     private void RefreshCurrentStepMessage()
     {
         if (!isRunning || isEnding || isCompleting || CurrentStep == BibleTutorialStep.None || CurrentStep == BibleTutorialStep.Completed)
@@ -788,6 +793,9 @@ public class BibleTutorialController : MonoBehaviour
         {
             SubscribeRebindUI(sceneRebindUIs[i]);
         }
+
+        Parser.OnLanguageChanged -= HandleLanguageChanged;
+        Parser.OnLanguageChanged += HandleLanguageChanged;
     }
 
     private void SubscribeRebindUI(RebindUI rebindUI)
@@ -843,6 +851,7 @@ public class BibleTutorialController : MonoBehaviour
             }
         }
         subscribedRebindUIs.Clear();
+        Parser.OnLanguageChanged -= HandleLanguageChanged;
     }
 
     private void ResetResidualPlayerInputState()
@@ -1029,13 +1038,8 @@ public class BibleTutorialController : MonoBehaviour
 
     private string BuildStepMessage(BibleTutorialStep step)
     {
-        InputManager activeInput = cachedInputManager != null
-            ? cachedInputManager
-            : (InputManager.HasInstance ? InputManager.Instance : null);
-        TutorialDeviceKind device = activeInput != null
-            ? activeInput.LastUsedDevice
-            : TutorialDeviceKind.Keyboard;
-
-        return TutorialTextFormatter.GetBibleStepText(step, EquippedSlotIndex, device);
+        // Return the {GLYPH:...} template so TutorialOverlayUI's InputGlyphText resolves glyphs via InputGlyphManager
+        // and stays synchronized with live device switching and key rebinding.
+        return TutorialTextFormatter.GetBibleStepTemplate(step, EquippedSlotIndex);
     }
 }

@@ -2,18 +2,16 @@ using System;
 
 public static class TutorialTextFormatter
 {
-    public static string GetBibleStepText(
+    public static string GetBibleStepTemplate(
         BibleTutorialStep step,
-        int equippedSlotIndex,
-        TutorialDeviceKind device)
+        int equippedSlotIndex)
     {
         switch (step)
         {
             case BibleTutorialStep.OpenMenu:
             {
-                string template = FindLocalizedString("TXT_TUTO_BIBLE_STEP_1", "Press [{key}] to open the menu.");
-                string key = TutorialBindingFormatter.GetMenuKey(device);
-                return template.Replace("{key}", key);
+                string template = FindLocalizedString("TXT_TUTO_BIBLE_STEP_1", "Press {GLYPH:Player/Menu} to open the menu.");
+                return ReplaceLegacyKeyPlaceholder(template, TutorialBindingFormatter.GetMenuGlyphToken());
             }
 
             case BibleTutorialStep.OpenBibleSubMenu:
@@ -31,31 +29,28 @@ public static class TutorialTextFormatter
 
             case BibleTutorialStep.ExitSubMenu:
             {
-                string template = FindLocalizedString("TXT_TUTO_BIBLE_STEP_5", "Press [{key}] to return to the previous screen.");
-                string key = TutorialBindingFormatter.GetCancelKey(device);
-                return template.Replace("{key}", key);
+                string template = FindLocalizedString("TXT_TUTO_BIBLE_STEP_5", "Press {GLYPH:UI/Cancle} to return to the previous screen.");
+                return ReplaceLegacyKeyPlaceholder(template, TutorialBindingFormatter.GetCancelGlyphToken());
             }
 
             case BibleTutorialStep.CloseMenu:
             {
-                string template = FindLocalizedString("TXT_TUTO_BIBLE_STEP_6", "Press [{key}] to close the menu.");
-                string key = TutorialBindingFormatter.GetCancelKey(device);
-                return template.Replace("{key}", key);
+                string template = FindLocalizedString("TXT_TUTO_BIBLE_STEP_6", "Press {GLYPH:UI/Cancle} to close the menu.");
+                return ReplaceLegacyKeyPlaceholder(template, TutorialBindingFormatter.GetCancelGlyphToken());
             }
 
             case BibleTutorialStep.HoldCast:
             {
-                string template = FindLocalizedString("TXT_TUTO_BIBLE_STEP_7", "Hold [{key}] to begin casting.");
-                string key = TutorialBindingFormatter.GetBibleCastKey(device);
-                return template.Replace("{key}", key);
+                string template = FindLocalizedString("TXT_TUTO_BIBLE_STEP_7", "Hold {GLYPH:Player/Bible} to begin casting.");
+                return ReplaceLegacyKeyPlaceholder(template, TutorialBindingFormatter.GetBibleCastGlyphToken());
             }
 
             case BibleTutorialStep.CastDirection:
             {
-                string template = FindLocalizedString("TXT_TUTO_BIBLE_STEP_8", "While holding [{key}], press {dir} to cast.");
-                string key = TutorialBindingFormatter.GetBibleCastKey(device);
-                string dir = GetDirectionText(equippedSlotIndex, device);
-                return template.Replace("{key}", key).Replace("{dir}", dir);
+                string template = FindLocalizedString("TXT_TUTO_BIBLE_STEP_8", "While holding {GLYPH:Player/Bible}, press {dir} to cast.");
+                template = ReplaceLegacyKeyPlaceholder(template, TutorialBindingFormatter.GetBibleCastGlyphToken());
+                string dir = GetDirectionTemplate(equippedSlotIndex);
+                return template.Replace("{dir}", dir);
             }
 
             default:
@@ -63,42 +58,103 @@ public static class TutorialTextFormatter
         }
     }
 
-    public static string GetDirectionText(int equippedSlotIndex, TutorialDeviceKind device)
+    public static string GetBibleStepText(
+        BibleTutorialStep step,
+        int equippedSlotIndex,
+        TutorialDeviceKind device)
     {
-        string baseDir;
-        switch (equippedSlotIndex)
-        {
-            case 0:
-                baseDir = FindLocalizedString("TXT_TUTO_DIR_UP", "Up (↑)");
-                break;
-            case 1:
-                baseDir = FindLocalizedString("TXT_TUTO_DIR_RIGHT", "Right (→)");
-                break;
-            case 2:
-                baseDir = FindLocalizedString("TXT_TUTO_DIR_DOWN", "Down (↓)");
-                break;
-            case 3:
-                baseDir = FindLocalizedString("TXT_TUTO_DIR_LEFT", "Left (←)");
-                break;
-            default:
-                baseDir = FindLocalizedString("TXT_TUTO_DIR_UP", "Up (↑)");
-                break;
-        }
+        string template = GetBibleStepTemplate(step, equippedSlotIndex);
+        return FormatWithGlyphs(template, device);
+    }
 
-        string dirKey = TutorialBindingFormatter.GetDirectionKey(equippedSlotIndex, device, string.Empty);
-        if (!string.IsNullOrEmpty(dirKey))
+    public static string GetDirectionTemplate(int equippedSlotIndex)
+    {
+        string baseDir = GetBaseDirectionLabel(equippedSlotIndex);
+        string dirToken = TutorialBindingFormatter.GetDirectionGlyphToken(equippedSlotIndex);
+        if (!string.IsNullOrEmpty(dirToken))
         {
-            return $"{baseDir} [{dirKey}]";
+            return $"{baseDir} {dirToken}";
         }
 
         return baseDir;
     }
 
+    public static string GetDirectionText(int equippedSlotIndex, TutorialDeviceKind device)
+    {
+        string baseDir = GetBaseDirectionLabel(equippedSlotIndex);
+        string dirGlyph = TutorialBindingFormatter.GetDirectionGlyph(equippedSlotIndex, device, string.Empty);
+        if (!string.IsNullOrEmpty(dirGlyph))
+        {
+            return $"{baseDir} {dirGlyph}";
+        }
+
+        return baseDir;
+    }
+
+    public static string GetVideoConfirmTemplate()
+    {
+        string template = FindLocalizedString("TXT_TUTO_VIDEO_CONFIRM", "Press {GLYPH:UI/Confirm} to continue.");
+        return ReplaceLegacyKeyPlaceholder(template, TutorialBindingFormatter.GetConfirmGlyphToken());
+    }
+
     public static string GetVideoConfirmText(TutorialDeviceKind device)
     {
-        string template = FindLocalizedString("TXT_TUTO_VIDEO_CONFIRM", "Press [{key}] to continue.");
-        string key = TutorialBindingFormatter.GetConfirmKey(device);
-        return template.Replace("{key}", key);
+        string template = GetVideoConfirmTemplate();
+        return FormatWithGlyphs(template, device);
+    }
+
+    private static string GetBaseDirectionLabel(int equippedSlotIndex)
+    {
+        switch (equippedSlotIndex)
+        {
+            case 0:
+                return FindLocalizedString("TXT_TUTO_DIR_UP", "Up (↑)");
+            case 1:
+                return FindLocalizedString("TXT_TUTO_DIR_RIGHT", "Right (→)");
+            case 2:
+                return FindLocalizedString("TXT_TUTO_DIR_DOWN", "Down (↓)");
+            case 3:
+                return FindLocalizedString("TXT_TUTO_DIR_LEFT", "Left (←)");
+            default:
+                return FindLocalizedString("TXT_TUTO_DIR_UP", "Up (↑)");
+        }
+    }
+
+    private static string ReplaceLegacyKeyPlaceholder(string template, string replacement)
+    {
+        if (string.IsNullOrEmpty(template) || string.IsNullOrEmpty(replacement))
+        {
+            return template ?? string.Empty;
+        }
+
+        // Handle legacy "[{key}]" first so sprites are never wrapped in stray square brackets.
+        if (template.IndexOf("[{key}]", StringComparison.Ordinal) >= 0)
+        {
+            template = template.Replace("[{key}]", replacement);
+        }
+
+        if (template.IndexOf("{key}", StringComparison.Ordinal) >= 0)
+        {
+            template = template.Replace("{key}", replacement);
+        }
+
+        return template;
+    }
+
+    private static string FormatWithGlyphs(string template, TutorialDeviceKind device)
+    {
+        if (string.IsNullOrEmpty(template))
+        {
+            return string.Empty;
+        }
+
+        InputGlyphManager glyphManager = InputGlyphManager.EnsureInstance();
+        if (glyphManager != null)
+        {
+            return glyphManager.FormatTextWithGlyphs(template, TutorialBindingFormatter.ToGlyphDeviceType(device));
+        }
+
+        return template;
     }
 
     private static string FindLocalizedString(string enumName, string fallback)
