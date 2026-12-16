@@ -9,6 +9,7 @@ public class TutorialTrigger : MonoBehaviour
     [SerializeField] private string tutorialId = "jump_demo_01";
     [SerializeField] private VideoClip videoClip = null;
     [SerializeField] private string playerTag = "Player";
+    [SerializeField, Min(-1f)] private float confirmDelayOverride = -1f; // -1이면 TutorialVideoUI 기본값(3.5초) 사용
 
     private BoxCollider2D triggerCollider;
     private bool hasAttemptedThisOverlap;
@@ -67,7 +68,7 @@ public class TutorialTrigger : MonoBehaviour
             return;
         }
 
-        videoUI.Play(tutorialId, videoClip, OnVideoClosed);
+        videoUI.Play(tutorialId, videoClip, OnVideoClosed, confirmDelayOverride);
     }
 
     private void OnTriggerExit2D(Collider2D other)

@@ -28,6 +28,7 @@ public class TutorialVideoUI : MonoBehaviour
 
     [Header("Playback Settings")]
     [SerializeField] private float prepareTimeoutSeconds = 5f;
+    [SerializeField, Min(0f)] private float defaultConfirmDelaySeconds = 3.5f;
     [SerializeField] private int overlaySortingOrder = 510;
     [SerializeField] private Color dimColor = new Color(0f, 0f, 0f, 0.85f);
     [SerializeField] private Vector2 videoFrameHorizontalPadding = new Vector2(140f, 140f);
@@ -39,17 +40,24 @@ public class TutorialVideoUI : MonoBehaviour
     private Canvas overlayCanvas;
     private RenderTexture runtimeRenderTexture;
     private Coroutine prepareTimeoutCoroutine;
+    private Coroutine confirmDelayCoroutine;
     private InputAction directConfirmAction;
+    private DataBase cachedDataBase;
+    private TutorialManager cachedTutorialManager;
+    private TutorialManager subscribedTutorialManager;
+    private InputManager subscribedInputManager;
 
     private bool initialized;
     private bool isClosing;
     private bool isDestroying;
+    private bool isApplicationQuitting;
 
     private VideoState state = VideoState.Idle;
     private string currentTutorialId;
+    private float currentConfirmDelaySeconds;
     private float previousTimeScale = 1f;
     private string previousActionMapName;
-    private int confirmReadyUnscaledFrame = -1;
+    private int confirmReadyFrame = -1;
     private Action<bool> onClosedCallback;
 
     public bool IsActive => state != VideoState.Idle;
@@ -68,9 +76,28 @@ public class TutorialVideoUI : MonoBehaviour
         ApplyCanvasSorting();
     }
 
+    private void OnApplicationQuit()
+    {
+        isApplicationQuitting = true;
+    }
+
+    private void OnDisable()
+    {
+        StopPrepareTimeoutCoroutine();
+        StopConfirmDelayCoroutine();
+
+        if (!isClosing && state != VideoState.Idle)
+        {
+            HandleErrorOrAbort(endSession: true);
+        }
+    }
+
     private void OnDestroy()
     {
         isDestroying = true;
+        StopPrepareTimeoutCoroutine();
+        StopConfirmDelayCoroutine();
+
         if (state != VideoState.Idle)
         {
             CloseAndRestore(completedSuccessfully: false, endSession: true);
@@ -105,7 +132,7 @@ public class TutorialVideoUI : MonoBehaviour
         initialized = true;
     }
 
-    public void Play(string tutorialId, VideoClip clip, Action<bool> onClosed)
+    public void Play(string tutorialId, VideoClip clip, Action<bool> onClosed, float confirmDelayOverride = -1f)
     {
         if (state != VideoState.Idle || isClosing)
         {
@@ -120,8 +147,9 @@ public class TutorialVideoUI : MonoBehaviour
             return;
         }
 
-        if (TutorialManager.Instance == null ||
-            !TutorialManager.Instance.TryBeginSession(TutorialSessionType.VideoDemo))
+        TutorialManager tutorialManager = TutorialManager.Instance;
+        if (tutorialManager == null ||
+            !tutorialManager.TryBeginSession(TutorialSessionType.VideoDemo))
         {
             onClosed?.Invoke(false);
             return;
@@ -135,10 +163,15 @@ public class TutorialVideoUI : MonoBehaviour
         EnsureInitialized();
 
         currentTutorialId = tutorialId;
+        currentConfirmDelaySeconds = confirmDelayOverride >= 0f
+            ? confirmDelayOverride
+            : Mathf.Max(0f, defaultConfirmDelaySeconds);
         onClosedCallback = onClosed;
         previousTimeScale = Time.timeScale;
         previousActionMapName = ResolveCurrentActionMapName();
-        confirmReadyUnscaledFrame = -1;
+        confirmReadyFrame = -1;
+        cachedDataBase = DataBase.Instance;
+        cachedTutorialManager = tutorialManager;
 
         ResetResidualPlayerInputs();
         if (EventSystem.current != null)
@@ -146,9 +179,9 @@ public class TutorialVideoUI : MonoBehaviour
             EventSystem.current.SetSelectedGameObject(null);
         }
 
-        if (DataBase.Instance != null)
+        if (cachedDataBase != null)
         {
-            DataBase.Instance.PauseGame(true);
+            cachedDataBase.PauseGame(true);
         }
         else
         {
@@ -160,9 +193,14 @@ public class TutorialVideoUI : MonoBehaviour
             InputManager.Instance.SwitchActionMap("UI");
         }
 
-        TutorialManager.Instance.InputGate.SetGate(TutorialAllowedInput.UiConfirm);
-        TutorialManager.Instance.OnSessionAborted -= HandleSessionAborted;
-        TutorialManager.Instance.OnSessionAborted += HandleSessionAborted;
+        tutorialManager.InputGate.SetGate(TutorialAllowedInput.UiConfirm);
+        if (subscribedTutorialManager != null)
+        {
+            subscribedTutorialManager.OnSessionAborted -= HandleSessionAborted;
+        }
+        tutorialManager.OnSessionAborted -= HandleSessionAborted;
+        tutorialManager.OnSessionAborted += HandleSessionAborted;
+        subscribedTutorialManager = tutorialManager;
 
         if (rootPanel != null)
         {
@@ -182,13 +220,25 @@ public class TutorialVideoUI : MonoBehaviour
         ConfigureVideoPlayerDefaults();
         SubscribeVideoPlayerEvents();
 
+        StopConfirmDelayCoroutine();
+        StopPrepareTimeoutCoroutine();
+
         videoPlayer.Stop();
         videoPlayer.source = VideoSource.VideoClip;
         videoPlayer.clip = clip;
         videoPlayer.Prepare();
 
-        StopPrepareTimeoutCoroutine();
-        prepareTimeoutCoroutine = StartCoroutine(PrepareTimeoutRoutine());
+        if (state == VideoState.Preparing && !isClosing)
+        {
+            if (isActiveAndEnabled)
+            {
+                prepareTimeoutCoroutine = StartCoroutine(PrepareTimeoutRoutine());
+            }
+            else
+            {
+                HandleErrorOrAbort(endSession: true);
+            }
+        }
     }
 
     public bool TryHandleConfirmInput()
@@ -199,14 +249,15 @@ public class TutorialVideoUI : MonoBehaviour
         }
 
         // Block same-frame residual confirm input
-        if (Time.frameCount <= confirmReadyUnscaledFrame)
+        if (Time.frameCount <= confirmReadyFrame)
         {
             return false;
         }
 
-        if (DataBase.Instance != null)
+        DataBase db = cachedDataBase != null ? cachedDataBase : DataBase.Instance;
+        if (db != null)
         {
-            DataBase.Instance.MarkTutorialShown(currentTutorialId);
+            db.MarkTutorialShown(currentTutorialId);
         }
 
         CloseAndRestore(completedSuccessfully: true, endSession: true);
@@ -259,25 +310,63 @@ public class TutorialVideoUI : MonoBehaviour
             aspectRatioFitter.aspectRatio = (float)width / height;
         }
 
+        SetConfirmPromptVisible(false);
         state = VideoState.Playing;
         videoPlayer.Play();
+
+        if (state != VideoState.Playing || isClosing)
+        {
+            return;
+        }
+
+        StopConfirmDelayCoroutine();
+        if (currentConfirmDelaySeconds > 0f)
+        {
+            if (isActiveAndEnabled)
+            {
+                confirmDelayCoroutine = StartCoroutine(ConfirmDelayRoutine(currentConfirmDelaySeconds));
+            }
+            else
+            {
+                HandleErrorOrAbort(endSession: true);
+            }
+        }
+        else
+        {
+            EnterWaitingConfirm();
+        }
     }
 
-    private void OnLoopPointReached(VideoPlayer source)
+    private IEnumerator ConfirmDelayRoutine(float delaySeconds)
+    {
+        float elapsed = 0f;
+
+        while (state == VideoState.Playing && !isClosing && elapsed < delaySeconds)
+        {
+            yield return null;
+            elapsed += Time.unscaledDeltaTime;
+        }
+
+        confirmDelayCoroutine = null;
+
+        if (state != VideoState.Playing || isClosing)
+        {
+            yield break;
+        }
+
+        EnterWaitingConfirm();
+    }
+
+    private void EnterWaitingConfirm()
     {
         if (state != VideoState.Playing || isClosing)
         {
             return;
         }
 
-        // Preserve the last rendered frame (do NOT call Stop())
-        if (videoPlayer != null)
-        {
-            videoPlayer.Pause();
-        }
-
+        // Keep looping video playback uninterrupted while waiting for confirmation
         state = VideoState.WaitingConfirm;
-        confirmReadyUnscaledFrame = Time.frameCount;
+        confirmReadyFrame = Time.frameCount;
 
         RefreshConfirmPromptText();
         SetConfirmPromptVisible(true);
@@ -313,6 +402,8 @@ public class TutorialVideoUI : MonoBehaviour
 
     private void HandleErrorOrAbort(bool endSession)
     {
+        StopPrepareTimeoutCoroutine();
+        StopConfirmDelayCoroutine();
         CloseAndRestore(completedSuccessfully: false, endSession: endSession);
     }
 
@@ -325,6 +416,7 @@ public class TutorialVideoUI : MonoBehaviour
 
         isClosing = true;
         StopPrepareTimeoutCoroutine();
+        StopConfirmDelayCoroutine();
         UnsubscribeAll();
 
         if (videoPlayer != null)
@@ -345,23 +437,34 @@ public class TutorialVideoUI : MonoBehaviour
         Action<bool> callback = onClosedCallback;
         onClosedCallback = null;
         currentTutorialId = null;
-        confirmReadyUnscaledFrame = -1;
+        currentConfirmDelaySeconds = 0f;
+        confirmReadyFrame = -1;
         state = VideoState.Idle;
 
-        if (TutorialManager.HasInstance)
+        TutorialManager activeTutorialManager = cachedTutorialManager != null
+            ? cachedTutorialManager
+            : (TutorialManager.HasInstance ? TutorialManager.Instance : null);
+        cachedTutorialManager = null;
+
+        if (activeTutorialManager != null)
         {
-            TutorialManager.Instance.InputGate.ClearGate();
+            activeTutorialManager.InputGate.ClearGate();
             if (endSession)
             {
-                TutorialManager.Instance.EndSession(TutorialSessionType.VideoDemo);
+                activeTutorialManager.EndSession(TutorialSessionType.VideoDemo);
             }
         }
 
+        DataBase db = cachedDataBase != null
+            ? cachedDataBase
+            : (!isDestroying && !isApplicationQuitting ? DataBase.Instance : null);
+        cachedDataBase = null;
+
         if (previousTimeScale > 0f)
         {
-            if (DataBase.Instance != null)
+            if (db != null)
             {
-                DataBase.Instance.PauseGame(false);
+                db.PauseGame(false);
             }
             Time.timeScale = previousTimeScale;
         }
@@ -371,6 +474,7 @@ public class TutorialVideoUI : MonoBehaviour
         }
 
         if (!isDestroying &&
+            !isApplicationQuitting &&
             !string.IsNullOrEmpty(previousActionMapName) &&
             InputManager.HasInstance &&
             InputManager.Instance.playerInput != null &&
@@ -389,7 +493,6 @@ public class TutorialVideoUI : MonoBehaviour
         if (videoPlayer == null) return;
         UnsubscribeVideoPlayerEvents();
         videoPlayer.prepareCompleted += OnPrepareCompleted;
-        videoPlayer.loopPointReached += OnLoopPointReached;
         videoPlayer.errorReceived += OnVideoErrorReceived;
     }
 
@@ -397,7 +500,6 @@ public class TutorialVideoUI : MonoBehaviour
     {
         if (videoPlayer == null) return;
         videoPlayer.prepareCompleted -= OnPrepareCompleted;
-        videoPlayer.loopPointReached -= OnLoopPointReached;
         videoPlayer.errorReceived -= OnVideoErrorReceived;
     }
 
@@ -407,17 +509,19 @@ public class TutorialVideoUI : MonoBehaviour
 
         if (InputManager.HasInstance)
         {
-            InputManager.Instance.OnDeviceChanged += HandleDeviceChanged;
+            InputManager inputManager = InputManager.Instance;
+            inputManager.OnDeviceChanged += HandleDeviceChanged;
+            subscribedInputManager = inputManager;
 
-            if (InputManager.Instance.rebindUI != null)
+            if (inputManager.rebindUI != null)
             {
-                SubscribeRebindUI(InputManager.Instance.rebindUI);
+                SubscribeRebindUI(inputManager.rebindUI);
             }
 
             // Direct UI/Confirm (or UI/Submit) performed hook so confirm works even if
             // PlayerInput UnityEvents do not have UI/Confirm wired to InputManager.OnConfirm.
-            InputActionAsset actions = InputManager.Instance.playerInput != null
-                ? InputManager.Instance.playerInput.actions
+            InputActionAsset actions = inputManager.playerInput != null
+                ? inputManager.playerInput.actions
                 : null;
             if (actions != null)
             {
@@ -462,10 +566,11 @@ public class TutorialVideoUI : MonoBehaviour
             directConfirmAction = null;
         }
 
-        if (InputManager.HasInstance)
+        if (subscribedInputManager != null)
         {
-            InputManager.Instance.OnDeviceChanged -= HandleDeviceChanged;
+            subscribedInputManager.OnDeviceChanged -= HandleDeviceChanged;
         }
+        subscribedInputManager = null;
 
         for (int i = 0; i < subscribedRebindUIs.Count; i++)
         {
@@ -482,10 +587,11 @@ public class TutorialVideoUI : MonoBehaviour
         UnsubscribeVideoPlayerEvents();
         UnsubscribeWaitingConfirmListeners();
 
-        if (TutorialManager.HasInstance)
+        if (subscribedTutorialManager != null)
         {
-            TutorialManager.Instance.OnSessionAborted -= HandleSessionAborted;
+            subscribedTutorialManager.OnSessionAborted -= HandleSessionAborted;
         }
+        subscribedTutorialManager = null;
     }
 
     private void HandleDirectConfirmPerformed(InputAction.CallbackContext context)
@@ -540,6 +646,15 @@ public class TutorialVideoUI : MonoBehaviour
         }
     }
 
+    private void StopConfirmDelayCoroutine()
+    {
+        if (confirmDelayCoroutine != null)
+        {
+            StopCoroutine(confirmDelayCoroutine);
+            confirmDelayCoroutine = null;
+        }
+    }
+
     private void AllocateRenderTexture(int width, int height)
     {
         ReleaseRenderTexture();
@@ -582,7 +697,7 @@ public class TutorialVideoUI : MonoBehaviour
         if (videoPlayer == null) return;
 
         videoPlayer.playOnAwake = false;
-        videoPlayer.isLooping = false;
+        videoPlayer.isLooping = true;
         videoPlayer.audioOutputMode = VideoAudioOutputMode.None;
         videoPlayer.timeUpdateMode = VideoTimeUpdateMode.UnscaledGameTime;
         videoPlayer.renderMode = VideoRenderMode.RenderTexture;
