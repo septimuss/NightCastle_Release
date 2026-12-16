@@ -111,8 +111,7 @@ public class TutorialTextManager : MonoBehaviour
         // InGameUIManager에 뿌려주는 기존 UI 흐름 재사용
         if (InGameUIManager.Instance != null && InGameUIManager.Instance.tutorialText != null)
         {
-            string text = Parser.Instance.FindStringByEnum(e.stringId);
-            InGameUIManager.Instance.tutorialText.text = text;
+            InGameUIManager.Instance.SetTutorialTextByKey(e.stringId);
             InGameUIManager.Instance.ShowTutorialText(e.fadeDuration, e.holdSeconds);
         }
         else
@@ -185,9 +184,8 @@ public class TutorialTextManager : MonoBehaviour
 
         if (InGameUIManager.Instance != null && InGameUIManager.Instance.tutorialText != null)
         {
-            // 준비된 텍스트 사용(없으면 안전하게 다시 조회)
-            string text = _preparedText ?? Parser.Instance.FindStringByEnum(_preparedEntry.stringId);
-            InGameUIManager.Instance.tutorialText.text = text;
+            // 준비된 텍스트를 폴백으로 유지하며 로컬라이제이션 키 기반 동적 그리프 갱신 적용
+            InGameUIManager.Instance.SetTutorialTextByKey(_preparedEntry.stringId, _preparedText);
             InGameUIManager.Instance.ShowTutorialText(_preparedEntry.fadeDuration, _preparedEntry.holdSeconds);
 
             // 1회 보장 기록

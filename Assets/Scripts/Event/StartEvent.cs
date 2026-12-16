@@ -38,9 +38,8 @@ public class StartEvent : MonoBehaviour
 
         rebecca.TryGetComponent(out npcController);
         DialogUI.Instance.DialogDataGenerete(groupidA, false, ReadyToBattle);
-        string tuto = Parser.Instance.FindStringByEnum("TXT_TUTO_BASIC");
         InGameUIManager.Instance.tutorialCanvas.alpha = 0f;
-        InGameUIManager.Instance.tutorialText.text = tuto;
+        InGameUIManager.Instance.SetTutorialTextByKey("TXT_TUTO_BASIC");
     }
 
     private void Start()
@@ -48,7 +47,7 @@ public class StartEvent : MonoBehaviour
         EnsureInitialized();
     }
 
-    // NEW: Æ®¸®°Å ÀÇÁ¸ ¾øÀÌ ÀÎÆ®·Î ½ÃÀÛ
+    // NEW: íŠ¸ë¦¬ê±° ì˜ì¡´ ì—†ì´ ì¸íŠ¸ë¡œ ì‹œì‘
     public void Begin(Transform playerRoot)
     {
         if (introStarted) return;
@@ -58,7 +57,7 @@ public class StartEvent : MonoBehaviour
 
         enochTr = playerRoot;
 
-        // PlayerBody Äİ¶óÀÌ´õ°¡ ÇÁ¸®ÆÕ ÃÖ»ó´Ü(·çÆ®)
+        // PlayerBody ì½œë¼ì´ë”ê°€ í”„ë¦¬íŒ¹ ìµœìƒë‹¨(ë£¨íŠ¸)
         enoch = playerRoot.GetComponent<Collider2D>();
 
         StartCoroutine(BoyMeetsGirl());
@@ -68,7 +67,7 @@ public class StartEvent : MonoBehaviour
     {
         currentCamera.gameObject.SetActive(true);
         int prevPriority = currentCamera.Priority;
-        currentCamera.Priority = 10_000; // ´Ù¸¥ VCamº¸´Ù È®½ÇÈ÷ ³ô°Ô
+        currentCamera.Priority = 10_000; // ë‹¤ë¥¸ VCamë³´ë‹¤ í™•ì‹¤íˆ ë†’ê²Œ
         InGameUIManager.Instance.ToggleBox(true, false, 0f, 2f);
         yield return new WaitForSecondsRealtime(rebeccaLookTime);
         if (currentCamera != null)
@@ -92,6 +91,7 @@ public class StartEvent : MonoBehaviour
         InputManager.Instance.SwitchActionMap("IntroPlayer");
         SoundManager.Instance.PlaySound2D("startmap", 0f, true, SoundType.BGM);
         npcController.startBattle = true;
+        InGameUIManager.Instance.RefreshTutorialText();
         StartCoroutine(CoFadeIn(2f));
         battle.BattleStart();
     }
@@ -149,13 +149,13 @@ public class StartEvent : MonoBehaviour
 
         currentCamera.gameObject.SetActive(true);
         currentCamera.Follow = t;
-        // ÇÊ¿äÇÏ¸é LookAtµµ µ¿ÀÏÇÏ°Ô:
+        // í•„ìš”í•˜ë©´ LookAtë„ ë™ì¼í•˜ê²Œ:
         // currentCamera.LookAt = t;
 
         var brain = Camera.main ? Camera.main.GetComponent<Cinemachine.CinemachineBrain>() : null;
         var live = brain ? brain.ActiveVirtualCamera : null;
 
-        Debug.Log($"[VCam] Follow ¡ç {label} ({t.name}), " +
+        Debug.Log($"[VCam] Follow â† {label} ({t.name}), " +
                   $"live={live?.VirtualCameraGameObject?.name}, " +
                   $"prio={currentCamera.Priority}");
     }

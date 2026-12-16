@@ -153,10 +153,10 @@ public class InputGlyphManager : MonoBehaviour
             { "gamepad/leftstickpress", new[] { "pad_l3" } },
             { "gamepad/rightstickpress", new[] { "pad_r3" } },
             { "gamepad/dpad", new[] { "pad_dir" } },
-            { "gamepad/dpad/up", new[] { "pad_dpad_up" } },
-            { "gamepad/dpad/down", new[] { "pad_dpad_down" } },
-            { "gamepad/dpad/left", new[] { "pad_dpad_left" } },
-            { "gamepad/dpad/right", new[] { "pad_dpad_right" } },
+            { "gamepad/dpad/up", new[] { "pad_up", "pad_dpad_up" } },
+            { "gamepad/dpad/down", new[] { "pad_down", "pad_dpad_down" } },
+            { "gamepad/dpad/left", new[] { "pad_left", "pad_dpad_left" } },
+            { "gamepad/dpad/right", new[] { "pad_right", "pad_dpad_right" } },
             { "gamepad/leftstick", new[] { "pad_lstick" } },
             { "gamepad/leftstick/up", new[] { "pad_lstick_up" } },
             { "gamepad/leftstick/down", new[] { "pad_lstick_down" } },
@@ -425,6 +425,11 @@ public class InputGlyphManager : MonoBehaviour
         return GetGlyphMarkup(actionPath, currentDeviceType);
     }
 
+    public string GetGlyphMarkup(string actionPath, string partName)
+    {
+        return GetGlyphMarkup(actionPath, partName, currentDeviceType);
+    }
+
     public string GetGlyphMarkup(string actionPath, InputDeviceType deviceType)
     {
         if (string.IsNullOrWhiteSpace(actionPath))
@@ -435,17 +440,14 @@ public class InputGlyphManager : MonoBehaviour
         InputActionAsset asset = ResolveActionAsset();
         if (asset == null)
         {
-            return string.Empty;
+            return BuildMissingActionFallback(actionPath, null);
         }
 
         InputAction action = asset.FindAction(actionPath, throwIfNotFound: false);
         if (action == null)
         {
-            if (warnedMissingActions.Add(actionPath))
-            {
-                Debug.LogWarning($"[InputGlyphManager] Action not found in InputActionAsset: '{actionPath}'");
-            }
-            return string.Empty;
+            WarnMissingActionOnce(actionPath);
+            return BuildMissingActionFallback(actionPath, null);
         }
 
         TMP_SpriteAsset spriteAsset = ResolveSpriteAsset();
@@ -467,6 +469,167 @@ public class InputGlyphManager : MonoBehaviour
         }
 
         return "<noparse>[Unbound]</noparse>";
+    }
+
+    public string GetGlyphMarkup(string actionPath, string partName, InputDeviceType deviceType)
+    {
+        if (string.IsNullOrWhiteSpace(partName))
+        {
+            return GetGlyphMarkup(actionPath, deviceType);
+        }
+
+        if (string.IsNullOrWhiteSpace(actionPath))
+        {
+            return string.Empty;
+        }
+
+        string normalizedPart = partName.Trim().ToLowerInvariant();
+        if (!IsSupportedDirectionPart(normalizedPart))
+        {
+            WarnMissingActionOnce(actionPath + ":" + normalizedPart);
+            return BuildMissingActionFallback(actionPath, normalizedPart);
+        }
+
+        InputActionAsset asset = ResolveActionAsset();
+        if (asset == null)
+        {
+            return BuildMissingActionFallback(actionPath, normalizedPart);
+        }
+
+        InputAction action = asset.FindAction(actionPath, throwIfNotFound: false);
+        if (action == null)
+        {
+            WarnMissingActionOnce(actionPath);
+            return BuildMissingActionFallback(actionPath, normalizedPart);
+        }
+
+        TMP_SpriteAsset spriteAsset = ResolveSpriteAsset();
+        EnsureSchemeGroupCache(asset);
+        HashSet<string> targetGroups = deviceType == InputDeviceType.Gamepad ? gamepadSchemeGroups : keyboardSchemeGroups;
+
+        // Pass 1: Explicit scheme group match.
+        string markup = ResolveActionPartMarkupForPass(action, normalizedPart, deviceType, targetGroups, spriteAsset, matchByExplicitGroups: true);
+        if (!string.IsNullOrEmpty(markup))
+        {
+            return markup;
+        }
+
+        // Pass 2: Fallback for bindings with empty groups matched by effectivePath device.
+        markup = ResolveActionPartMarkupForPass(action, normalizedPart, deviceType, targetGroups, spriteAsset, matchByExplicitGroups: false);
+        if (!string.IsNullOrEmpty(markup))
+        {
+            return markup;
+        }
+
+        WarnMissingActionOnce(actionPath + ":" + normalizedPart);
+        return BuildMissingActionFallback(actionPath, normalizedPart);
+    }
+
+    public string FormatTextWithGlyphs(string rawText)
+    {
+        return FormatTextWithGlyphs(rawText, currentDeviceType);
+    }
+
+    public string FormatTextWithGlyphs(string rawText, InputDeviceType deviceType)
+    {
+        if (string.IsNullOrEmpty(rawText))
+        {
+            return rawText;
+        }
+
+        const string TokenPrefix = "{GLYPH:";
+        int firstToken = rawText.IndexOf(TokenPrefix, StringComparison.Ordinal);
+        if (firstToken < 0)
+        {
+            return rawText;
+        }
+
+        StringBuilder sb = new StringBuilder(rawText.Length + 32);
+        int cursor = 0;
+
+        while (cursor < rawText.Length)
+        {
+            int tokenStart = rawText.IndexOf(TokenPrefix, cursor, StringComparison.Ordinal);
+            if (tokenStart < 0)
+            {
+                sb.Append(rawText, cursor, rawText.Length - cursor);
+                break;
+            }
+
+            if (tokenStart > cursor)
+            {
+                sb.Append(rawText, cursor, tokenStart - cursor);
+            }
+
+            int contentStart = tokenStart + TokenPrefix.Length;
+            int tokenEnd = rawText.IndexOf('}', contentStart);
+            if (tokenEnd < 0)
+            {
+                // Unclosed token: preserve original text safely without throwing.
+                sb.Append(rawText, tokenStart, rawText.Length - tokenStart);
+                break;
+            }
+
+            string tokenContent = rawText.Substring(contentStart, tokenEnd - contentStart);
+            if (TryParseGlyphToken(tokenContent, out string actionPath, out string partName))
+            {
+                string replacement = string.IsNullOrEmpty(partName)
+                    ? GetGlyphMarkup(actionPath, deviceType)
+                    : GetGlyphMarkup(actionPath, partName, deviceType);
+                sb.Append(replacement);
+            }
+            else
+            {
+                WarnMissingActionOnce(tokenContent);
+                sb.Append("<noparse>[").Append(tokenContent.Trim()).Append("]</noparse>");
+            }
+
+            cursor = tokenEnd + 1;
+        }
+
+        return sb.ToString();
+    }
+
+    public static bool TryParseGlyphToken(string tokenContent, out string actionPath, out string partName)
+    {
+        actionPath = null;
+        partName = null;
+
+        if (string.IsNullOrWhiteSpace(tokenContent))
+        {
+            return false;
+        }
+
+        string trimmed = tokenContent.Trim();
+        int firstColon = trimmed.IndexOf(':');
+        if (firstColon < 0)
+        {
+            actionPath = trimmed;
+            return actionPath.Length > 0;
+        }
+
+        // Reject tokens with more than one ':' separator.
+        if (trimmed.IndexOf(':', firstColon + 1) >= 0)
+        {
+            return false;
+        }
+
+        actionPath = trimmed.Substring(0, firstColon).Trim();
+        partName = trimmed.Substring(firstColon + 1).Trim().ToLowerInvariant();
+        return actionPath.Length > 0 && partName.Length > 0;
+    }
+
+    public static bool IsSupportedDirectionPart(string partName)
+    {
+        if (string.IsNullOrEmpty(partName))
+        {
+            return false;
+        }
+
+        return string.Equals(partName, "up", StringComparison.OrdinalIgnoreCase) ||
+               string.Equals(partName, "down", StringComparison.OrdinalIgnoreCase) ||
+               string.Equals(partName, "left", StringComparison.OrdinalIgnoreCase) ||
+               string.Equals(partName, "right", StringComparison.OrdinalIgnoreCase);
     }
 
     public static string NormalizeBindingPath(string rawPath)
@@ -1169,20 +1332,24 @@ public class InputGlyphManager : MonoBehaviour
 
         if (deviceType == InputDeviceType.Gamepad && gamepadSimpleCandidates != null && gamepadSimpleCandidates.Count > 0)
         {
-            // Priority rule: dpad -> pad_dir takes priority over leftStick -> pad_lstick (never output duplicates).
+            // Priority rule: dpad (or dpad/*) takes priority over leftStick (or leftStick/*) without duplicates.
             for (int i = 0; i < gamepadSimpleCandidates.Count; i++)
             {
-                if (string.Equals(gamepadSimpleCandidates[i].normalizedPath, "gamepad/dpad", StringComparison.OrdinalIgnoreCase))
+                string norm = gamepadSimpleCandidates[i].normalizedPath;
+                if (string.Equals(norm, "gamepad/dpad", StringComparison.OrdinalIgnoreCase) ||
+                    norm.StartsWith("gamepad/dpad/", StringComparison.OrdinalIgnoreCase))
                 {
-                    return ResolveSinglePathMarkup(gamepadSimpleCandidates[i].rawPath, gamepadSimpleCandidates[i].normalizedPath, spriteAsset);
+                    return ResolveSinglePathMarkup(gamepadSimpleCandidates[i].rawPath, norm, spriteAsset);
                 }
             }
 
             for (int i = 0; i < gamepadSimpleCandidates.Count; i++)
             {
-                if (string.Equals(gamepadSimpleCandidates[i].normalizedPath, "gamepad/leftstick", StringComparison.OrdinalIgnoreCase))
+                string norm = gamepadSimpleCandidates[i].normalizedPath;
+                if (string.Equals(norm, "gamepad/leftstick", StringComparison.OrdinalIgnoreCase) ||
+                    norm.StartsWith("gamepad/leftstick/", StringComparison.OrdinalIgnoreCase))
                 {
-                    return ResolveSinglePathMarkup(gamepadSimpleCandidates[i].rawPath, gamepadSimpleCandidates[i].normalizedPath, spriteAsset);
+                    return ResolveSinglePathMarkup(gamepadSimpleCandidates[i].rawPath, norm, spriteAsset);
                 }
             }
 
@@ -1190,6 +1357,172 @@ public class InputGlyphManager : MonoBehaviour
         }
 
         return firstKeyboardFallback;
+    }
+
+    private string ResolveActionPartMarkupForPass(
+        InputAction action,
+        string normalizedPart,
+        InputDeviceType deviceType,
+        HashSet<string> targetGroups,
+        TMP_SpriteAsset spriteAsset,
+        bool matchByExplicitGroups)
+    {
+        var bindings = action.bindings;
+        string dpadMatchRaw = null;
+        string dpadMatchNorm = null;
+        string leftStickMatchRaw = null;
+        string leftStickMatchNorm = null;
+        string otherGamepadMatchRaw = null;
+        string otherGamepadMatchNorm = null;
+
+        for (int i = 0; i < bindings.Count; i++)
+        {
+            InputBinding binding = bindings[i];
+
+            if (binding.isComposite)
+            {
+                int partEnd = i;
+                for (int j = i + 1; j < bindings.Count && bindings[j].isPartOfComposite; j++)
+                {
+                    partEnd = j;
+                    InputBinding part = bindings[j];
+                    if (string.IsNullOrEmpty(part.effectivePath))
+                    {
+                        continue;
+                    }
+
+                    string partBindingName = part.name != null ? part.name.Trim() : string.Empty;
+                    if (!string.Equals(partBindingName, normalizedPart, StringComparison.OrdinalIgnoreCase))
+                    {
+                        continue;
+                    }
+
+                    string normPartPath = NormalizeBindingPath(part.effectivePath);
+                    bool partMatches = matchByExplicitGroups
+                        ? MatchesSchemeGroups(part.groups, targetGroups)
+                        : string.IsNullOrWhiteSpace(part.groups) && IsPathForDevice(normPartPath, deviceType);
+
+                    if (partMatches)
+                    {
+                        return ResolveSinglePathMarkup(part.effectivePath, normPartPath, spriteAsset);
+                    }
+                }
+
+                i = partEnd;
+                continue;
+            }
+
+            if (binding.isPartOfComposite || string.IsNullOrEmpty(binding.effectivePath))
+            {
+                continue;
+            }
+
+            if (deviceType != InputDeviceType.Gamepad)
+            {
+                continue;
+            }
+
+            string effectivePath = binding.effectivePath;
+            string normalized = NormalizeBindingPath(effectivePath);
+            bool matches = matchByExplicitGroups
+                ? MatchesSchemeGroups(binding.groups, targetGroups)
+                : string.IsNullOrWhiteSpace(binding.groups) && IsPathForDevice(normalized, deviceType);
+
+            if (!matches)
+            {
+                continue;
+            }
+
+            string dpadDirPath = "gamepad/dpad/" + normalizedPart;
+            string leftStickDirPath = "gamepad/leftstick/" + normalizedPart;
+            string rightStickDirPath = "gamepad/rightstick/" + normalizedPart;
+
+            if (string.Equals(normalized, "gamepad/dpad", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(normalized, dpadDirPath, StringComparison.OrdinalIgnoreCase))
+            {
+                if (dpadMatchNorm == null)
+                {
+                    dpadMatchRaw = effectivePath.EndsWith("/" + normalizedPart, StringComparison.OrdinalIgnoreCase)
+                        ? effectivePath
+                        : effectivePath + "/" + normalizedPart;
+                    dpadMatchNorm = dpadDirPath;
+                }
+            }
+            else if (string.Equals(normalized, "gamepad/leftstick", StringComparison.OrdinalIgnoreCase) ||
+                     string.Equals(normalized, leftStickDirPath, StringComparison.OrdinalIgnoreCase))
+            {
+                if (leftStickMatchNorm == null)
+                {
+                    leftStickMatchRaw = effectivePath.EndsWith("/" + normalizedPart, StringComparison.OrdinalIgnoreCase)
+                        ? effectivePath
+                        : effectivePath + "/" + normalizedPart;
+                    leftStickMatchNorm = leftStickDirPath;
+                }
+            }
+            else if (string.Equals(normalized, "gamepad/rightstick", StringComparison.OrdinalIgnoreCase) ||
+                     string.Equals(normalized, rightStickDirPath, StringComparison.OrdinalIgnoreCase))
+            {
+                if (otherGamepadMatchNorm == null)
+                {
+                    otherGamepadMatchRaw = effectivePath.EndsWith("/" + normalizedPart, StringComparison.OrdinalIgnoreCase)
+                        ? effectivePath
+                        : effectivePath + "/" + normalizedPart;
+                    otherGamepadMatchNorm = rightStickDirPath;
+                }
+            }
+        }
+
+        if (dpadMatchNorm != null)
+        {
+            return ResolveSinglePathMarkup(dpadMatchRaw, dpadMatchNorm, spriteAsset);
+        }
+
+        if (leftStickMatchNorm != null)
+        {
+            return ResolveSinglePathMarkup(leftStickMatchRaw, leftStickMatchNorm, spriteAsset);
+        }
+
+        if (otherGamepadMatchNorm != null)
+        {
+            return ResolveSinglePathMarkup(otherGamepadMatchRaw, otherGamepadMatchNorm, spriteAsset);
+        }
+
+        return null;
+    }
+
+    private void WarnMissingActionOnce(string actionKey)
+    {
+        if (string.IsNullOrEmpty(actionKey))
+        {
+            return;
+        }
+
+        if (warnedMissingActions.Add(actionKey))
+        {
+            Debug.LogWarning($"[InputGlyphManager] Action or part not found in InputActionAsset: '{actionKey}'");
+        }
+    }
+
+    private static string BuildMissingActionFallback(string actionPath, string partName)
+    {
+        string shortName = actionPath != null ? actionPath.Trim() : string.Empty;
+        int slash = shortName.LastIndexOf('/');
+        if (slash >= 0 && slash + 1 < shortName.Length)
+        {
+            shortName = shortName.Substring(slash + 1);
+        }
+
+        if (!string.IsNullOrEmpty(partName))
+        {
+            shortName = shortName + ":" + partName;
+        }
+
+        if (string.IsNullOrEmpty(shortName))
+        {
+            shortName = "?";
+        }
+
+        return "<noparse>[" + shortName + "]</noparse>";
     }
 
     private string BuildCompositeMarkup(List<InputBinding> parts, InputDeviceType deviceType, TMP_SpriteAsset spriteAsset)

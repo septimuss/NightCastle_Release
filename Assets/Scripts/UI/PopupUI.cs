@@ -110,12 +110,12 @@ namespace UI.Popups
             switch (popup.popupType)
             {
                 case Popups.PopupType.message:
-                    messageUIText.text = popup.Message;
+                    InputGlyphText.AttachOrGet(messageUIText).SetTemplate(popup.Message);
                     messagePopup.SetActive(true);
                     closeBT.Select();
                     break;
                 case Popups.PopupType.select:
-                    selectUIText.text = popup.Message;
+                    InputGlyphText.AttachOrGet(selectUIText).SetTemplate(popup.Message);
                     selectPopup.SetActive(true);
                     yesBT.Select();
                     break;

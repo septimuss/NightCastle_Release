@@ -45,7 +45,17 @@ public class ItemDisplay : MonoBehaviour
     {
         itemIcon.sprite = null;
         itemName.text = "";
-        itemDesc.text = "";
+        if (itemDesc != null)
+        {
+            if (itemDesc.TryGetComponent(out InputGlyphText glyphText))
+            {
+                glyphText.Clear();
+            }
+            else
+            {
+                itemDesc.text = "";
+            }
+        }
     }
 
     public void ItemDisplaySetting(Sprite icon, string name, string desc, Action action = null)
@@ -62,7 +72,10 @@ public class ItemDisplay : MonoBehaviour
 
         itemIcon.sprite = icon;
         itemName.text = name;
-        itemDesc.text = desc;
+        if (itemDesc != null)
+        {
+            InputGlyphText.AttachOrGet(itemDesc).SetTemplate(desc);
+        }
 
         closeBtn.gameObject.SetActive(false);
         canvasGroup.interactable = false;

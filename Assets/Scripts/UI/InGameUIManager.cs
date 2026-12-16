@@ -178,13 +178,48 @@ public class InGameUIManager : MonoBehaviour
             exileIcon.gameObject.SetActive(show);
         }
     }
+    public void SetTutorialTextByKey(string localizationKey, string fallbackTemplate = null)
+    {
+        if (tutorialText == null)
+        {
+            return;
+        }
+
+        InputGlyphText.AttachOrGet(tutorialText).SetLocalizationKey(localizationKey, fallbackTemplate);
+    }
+
+    public void SetTutorialTextTemplate(string rawTemplate)
+    {
+        if (tutorialText == null)
+        {
+            return;
+        }
+
+        InputGlyphText.AttachOrGet(tutorialText).SetTemplate(rawTemplate);
+    }
+
+    public void RefreshTutorialText()
+    {
+        if (tutorialText != null && tutorialText.TryGetComponent(out InputGlyphText glyphText))
+        {
+            glyphText.Refresh();
+        }
+    }
+
     public void ToggleTutorialText(bool show)
     {
         if (tutorialCanvas != null)
         {
-            if (!show)
+            if (!show && tutorialText != null)
             {
-                tutorialText.text = "";
+                if (tutorialText.TryGetComponent(out InputGlyphText glyphText))
+                {
+                    glyphText.Clear();
+                }
+                else
+                {
+                    tutorialText.text = "";
+                }
             }
             tutorialCanvas.gameObject.SetActive(show);
         }

@@ -1,10 +1,10 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.EventSystems;
 using TMPro;
 
 public class MenuButtonSlot : MonoBehaviour, ISelectHandler
 {
-    [Header("¼³¸íÃ¢")]
+    [Header("ì„¤ëª…ì°½")]
     public TextMeshProUGUI itemName;
     public TextMeshProUGUI itemDesc;
     public string nameEnum;
@@ -22,7 +22,30 @@ public class MenuButtonSlot : MonoBehaviour, ISelectHandler
 
     void ISelectHandler.OnSelect(BaseEventData eventData)
     {
-        itemName.text = nameText;
-        itemDesc.text = descText;
+        if (itemName != null)
+        {
+            InputGlyphText nameGlyph = InputGlyphText.AttachOrGet(itemName);
+            if (!string.IsNullOrEmpty(nameEnum))
+            {
+                nameGlyph.SetLocalizationKey(nameEnum, nameText);
+            }
+            else
+            {
+                nameGlyph.SetTemplate(nameText);
+            }
+        }
+
+        if (itemDesc != null)
+        {
+            InputGlyphText descGlyph = InputGlyphText.AttachOrGet(itemDesc);
+            if (!string.IsNullOrEmpty(descEnum))
+            {
+                descGlyph.SetLocalizationKey(descEnum, descText);
+            }
+            else
+            {
+                descGlyph.SetTemplate(descText);
+            }
+        }
     }
 }

@@ -201,10 +201,8 @@ public class Inventory :MonoBehaviour
         selectedItem = _selectedItem;
         if (_selectedItem != null)
         {
-            string name = Parser.Instance.FindStringByEnum(_selectedItem.itemName.ToString());
-            string desc = Parser.Instance.FindStringByEnum(_selectedItem.itemDesc.ToString());
-            itemName.text = name;
-            itemDesc.text = desc;
+            InputGlyphText.AttachOrGet(itemName).SetLocalizationKey(_selectedItem.itemName.ToString());
+            InputGlyphText.AttachOrGet(itemDesc).SetLocalizationKey(_selectedItem.itemDesc.ToString());
 
             if (_selectedItem.itemType == EItemType.bible)
             {
@@ -248,12 +246,29 @@ public class Inventory :MonoBehaviour
     }
     public void TextBoxReset()
     {
-        itemName.text = "";
-        itemDesc.text = "";
+        ClearGlyphOrText(itemName);
+        ClearGlyphOrText(itemDesc);
         bibleCost.text = "";
         bibleLevel.text = "";
         weaponLevel.text = "";
         weaponStats.text = "";
+    }
+
+    private static void ClearGlyphOrText(TMP_Text target)
+    {
+        if (target == null)
+        {
+            return;
+        }
+
+        if (target.TryGetComponent(out InputGlyphText glyphText))
+        {
+            glyphText.Clear();
+        }
+        else
+        {
+            target.text = "";
+        }
     }
     public void SetSelectSlot(GameObject _gameObject)  // 인벤토리로 커서 보낼때 초기 위치로 세팅
     {
