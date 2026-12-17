@@ -26,6 +26,8 @@ namespace NightCastle.Editor.Localization
         private const string SilverFontGuid = "468fb1cb60ac98247808a58cf5b1ee0d";
         private const string TmpSettingsAssetPath = "Assets/TextMesh Pro/Resources/TMP Settings.asset";
         private const string DryRunReportFileName = "Font_Migration_DryRun.md";
+        private const string DefaultReplacementFontAssetPath = "Assets/Resources/Localization/Fonts/Silver_Latin.asset";
+        private const string LangNamesReplacementFontAssetPath = "Assets/Resources/Localization/Fonts/Silver_LangNames.asset";
 
         private static readonly string[] PilotPrefabAssetPaths =
         {
@@ -39,9 +41,10 @@ namespace NightCastle.Editor.Localization
             "Assets/Scenes/Title.unity"
         };
 
-        private static readonly string[] PilotFontKeys =
+        private static readonly string[] ExpectedActiveFontKeys =
         {
             "Silver_Latin",
+            "Silver_JP",
             "Silver_KR",
             "Silver_LangNames"
         };
@@ -86,6 +89,8 @@ namespace NightCastle.Editor.Localization
             public int UpdatedCount;
             public int AlreadyConfiguredCount;
             public int DeferredToPrefabCount;
+            public int FontsReplacedCount;
+            public int MeshRendererMaterialsReplacedCount;
             public readonly List<MigrationCandidate> Candidates = new List<MigrationCandidate>();
             public readonly Dictionary<string, int> ExcludedFontCounts = new Dictionary<string, int>(StringComparer.Ordinal);
             public readonly List<FontPlacementCheck> PilotFontChecks = new List<FontPlacementCheck>();
@@ -124,10 +129,12 @@ namespace NightCastle.Editor.Localization
         public static void ApplyAllSilverFontMigration()
         {
             string message =
-                "프로젝트 전체 Prefab 및 Scene의 Silver.asset 참조 TMP_Text에 LocalizedFont를 일괄 부착합니다.\n\n" +
-                "주의: Phase 3 파일럿 단계에서는 '5. Apply Silver Font Migration (Pilot Only)'만 사용하며,\n" +
-                "이 전체 일괄 마이그레이션 메뉴는 Phase 4에서 실행합니다.\n\n" +
-                "정말 프로젝트 전체 에셋에 적용하시겠습니까?";
+                "프로젝트 전체 Prefab 및 Scene의 Silver.asset 참조 TMP_Text에 대해 Phase 4 전체 마이그레이션을 실행합니다.\n\n" +
+                "• 모든 Silver 참조 TMP_Text에 LocalizedFont를 부착(또는 유지)합니다.\n" +
+                "• 직렬화된 m_fontAsset / m_sharedMaterial 및 3D TextMeshPro의 MeshRenderer 머티리얼을\n" +
+                "  Silver_Latin(일반) / Silver_LangNames(언어 드롭다운·표시)로 교체해 레거시 Silver.asset 참조를 0건으로 정리합니다.\n" +
+                "• DOSGothic SDF(57건) 및 TMP_SpriteAsset(font_image 등)은 절대 변경하지 않습니다.\n\n" +
+                "계속 진행하시겠습니까?";
 
             if (!EditorUtility.DisplayDialog("Phase 4 - All Project Silver Font Migration", message, "전체 적용", "취소"))
             {
@@ -167,6 +174,25 @@ namespace NightCastle.Editor.Localization
             {
                 Debug.LogError($"[LocalizationFontMigrationTool] '{silverFontPath}'에서 Silver.asset을 로드하지 못했습니다.");
                 return;
+            }
+
+            TMP_FontAsset defaultReplacementFont = null;
+            TMP_FontAsset langNamesReplacementFont = null;
+            bool replaceSerializedSilverReferences = mode == MigrationMode.ApplyAll;
+
+            if (replaceSerializedSilverReferences)
+            {
+                defaultReplacementFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(DefaultReplacementFontAssetPath);
+                langNamesReplacementFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(LangNamesReplacementFontAssetPath);
+
+                if (defaultReplacementFont == null || langNamesReplacementFont == null)
+                {
+                    Debug.LogError(
+                        $"[LocalizationFontMigrationTool] Phase 4 전체 마이그레이션에 필요한 교체 폰트를 찾지 못했습니다.\n" +
+                        $"- Silver_Latin ({DefaultReplacementFontAssetPath}): {(defaultReplacementFont != null ? "OK" : "MISSING")}\n" +
+                        $"- Silver_LangNames ({LangNamesReplacementFontAssetPath}): {(langNamesReplacementFont != null ? "OK" : "MISSING")}");
+                    return;
+                }
             }
 
             bool isDefaultFontSilver = IsTmpSettingsDefaultFontSilver(silverFont);
@@ -241,6 +267,9 @@ namespace NightCastle.Editor.Localization
                     ProcessPrefab(
                         prefabPath,
                         silverFont,
+                        defaultReplacementFont,
+                        langNamesReplacementFont,
+                        replaceSerializedSilverReferences,
                         isDefaultFontSilver,
                         silverMaterials,
                         applyChanges,
@@ -248,7 +277,10 @@ namespace NightCastle.Editor.Localization
                         processedPrefabSet,
                         report);
 
-                    processedPrefabSet.Add(prefabPath);
+                    if (applyChanges)
+                    {
+                        processedPrefabSet.Add(prefabPath);
+                    }
                 }
 
                 // Prefab 저장이 있었으면 Scene 열기 전에 AssetDatabase를 동기화
@@ -270,6 +302,9 @@ namespace NightCastle.Editor.Localization
                     ProcessScene(
                         scenePath,
                         silverFont,
+                        defaultReplacementFont,
+                        langNamesReplacementFont,
+                        replaceSerializedSilverReferences,
                         isDefaultFontSilver,
                         silverMaterials,
                         applyChanges,
@@ -308,6 +343,9 @@ namespace NightCastle.Editor.Localization
         private static void ProcessPrefab(
             string prefabPath,
             TMP_FontAsset silverFont,
+            TMP_FontAsset defaultReplacementFont,
+            TMP_FontAsset langNamesReplacementFont,
+            bool replaceSerializedSilverReferences,
             bool isDefaultFontSilver,
             HashSet<Material> silverMaterials,
             bool applyChanges,
@@ -336,6 +374,9 @@ namespace NightCastle.Editor.Localization
                             assetType: "Prefab",
                             assetPath: prefabPath,
                             silverFont: silverFont,
+                            defaultReplacementFont: defaultReplacementFont,
+                            langNamesReplacementFont: langNamesReplacementFont,
+                            replaceSerializedSilverReferences: replaceSerializedSilverReferences,
                             isDefaultFontSilver: isDefaultFontSilver,
                             silverMaterials: silverMaterials,
                             langNamesTargets: langNamesTargets,
@@ -371,6 +412,9 @@ namespace NightCastle.Editor.Localization
         private static void ProcessScene(
             string scenePath,
             TMP_FontAsset silverFont,
+            TMP_FontAsset defaultReplacementFont,
+            TMP_FontAsset langNamesReplacementFont,
+            bool replaceSerializedSilverReferences,
             bool isDefaultFontSilver,
             HashSet<Material> silverMaterials,
             bool applyChanges,
@@ -406,6 +450,9 @@ namespace NightCastle.Editor.Localization
                                 assetType: "Scene",
                                 assetPath: scenePath,
                                 silverFont: silverFont,
+                                defaultReplacementFont: defaultReplacementFont,
+                                langNamesReplacementFont: langNamesReplacementFont,
+                                replaceSerializedSilverReferences: replaceSerializedSilverReferences,
                                 isDefaultFontSilver: isDefaultFontSilver,
                                 silverMaterials: silverMaterials,
                                 langNamesTargets: langNamesTargets,
@@ -438,6 +485,9 @@ namespace NightCastle.Editor.Localization
             string assetType,
             string assetPath,
             TMP_FontAsset silverFont,
+            TMP_FontAsset defaultReplacementFont,
+            TMP_FontAsset langNamesReplacementFont,
+            bool replaceSerializedSilverReferences,
             bool isDefaultFontSilver,
             HashSet<Material> silverMaterials,
             Dictionary<TMP_Text, string> langNamesTargets,
@@ -487,6 +537,8 @@ namespace NightCastle.Editor.Localization
 
             LocalizedFont existing = tmp.GetComponent<LocalizedFont>();
             bool modified = false;
+            bool deferredToPrefab = false;
+            bool effectiveUseLanguageNames = desiredUseLanguageNames;
             string actionTaken;
 
             if (existing != null)
@@ -494,20 +546,23 @@ namespace NightCastle.Editor.Localization
                 bool currentFlag = ReadUseLanguageNamesFontFlag(existing);
                 if (currentFlag == desiredUseLanguageNames)
                 {
+                    effectiveUseLanguageNames = currentFlag;
                     actionTaken = "AlreadyConfigured";
                     report.AlreadyConfiguredCount++;
                 }
                 else
                 {
-                    // PrefabInstance에서 이미 설정된 경우(예: Option.prefab의 caption/itemText)
+                    // PrefabInstance에서 이미 true로 설정된 경우(예: Option.prefab의 caption/itemText)
                     // 씬에서 false로 덮어쓰지 않고, true 승격이 필요한 경우에만 갱신
                     if (isPartOfPrefabInstance && currentFlag && !desiredUseLanguageNames)
                     {
+                        effectiveUseLanguageNames = true;
                         actionTaken = "AlreadyConfigured";
                         report.AlreadyConfiguredCount++;
                     }
                     else
                     {
+                        effectiveUseLanguageNames = desiredUseLanguageNames;
                         actionTaken = applyChanges ? "Updated" : "WouldUpdate";
                         report.UpdatedCount++;
                         if (applyChanges)
@@ -530,6 +585,7 @@ namespace NightCastle.Editor.Localization
 
                 if (shouldDeferToSourcePrefab)
                 {
+                    deferredToPrefab = true;
                     actionTaken = "DeferredToPrefab";
                     report.DeferredToPrefabCount++;
                 }
@@ -557,6 +613,31 @@ namespace NightCastle.Editor.Localization
                 }
             }
 
+            // Phase 4 전체 마이그레이션: 직렬화된 Silver.asset 폰트·머티리얼 및 3D TextMeshPro MeshRenderer 머티리얼 교체
+            if (applyChanges && replaceSerializedSilverReferences && !deferredToPrefab)
+            {
+                TMP_FontAsset replacementFont = effectiveUseLanguageNames
+                    ? langNamesReplacementFont
+                    : defaultReplacementFont;
+
+                if (ReplaceSerializedSilverReferences(
+                        tmp,
+                        replacementFont,
+                        silverFont,
+                        isDefaultFontSilver,
+                        silverMaterials,
+                        out bool replacedMeshRendererMaterial))
+                {
+                    modified = true;
+                    report.FontsReplacedCount++;
+                    if (replacedMeshRendererMaterial)
+                    {
+                        report.MeshRendererMaterialsReplacedCount++;
+                    }
+                    actionTaken += "+FontReplaced";
+                }
+            }
+
             report.Candidates.Add(new MigrationCandidate
             {
                 AssetType = assetType,
@@ -565,13 +646,94 @@ namespace NightCastle.Editor.Localization
                 ComponentType = tmp.GetType().Name,
                 Ownership = isPartOfPrefabInstance ? "PrefabInstance" : "Native",
                 SourcePrefabPath = sourcePrefabPath ?? string.Empty,
-                UseLanguageNamesFont = desiredUseLanguageNames,
+                UseLanguageNamesFont = effectiveUseLanguageNames,
                 LanguageNamesReason = langNamesReason,
                 ActionTaken = actionTaken,
                 IsInactive = IsInactiveInHierarchy(tmp.transform)
             });
 
             return modified;
+        }
+
+        private static bool ReplaceSerializedSilverReferences(
+            TMP_Text tmp,
+            TMP_FontAsset replacementFont,
+            TMP_FontAsset silverFont,
+            bool isDefaultFontSilver,
+            HashSet<Material> silverMaterials,
+            out bool replacedMeshRendererMaterial)
+        {
+            replacedMeshRendererMaterial = false;
+            if (tmp == null || replacementFont == null)
+            {
+                return false;
+            }
+
+            bool changed = false;
+            Material replacementMaterial = replacementFont.material;
+
+            using (SerializedObject tmpSo = new SerializedObject(tmp))
+            {
+                SerializedProperty fontAssetProp = tmpSo.FindProperty("m_fontAsset");
+                if (fontAssetProp != null)
+                {
+                    TMP_FontAsset currentFont = fontAssetProp.objectReferenceValue as TMP_FontAsset;
+                    if (currentFont == silverFont || (currentFont == null && isDefaultFontSilver))
+                    {
+                        fontAssetProp.objectReferenceValue = replacementFont;
+                        changed = true;
+                    }
+                }
+
+                SerializedProperty sharedMatProp = tmpSo.FindProperty("m_sharedMaterial");
+                if (sharedMatProp != null && replacementMaterial != null)
+                {
+                    Material currentMat = sharedMatProp.objectReferenceValue as Material;
+                    if (currentMat == null || silverMaterials.Contains(currentMat))
+                    {
+                        sharedMatProp.objectReferenceValue = replacementMaterial;
+                        changed = true;
+                    }
+                }
+
+                if (changed)
+                {
+                    tmpSo.ApplyModifiedPropertiesWithoutUndo();
+                }
+            }
+
+            // 3D TextMeshPro(Blocked.prefab, DamageNumber.prefab 등)의 MeshRenderer.m_Materials 슬롯에 남은 Silver Material도 함께 교체
+            MeshRenderer meshRenderer = tmp.GetComponent<MeshRenderer>();
+            if (meshRenderer != null && replacementMaterial != null)
+            {
+                using (SerializedObject mrSo = new SerializedObject(meshRenderer))
+                {
+                    SerializedProperty materialsProp = mrSo.FindProperty("m_Materials");
+                    if (materialsProp != null && materialsProp.isArray)
+                    {
+                        bool mrChanged = false;
+                        for (int i = 0; i < materialsProp.arraySize; i++)
+                        {
+                            SerializedProperty elem = materialsProp.GetArrayElementAtIndex(i);
+                            Material slotMat = elem != null ? elem.objectReferenceValue as Material : null;
+                            if (slotMat != null && silverMaterials.Contains(slotMat))
+                            {
+                                elem.objectReferenceValue = replacementMaterial;
+                                mrChanged = true;
+                            }
+                        }
+
+                        if (mrChanged)
+                        {
+                            mrSo.ApplyModifiedPropertiesWithoutUndo();
+                            replacedMeshRendererMaterial = true;
+                            changed = true;
+                        }
+                    }
+                }
+            }
+
+            return changed;
         }
 
         private static Dictionary<TMP_Text, string> CollectLanguageNamesTextTargets(GameObject[] roots)
@@ -659,9 +821,9 @@ namespace NightCastle.Editor.Localization
         private static void CheckPilotFontPlacement(MigrationReport report)
         {
             string projectRoot = LocalizationPipelinePaths.GetProjectRoot();
-            for (int i = 0; i < PilotFontKeys.Length; i++)
+            for (int i = 0; i < ExpectedActiveFontKeys.Length; i++)
             {
-                string key = PilotFontKeys[i];
+                string key = ExpectedActiveFontKeys[i];
                 string resourcesPath = LocalizationPipelinePaths.ToFullPath(
                     projectRoot,
                     "Assets/Resources/Localization/Fonts/" + key + ".asset");
@@ -996,6 +1158,10 @@ namespace NightCastle.Editor.Localization
             sb.AppendLine($"[LocalizationFontMigrationTool] 마이그레이션 적용 완료 ({modeLabel}).");
             sb.AppendLine($"- 스캔: Prefab {report.PrefabsScanned}개, Scene {report.ScenesScanned}개, 수정 저장된 에셋: {report.AssetsModified}개");
             sb.AppendLine($"- Silver TMP_Text: {report.Candidates.Count}건 (Added: {report.AddedCount}, Updated: {report.UpdatedCount}, AlreadyConfigured: {report.AlreadyConfiguredCount}, DeferredToPrefab: {report.DeferredToPrefabCount}, useLanguageNamesFont=true: {langNamesCount})");
+            if (report.Mode == MigrationMode.ApplyAll)
+            {
+                sb.AppendLine($"- 레거시 Silver 참조 교체: TMP_Text {report.FontsReplacedCount}건, 3D MeshRenderer 머티리얼 {report.MeshRendererMaterialsReplacedCount}건 → Silver_Latin / Silver_LangNames");
+            }
             sb.AppendLine($"- 제외된 DOSGothic SDF: {dosGothicCount}건");
 
             if (report.ModifiedAssetPaths.Count > 0)

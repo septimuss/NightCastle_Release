@@ -20,6 +20,27 @@ namespace NightCastle.Editor.Localization
         private const string OutputRelativeDir = "Docs/Localization";
         private const string CsvFileName = "Silver_References.csv";
         private const string SummaryFileName = "Silver_Materials_Summary.md";
+        private const int ExpectedDosGothicSdfCount = 57;
+
+        private static readonly string[] SplitSilverFontPrefixes =
+        {
+            "Silver_Latin",
+            "Silver_JP",
+            "Silver_KR",
+            "Silver_CHT",
+            "Silver_CHS",
+            "Silver_LangNames"
+        };
+
+        private static readonly HashSet<string> ScannedRawGuidExtensions = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ".unity",
+            ".prefab",
+            ".mat",
+            ".asset",
+            ".controller",
+            ".anim"
+        };
 
         private static readonly string[] InspectedTmpKeywords =
         {
@@ -59,6 +80,14 @@ namespace NightCastle.Editor.Localization
             public int SceneUsageCount;
         }
 
+        private sealed class ResidualReferenceHit
+        {
+            public string Category;
+            public string RelativePath;
+            public int LineNumber;
+            public string Detail;
+        }
+
         private sealed class TmpSettingsSnapshot
         {
             public bool AssetFound;
@@ -89,22 +118,28 @@ namespace NightCastle.Editor.Localization
             }
 
             string silverFontPath = AssetDatabase.GUIDToAssetPath(SilverFontGuid);
+            TMP_FontAsset silverFont = !string.IsNullOrEmpty(silverFontPath)
+                ? AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(silverFontPath)
+                : null;
+
+            List<string> scanWarnings = new List<string>();
             if (string.IsNullOrEmpty(silverFontPath))
             {
-                Debug.LogError($"[LocalizationReferenceScanner] GUID '{SilverFontGuid}'에 해당하는 Silver.asset 경로를 찾을 수 없습니다.");
-                return;
+                silverFontPath = "(Not Found / Removed)";
+                scanWarnings.Add($"GUID '{SilverFontGuid}'에 해당하는 Silver.asset을 찾지 못했습니다 (삭제된 경우 정상 — 원시 GUID 및 스크립트 잔여 참조 검사는 계속 진행).");
             }
-
-            TMP_FontAsset silverFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(silverFontPath);
-            if (silverFont == null)
+            else if (silverFont == null)
             {
-                Debug.LogError($"[LocalizationReferenceScanner] '{silverFontPath}'에서 TMP_FontAsset을 로드하지 못했습니다. git lfs pull 상태를 확인하세요.");
-                return;
+                scanWarnings.Add($"'{silverFontPath}'에서 TMP_FontAsset 로드 실패 — 원시 GUID 및 스크립트 잔여 참조 검사는 계속 진행합니다.");
             }
 
             TmpSettingsSnapshot tmpSettingsSnapshot = InspectTmpSettings(silverFont);
-            HashSet<Texture> silverAtlasTextures = CollectSilverAtlasTextures(silverFont);
-            Dictionary<Material, MaterialSummaryInfo> silverMaterials = DiscoverSilverMaterials(silverFont, silverFontPath, silverAtlasTextures);
+            HashSet<Texture> silverAtlasTextures = silverFont != null
+                ? CollectSilverAtlasTextures(silverFont)
+                : new HashSet<Texture>();
+            Dictionary<Material, MaterialSummaryInfo> silverMaterials = silverFont != null
+                ? DiscoverSilverMaterials(silverFont, silverFontPath, silverAtlasTextures)
+                : new Dictionary<Material, MaterialSummaryInfo>();
 
             List<string> prefabPaths = AssetDatabase.FindAssets("t:Prefab", new[] { "Assets" })
                 .Select(AssetDatabase.GUIDToAssetPath)
@@ -122,7 +157,6 @@ namespace NightCastle.Editor.Localization
 
             List<ReferenceRow> rows = new List<ReferenceRow>();
             Dictionary<string, int> otherFontUsageCounts = new Dictionary<string, int>(StringComparer.Ordinal);
-            List<string> scanWarnings = new List<string>();
             int totalTmpComponentsScanned = 0;
 
             SceneSetup[] originalSceneSetup = EditorSceneManager.GetSceneManagerSetup();
@@ -135,7 +169,7 @@ namespace NightCastle.Editor.Localization
                     string prefabPath = prefabPaths[i];
                     float progress = prefabPaths.Count > 0 ? (float)i / Math.Max(1, prefabPaths.Count + scenePaths.Count) : 0f;
                     EditorUtility.DisplayProgressBar(
-                        "Phase 0 - Scanning Silver References",
+                        "Phase 0/4 - Scanning Silver References",
                         $"Prefab ({i + 1}/{prefabPaths.Count}): {prefabPath}",
                         progress);
 
@@ -156,7 +190,7 @@ namespace NightCastle.Editor.Localization
                     string scenePath = scenePaths[i];
                     float progress = (float)(prefabPaths.Count + i) / Math.Max(1, prefabPaths.Count + scenePaths.Count);
                     EditorUtility.DisplayProgressBar(
-                        "Phase 0 - Scanning Silver References",
+                        "Phase 0/4 - Scanning Silver References",
                         $"Scene ({i + 1}/{scenePaths.Count}): {scenePath}",
                         progress);
 
@@ -177,8 +211,12 @@ namespace NightCastle.Editor.Localization
                 RestoreOriginalSceneSetup(originalSceneSetup);
             }
 
-            // Write outputs outside Assets/ (Docs/Localization/)
+            // 3. Scan serialized assets for raw legacy Silver GUID & Assets/Scripts/ for legacy Silver hardcoding
             string projectRoot = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
+            List<ResidualReferenceHit> rawGuidHits = ScanRawGuidReferences(projectRoot, silverFontPath);
+            List<ResidualReferenceHit> runtimeScriptHits = ScanRuntimeScriptsForLegacySilver(projectRoot);
+
+            // Write outputs outside Assets/ (Docs/Localization/)
             string outputDir = Path.Combine(projectRoot, OutputRelativeDir.Replace('/', Path.DirectorySeparatorChar));
             Directory.CreateDirectory(outputDir);
 
@@ -194,18 +232,43 @@ namespace NightCastle.Editor.Localization
                 silverMaterials,
                 rows,
                 otherFontUsageCounts,
+                rawGuidHits,
+                runtimeScriptHits,
                 prefabPaths.Count,
                 scenePaths.Count,
                 totalTmpComponentsScanned,
                 scanWarnings);
 
-            Debug.Log(
+            int dosGothicCount = otherFontUsageCounts.TryGetValue("DOSGothic SDF", out int dg) ? dg : 0;
+            bool isOutsideResources = silverFont == null ||
+                                      silverFontPath.IndexOf("/Resources/", StringComparison.OrdinalIgnoreCase) < 0;
+            bool phase4ZeroRefPass =
+                rows.Count == 0 &&
+                rawGuidHits.Count == 0 &&
+                runtimeScriptHits.Count == 0 &&
+                !tmpSettingsSnapshot.IsDefaultFontSilver &&
+                isOutsideResources &&
+                dosGothicCount == ExpectedDosGothicSdfCount;
+
+            string logMsg =
                 $"[LocalizationReferenceScanner] 스캔 완료 (읽기 전용).\n" +
-                $"- Silver.asset: {silverFontPath}\n" +
+                $"- Silver.asset: {silverFontPath} (Resources 외부 격리: {(isOutsideResources ? "YES" : "NO")})\n" +
+                $"- TMP Settings 기본 폰트: {tmpSettingsSnapshot.DefaultFontName} (Silver 여부: {(tmpSettingsSnapshot.IsDefaultFontSilver ? "Yes" : "No")})\n" +
                 $"- 스캔 범위: Prefab {prefabPaths.Count}개, Scene {scenePaths.Count}개, 전체 TMP_Text {totalTmpComponentsScanned}개\n" +
-                $"- Silver 참조 기록: {rows.Count}건, 고유 Silver 머티리얼: {silverMaterials.Count}종\n" +
+                $"- 레거시 Silver 참조: TMP_Text {rows.Count}건 / 원시 GUID {rawGuidHits.Count}건 / 런타임 스크립트 {runtimeScriptHits.Count}건\n" +
+                $"- DOSGothic SDF 보존: {dosGothicCount}건 (기준 {ExpectedDosGothicSdfCount}건)\n" +
+                $"- Phase 4 레거시 참조 0건 게이트: {(phase4ZeroRefPass ? "PASS" : "CHECK REQUIRED")}\n" +
                 $"- 출력 CSV: {csvOutputPath}\n" +
-                $"- 출력 요약: {summaryOutputPath}");
+                $"- 출력 요약: {summaryOutputPath}";
+
+            if (phase4ZeroRefPass)
+            {
+                Debug.Log(logMsg);
+            }
+            else
+            {
+                Debug.LogWarning(logMsg);
+            }
         }
 
         private static bool HasAnyDirtyOpenScene()
@@ -387,8 +450,10 @@ namespace NightCastle.Editor.Localization
                                     silverAtlasTextures.Contains(mat.GetTexture("_MainTex"));
 
                 string fileName = Path.GetFileNameWithoutExtension(matPath);
-                bool matchesName = (!string.IsNullOrEmpty(mat.name) && mat.name.IndexOf("Silver", StringComparison.OrdinalIgnoreCase) >= 0) ||
-                                   (!string.IsNullOrEmpty(fileName) && fileName.IndexOf("Silver", StringComparison.OrdinalIgnoreCase) >= 0);
+                bool isSplitFontName = IsSplitSilverFontName(mat.name) || IsSplitSilverFontName(fileName);
+                bool matchesName = !isSplitFontName &&
+                                   ((!string.IsNullOrEmpty(mat.name) && mat.name.IndexOf("Silver", StringComparison.OrdinalIgnoreCase) >= 0) ||
+                                    (!string.IsNullOrEmpty(fileName) && fileName.IndexOf("Silver", StringComparison.OrdinalIgnoreCase) >= 0));
 
                 if (!matchesAtlas && !matchesName)
                 {
@@ -665,7 +730,7 @@ namespace NightCastle.Editor.Localization
             TMP_FontAsset assignedFont = tmp.font;
             Material assignedSharedMaterial = tmp.fontSharedMaterial;
 
-            bool isExplicitSilverFont = assignedFont == silverFont;
+            bool isExplicitSilverFont = silverFont != null && assignedFont == silverFont;
             bool isImplicitSilverFont = assignedFont == null && isDefaultFontSilver;
             bool isSilverMaterial = assignedSharedMaterial != null && silverMaterials.ContainsKey(assignedSharedMaterial);
 
@@ -681,12 +746,13 @@ namespace NightCastle.Editor.Localization
             }
 
             TMP_FontAsset effectiveFont = assignedFont != null ? assignedFont : (isImplicitSilverFont ? silverFont : null);
-            Material defaultFontMaterial = effectiveFont != null ? effectiveFont.material : silverFont.material;
+            Material silverDefaultMaterial = silverFont != null ? silverFont.material : null;
+            Material defaultFontMaterial = effectiveFont != null ? effectiveFont.material : silverDefaultMaterial;
             Material effectiveMaterial = assignedSharedMaterial != null ? assignedSharedMaterial : defaultFontMaterial;
 
             bool isDefaultMaterial = assignedSharedMaterial == null ||
                                      (defaultFontMaterial != null && assignedSharedMaterial == defaultFontMaterial) ||
-                                     (silverFont.material != null && assignedSharedMaterial == silverFont.material);
+                                     (silverDefaultMaterial != null && assignedSharedMaterial == silverDefaultMaterial);
 
             if (effectiveMaterial != null)
             {
@@ -724,7 +790,8 @@ namespace NightCastle.Editor.Localization
             }
             else if (isImplicitSilverFont)
             {
-                fontName = $"{silverFont.name} (Default via TMP Settings)";
+                string defaultName = silverFont != null ? silverFont.name : "Silver";
+                fontName = $"{defaultName} (Default via TMP Settings)";
             }
             else
             {
@@ -817,6 +884,220 @@ namespace NightCastle.Editor.Localization
             return "\"" + value.Replace("\"", "\"\"") + "\"";
         }
 
+        private static bool IsSplitSilverFontName(string name)
+        {
+            if (string.IsNullOrEmpty(name))
+            {
+                return false;
+            }
+
+            for (int i = 0; i < SplitSilverFontPrefixes.Length; i++)
+            {
+                if (name.IndexOf(SplitSilverFontPrefixes[i], StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private static List<ResidualReferenceHit> ScanRawGuidReferences(string projectRoot, string silverFontAssetPath)
+        {
+            List<ResidualReferenceHit> hits = new List<ResidualReferenceHit>();
+            string assetsFullDir = Path.Combine(projectRoot, "Assets");
+            if (!Directory.Exists(assetsFullDir))
+            {
+                return hits;
+            }
+
+            string normalizedSilverPath = !string.IsNullOrEmpty(silverFontAssetPath)
+                ? silverFontAssetPath.Replace('\\', '/')
+                : string.Empty;
+
+            string[] allFiles = Directory.GetFiles(assetsFullDir, "*.*", SearchOption.AllDirectories)
+                .OrderBy(p => p, StringComparer.OrdinalIgnoreCase)
+                .ToArray();
+
+            for (int i = 0; i < allFiles.Length; i++)
+            {
+                string fullPath = allFiles[i];
+                string ext = Path.GetExtension(fullPath);
+                if (!ScannedRawGuidExtensions.Contains(ext))
+                {
+                    continue;
+                }
+
+                string relPath = fullPath.Substring(projectRoot.Length + 1).Replace('\\', '/');
+                if (!string.IsNullOrEmpty(normalizedSilverPath) &&
+                    string.Equals(relPath, normalizedSilverPath, StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                string content;
+                try
+                {
+                    content = File.ReadAllText(fullPath, Encoding.UTF8);
+                }
+                catch
+                {
+                    continue;
+                }
+
+                if (content.IndexOf(SilverFontGuid, StringComparison.OrdinalIgnoreCase) < 0)
+                {
+                    continue;
+                }
+
+                string category = ClassifyAssetCategory(relPath, ext);
+                string[] lines = content.Split('\n');
+                int matchCount = 0;
+                int firstLine = 0;
+                string firstLinePreview = string.Empty;
+
+                for (int l = 0; l < lines.Length; l++)
+                {
+                    if (lines[l].IndexOf(SilverFontGuid, StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        matchCount++;
+                        if (firstLine == 0)
+                        {
+                            firstLine = l + 1;
+                            firstLinePreview = lines[l].Trim();
+                            if (firstLinePreview.Length > 100)
+                            {
+                                firstLinePreview = firstLinePreview.Substring(0, 100) + "...";
+                            }
+                        }
+                    }
+                }
+
+                hits.Add(new ResidualReferenceHit
+                {
+                    Category = category,
+                    RelativePath = relPath,
+                    LineNumber = firstLine,
+                    Detail = $"GUID {matchCount}회 출현 (최초 L{firstLine}: `{firstLinePreview}`)"
+                });
+            }
+
+            return hits;
+        }
+
+        private static string ClassifyAssetCategory(string relPath, string ext)
+        {
+            if (string.Equals(relPath, TmpSettingsAssetPath, StringComparison.OrdinalIgnoreCase))
+            {
+                return "TMP Settings";
+            }
+
+            if (string.Equals(ext, ".unity", StringComparison.OrdinalIgnoreCase)) return "Scene";
+            if (string.Equals(ext, ".prefab", StringComparison.OrdinalIgnoreCase)) return "Prefab";
+            if (string.Equals(ext, ".mat", StringComparison.OrdinalIgnoreCase)) return "Material";
+            return "Asset";
+        }
+
+        private static List<ResidualReferenceHit> ScanRuntimeScriptsForLegacySilver(string projectRoot)
+        {
+            List<ResidualReferenceHit> hits = new List<ResidualReferenceHit>();
+            string scriptsFullDir = Path.Combine(projectRoot, "Assets", "Scripts");
+            if (!Directory.Exists(scriptsFullDir))
+            {
+                return hits;
+            }
+
+            string[] scriptFiles = Directory.GetFiles(scriptsFullDir, "*.cs", SearchOption.AllDirectories)
+                .OrderBy(p => p, StringComparer.OrdinalIgnoreCase)
+                .ToArray();
+
+            for (int i = 0; i < scriptFiles.Length; i++)
+            {
+                string fullPath = scriptFiles[i];
+                string relPath = fullPath.Substring(projectRoot.Length + 1).Replace('\\', '/');
+                string[] lines;
+                try
+                {
+                    lines = File.ReadAllLines(fullPath, Encoding.UTF8);
+                }
+                catch
+                {
+                    continue;
+                }
+
+                for (int l = 0; l < lines.Length; l++)
+                {
+                    string line = lines[l];
+                    bool hasGuid = line.IndexOf(SilverFontGuid, StringComparison.OrdinalIgnoreCase) >= 0;
+                    bool hasLegacySilverToken = !hasGuid && ContainsLegacySilverToken(line);
+
+                    if (hasGuid || hasLegacySilverToken)
+                    {
+                        string trimmed = line.Trim();
+                        if (trimmed.Length > 100)
+                        {
+                            trimmed = trimmed.Substring(0, 100) + "...";
+                        }
+
+                        hits.Add(new ResidualReferenceHit
+                        {
+                            Category = "RuntimeScript",
+                            RelativePath = relPath,
+                            LineNumber = l + 1,
+                            Detail = hasGuid
+                                ? $"레거시 GUID 참조: `{trimmed}`"
+                                : $"레거시 'Silver' 참조 의심: `{trimmed}`"
+                        });
+                    }
+                }
+            }
+
+            return hits;
+        }
+
+        private static bool ContainsLegacySilverToken(string line)
+        {
+            if (string.IsNullOrEmpty(line) || line.IndexOf("Silver", StringComparison.OrdinalIgnoreCase) < 0)
+            {
+                return false;
+            }
+
+            // 분할 폰트 키(Silver_Latin, Silver_JP, Silver_KR, Silver_CHT, Silver_CHS, Silver_LangNames)는 정상 참조이므로 제외
+            string masked = line;
+            for (int i = 0; i < SplitSilverFontPrefixes.Length; i++)
+            {
+                masked = ReplaceCaseInsensitive(masked, SplitSilverFontPrefixes[i], string.Empty);
+            }
+
+            return masked.IndexOf("Silver", StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+        private static string ReplaceCaseInsensitive(string source, string oldValue, string newValue)
+        {
+            if (string.IsNullOrEmpty(source) || string.IsNullOrEmpty(oldValue))
+            {
+                return source;
+            }
+
+            StringBuilder sb = new StringBuilder(source.Length);
+            int pos = 0;
+            while (pos < source.Length)
+            {
+                int idx = source.IndexOf(oldValue, pos, StringComparison.OrdinalIgnoreCase);
+                if (idx < 0)
+                {
+                    sb.Append(source, pos, source.Length - pos);
+                    break;
+                }
+
+                sb.Append(source, pos, idx - pos);
+                sb.Append(newValue);
+                pos = idx + oldValue.Length;
+            }
+
+            return sb.ToString();
+        }
+
         private static void WriteMaterialsSummaryMarkdown(
             string summaryPath,
             TMP_FontAsset silverFont,
@@ -825,6 +1106,8 @@ namespace NightCastle.Editor.Localization
             Dictionary<Material, MaterialSummaryInfo> silverMaterials,
             List<ReferenceRow> rows,
             Dictionary<string, int> otherFontUsageCounts,
+            List<ResidualReferenceHit> rawGuidHits,
+            List<ResidualReferenceHit> runtimeScriptHits,
             int prefabCount,
             int sceneCount,
             int totalTmpComponentsScanned,
@@ -833,6 +1116,16 @@ namespace NightCastle.Editor.Localization
             int prefabRefCount = rows.Count(r => string.Equals(r.AssetType, "Prefab", StringComparison.Ordinal));
             int sceneRefCount = rows.Count(r => string.Equals(r.AssetType, "Scene", StringComparison.Ordinal));
             int inactiveRefCount = rows.Count(r => r.IsInactive);
+            int dosGothicCount = otherFontUsageCounts.TryGetValue("DOSGothic SDF", out int dg) ? dg : 0;
+            bool isOutsideResources = silverFont == null ||
+                                      silverFontPath.IndexOf("/Resources/", StringComparison.OrdinalIgnoreCase) < 0;
+            bool phase4ZeroRefPass =
+                rows.Count == 0 &&
+                rawGuidHits.Count == 0 &&
+                runtimeScriptHits.Count == 0 &&
+                !tmpSettings.IsDefaultFontSilver &&
+                isOutsideResources &&
+                dosGothicCount == ExpectedDosGothicSdfCount;
 
             List<MaterialSummaryInfo> orderedMaterials = silverMaterials.Values
                 .OrderByDescending(m => m.IsDefaultMaterial)
@@ -841,16 +1134,29 @@ namespace NightCastle.Editor.Localization
                 .ToList();
 
             StringBuilder sb = new StringBuilder(4096);
-            sb.AppendLine("# Phase 0: Silver Font & Materials Summary");
+            sb.AppendLine("# Phase 0/4: Silver Font & Materials Summary");
             sb.AppendLine();
             sb.AppendLine($"> 생성 시각: `{DateTime.Now:yyyy-MM-dd HH:mm:ss}`  ");
             sb.AppendLine($"> 스캔 도구: `{MenuPath}` (Read-Only)");
             sb.AppendLine();
 
+            sb.AppendLine("## 0. Phase 4 레거시 `Silver.asset` 참조 0건 게이트 점검");
+            sb.AppendLine();
+            sb.AppendLine("| 검증 항목 | 현재 값 | 목표 기준 | 판정 |");
+            sb.AppendLine("|---|---|---|---|");
+            sb.AppendLine($"| **`TMP_Text` 레거시 Silver 참조** | `{rows.Count}`건 | `0`건 | **{(rows.Count == 0 ? "PASS" : "FAIL")}** |");
+            sb.AppendLine($"| **에셋 원시 GUID(`{SilverFontGuid}`) 잔여 참조** | `{rawGuidHits.Count}`개 파일 | `0`건 (Scene/Prefab/Material/TMP Settings 포함) | **{(rawGuidHits.Count == 0 ? "PASS" : "FAIL")}** |");
+            sb.AppendLine($"| **런타임 스크립트(`Assets/Scripts/`) 레거시 Silver 참조** | `{runtimeScriptHits.Count}`건 | `0`건 | **{(runtimeScriptHits.Count == 0 ? "PASS" : "FAIL")}** |");
+            sb.AppendLine($"| **`TMP Settings.asset` 기본 폰트** | `{tmpSettings.DefaultFontName}` | `Silver_Latin` (Silver 아님) | **{(!tmpSettings.IsDefaultFontSilver ? "PASS" : "FAIL")}** |");
+            sb.AppendLine($"| **레거시 `Silver.asset` 위치** | `{silverFontPath}` | `Resources/` 외부 격리 (`Assets/Localization/Archive/` 등) | **{(isOutsideResources ? "PASS" : "FAIL")}** |");
+            sb.AppendLine($"| **`DOSGothic SDF` 보존 건수** | `{dosGothicCount}`건 | `{ExpectedDosGothicSdfCount}`건 유지 | **{(dosGothicCount == ExpectedDosGothicSdfCount ? "PASS" : "CHECK")}** |");
+            sb.AppendLine($"| **Phase 4 종합 판정** | **{(phase4ZeroRefPass ? "ALL PASS" : "PENDING")}** | 전 항목 PASS | **{(phase4ZeroRefPass ? "PASS" : "FAIL")}** |");
+            sb.AppendLine();
+
             sb.AppendLine("## 1. 조사 대상 및 스캔 개요");
             sb.AppendLine();
             sb.AppendLine($"- **Silver.asset 경로**: `{silverFontPath}` (GUID: `{SilverFontGuid}`)");
-            sb.AppendLine($"- **Silver.asset 기본 머티리얼**: `{(silverFont.material != null ? silverFont.material.name : "(None)")}`");
+            sb.AppendLine($"- **Silver.asset 기본 머티리얼**: `{(silverFont != null && silverFont.material != null ? silverFont.material.name : "(None)")}`");
             sb.AppendLine($"- **스캔 범위**: Prefab `{prefabCount}`개, Scene `{sceneCount}`개 (비활성 오브젝트 및 중첩 프리팹 포함)");
             sb.AppendLine($"- **전체 `TMP_Text` 컴포넌트 수**: `{totalTmpComponentsScanned}`개");
             sb.AppendLine($"- **Silver 참조 `TMP_Text` 총계**: `{rows.Count}`개 (Prefab `{prefabRefCount}`개 / Scene `{sceneRefCount}`개 / 비활성 `{inactiveRefCount}`개)");
@@ -899,9 +1205,6 @@ namespace NightCastle.Editor.Localization
             }
 
             sb.AppendLine();
-            sb.AppendLine("> **Phase 3 확인 포인트**: 위 표의 `Suggested {StyleKey}`를 검토·확정한 뒤, 언어별 폰트 프리셋 네이밍(`Silver_{Lang}_{StyleKey}` 등)의 기준으로 사용한다.");
-            sb.AppendLine();
-
             sb.AppendLine("## 4. 참고: 비-Silver 폰트 사용 `TMP_Text` 분포");
             sb.AppendLine();
             if (otherFontUsageCounts.Count == 0)
@@ -918,10 +1221,34 @@ namespace NightCastle.Editor.Localization
                 }
             }
 
+            sb.AppendLine();
+            sb.AppendLine($"## 5. 원시 GUID(`{SilverFontGuid}`) 및 런타임 스크립트 잔여 참조 ({rawGuidHits.Count + runtimeScriptHits.Count}건)");
+            sb.AppendLine();
+            if (rawGuidHits.Count == 0 && runtimeScriptHits.Count == 0)
+            {
+                sb.AppendLine("- 없음 (씬, 프리팹, 머티리얼, `TMP Settings.asset`, 런타임 스크립트 어디에도 레거시 `Silver.asset` 참조 없음)");
+            }
+            else
+            {
+                sb.AppendLine("| # | Category | Path | Line | Details |");
+                sb.AppendLine("|---:|---|---|---:|---|");
+                int idx = 0;
+                foreach (ResidualReferenceHit hit in rawGuidHits.Concat(runtimeScriptHits))
+                {
+                    idx++;
+                    sb.Append("| ").Append(idx)
+                      .Append(" | `").Append(EscapeMarkdownCell(hit.Category)).Append("` | `")
+                      .Append(EscapeMarkdownCell(hit.RelativePath)).Append("` | ")
+                      .Append(hit.LineNumber)
+                      .Append(" | ").Append(EscapeMarkdownCell(hit.Detail)).Append(" |")
+                      .AppendLine();
+                }
+            }
+
             if (scanWarnings.Count > 0)
             {
                 sb.AppendLine();
-                sb.AppendLine("## 5. 스캔 중 경고");
+                sb.AppendLine("## 6. 스캔 중 경고");
                 sb.AppendLine();
                 for (int i = 0; i < scanWarnings.Count; i++)
                 {

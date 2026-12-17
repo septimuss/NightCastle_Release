@@ -214,7 +214,7 @@ public static class FontManager
 
         if (desiredAsset == null)
         {
-            // 파일럿 단계에서 대상 폰트가 아직 없을 때는 기존 폰트(Silver.asset)를 안전하게 유지
+            // 대상 폰트가 아직 로드되지 않았을 때는 기존 컴포넌트 폰트를 안전하게 유지
             return false;
         }
 
