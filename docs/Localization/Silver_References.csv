@@ -1,0 +1,233 @@
+AssetType,AssetPath,HierarchyPath,ComponentType,FontName,MaterialName,IsDefaultMaterial,IsInactive
+Prefab,Assets/Resources/Prefabs/UI/BibleEnhanceButton.prefab,BibleEnhanceButton/Name,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/BibleEnhanceButton.prefab,BibleEnhanceButton/Level,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/BibleEnhanceButton.prefab,BibleEnhanceButton/Cost,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/Blocked.prefab,Blocked,TextMeshPro,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/DamageNumber.prefab,DamageNumber,TextMeshPro,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/DialogUI.prefab,DialogUI/EnochBox/EnochName/EnochNameText,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/DialogUI.prefab,DialogUI/EnochBox/EnochDialogText,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/DialogUI.prefab,DialogUI/OthersBox/OthersName/OthersNameText,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/DialogUI.prefab,DialogUI/OthersBox/OthersDialogText,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/DifficultySelectionUI.prefab,DifficultySelectionUI/Panel/Easy/Level,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/DifficultySelectionUI.prefab,DifficultySelectionUI/Panel/Normal/Level,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/DifficultySelectionUI.prefab,DifficultySelectionUI/Panel/Hard/Level,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/DifficultySelectionUI.prefab,DifficultySelectionUI/Panel/Cancel/Text (TMP),TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/DifficultySelectionUI.prefab,DifficultySelectionUI/Panel/CurrentDifficulty,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/DifficultySelectionUI.prefab,DifficultySelectionUI/Panel/SaveNotice,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/InGameUI.prefab,InGameUI/BossHpBar/Name,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/InGameUI.prefab,InGameUI/ClockBar/TimeDisplay/Times,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/InGameUI.prefab,InGameUI/ClockBar/TimeDisplay/Days,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/InGameUI.prefab,InGameUI/ItemGetDisplay/ItemName,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/InGameUI.prefab,InGameUI/ItemGetDisplay/ItemDescription,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/InGameUI.prefab,InGameUI/TutorialText,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/InGameUI.prefab,InGameUI/DayDisplay/DayText,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/InGameUI.prefab,InGameUI/TutorialOverlayUI/OverlayRoot/MessageBox/MessageText,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/InGameUI.prefab,InGameUI/TutorialVideoUI/RootPanel/ConfirmPromptText,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/Inn.prefab,Inn/BackGround/TopBar/TopText,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/Inn.prefab,Inn/MenuBox/Grid/Rest/RestText,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/Inn.prefab,Inn/MenuBox/Grid/Stay/StayText,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/Inn.prefab,Inn/MenuBox/Grid/Leave/LeaveText,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/Loading.prefab,Loading/LoadingText,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/MapUI.prefab,MapUI/MapUIPanel/CellIcon/Chapel/Text,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/MapUI.prefab,MapUI/MapUIPanel/CellIcon/EmptyChapel/Text,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/MapUI.prefab,MapUI/MapUIPanel/CellIcon/BossRoom/Text,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/MapUI.prefab,MapUI/MapUIPanel/CellIcon/Device/Text,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/MapUI.prefab,MapUI/MapUIPanel/CellIcon/HealingRoom/Text,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/MapUI.prefab,MapUI/MapUIPanel/CellIcon/DeviceDoor/Text,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/MapUI.prefab,MapUI/MapUIPanel/CellIcon/Breakable/Text,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/MapUI.prefab,MapUI/MapUIPanel/CellIcon/SunGate/Text,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/MapUI.prefab,MapUI/MapUIPanel/CellIcon/MoonGate/Text,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/MapUI.prefab,MapUI/MapUIPanel/MapControl/Navigate/Icon,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/MapUI.prefab,MapUI/MapUIPanel/MapControl/Navigate/Text,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/MapUI.prefab,MapUI/MapUIPanel/MapControl/ZoomIn/Icon,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/MapUI.prefab,MapUI/MapUIPanel/MapControl/ZoomIn/Text,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/MapUI.prefab,MapUI/MapUIPanel/MapControl/CloseMap/Icon,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/MapUI.prefab,MapUI/MapUIPanel/MapControl/CloseMap/Text,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/MapUI.prefab,MapUI/MapUIPanel/ChapelControl/Navigate/Text,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/MapUI.prefab,MapUI/MapUIPanel/ChapelControl/CloseMenu/Text,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/MapUI.prefab,MapUI/MapUIPanel/TopBar/TitleText,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/TopBar/TitleText,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/EquipBox/Sword/WeaponBox/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/EquipBox/Twohands/WeaponBox/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/EquipBox/Dagger/WeaponBox/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/EquipBox/Bow/WeaponBox/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/EquipBox/Spear/WeaponBox/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/Bible/BibleEqupBox/help,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/GameConfig/Text (TMP),TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/KeyboardSetting/Text (TMP),TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/GamepadSetting/Text (TMP),TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Return Title/Text (TMP),TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Keyboard/KeyList/Title,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Keyboard/KeyList/AttackButton/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Keyboard/KeyList/AttackButton/Text,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Keyboard/KeyList/JumpButton/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Keyboard/KeyList/JumpButton/Text,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Keyboard/KeyList/BibleButton/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Keyboard/KeyList/BibleButton/Text,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Keyboard/KeyList/MenuButton/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Keyboard/KeyList/MenuButton/Text,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Keyboard/KeyList/DashButton/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Keyboard/KeyList/DashButton/Text,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Keyboard/KeyList/MapButton/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Keyboard/KeyList/MapButton/Text,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Keyboard/KeyList/Close/Text (TMP),TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Keyboard/KeyList/Reset/Text (TMP),TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Keyboard/WaitingOverray/Text (TMP),TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Gamepad/KeyList/Title,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Gamepad/KeyList/AttackButton/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Gamepad/KeyList/AttackButton/Text,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Gamepad/KeyList/JumpButton/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Gamepad/KeyList/JumpButton/Text,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Gamepad/KeyList/BibleButton/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Gamepad/KeyList/BibleButton/Text,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Gamepad/KeyList/MenuButton/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Gamepad/KeyList/MenuButton/Text,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Gamepad/KeyList/DashButton/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Gamepad/KeyList/DashButton/Text,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Gamepad/KeyList/MapButton/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Gamepad/KeyList/MapButton/Text,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Gamepad/KeyList/Close/Text (TMP),TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Gamepad/KeyList/Reset/Text (TMP),TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Gamepad/WaitingOverray/Text (TMP),TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Config/ConfigBox/Title,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Config/ConfigBox/ResolutionDropdown/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Config/ConfigBox/ResolutionDropdown/ValueText,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Config/ConfigBox/ResolutionDropdown/Template/Viewport/Content/EN/Item Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Config/ConfigBox/FullscreenDropdown/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Config/ConfigBox/FullscreenDropdown/ValueText,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Config/ConfigBox/FullscreenDropdown/Template/Viewport/Content/EN/Item Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Config/ConfigBox/LanguageDropdown/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Config/ConfigBox/LanguageDropdown/ValueText,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Config/ConfigBox/LanguageDropdown/Template/Viewport/Content/EN/Item Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Config/ConfigBox/BgmSlider/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Config/ConfigBox/SfxSlider/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/System/OptionCanvas/Config/ConfigBox/Close/Text (TMP),TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/StatsBox/Info/Labels/Name/NameText,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/StatsBox/Info/Labels/Level/LevelText,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/StatsBox/Info/Labels/Level/valueLevel,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/StatsBox/Info/Labels/Soul/SoulText,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/StatsBox/Info/Labels/Soul/Slider/valueSoul,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/StatsBox/Info/Labels/HP/HPText,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/StatsBox/Info/Labels/HPvalue/HPvalueText,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/StatsBox/Info/Labels/SP/SPText,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/StatsBox/Info/Labels/SPvalue/SPvalueText,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/StatsBox/Info/Labels/ATK/ATKText,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/StatsBox/Info/Labels/ATKvalue/ATKvalueText,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/StatsBox/Info/Labels/DEF/DEFText,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/StatsBox/Info/Labels/DEFvalue/DEFvalueText,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/TextBox/Name,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/TextBox/Description,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/TextBox/Description/BibleCost,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/TextBox/Description/BibleLevel,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/TextBox/Description/WeaponStats,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/TextBox/Description/WeaponLevel,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/TextBox/MenuKeyIcon,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/UI/Main/TextBox/MenuKey,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/PopupBox/Text,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/PopupBox/CloseButton/Text,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/SelectPopupBox/Text,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/SelectPopupBox/YesButton/Text,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Menu.prefab,Menu/SelectPopupBox/NoButton/Text,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Option.prefab,Option/OptionMenu/ResolutionDropdown/Label,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/Option.prefab,Option/OptionMenu/ResolutionDropdown/ValueText,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/Option.prefab,Option/OptionMenu/ResolutionDropdown/Template/Viewport/Content/EN/Item Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Option.prefab,Option/OptionMenu/FullscreenDropdown/Label,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/Option.prefab,Option/OptionMenu/FullscreenDropdown/ValueText,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/Option.prefab,Option/OptionMenu/FullscreenDropdown/Template/Viewport/Content/EN/Item Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Option.prefab,Option/OptionMenu/LanguageDropdown/Label,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/Option.prefab,Option/OptionMenu/LanguageDropdown/ValueText,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/Option.prefab,Option/OptionMenu/LanguageDropdown/Template/Viewport/Content/EN/Item Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/Option.prefab,Option/OptionMenu/Close/Text (TMP),TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/Option.prefab,Option/OptionMenu/BgmSlider/Label,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/Option.prefab,Option/OptionMenu/SfxSlider/Label,TextMeshProUGUI,Silver,Silver Material,true,false
+Prefab,Assets/Resources/Prefabs/UI/SaveSlotUI.prefab,SaveSlotUI/Panel/Slot1/Level,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/SaveSlotUI.prefab,SaveSlotUI/Panel/Slot1/Day,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/SaveSlotUI.prefab,SaveSlotUI/Panel/Slot1/Time,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/SaveSlotUI.prefab,SaveSlotUI/Panel/Slot2/Level,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/SaveSlotUI.prefab,SaveSlotUI/Panel/Slot2/Day,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/SaveSlotUI.prefab,SaveSlotUI/Panel/Slot2/Time,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/SaveSlotUI.prefab,SaveSlotUI/Panel/Slot3/Level,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/SaveSlotUI.prefab,SaveSlotUI/Panel/Slot3/Day,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/SaveSlotUI.prefab,SaveSlotUI/Panel/Slot3/Time,TextMeshProUGUI,Silver,Silver Material,true,true
+Prefab,Assets/Resources/Prefabs/UI/SaveSlotUI.prefab,SaveSlotUI/Panel/Close/Text (TMP),TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Chapel.unity,Canvas/MenuBox/Grid/Transmission/Text,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Chapel.unity,Canvas/MenuBox/Grid/Talk/Text,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Chapel.unity,Canvas/MenuBox/Grid/Leave/LeaveText,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Chapel.unity,Canvas/MenuBox/Grid/Difficulty/LeaveText,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/DemoEnding.unity,TitleCanvas/Title/endText/text,TextMeshProUGUI,Silver,Silver Material,true,false
+Scene,Assets/Scenes/Ending.unity,Canvas/LastdatText,TextMeshProUGUI,Silver,Silver Material,true,false
+Scene,Assets/Scenes/Ending.unity,Canvas/EndingText,TextMeshProUGUI,Silver,Silver Material,true,false
+Scene,Assets/Scenes/EndingChapel.unity,Canvas/MenuBox/Grid/Transmission/Text,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/EndingChapel.unity,Canvas/MenuBox/Grid/Talk/Text,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/EndingChapel.unity,Canvas/MenuBox/Grid/Leave/LeaveText,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Inn.unity,Inn/TopBar/TopText,TextMeshProUGUI,Silver,Silver Material,true,false
+Scene,Assets/Scenes/Inn.unity,Inn/MenuBox/Grid/Rest/RestText,TextMeshProUGUI,Silver,Silver Material,true,false
+Scene,Assets/Scenes/Inn.unity,Inn/MenuBox/Grid/Stay/StayText,TextMeshProUGUI,Silver,Silver Material,true,false
+Scene,Assets/Scenes/Inn.unity,Inn/MenuBox/Grid/Leave/LeaveText,TextMeshProUGUI,Silver,Silver Material,true,false
+Scene,Assets/Scenes/Intro.unity,Canvas/Narration,TextMeshProUGUI,Silver,Silver Material,true,false
+Scene,Assets/Scenes/Laboratory.unity,Labs/TopBar/TopText,TextMeshProUGUI,Silver,Silver Material,true,false
+Scene,Assets/Scenes/Laboratory.unity,Labs/MenuBox/Grid/Enhance/Text,TextMeshProUGUI,Silver,Silver Material,true,false
+Scene,Assets/Scenes/Laboratory.unity,Labs/MenuBox/Grid/Talk/Text,TextMeshProUGUI,Silver,Silver Material,true,false
+Scene,Assets/Scenes/Laboratory.unity,Labs/MenuBox/Grid/Leave/LeaveText,TextMeshProUGUI,Silver,Silver Material,true,false
+Scene,Assets/Scenes/Laboratory.unity,Labs/currentSoul,TextMeshProUGUI,Silver,Silver Material,true,false
+Scene,Assets/Scenes/Smith.unity,Smith/TopBar/TopText,TextMeshProUGUI,Silver,Silver Material,true,false
+Scene,Assets/Scenes/Smith.unity,Smith/MenuBox/Grid/Enhance/Text,TextMeshProUGUI,Silver,Silver Material,true,false
+Scene,Assets/Scenes/Smith.unity,Smith/MenuBox/Grid/Talk/Text,TextMeshProUGUI,Silver,Silver Material,true,false
+Scene,Assets/Scenes/Smith.unity,Smith/MenuBox/Grid/Leave/LeaveText,TextMeshProUGUI,Silver,Silver Material,true,false
+Scene,Assets/Scenes/Smith.unity,Smith/currentSoul,TextMeshProUGUI,Silver,Silver Material,true,false
+Scene,Assets/Scenes/Timeover.unity,Canvas/EndText,TextMeshProUGUI,Silver,Silver Material,true,false
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/PressZ/keyZ,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Config/OptionMenu/ResolutionDropdown/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Config/OptionMenu/ResolutionDropdown/ValueText,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Config/OptionMenu/ResolutionDropdown/Template/Viewport/Content/EN/Item Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Config/OptionMenu/FullscreenDropdown/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Config/OptionMenu/FullscreenDropdown/ValueText,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Config/OptionMenu/FullscreenDropdown/Template/Viewport/Content/EN/Item Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Config/OptionMenu/LanguageDropdown/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Config/OptionMenu/LanguageDropdown/ValueText,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Config/OptionMenu/LanguageDropdown/Template/Viewport/Content/EN/Item Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Config/OptionMenu/Close/Text (TMP),TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Config/OptionMenu/BgmSlider/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Config/OptionMenu/SfxSlider/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Keyboard/KeyList/AttackButton/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Keyboard/KeyList/AttackButton/Text,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Keyboard/KeyList/JumpButton/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Keyboard/KeyList/JumpButton/Text,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Keyboard/KeyList/BibleButton/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Keyboard/KeyList/BibleButton/Text,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Keyboard/KeyList/MenuButton/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Keyboard/KeyList/MenuButton/Text,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Keyboard/KeyList/DashButton/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Keyboard/KeyList/DashButton/Text,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Keyboard/KeyList/MapButton/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Keyboard/KeyList/MapButton/Text,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Keyboard/KeyList/Close/Text (TMP),TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Keyboard/KeyList/Reset/Text (TMP),TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Keyboard/WaitingOverray/Text (TMP),TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Gamepad/KeyList/AttackButton/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Gamepad/KeyList/AttackButton/Text,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Gamepad/KeyList/JumpButton/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Gamepad/KeyList/JumpButton/Text,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Gamepad/KeyList/BibleButton/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Gamepad/KeyList/BibleButton/Text,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Gamepad/KeyList/MenuButton/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Gamepad/KeyList/MenuButton/Text,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Gamepad/KeyList/DashButton/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Gamepad/KeyList/DashButton/Text,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Gamepad/KeyList/MapButton/Label,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Gamepad/KeyList/MapButton/Text,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Gamepad/KeyList/Close/Text (TMP),TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Gamepad/KeyList/Reset/Text (TMP),TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/OptionCanvas/Gamepad/WaitingOverray/Text (TMP),TextMeshProUGUI,Silver,Silver Material,true,false
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/currentLan,TextMeshProUGUI,Silver,Silver Material,true,false
+Scene,Assets/Scenes/Title.unity,TitleCanvas/Title/ver,TextMeshProUGUI,Silver,Silver Material,true,false
+Scene,Assets/Scenes/Title.unity,TitleCanvas/SaveSlotUI/Panel/Slot1/Level,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/SaveSlotUI/Panel/Slot1/Day,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/SaveSlotUI/Panel/Slot1/Time,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/SaveSlotUI/Panel/Slot2/Level,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/SaveSlotUI/Panel/Slot2/Day,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/SaveSlotUI/Panel/Slot2/Time,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/SaveSlotUI/Panel/Slot3/Level,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/SaveSlotUI/Panel/Slot3/Day,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/SaveSlotUI/Panel/Slot3/Time,TextMeshProUGUI,Silver,Silver Material,true,true
+Scene,Assets/Scenes/Title.unity,TitleCanvas/SaveSlotUI/Panel/Close/Text (TMP),TextMeshProUGUI,Silver,Silver Material,true,true

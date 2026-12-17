@@ -1,0 +1,204 @@
+Index|Enum|Text
+1001|NAME_ENOCH|伊诺克
+1002|NAME_REBECCA|蕾贝卡
+1003|NAME_ELIGOS|德拉科米尔
+1004|NAME_ANGEL|卡塔丽娜
+1005|NAME_ASSASSIN|贾法尔
+1006|NAME_SABER|达里乌斯
+1007|NAME_LILITH|莉莉丝
+1090|NAME_BENKA|文卡
+1091|NAME_SERENE|塞琳
+1092|NAME_DOCDOR|拉希德
+1093|NAME_NIGHTKING|拉杜·巴托里
+2001|TXT_LEVEL_UP_RESULT|在睡梦中被净化的灵魂赐予伊诺克力量。\n<color=yellow>你的等级提升了！</color>
+2002|TXT_PURIFICATION_QUESTION|要叫蕾贝卡来净化礼拜堂吗？\n<color=Red>如果伊诺克或蕾贝卡在净化仪式中死亡，游戏就会结束。</color>
+2003|TXT_PURIFICATION_FAIL|若已过午夜，就必须等到翌日清晨才能开始净化仪式。
+2004|TXT_QUITGAME_QUESTION|确定要退出游戏吗？\n未保存的内容将会丢失。
+2005|TXT_INN_QUESTION|要睡到明天早上吗？\n<color=yellow>当 HP 与 SP 全部回复，且灵魂达到最大值时，等级将会提升。</color>
+2006|TXT_INN_QUESTION_STAY|要稍微休息一下吗？\n<color=yellow>你可以在不消耗时间的情况下保存游戏。</color>
+2007|TXT_INN_SAVED|游戏进度已保存。
+2008|TXT_MENU_NAME_EQUIP|装备
+2009|TXT_MENU_NAME_INVENTOTRY|物品
+2010|TXT_MENU_NAME_BIBLE|圣典
+2011|TXT_MENU_NAME_SYSTEM|系统
+2012|TXT_MENU_DESC_EQUIP|可以更换已装备的武器。
+2013|TXT_MENU_DESC_INVENTOTRY|可以查看已取得的星座石效果。
+2014|TXT_MENU_DESC_BIBLE|可以确认圣典的效果并更改快捷栏位。
+2015|TXT_MENU_DESC_SYSTEM|可以更改语言、调整音量，并设置按键。
+2016|TXT_MENU_BIBLE_HELP|将圣典指派到方向键的栏位上。
+2017|TXT_OPTION_QUESTION|要更改语言吗？
+2018|TXT_TUTO_BASIC|攻击：{GLYPH:Player/Attack}\n跳跃：{GLYPH:Player/Jump}\n下蹲：{GLYPH:Player/Down}
+2019|TXT_TUTO_MENU|按下 {GLYPH:Player/Menu} 打开<color=Red>菜单</color>，并在栏位中装备<color=Red>圣典</color>。\n装备圣典时，按住 {GLYPH:Player/Bible} 将启动<color=yellow>永恒繁荣</color>。计量槽蓄满后，按下 {GLYPH:UI/Navigate} 来启用对应栏位的圣典。
+2020|TXT_TUTO_BIBLE|装备圣典时，按住 {GLYPH:Player/Bible} 将启动<color=yellow>永恒繁荣</color>。计量槽蓄满后，按下 {GLYPH:UI/Navigate} 来启用对应栏位的圣典。
+2021|TXT_SMITH_LEVEL_FAIL|强化等级不可超过伊诺克的当前等级。
+2022|TXT_SMITH_LEVEL_QUESTION|要进行强化吗？\n所需灵魂：{0}
+2023|TXT_SMITH_RESULT_FAIL|灵魂不足。
+2024|TXT_SMITH_RESULT_SUCCESS|强化完成。
+2025|TXT_LAB_LEVEL_FAIL|强化等级不可超过伊诺克的当前等级。
+2026|TXT_LAB_LEVEL_QUESTION|要进行强化吗？\n所需灵魂：{0}
+2027|TXT_LAB_RESULT_FAIL|灵魂不足。
+2028|TXT_LAB_RESULT_SUCCESS|强化完成。
+2029|TXT_INN_TOP|旅馆
+2030|TXT_SMITH_TOP|武器锻造所
+2031|TXT_LAB_TOP|圣典研究所
+2032|TXT_TIMEOVER_1|伊诺克与蕾贝卡的调查，终于走到了终点。\n他们搜遍了城堡的每一个角落，揭开失踪骑士们的下落。
+2033|TXT_TIMEOVER_2|即便骑士们未能生还，\n他们的姓名与荣耀仍被守护到了最后。
+2034|TXT_TIMEOVER_3|一切仿佛就此落幕。\n然而——这真的已经足够了吗？
+2035|TXT_TIMEOVER_4|这场腐化的真正根源究竟为何？\n发生在这座城堡中的真相，依旧深埋在黑暗之中。
+2036|TXT_TIMEOVER_5|然而此刻……一切已为时已晚。\n回归各自岗位的时刻已经到来。
+2037|TXT_TIMEOVER_6|城堡投下庞大而寂静的阴影，\n直到最后也没有给出任何答案。
+2038|TXT_ENDING_1|企划＆剧本：Septimus
+2039|TXT_ENDING_2|美术：刹那
+2040|TXT_ENDING_3|程序：agla78
+2041|TXT_ENDING_4|音乐：Septimus
+2042|TXT_ENDING_5|感谢游玩！
+2043|TXT_QUESTION_SAVE|要保存游戏进度吗？
+2044|TXT_QUESTION_TELEPORT|在那扇神秘之门的另一侧，<color=Red>礼拜堂</color>隐约浮现。\n要立刻前往<color=Red>礼拜堂</color>吗？
+2045|TXT_DEMO_END|体验版可游玩游戏内时间共 5 天。\n\n感谢游玩！
+2046|TXT_KEY_SAVED|按键设置已保存。\n使用手柄时，请<color=Red>关闭 STEAM INPUT</color>。
+2047|TXT_TUTO_DAY1|<color=Red>黑暗正在逼近。</color> 准备返回据点吧。\n收集灵魂，为明天做好准备。
+2048|TXT_TUTO_DAY2|每天清晨先确认<color=yellow>地图</color>并规划探索路线。\n前往新区域时，最好以<color=Red>开启捷径</color>或<color=Red>净化礼拜堂</color>为目标前进。
+2049|TXT_TUTO_DAY3|城中的敌人会在每天 <color=Red>7:00 与 18:00</color> 各重生一次。\n从<color=Red>0:00 到翌日清晨</color>，城里只会剩下亡灵。
+2050|TXT_TUTO_DAY4|有些敌人的弹幕可以通过<color=yellow>下蹲</color>来回避，也有一些可以用<color=Red>近战攻击将其破坏。</color>
+2051|TXT_TUTO_DAY5|<color=Red>每过 5 天，城里的敌人都会变得更强。</color>有些甚至会改变攻击模式，因此在<color=Red>每逢第 5 天的次日</color>，务必格外小心，不要贸然走得太远。
+2052|TXT_POPUP_VENKA|据点的<color=yellow>旅馆</color>现已开放。\n在旅馆中可以休息并<color=Red>保存游戏进度。</color>\n请妥善管理时间，务必在天黑前<color=yellow>安全返回</color>。
+2053|TXT_LAB_MAX_LEVEL|
+2054|TXT_INN_QUESTION_ALERT|
+2055|TXT_SAVE_SLOT_NEW_GAME|请选择新游戏栏位。
+2056|TXT_SAVE_SLOT_CONTINUE|请选择要继续的栏位。
+2057|TXT_SAVE_SLOT_SAVE|请选择保存栏位。
+2058|TXT_SAVE_SLOT|栏位 {0}  -  {1}
+2059|TXT_SAVE_SLOT_EMPTY|空白
+2060|TXT_SAVE_SLOT_OCCUPIED|使用中
+2061|TXT_SAVE_SLOT_OVERWRITE|栏位 {0} 已在使用中。要覆盖吗？
+2062|TXT_SAVE_LOAD_FAILED|无法加载游戏。保存文件可能已损坏。
+2063|TXT_SAVE_FAILED|无法保存游戏。原有的保存文件已保留。
+2064|BTN_CANCEL|取消
+2065|TXT_SAVE_SLOT_LEVEL|等级 {0}
+2066|BTN_CLOSE|关闭
+2067|TXT_INN_QUESTION_LASTDAY|到了明天，旅程就会结束。\n这次住宿不会保存游戏进度。要继续吗？
+3001|BTN_YES|是
+3002|BTN_NO|否
+3003|BTN_OK|确定
+3004|BTN_INN_REST|留宿
+3005|BTN_INN_STAY|休息
+3006|BTN_LEAVE|离开
+3007|BTN_TALK|交谈
+3008|BTN_LAB_ENHANCE|圣典强化
+3009|BTN_SMITH_ENHANCE|武器强化
+3010|BTN_REBECCA_TRANS|传讯
+3011|MAP_CHAPEL|当前礼拜堂
+3012|MAP_CHAPEL_HIDDEN|废弃礼拜堂
+3013|MAP_BOSS_ROOM|Boss 房间
+3014|MAP_DEVICE_ROOM|装置室
+3015|MAP_HEALING_ROOM|治疗室
+3016|MAP_SUN_ROOM|太阳之间
+3017|MAP_MOON_ROOM|月亮之间
+3018|MAP_DEVICE_DOOR|装置之门
+3019|MAP_BREAKABLE_DOOR|可破坏之门
+3020|MAP_SUN_GATE|太阳之门
+3021|MAP_MOON_GATE|月亮之门
+3022|MAP_NAVIGATION|导航
+3023|MAP_ZOOM|放大 / 缩小
+3024|MAP_CLOSE|关闭
+3025|MAP_MAP_INFO|地图信息
+3026|SYS_GAME_CONFIG|游戏设置
+3027|SYS_KEYBOARD_SETTING|键盘设置
+3028|SYS_GAMEPAD_SETTING|手柄设置
+3029|SYS_RETURN_TITLE|返回标题界面
+3030|CONFIG_LANGUAGE|语言
+3031|CONFIG_BGM|背景音乐音量
+3032|CONFIG_SFX|音效音量
+3033|KEY_ATTACK|攻击
+3034|KEY_JUMP|跳跃
+3035|KEY_BIBLE|圣典
+3036|KEY_MENU|菜单
+3037|KEY_DASH|冲刺
+3038|KEY_MAP|地图
+3039|KEY_RESET|重置
+3040|KEY_CONFIRM|确认
+3041|KEY_CANCEL|取消
+4001|LABEL_LEVEL|等级
+4002|LABEL_HP|生命值
+4003|LABEL_SP|精神值
+4004|LABEL_ATK|攻击力
+4005|LABEL_DEF|防御
+4006|LABEL_DAY|日
+4007|LABEL_HOUR|时
+9001|INTRO_SCRIPT_1|圣尤拉塔努斯帝国——\n一片光辉灿烂的荣耀之地……
+9002|INTRO_SCRIPT_2|即使王朝已步入和平时代，\n边境的一座要塞却开始出现离奇异变。
+9003|INTRO_SCRIPT_3|神王雷纳斯自圣都派出精锐骑士，\n然而他们的回报也同样中断了。
+9004|INTRO_SCRIPT_4|最终，最后一位骑士伊诺克·雷斯塔德与修女蕾贝卡，\n踏上了追寻真相的旅程。
+9005|INTRO_SCRIPT_5|留给他们的时间，只有区区<color=Red>30 天</color>……
+5001|ITEM_NAME_1|白羊座
+5002|ITEM_NAME_2|金牛座
+5003|ITEM_NAME_3|双子座
+5004|ITEM_NAME_4|巨蟹座
+5005|ITEM_NAME_5|狮子座
+5006|ITEM_NAME_6|处女座
+5007|ITEM_NAME_7|天秤座
+5008|ITEM_NAME_8|天蝎座
+5009|ITEM_NAME_9|射手座
+5010|ITEM_NAME_10|摩羯座
+5011|ITEM_NAME_11|水瓶座
+5012|ITEM_NAME_12|双鱼座
+5013|ITEM_NAME_13|信仰之剑
+5014|ITEM_NAME_14|理想之枪
+5015|ITEM_NAME_15|野心之剑
+5016|ITEM_NAME_16|自由匕首
+5017|ITEM_NAME_17|平等之弓
+5020|ITEM_NAME_20|红色药草
+5021|ITEM_NAME_21|蓝色药草
+5022|ITEM_NAME_22|黄金灵药
+5025|ITEM_NAME_25|神圣光束
+5026|ITEM_NAME_26|治愈祈祷
+5027|ITEM_NAME_27|黑暗球体
+5028|ITEM_NAME_28|光辉王冠
+5029|ITEM_NAME_29|四重圣道
+5030|ITEM_NAME_30|献祭
+6001|ITEM_DESC_1|当<color=Yellow>体力槽</color>至少充满一次时，按下 {GLYPH:Player/Dash} 即可使用<color=Red>冲刺</color>。\n施展<color=Red>冲刺</color>期间不会受到伤害。
+6002|ITEM_DESC_2|<color=Red>SP</color> 的回复速度提升。
+6003|ITEM_DESC_3|跳跃之后可以使用<color=Red>二段跳</color>。
+6004|ITEM_DESC_4|<color=Red>圣典</color>咏唱速度提升。
+6005|ITEM_DESC_5|<color=Red>体力</color>的回复速度提升。
+6006|ITEM_DESC_6|在空中时<color=Red>冲刺</color>只能使用一次。
+6007|ITEM_DESC_7|<color=Red>黑夜</color>会照亮周围环境。
+6008|ITEM_DESC_8|攻击可以破坏<color=Red>特定的墙壁</color>。
+6009|ITEM_DESC_9|也能对在<color=Red>午夜</color>出现的敌人造成伤害。
+6010|ITEM_DESC_10|当<color=Red>HP</color>降为 0 时，将以<color=Red>1</color> 点生命值存活。该效果<color=Red>每天只会发动一次</color>。
+6011|ITEM_DESC_11|使用<color=Red>冲刺</color>时，可以在<color=Red>空中</color>移动。
+6012|ITEM_DESC_12|按下 {GLYPH:Player/Map} 即可查看<color=Red>地图</color>。
+6013|ITEM_DESC_13|轻巧的单手剑，可进行连续攻击。
+6014|ITEM_DESC_14|拥有长距离和中等速度的长枪，以突刺为主。
+6015|ITEM_DESC_15|强力的大剑，攻击速度较慢但范围极广。
+6016|ITEM_DESC_16|攻击力较低，但能从远处快速投掷攻击的飞刀。
+6017|ITEM_DESC_17|可以朝任意方向攻击的弓。按住攻击键时间越长，射程越远，并可通过方向键调整角度。
+6020|ITEM_DESC_20|最大生命值提高 10 点。
+6021|ITEM_DESC_21|最大精神值提高 10 点。
+6022|ITEM_DESC_22|体力槽增加一格。
+6025|ITEM_DESC_25|垂直落下的圣光之柱，贯穿敌人并造成伤害。
+6026|ITEM_DESC_26|在效果持续期间，会定期回复 HP。
+6027|ITEM_DESC_27|发射向前后贯穿敌人的黑色球体，造成伤害。
+6028|ITEM_DESC_28|在效果持续期间，于身边生成 4 枚防护盾。护盾接触敌人时会造成伤害，随后消失。
+6029|ITEM_DESC_29|向四个对角方向发射发光球体。球体会在墙壁上反弹，并对敌人造成伤害。
+6030|ITEM_DESC_30|在效果持续期间提升攻击力，但防御力会降低。
+2068|TXT_DIFFICULTY_SELECT|请选择难度。
+2069|BTN_DIFFICULTY_CHANGE|更改难度
+2070|DIFFICULTY_EASY|简单
+2071|DIFFICULTY_NORMAL|普通
+2072|DIFFICULTY_HARD|困难
+2073|TXT_DIFFICULTY_CURRENT|当前难度：{0}
+2074|TXT_DIFFICULTY_SAVE_NOTICE|更改后的难度将在下次保存游戏时记录。
+2101|TXT_TUTO_BIBLE_STEP_1|按下 {GLYPH:Player/Menu} 打开菜单。
+2102|TXT_TUTO_BIBLE_STEP_2|打开圣典菜单。
+2103|TXT_TUTO_BIBLE_STEP_3|选择 {item}。
+2104|TXT_TUTO_BIBLE_STEP_4|将其装备到任意方向栏位。
+2105|TXT_TUTO_BIBLE_STEP_5|按下 {GLYPH:UI/Cancle} 返回上一画面。
+2106|TXT_TUTO_BIBLE_STEP_6|按下 {GLYPH:UI/Cancle} 关闭菜单。
+2107|TXT_TUTO_BIBLE_STEP_7|按住 {GLYPH:Player/Bible} 开始咏唱。
+2108|TXT_TUTO_BIBLE_STEP_8|按住 {GLYPH:Player/Bible} 的同时输入 {dir} 方向即可发动。
+2109|TXT_TUTO_DIR_UP|上 (↑)
+2110|TXT_TUTO_DIR_RIGHT|右 (→)
+2111|TXT_TUTO_DIR_DOWN|下 (↓)
+2112|TXT_TUTO_DIR_LEFT|左 (←)
+2113|TXT_TUTO_VIDEO_CONFIRM|按下 {GLYPH:UI/Confirm} 继续。

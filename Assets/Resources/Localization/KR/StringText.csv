@@ -1,0 +1,204 @@
+Index|Enum|Text
+1001|NAME_ENOCH|에녹
+1002|NAME_REBECCA|레베카
+1003|NAME_ELIGOS|드라코미르
+1004|NAME_ANGEL|카타리나
+1005|NAME_ASSASSIN|자파르
+1006|NAME_SABER|다리우스
+1007|NAME_LILITH|릴리스
+1090|NAME_BENKA|벤카
+1091|NAME_SERENE|세레네
+1092|NAME_DOCDOR|라시드
+1093|NAME_NIGHTKING|라두 바토리
+2001|TXT_LEVEL_UP_RESULT|잠자는 동안 정화된 영혼들이 에녹에게 힘을 부여합니다.\n<color=yellow>레벨이 상승했습니다!</color>
+2002|TXT_PURIFICATION_QUESTION|예배당을 정화하기 위해 레베카를 부를까요? \n<color=Red>정화 의식 도중에 에녹이나 레베카가 사망하면 게임오버가 됩니다.</color>
+2003|TXT_PURIFICATION_FAIL|자정이 지나면 다음 날 아침까지 정화 의식을 시작할 수 없습니다.
+2004|TXT_QUITGAME_QUESTION|게임을 종료하시겠어요?\n저장되지 않은 내용은 사라집니다.
+2005|TXT_INN_QUESTION|다음 날 아침까지 잠을 잘까요? \n<color=yellow>HP와 SP가 회복되고 소울이 MAX 상태라면 레벨이 상승합니다.</color>
+2006|TXT_INN_QUESTION_STAY|잠시동안 휴식을 취할까요? \n<color=yellow>HP와 SP가 회복되고 시간이 경과되지 않고 게임을 저장할 수 있습니다. </color>
+2007|TXT_INN_SAVED|게임이 저장되었습니다.
+2008|TXT_MENU_NAME_EQUIP|장비
+2009|TXT_MENU_NAME_INVENTOTRY|성석
+2010|TXT_MENU_NAME_BIBLE|바이블
+2011|TXT_MENU_NAME_SYSTEM|시스템
+2012|TXT_MENU_DESC_EQUIP|장착 무기를 변경할 수 있습니다.
+2013|TXT_MENU_DESC_INVENTOTRY|수집한 성석의 효과를 확인할 수 있습니다.
+2014|TXT_MENU_DESC_BIBLE|바이블의 효과를 확인하고 장착 슬롯을 변경할 수 있습니다.
+2015|TXT_MENU_DESC_SYSTEM|언어 변경 및 사운드 조절, 키 세팅 등을 할 수 있습니다.
+2016|TXT_MENU_BIBLE_HELP|바이블을 방향키 슬롯에 장착하세요.
+2017|TXT_OPTION_QUESTION|언어를 변경하시겠습니까?
+2018|TXT_TUTO_BASIC|공격 : {GLYPH:Player/Attack}\n점프 : {GLYPH:Player/Jump}\n앉기 : {GLYPH:Player/Down}
+2019|TXT_TUTO_MENU|{GLYPH:Player/Menu}를 눌러서 <color=Red>메뉴</color>를 열고 <color=Red>바이블</color>을 슬롯에 장비하세요.\n바이블 장비 후 {GLYPH:Player/Bible}를 누르고있으면 <color=Red>영창</color>이 시작됩니다. 영창 게이지가 가득 차면 {GLYPH:UI/Navigate}를 눌러서 해당 슬롯의 바이블을 발동할 수 있습니다.
+2020|TXT_TUTO_BIBLE|
+2021|TXT_SMITH_LEVEL_FAIL|에녹의 현재 레벨 이상으로 강화할 수 없습니다.
+2022|TXT_SMITH_LEVEL_QUESTION|강화하시겠습니까?\n필요 소울: {0}
+2023|TXT_SMITH_RESULT_FAIL|소울이 부족합니다.
+2024|TXT_SMITH_RESULT_SUCCESS|강화가 완료되었습니다.
+2025|TXT_LAB_LEVEL_FAIL|에녹의 현재 레벨 이상으로 강화할 수 없습니다.
+2026|TXT_LAB_LEVEL_QUESTION|강화하시겠습니까?\n필요 소울: {0}
+2027|TXT_LAB_RESULT_FAIL|소울이 부족합니다.
+2028|TXT_LAB_RESULT_SUCCESS|강화가 완료되었습니다.
+2029|TXT_INN_TOP|숙소
+2030|TXT_SMITH_TOP|무기제련소
+2031|TXT_LAB_TOP|성서연구소
+2032|TXT_TIMEOVER_1|에녹과 레베카의 조사는 마침내 끝을 맺었다.\n그들은 성의 구석구석을 탐색하며, 사라진 기사들의 행방을 하나하나 찾아냈다.
+2033|TXT_TIMEOVER_2|비록 기사들은 무사히 돌아오지 못했으나,\n그들의 명예만은 끝까지 지켜낼 수 있었다.
+2034|TXT_TIMEOVER_3|모든 것이 지난 일이다.\n그러나… 과연 이것으로 충분한 것일까?
+2035|TXT_TIMEOVER_4|이 타락의 근원은 과연 무엇이었단 말인가.\n이 성에서 벌어진 모든 진실은 아직도 어둠 속에 묻혀 있었다.
+2036|TXT_TIMEOVER_5|하지만 이제는… 너무 늦어버렸다.\n다시 제 자리로 돌아가야 할 시간이었다.
+2037|TXT_TIMEOVER_6|성은 묵묵히 거대한 그림자만을 드리운 채\n끝내 아무런 대답도 하지 않았다.
+2038|TXT_ENDING_1|기획&시나리오 : Septimus
+2039|TXT_ENDING_2|그래픽 : 刹那
+2040|TXT_ENDING_3|프로그래밍 : agla78
+2041|TXT_ENDING_4|음악 : Septimus
+2042|TXT_ENDING_5|THANK YOU FOR PLAYING!
+2043|TXT_QUESTION_SAVE|게임을 저장하시겠습니까?
+2044|TXT_QUESTION_TELEPORT|신비한 문 너머로 <color=Red>예배당</color>이 흐릿하게 보입니다. \n즉시  <color=Red>예배당</color>으로 이동하시겠습니까?
+2045|TXT_DEMO_END|데모 버전은 게임 내 시간으로 5일동안 체험하실 수 있습니다.\n\nTHANK YOU FOR PLAYING!
+2046|TXT_KEY_SAVED|키 세팅이 저장되었습니다.\n컨트롤러 사용 시 <color=Red>STEAM INPUT을 비활성화</color> 해주세요.
+2047|TXT_TUTO_DAY1|<color=Red>어둠이 다가옵니다.</color> 거점으로 돌아갈 준비를 하세요. \n소울을 모아서 내일을 대비하세요.
+2048|TXT_TUTO_DAY2|<color=yellow>맵</color>을 확인하고 탐색 계획을 세우는 것으로 하루를 시작하세요. \n새로운 지역을 탐험할 때에는 <color=Red>숏컷 해금</color>이나 <color=Red>예배당을 정화</color>할 것을 예상하며 진행하는 것이 좋습니다.
+2049|TXT_TUTO_DAY3|성의 적들은 <color=Red>7시, 18시</color> 두번에 걸쳐 리스폰됩니다. \n그리고 <color=Red>0시부터 다음 날</color>까지는 악령들을 제외하곤 아무도 성에 남아있지 않게 됩니다.
+2050|TXT_TUTO_DAY4|적의 발사체는 <color=yellow>앉기</color>로 피할 수 있거나, 근접 공격으로 <color=Red>파괴</color>할 수 있는 것들도 존재합니다.
+2051|TXT_TUTO_DAY5|<color=Red>매 5일마다 성의 적들이 강해집니다!</color> \n공격 패턴이 바뀌는 적들도 있으니 <color=Red>5일의 다음 날</color>에는 충분히 주의를 기울여서 너무 멀리 탐색을 나가지않도록 합시다.
+2052|TXT_POPUP_VENKA|이제 거점에 <color=yellow>숙소</color>가 해금되었습니다! \n숙소에서는 회복은 물론 <color=Red>게임을 저장</color>할 수 있습니다. 밤이 되기 전에 <color=yellow>안전하게 귀환</color>할 수 있도록 시간을 잘 배분해보세요.
+2053|TXT_LAB_MAX_LEVEL|최대 레벨에 도달해 더 이상 강화할 수 없습니다.
+2054|TXT_INN_QUESTION_ALERT|레벨업에 필요한 소울이 부족합니다.\n그래도 진행하시겠어요?
+2055|TXT_SAVE_SLOT_NEW_GAME|새 게임 슬롯을 선택하세요.
+2056|TXT_SAVE_SLOT_CONTINUE|계속할 슬롯을 선택하세요.
+2057|TXT_SAVE_SLOT_SAVE|저장할 슬롯을 선택하세요.
+2058|TXT_SAVE_SLOT|슬롯 {0}  -  {1}
+2059|TXT_SAVE_SLOT_EMPTY|비어 있음
+2060|TXT_SAVE_SLOT_OCCUPIED|사용 중
+2061|TXT_SAVE_SLOT_OVERWRITE|슬롯 {0}은(는) 사용 중입니다. 덮어쓸까요?
+2062|TXT_SAVE_LOAD_FAILED|게임을 불러오지 못했습니다. 저장 파일이 손상되었을 수 있습니다.
+2063|TXT_SAVE_FAILED|게임을 저장하지 못했습니다. 기존 저장 파일은 보존되었습니다.
+2064|BTN_CANCEL|취소
+2065|TXT_SAVE_SLOT_LEVEL|레벨 {0}
+2066|BTN_CLOSE|닫기
+2067|TXT_INN_QUESTION_LASTDAY|다음 날이 되면 여정이 끝납니다.\n이번 숙박은 저장되지 않습니다. 계속하시겠어요?
+3001|BTN_YES|YES
+3002|BTN_NO|NO
+3003|BTN_OK|OK
+3004|BTN_INN_REST|숙박
+3005|BTN_INN_STAY|휴식
+3006|BTN_LEAVE|나가기
+3007|BTN_TALK|대화
+3008|BTN_LAB_ENHANCE|바이블 강화
+3009|BTN_SMITH_ENHANCE|무기 강화
+3010|BTN_REBECCA_TRANS|전송
+3011|MAP_CHAPEL|현재 예배당
+3012|MAP_CHAPEL_HIDDEN|버려진 예배당
+3013|MAP_BOSS_ROOM|보스방
+3014|MAP_DEVICE_ROOM|장치의 방
+3015|MAP_HEALING_ROOM|회복의 방
+3016|MAP_SUN_ROOM|태양의 방
+3017|MAP_MOON_ROOM|달의 방
+3018|MAP_DEVICE_DOOR|장치로 열리는 문
+3019|MAP_BREAKABLE_DOOR|파괴가능 문
+3020|MAP_SUN_GATE|태양의 문
+3021|MAP_MOON_GATE|달의 문
+3022|MAP_NAVIGATION|맵 이동
+3023|MAP_ZOOM|확대 / 축소
+3024|MAP_CLOSE|닫기
+3025|MAP_MAP_INFO|맵 정보
+3026|SYS_GAME_CONFIG|게임 설정
+3027|SYS_KEYBOARD_SETTING|키보드 설정
+3028|SYS_GAMEPAD_SETTING|게임패드 설정
+3029|SYS_RETURN_TITLE|타이틀로 돌아가기
+3030|CONFIG_LANGUAGE|언어
+3031|CONFIG_BGM|배경음악
+3032|CONFIG_SFX|효과음
+3033|KEY_ATTACK|공격
+3034|KEY_JUMP|점프
+3035|KEY_BIBLE|바이블
+3036|KEY_MENU|메뉴
+3037|KEY_DASH|대쉬
+3038|KEY_MAP|맵
+3039|KEY_RESET|초기화
+3040|KEY_CONFIRM|확인
+3041|KEY_CANCEL|취소
+4001|LABEL_LEVEL|레벨
+4002|LABEL_HP|생명력
+4003|LABEL_SP|정신력
+4004|LABEL_ATK|공격력
+4005|LABEL_DEF|방어력
+4006|LABEL_DAY|일차
+4007|LABEL_HOUR|시
+9001|INTRO_SCRIPT_1|신성제국 유라티오누스. \n그 찬란한 영광의 땅...
+9002|INTRO_SCRIPT_2|평화로운 시대를 맞이하고 있었지만, \n변방의 한 성채에서 기묘한 일들이 일어나기 시작했다.
+9003|INTRO_SCRIPT_3|신왕 레나스는 성도에서 정예 기사들을 파견하였으나, \n그들 또한 소식이 끊어졌다.
+9004|INTRO_SCRIPT_4|마침내 마지막 기사 에녹 레스타드와 수녀 레베카가 \n진상을 파헤치기 위해 나선다.
+9005|INTRO_SCRIPT_5|이들에게 주어진 시간은 단 <color=Red>30일</color>...
+5001|ITEM_NAME_1|에리스
+5002|ITEM_NAME_2|토러스
+5003|ITEM_NAME_3|제미나이
+5004|ITEM_NAME_4|캔서
+5005|ITEM_NAME_5|레오
+5006|ITEM_NAME_6|비르고
+5007|ITEM_NAME_7|리브라
+5008|ITEM_NAME_8|스콜피우스
+5009|ITEM_NAME_9|사지타리우스
+5010|ITEM_NAME_10|카프리콘
+5011|ITEM_NAME_11|아쿠아리우스
+5012|ITEM_NAME_12|피시즈
+5013|ITEM_NAME_13|신앙의 검
+5014|ITEM_NAME_14|이상의 창
+5015|ITEM_NAME_15|야심의 대검
+5016|ITEM_NAME_16|자유의 단검
+5017|ITEM_NAME_17|평등의 활
+5020|ITEM_NAME_20|레드 허브
+5021|ITEM_NAME_21|블루 허브
+5022|ITEM_NAME_22|황금의 영약
+5025|ITEM_NAME_25|신성한 광선
+5026|ITEM_NAME_26|치유의 기도
+5027|ITEM_NAME_27|어둠의 구체
+5028|ITEM_NAME_28|광채의 왕관
+5029|ITEM_NAME_29|네 갈래의 신성한 길
+5030|ITEM_NAME_30|희생
+6001|ITEM_DESC_1|<color=Yellow>스테미너 게이지</color>가 1개이상 가득차 있을때 {GLYPH:Player/Dash}를 눌러서 <color=Red>대쉬</color>를 사용할 수 있습니다.\n<color=Red>대쉬</color> 중에는 피해를 받지 않습니다.
+6002|ITEM_DESC_2|<color=Red>SP</color> 회복 속도가 상승합니다.
+6003|ITEM_DESC_3|점프 후 <color=Red>한번 더 점프</color>를 사용할 수 있습니다.
+6004|ITEM_DESC_4|<color=Red>바이블</color> 영창 속도가 상승합니다.
+6005|ITEM_DESC_5|<color=Red>스태미너</color> 회복 속도가 상승합니다.
+6006|ITEM_DESC_6|공중에서 단 한번만 <color=Red>대쉬</color>를 사용할 수 있습니다.
+6007|ITEM_DESC_7|<color=Red>밤</color>이 되면 주변을 밝혀줍니다.
+6008|ITEM_DESC_8|공격으로 <color=Red>특정한 벽</color>을 부술 수 있습니다.
+6009|ITEM_DESC_9|<color=Red>자정에 등장하는 적</color>들에게도 피해를 입힐 수 있습니다.
+6010|ITEM_DESC_10|<color=Red>HP</color>가 0이 될때 <color=Red>1</color>로 살아남습니다. 이 효과는 하루에 <color=Red>한번만</color> 발동합니다.
+6011|ITEM_DESC_11|<color=Red>대쉬</color> 중에  <color=Red>공중</color>을 이동할 수 있습니다.
+6012|ITEM_DESC_12|{GLYPH:Player/Map}을 눌러서\n<color=Red>지도</color>를 확인할 수 있습니다.
+6013|ITEM_DESC_13|연속 공격이 가능한 가벼운 한손 검.
+6014|ITEM_DESC_14|공격 거리가 길고 속도도 적당한 찌르기용 창.
+6015|ITEM_DESC_15|느리지만 공격 범위가 넓은 강력한 대검.
+6016|ITEM_DESC_16|공격력이 낮지만 원거리에서 빠르게 공격할 수 있는 투척 단검.
+6017|ITEM_DESC_17|원하는 방향으로 공격할 수 있는 활 공격 버튼을 누르는 시간으로 거리 조절, 방향키로 각도 조절이 가능.
+6020|ITEM_DESC_20|최대 생명력이 10만큼 증가합니다.
+6021|ITEM_DESC_21|최대 정신력이 10만큼 증가합니다.
+6022|ITEM_DESC_22|스테미너 게이지가 1칸 추가됩니다.
+6025|ITEM_DESC_25|수직으로 적을 관통하며 피해를 입히는 성스러운 빛의 기둥.
+6026|ITEM_DESC_26|효과 시간동안 일정 주기로 HP를 회복.
+6027|ITEM_DESC_27|좌우 방향으로 적을 관통하며 피해를 입히는 검은 구체를 발사.
+6028|ITEM_DESC_28|효과 시간동안 주변에 4개의 방패가 생성된다. 방패는 적에게 닿으면 피해를 입히고 사라진다.
+6029|ITEM_DESC_29|대각선 4방향으로 빛나는 구체를 발사. 구체는 벽에 닿으면 반사되며 적에게 피해를 입힌다.
+6030|ITEM_DESC_30|효과 시간동안 공격력이 증가하지만, 방어력이 감소한다.
+2068|TXT_DIFFICULTY_SELECT|난이도를 선택하세요.
+2069|BTN_DIFFICULTY_CHANGE|난이도 변경
+2070|DIFFICULTY_EASY|쉬움
+2071|DIFFICULTY_NORMAL|보통
+2072|DIFFICULTY_HARD|어려움
+2073|TXT_DIFFICULTY_CURRENT|현재 난이도: {0}
+2074|TXT_DIFFICULTY_SAVE_NOTICE|변경한 난이도는 다음 게임 저장 시 기록됩니다.
+2101|TXT_TUTO_BIBLE_STEP_1|{GLYPH:Player/Menu} 키를 눌러 메뉴를 여세요.
+2102|TXT_TUTO_BIBLE_STEP_2|바이블 메뉴를 여세요.
+2103|TXT_TUTO_BIBLE_STEP_3|{item}을(를) 선택하세요.
+2104|TXT_TUTO_BIBLE_STEP_4|원하는 방향에 장착하세요.
+2105|TXT_TUTO_BIBLE_STEP_5|{GLYPH:UI/Cancle} 키를 눌러 이전 화면으로 돌아가세요.
+2106|TXT_TUTO_BIBLE_STEP_6|{GLYPH:UI/Cancle} 키를 눌러 메뉴를 닫으세요.
+2107|TXT_TUTO_BIBLE_STEP_7|{GLYPH:Player/Bible} 버튼을 길게 눌러 영창하세요.
+2108|TXT_TUTO_BIBLE_STEP_8|{GLYPH:Player/Bible} 버튼을 누른 채 {dir} 방향을 입력하세요.
+2109|TXT_TUTO_DIR_UP|위 (↑)
+2110|TXT_TUTO_DIR_RIGHT|오른쪽 (→)
+2111|TXT_TUTO_DIR_DOWN|아래 (↓)
+2112|TXT_TUTO_DIR_LEFT|왼쪽 (←)
+2113|TXT_TUTO_VIDEO_CONFIRM|{GLYPH:UI/Confirm} 키를 눌러 계속하세요.

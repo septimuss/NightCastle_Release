@@ -1,0 +1,355 @@
+Index|GroupID|CharacterID|Emotion|Text
+1001|1000|102|normal|I’ve been waiting. / Holy Knight Enoch Lestard.
+1002|1000|101|normal|And you are?
+1003|1000|102|normal|I am Rebecca, dispatched from the Order. / I’ll be accompanying this mission. Pleased to work with you.
+1004|1000|101|normal|Likewise. / …It seems we don’t have time for pleasantries.
+1005|1000|102|anger|Yes… they’ve already come this far. / I’ll assist as well.
+1101|1100|102|normal|That seems to be the last of them.
+1102|1100|101|normal|Let’s hurry. The sun will set soon.
+1201|1200|102|normal|We’ll use this chapel as our base.
+1202|1200|102|anger|I’ll begin the purification now. / Please protect me from the demons.
+1203|1200|101|normal|Leave it to me.
+1301|1300|102|normal|It’s safe now. / Thank you for guarding me, Enoch.
+1302|1300|101|normal|Think nothing of it. / What can we do at the base?
+1303|1300|102|normal|The sisters and supporters dispatched by the Order will aid our mission.
+1304|1300|102|normal|But for now, rescuing them comes first.
+1305|1300|101|normal|Is this our only base? / What do we do when we go deeper?
+1306|1300|102|normal|If we find an empty chapel while exploring the castle, we can move our base there.
+1307|1300|102|anger|However, the purification rite must succeed. / The deeper chapels are more dangerous, so choose carefully.
+1308|1300|102|normal|Before we begin the search, I have something for you.
+1401|1400|101|normal|What’s this? A Bible and a Zodiac Stone?
+1402|1400|102|normal|Yes. As a Holy Knight, you should be able to wield this Bible.
+1403|1400|102|normal|And the Zodiac Stones manifest mysterious powers simply by being in your possession. / Collecting them will greatly aid your exploration.
+1404|1400|102|normal|One last request. / You must keep this without fail.
+1405|1400|102|normal|Please return before midnight every day.
+1406|1400|102|normal|In your current state, the castle’s night is extremely dangerous.
+1407|1400|101|normal|I’ll take caution. Then I’ll begin the exploration.
+1501|1500|102|normal|It’s certainly an empty chapel. /The purification rite is possible.
+1502|1500|102|normal|From the terrain, it looks like we’ll need to be prepared for attacks from above.
+1503|1500|101|normal|Don’t worry./I should be able to counter them with Divine Ray.
+1504|1500|102|normal|Then I’ll begin. / I’m counting on you, Enoch.
+1521|1520|102|normal|This place could serve as a base for exploring the underground waterways.
+1522|1520|101|normal|Rebecca./Before we begin the purification, I have a question.
+1523|1520|102|normal|Yes. If it is something I can answer.
+1524|1520|101|normal|What is that unfamiliar object floating up there?/It seems to be connected to the device below.
+1525|1520|102|normal|This Batory Castle is undergoing an otherworldly transformation./Malice made manifest is warping the castle’s structure and, at times, testing our faith.
+1526|1520|101|normal|Hmm… More concretely?
+1527|1520|102|normal|In other words.../I’m saying I don’t really know either.
+1528|1520|101|normal|… …
+1529|1520|102|normal|It may be a clue to the purification./Trust your instincts, Enoch.
+1541|1540|101|normal|To explore the heart of the castle, we must purify this chapel.
+1542|1540|102|normal|I hear Lady Katarina organized a fairly large investigation party.
+1543|1540|102|normal|This area may be just that vast and extensive.
+1544|1540|101|normal|But the chapel’s structure is plain enough./Are they planning to force their way straight through?
+1545|1540|102|normal|Don’t let your guard down, Enoch./I’ll begin the purification.
+1551|1550|102|normal|These terrain features and structures.../The otherworldly transformation has progressed severely.
+1552|1550|101|normal|Humans learn./This time, I’ve seen through it.
+1553|1550|102|normal|It’s good to see you so confident, Enoch./Would you tell me as well?
+1554|1550|101|normal|When you step onto these platforms here, pillars rise from below.
+1555|1550|102|normal|Hmm, hmm... I see./...And then?
+1556|1550|101|normal|...That is all I know.
+1557|1550|102|normal|… …
+1558|1550|101|normal|W-what is that reaction?/I’m sure it will be useful somewhere.
+1559|1550|102|normal|Sigh... In the end, we have no choice but to try it ourselves again.
+1560|1550|101|normal|Let’s begin the ritual, Rebecca.
+1571|1570|102|normal|This is the second chapel in the spire./I sense powerful malice here.
+1572|1570|101|normal|We keep climbing higher and higher... /I can’t tell how far this goes.
+1573|1570|102|normal|The space inside the castle can no longer be measured by ordinary perception.
+1574|1570|102|normal|But I have a feeling this will be the final chapel.
+1575|1570|101|normal|Let’s hope so./If we find Mircea, I’ll have plenty to ask him.
+1576|1570|102|normal|Please focus on the purification ritual for now./This will likely be the harshest trial yet.
+1577|1570|101|normal|Rest easy. /I’ll protect you this time as well.
+1601|1600|101|normal|Darius! Are you unharmed?
+1602|1600|301|normal|What the… Enoch Lestard. / You came too?
+1603|1600|101|normal|Where are the knights who came to investigate?
+1604|1600|301|normal|Who knows… maybe they all died… / Well… what does it matter.
+1605|1600|301|normal|Enoch. How long do we have to keep bowing to those damned nobles?
+1606|1600|101|normal|What? / What are you talking about?
+1607|1600|301|normal|You, being a fellow commoner, should know. / They treat us like mere chess pieces.
+1608|1600|301|normal|I’m sick of it.
+1609|1600|101|normal|Darius. Do you intend to insult His Majesty?
+1610|1600|301|normal|Heh heh… / You really haven’t changed.
+1611|1600|301|normal|But I’m not the same. / Here, I gained real power.
+1612|1600|301|normal|The power to change this rotten world!
+1613|1600|101|normal|You’ve gone mad, Darius Pavenic. / Draw your sword.
+1614|1600|301|normal|Then I will. / I’ll purge you first, you hound of the God-King!
+1701|1700|303|normal|…Holy Knight Enoch… / They sent you as well?
+1702|1700|101|normal|Ja’far. You’re alive. / What are you doing here?
+1703|1700|303|normal|Of course—carrying out God-King Renas’s orders, as always.
+1704|1700|303|normal|Trusting the God-King’s promise to grant me freedom.
+1705|1700|101|normal|Be grateful for His Majesty’s mercy. / You and your clan were meant to die there.
+1706|1700|303|normal|… … / Hahahahaha!!
+1707|1700|101|normal|Are you sane, Ja’far?
+1708|1700|303|normal|That’s right, Enoch! You’re exactly right!
+1709|1700|303|normal|If I’m to live as a slave, stripped of freedom and pride by the God-King…!
+1710|1700|303|normal|I should have cut my own throat on the spot!
+1711|1700|101|normal|But you chose to live. / His Majesty will keep his promise.
+1712|1700|303|normal|…Don’t make me laugh. / It’s already been over ten years.
+1713|1700|303|normal|The God-King has no intention of releasing a convenient pawn.
+1714|1700|303|normal|So I’ve decided to win freedom by my own power.
+1715|1700|101|normal|Ja’far! / Have you become like Darius too!?
+1716|1700|303|normal|Hahahahaha!! / True freedom awaits me!
+1801|1800|304|normal|Welcome, Enoch Lestard. / You still look dependable.
+1802|1800|101|normal|Court Knight, Catarina Corvin… / Why have you not returned to the Holy Capital?
+1803|1800|304|normal|The Holy Capital? / You mean that gloomy den of narrow-minded nobles?
+1804|1800|101|normal|Watch your tongue. / Maintain the dignity of House Corvin.
+1805|1800|304|normal|Ahahaha! / As dull as ever.
+1806|1800|304|normal|Uncle… It seems His Majesty would find you to his liking.
+1807|1800|304|normal|Here, I’ve found a new value that the Holy Capital lacks.
+1808|1800|101|normal|A new value?
+1809|1800|304|normal|It is equality.
+1810|1800|304|normal|Abolishing bloodlines and classes, making everyone equal regardless of sex.
+1811|1800|101|normal|What outrageous nonsense… / Not words for a royal who should lead the subjects.
+1812|1800|304|normal|Can’t you see that meaningless discrimination makes us all suffer?
+1813|1800|304|normal|Even as it goes against the teachings of the Lord Gnosis.
+1814|1800|101|normal|…Don’t tell me you’ve sold your soul to a demon as well?
+1815|1800|304|normal|I’ve gained the power to liberate Yurationus, which my uncle now rules.
+1816|1800|304|normal|I’ll grant you an equal death as well.
+1901|1900|101|normal|…Mircea Dracomir. / Is that you?
+1902|1900|302|normal|Yes, that’s right, Enoch. / It’s been a while.
+1903|1900|101|normal|Mircea, in this castle I’ve encountered Darius, Ja’far, and Catarina so far.
+1904|1900|101|normal|And I cut them all down with these hands.
+1905|1900|302|normal|… …
+1906|1900|101|normal|You, called His Majesty’s right hand—surely you’re different?
+1907|1900|302|normal|…In my younger days… before Yurationus was unified…
+1908|1900|302|normal|I can still see His Majesty’s gallant figure, always standing personally on the battlefield.
+1909|1900|302|normal|The resolve of this spear, which swore fealty to that figure, has never wavered.
+1910|1900|101|normal|As expected of the Knight of the Sacred Lance. / His Majesty is concerned—return to the Holy Capital.
+1911|1900|302|normal|…With that same loyalty, I dare to declare…
+1912|1900|302|normal|Yurationus must perish.
+1913|1900|101|normal|Mircea!?
+1914|1900|302|normal|The ideals we dreamed of in our youth have vanished without a trace…
+1915|1900|302|normal|His Majesty’s eyes have grown clouded, and the Holy Capital is rife with decadence and corruption.
+1916|1900|101|normal|Do you mean to insult His Majesty!
+1917|1900|302|normal|Enoch, open your eyes. / You must see more broadly.
+1918|1900|302|normal|How long will you live a life of blindly following orders?
+1919|1900|101|normal|I’ve no time to heed a traitor’s words. / Raise your spear.
+1920|1900|302|normal|If that is your conclusion, / then I, too, cannot abandon my ideals.
+2001|2000|102|normal|First, we must rescue the denomination's collaborators.
+2002|2000|102|normal|Of course, the whereabouts of the knights are important, but without their help, it will be difficult to complete the mission.
+2011|2010|102|normal|The knight who was investigating near the castle entrance is Darius Pavenic.
+2012|2010|102|normal|I believe he’s still alive, as he is an exceptional swordsman.
+2021|2020|102|normal|You can now use transmission
+2022|2020|102|normal|Whenever you need, you can instantly return to the previous chapel.
+2031|2030|102|normal|Since we arrived at this castle, I can feel the power of malice growing stronger with each passing day.
+2032|2030|102|normal|Try to level up every day if you can./New demons will soon appear.
+2041|2040|102|normal|According to Venka, she was separated from the forgemaster Serene near the underground waterways.
+2042|2040|102|normal|She is still young, but her faith is strong enough to have earned the title of Saint.
+2043|2040|102|normal|She should be able to protect herself, at least./Please find her and help her.
+2051|2050|102|normal|Sir Ja’far, the Shadow Knight, may be isolated deep within the underground waterways.
+2052|2050|102|normal|He was originally an assassin, so evil should not be able to take root in his disciplined mind.
+2061|2060|102|normal|It is only my intuition, but I feel that the cabalist Rashid is somewhere inside the castle.
+2062|2060|102|normal|He is not a member of the Order, but he is an expert in arcana and mysteries.
+2063|2060|102|normal|He will be a great help in completing our mission.
+2071|2070|102|normal|In the great hall, we must find Lady Katarina, God-King Renas’s niece and a renowned court knight.
+2072|2070|102|normal|Lady Katarina is also a master archer./She is not someone who would be defeated easily.
+2073|2070|102|normal|I’ll pray that this time, we will surely be able to rescue her.
+2081|2080|102|normal|...Now only the final knight remains.
+2082|2080|102|normal|Sir Mircea, the Knight of the Sacred Spear, who has fought alongside God-King Renas since their youth...
+2083|2080|102|normal|Sir Mircea is said to have headed for the castle’s spire.
+2091|2090|102|normal|What method could there be to stand against an immortal being?
+2092|2090|102|normal|I have a feeling the Zodiac Stones may hold the key.
+2151|2150|102|normal|The gods have not directly intervened in this world for a very long time.
+2152|2150|102|normal|Through prayer, we merely stir a small ripple in the unconscious of Lord Gnosis, and receive its echo in return.
+2153|2150|102|normal|But Lilith, who lost her divinity, is different./Because hers is an immortal soul, she seeks to incarnate and overturn the order of the world.
+2154|2150|102|normal|The Order has stopped her many times, but to think she was hiding in the Batory bloodline...
+2155|2150|102|normal|It will be a difficult battle./Enoch, you must return safely.
+2161|2160|102|normal|As of today, the exploration of Batory Castle will come to an end.
+2162|2160|102|normal|Whatever the outcome, I believe our journey was not meaningless.
+2101|2100|101|normal|Rebecca! / What on earth is this castle?!
+2102|2100|101|normal|Little white ghosts rushed me, statues were glaring, and then suddenly a lord wearing a crown and wielding a great sword…
+2103|2100|102|normal|Honestly… I told you not to wander around at night…
+2104|2100|101|normal|No… it’s just…
+2105|2100|102|normal|It can’t be helped. / As far as I know…
+2106|2100|102|normal|…You already know about this castle’s lord, Radu Batory, don’t you?
+2107|2100|101|normal|I’ve heard the rumors about the accursed Batory.
+2108|2100|102|normal|There is a legend that a descendant of House Batory is born with a demon’s soul once every hundred years.
+2109|2100|101|normal|That crowned specter that appears at night—is that Radu Batory?
+2110|2100|102|normal|According to the Order’s investigation, the onset of the demons’ appearance coincides with Radu’s madness.
+2111|2100|102|normal|They say Radu even killed his newborn child and his wife with his own hands.
+2112|2100|101|normal|And then he came to wander the castle at night like a ghost…
+2113|2100|102|normal|What is certain is that we cannot contend with that evil.
+2114|2100|102|normal|No exorcism or weapon has any effect. / Avoidance is our best option.
+2115|2100|101|normal|Understood. / I’ll make sure to return before midnight whenever possible.
+2116|2100|102|normal|… …
+2117|2100|101|normal|…Don’t look at me like that—I will come back.
+2201|2200|102|normal|Venka is a precious sister to me, like my own blood sister.
+2202|2200|102|normal|Thank you so much for saving her, Enoch.
+2203|2200|101|normal|I only did what had to be done.
+2204|2200|101|normal|She said she would prepare lodgings…
+2205|2200|102|normal|Rest is essential for long expeditions. / Stop by often and take a rest.
+2206|2200|102|normal|Especially when your Soul is full, your level will increase while you sleep at your lodging.
+2207|2200|102|normal|Saving time is good, but don’t forget / that managing risk is far more important.
+2301|2300|102|normal|Serene is safe as well. / Thanks be to God…
+2302|2300|101|normal|What does she do?
+2303|2300|102|normal|A forgemaster like Serene is rare even within the Order.
+2304|2300|102|normal|If you have enough souls, she will bless your weapon and strengthen it.
+2305|2300|101|normal|Now is there only one helper left?
+2306|2300|102|normal|Yes. A kabbalist named Rashid.
+2307|2300|102|normal|According to Serene, he headed deeper into the castle.
+2401|2400|102|normal|Rashid has just arrived safely.
+2402|2400|101|normal|He seemed like a rather slick fellow… / What can he do?
+2403|2400|102|normal|He may look that way, but he’s a kabbalist of great insight.
+2404|2400|102|normal|If you show him the Bibles you’ve collected, he’ll draw out their true meaning with a deeper interpretation.
+2405|2400|101|normal|Anyway, that means we’ve rescued all the helpers.
+2406|2400|102|normal|Yes. Now all that remains is to find the knights.
+2407|2400|102|normal|But the knights we have met so far were all corrupted.
+2408|2400|102|normal|They all served the God-King with upright character…
+2409|2400|102|normal|What in the world happened?
+2410|2400|101|normal|No matter how mighty the evil, it cannot rule a soul that is perfectly pure.
+2411|2400|101|normal|…They are human as well. / They must have truths of their own.
+2501|2500|101|normal|I met Darius Pavenic.
+2502|2500|102|normal|So he was alive after all. / I will prepare treatment and rest.
+2503|2500|101|normal|No… that won’t be necessary. / I killed him.
+2504|2500|102|normal|What did you say? / …What on earth happened?
+2505|2500|101|normal|Darius betrayed His Majesty and offered his soul to a demon.
+2506|2500|101|normal|So I executed him.
+2507|2500|102|normal|Ah… O God… / This is far too harsh a measure.
+2508|2500|101|normal|There’s no time to mourn. / We must find the other knights quickly.
+2509|2500|102|normal|If you head for the underground waterways, you should be able to meet Sir Ja’far, the Shadow Knight.
+2510|2500|102|normal|Given his specialization in covert missions, I’m sure he’s safe.
+2601|2600|101|normal|…Rebecca. / Ja’far met the same end as Darius.
+2602|2600|102|normal|That can’t be… / Are you saying Sir Ja’far, the Shadow Knight, betrayed us?
+2603|2600|101|normal|You know he isn’t a native subject, don’t you?
+2604|2600|101|normal|He disregarded His Majesty’s mercy… Fool.
+2605|2600|102|normal|Sir Ja’far took his clan and naturalized during the suppression of the Ismaili sect.
+2606|2600|102|normal|Even then, he made that decision for his clan’s survival…
+2607|2600|102|normal|Knowing that if he betrayed us, his entire clan would be executed?
+2608|2600|101|normal|… …
+2609|2600|102|normal|Enoch Lestard. / Do you accept this outcome?
+2610|2600|101|normal|…Acceptance isn’t necessary. / It is enough to receive it as fact.
+2611|2600|101|normal|That leaves two knights. / We must hurry to meet them.
+2612|2600|102|normal|…Yes. / I will pray for them.
+2701|2700|101|normal|…Catarina Corvin was the same.
+2702|2700|102|normal|Even Lady Catarina, a noble royal…
+2703|2700|101|normal|Though she is certainly of royal blood, scandals involving women never ceased.
+2704|2700|101|normal|That nature which goes against God’s will must have led her to corruption.
+2705|2700|102|normal|…That’s not it.
+2706|2700|101|normal|Not so? / Are you, a nun, affirming homosexuality?
+2707|2700|102|normal|What God asked of us is that we love one another.
+2708|2700|102|normal|The nature of the object is not what matters.
+2709|2700|101|normal|…I’m not in the mood to argue.
+2710|2700|101|normal|The knight who remains is Mircea Dracomir, His Majesty’s loyal retainer.
+2711|2700|101|normal|He would never betray.
+2712|2700|102|normal|Sir Mircea is said to have headed for the castle’s spire.
+2713|2700|102|normal|I will pray for Lady Catarina and for her love.
+2714|2700|101|normal|… …
+2801|2800|101|normal|Even Mircea, whom I trusted, could not escape the touch of corruption.
+2802|2800|102|normal|Ah… O God… / Forgive our sins.
+2803|2800|101|normal|Our mission is not over yet. / Though we failed to save the knights,
+2804|2800|101|normal|I must learn the truth.
+2805|2800|102|normal|The source of the corruption…
+2806|2800|102|normal|In the end, it seems we must face Radu Batory.
+2807|2800|101|normal|Right. / I will find a way to confront Batory.
+2808|2800|102|normal|Understood. / We still have time until the 30th.
+2809|2800|102|normal|Do your best, Enoch.
+2901|2900|101|normal|…Rebecca. It seems we were mistaken.
+2902|2900|101|normal|Radu Batory did not descend into madness and kill his daughter.
+2903|2900|101|normal|He may have willingly fallen into corruption to protect her instead.
+2904|2900|102|normal|To protect his daughter? / Then does that mean Elena Batory is alive?
+2905|2900|101|normal|…That we cannot know.
+2906|2900|101|normal|But Radu feared that his daughter would be consumed by Lilith’s soul.
+2907|2900|102|normal|Lilith… / the evil deity who rebelled against the Lord Gnosis and fell into the eternal hell.
+2908|2900|102|normal|If Radu’s words are true, we must return at once and inform the Order.
+2909|2900|101|normal|No… it’s too late for that. / I will find Elena Batory.
+2910|2900|101|normal|Only that will safeguard the honor of the knights I executed with my own hands.
+2911|2900|102|normal|…Enoch… / Understood. If that is your will.
+2912|2900|102|normal|May the gods’ blessing be with you…
+3001|3000|901|normal|Welcome! 
+3002|3000|901|normal|Need a break? Or maybe you're looking for a good night's sleep?
+3011|3010|901|normal|When your soul is full, don't push yourself—come back!
+3021|3020|901|normal|Finally, my last day in this castle...
+3022|3020|901|normal|Let's give it our all until the very end, with no regrets!
+3031|3030|901|normal|Sir Enoch. It looks like you’ve gathered enough Souls now.
+3032|3030|901|normal|Why don’t you stop for today, rest, and continue exploring tomorrow when you’re stronger?
+3101|3100|101|normal|What are you doing here?
+3102|3100|901|normal|You are... Enoch Lestard?
+3103|3100|901|normal|So Rebecca finally came to visit us!
+3104|3100|901|normal|I am a sister from the Order who came to aid the Knights./I had been wandering alone, separated from the knights.
+3105|3100|101|normal|I'll have to postpone the greetings for later./Don't leave my side.
+3111|3110|901|normal|You're as formidable as the rumors say! /Venka was truly moved!
+3112|3110|101|normal|So you're the helper Rebecca mentioned. /What about the others?
+3113|3110|901|normal|Selenne, the smelter, parted ways near the underground water source...
+3114|3110|901|normal|There was also a Kabbalist named Rashid... His whereabouts are unknown.
+3115|3110|101|normal|I see./This place is dangerous, so hurry back to the chapel.
+3116|3110|901|normal|I'll prepare the lodging for you./You must return safely!
+3201|3200|901|normal|Oh! Thank you so much for helping me earlier!
+3202|3200|901|normal|I'll formally introduce myself./I'm Venka, in charge of managing the accommodations.
+3203|3200|901|normal|I'll do my best to ensure this mission is completed safely!
+4001|4000|902|normal|Which weapon are you planning to upgrade this time?
+4011|4010|902|normal|Each weapon has different characteristics, so think carefully before deciding.
+4101|4100|101|normal|Are you the forgemaster Serene? / I heard about you from Venka.
+4102|4100|902|normal|Ah… Venka is safe as well? / Thank you, O God.
+4103|4100|101|normal|I am Enoch Lestard, here to investigate the castle.
+4104|4100|902|normal|Hey, watch it. / This place is crawling with ghouls.
+4111|4110|101|normal|Is that the last of them…? / Serene, are you hurt anywhere?
+4112|4110|902|normal|I’ll thank you for now. / But I didn’t particularly need your help.
+4113|4110|101|normal|Hm?
+4114|4110|902|normal|I’m a saint who works miracles. / If I put my mind to it, this much is nothing…
+4115|4110|101|normal|I see. / Then can you make it back to the chapel on your own?
+4116|4110|902|normal|O–of course! / Don’t underestimate me!
+4201|4200|902|normal|Made it back in one piece? / …You’re tougher than you look.
+4202|4200|101|normal|… …
+4203|4200|902|normal|What’s with that face…? / A situation like that—I could’ve handled it without your help…
+4204|4200|902|normal|Anyway, I’m the Order’s arcane forgemaster. / My skills are proven—trust me and leave it to me.
+4301|4300|902|normal|The higher a weapon’s level gets, the more Souls it takes to upgrade.
+4302|4300|902|normal|But the amount its attack power increases stays the same.
+4303|4300|902|normal|So focusing on a single weapon is inefficient./It’s better to raise the levels of various weapons.
+4311|4310|902|normal|weapon level 5 test
+5001|5000|903|normal|Hmm… that Bible is truly interesting. / Could you let me see it for a moment?
+5011|5010|903|normal|This castle is truly a dreadful place. / Let’s finish whatever mission you’ve got and get out.
+5101|5100|903|normal|Whoa there, you, sir knight. / Mind giving me a hand?
+5102|5100|101|normal|Are you Rashid? / Why did you come all the way to such a dangerous place?
+5103|5100|903|normal|I was trying to look into the golems around here… / and before long I was cornered.
+5104|5100|101|normal|Stay well hidden. / I’ll deal with the golems first.
+5111|5110|903|normal|Hah… so this is the power of a Holy Knight!? / Impressive, sir knight.
+5112|5110|101|normal|I heard you were a kabbalist… / Are you really Rashid himself?
+5113|5110|903|normal|Of course, of course! I’m that Rashid. / I owe the Order in various ways, you see.
+5114|5110|101|normal|If you’re the man himself, that’s enough. / Return to the chapel where Rebecca is.
+5115|5110|903|normal|For Sister Blue, Rebecca, to step forward… / this isn’t an ordinary situation…
+5201|5200|903|normal|There you are, sir knight. / We both had a rough time back there.
+5202|5200|903|normal|As you can see, I don’t belong to the Order. / But the same goes for you, doesn’t it?
+5203|5200|903|normal|This castle is truly a dreadful place. / Let’s finish whatever mission you’ve got and get out.
+5301|5300|903|normal|talk base
+5311|5310|903|normal|Most Bibles deal more damage to enemies when upgraded, but...
+5312|5310|903|normal|In the case of Healing Prayer, its healing amount and recovery speed increase.
+5351|5350|903|normal|It’s your only means of healing, so you’d do well to strengthen it properly, sir knight.
+5352|5350|903|normal|In the case of Immolation, upgrading it grants a larger attack power increase when activated.
+5353|5350|903|normal|It lowers your defense, so there is risk, but if you’re confident in your skill, it’s an appealing Bible.
+6001|6000|306|normal|Oh… knight of the God-King. / All is already too late.
+6002|6000|306|normal|Return to whence you came.
+6101|6100|306|normal|M-my… my daughter… / D-don’t you lay a hand on her!
+6102|6100|306|normal|She is everything to me… / Do you think she would bow to the blood of Batory?!
+6103|6100|306|normal|Oh… my daughter. / Even if the lilith’s soul were to devour you…
+6201|6200|101|normal|…Found you. Elena Batory. / The incarnate Lilith, is it?
+6202|6200|305|normal|You’ve come all the way here after all. / Enoch Lestard.
+6203|6200|101|normal|Yes. The source of all corruption—the root of evil. / I’ll cut you down and end this nightmare.
+6204|6200|305|normal|Corruption? The root? / …Enoch, what are you talking about?
+6205|6200|305|normal|I merely gave power to those who desired it.
+6206|6200|305|normal|Each of them must have confided their own reasons and anguish to you.
+6207|6200|305|normal|…You didn’t listen, did you.
+6208|6200|101|normal|I have no reason to heed the empty words of traitors.
+6209|6200|101|normal|If you deny His Majesty and threaten the Holy Capital, whatever excuses you make—that is evil.
+6210|6200|305|normal|Evil is you, who refuse to change, Enoch Lestard.
+6211|6200|305|normal|To lock yourself inside the shell of the world… / how pitiable.
+6212|6200|101|normal|Silence, demon! / It’s useless to try to beguile me!
+6213|6200|101|normal|In the name of the Holy Knights of Yurationus! / I will cut you down!
+7001|7000|901|normal|Ah! Enoch has returned!
+7002|7000|902|normal|You did it. / I knew you’d make it back safely.
+7003|7000|903|normal|So it’s over now, sir knight? / Time to bid farewell to this accursed castle!
+7004|7000|102|normal|Enoch, I’m glad you returned safely.
+7005|7000|101|normal|…Everyone… / thank you.
+7006|7000|101|normal|The root of evil, Lilith, is gone… / We have completed our mission.
+7007|7000|102|normal|There were many sacrifices. / But now everything has returned to the way it was.
+7101|7100|901|normal|Ahh! The castle is collapsing!
+7102|7100|902|normal|At this rate we’ll be crushed!
+7103|7100|102|normal|Venka! Elena! / Don’t panic!
+7104|7100|903|normal|Hey! Quit dawdling and let’s get out of here!
+7201|7200|101|normal|(…Darius… Ja’far… Catarina… Drache…)
+7202|7200|101|normal|(Do you truly believe the world as it is now is wrong?)
+7203|7200|101|normal|(…I am…)
+7204|7200|101|normal|……
+7301|7300|305|normal|Yes, Enoch Lestard… / Struggle more, wander more.
+7302|7300|305|normal|You humans must not stand still.
+7303|7300|305|normal|At the end of that journey, we shall meet again.
+7304|7300|305|normal|Until then, please…

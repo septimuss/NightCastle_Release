@@ -874,6 +874,7 @@ public class TutorialVideoUI : MonoBehaviour
 
         if (confirmPromptText != null)
         {
+            EnsureLocalizedFont(confirmPromptText);
             confirmPromptText.richText = true;
         }
     }
@@ -937,8 +938,29 @@ public class TutorialVideoUI : MonoBehaviour
         rect.localScale = Vector3.one;
     }
 
+    private static void EnsureLocalizedFont(TMP_Text target)
+    {
+        if (target == null)
+        {
+            return;
+        }
+
+        LocalizedFont localizedFont = target.GetComponent<LocalizedFont>();
+        if (localizedFont == null)
+        {
+            localizedFont = target.gameObject.AddComponent<LocalizedFont>();
+        }
+
+        localizedFont.RefreshFont();
+    }
+
     private static TMP_FontAsset ResolveFallbackFontAsset()
     {
+        if (FontManager.CurrentFontAsset != null)
+        {
+            return FontManager.CurrentFontAsset;
+        }
+
         if (InGameUIManager.HasInstance &&
             InGameUIManager.Instance.tutorialText != null &&
             InGameUIManager.Instance.tutorialText.font != null)

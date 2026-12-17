@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -25,14 +26,15 @@ public class OptionManager : MonoBehaviour
     [SerializeField] private TMP_Text BGMLabel;
     [SerializeField] private TMP_Text SFXLabel;
     [SerializeField] private TMP_Text CloseLabel;
-    [Header("Focus Indicator")] // Ãß°¡
-    [SerializeField] private GameObject bgmFocusIndicator; // Ãß°¡
-    [SerializeField] private GameObject sfxFocusIndicator; // Ãß°¡
+    [Header("Focus Indicator")] // ì¶”ê°€
+    [SerializeField] private GameObject bgmFocusIndicator; // ì¶”ê°€
+    [SerializeField] private GameObject sfxFocusIndicator; // ì¶”ê°€
 
     private const float MinVolume = 0.01f;
     private const float VolumeChangeThreshold = 0.0001f;
 
-    private int dropdownValue;
+    private readonly List<LanguageDefinition> dropdownOptions = new List<LanguageDefinition>();
+    private int selectedLanguageId;
     private CanvasGroup menuCanvas;
     private Button startBtn;
 
@@ -44,6 +46,9 @@ public class OptionManager : MonoBehaviour
     {
         menuCanvas = _menuCanvas;
         startBtn = _startBtn;
+        selectedLanguageId = Parser.Instance != null
+            ? Parser.Instance.currentLanguage
+            : LocalizationManager.DefaultLanguageId;
         LabelTextSetting();
         CurrentLanguageDisplay();
         LoadVolumeSettings();
@@ -137,9 +142,9 @@ public class OptionManager : MonoBehaviour
         }
     }
 
-    private void UpdateFocusIndicator() // Ãß°¡
+    private void UpdateFocusIndicator() // ì¶”ê°€
     {
-        // ¿É¼ÇÃ¢ÀÌ ´ÝÇôÀÖÀ¸¸é Ç¥½Ã ²ô±â
+        // ì˜µì…˜ì°½ì´ ë‹«í˜€ìžˆìœ¼ë©´ í‘œì‹œ ë„ê¸°
         if (configBox == null || !configBox.activeInHierarchy)
         {
             SetFocusIndicators(false, false);
@@ -161,25 +166,25 @@ public class OptionManager : MonoBehaviour
         SetFocusIndicators(bgmFocused, sfxFocused);
     }
 
-    private bool IsSelectedWithinSlider(GameObject selected, Slider slider) // Ãß°¡
+    private bool IsSelectedWithinSlider(GameObject selected, Slider slider) // ì¶”ê°€
     {
         if (selected == null || slider == null) return false;
 
         Transform t = selected.transform;
 
-        // ½½¶óÀÌ´õ ÀÚÃ¼°¡ ¼±ÅÃµÇ°Å³ª,
+        // ìŠ¬ë¼ì´ë” ìžì²´ê°€ ì„ íƒë˜ê±°ë‚˜,
         if (t == slider.transform) return true;
 
-        // ½½¶óÀÌ´õ ÀÚ½Ä(Handle Æ÷ÇÔ)ÀÌ ¼±ÅÃµÇ°Å³ª,
+        // ìŠ¬ë¼ì´ë” ìžì‹(Handle í¬í•¨)ì´ ì„ íƒë˜ê±°ë‚˜,
         if (t.IsChildOf(slider.transform)) return true;
 
-        // handleRect°¡ º°µµ·Î ÂüÁ¶µÇ´Â ÄÉÀÌ½ºµµ ¹æ¾î
+        // handleRectê°€ ë³„ë„ë¡œ ì°¸ì¡°ë˜ëŠ” ì¼€ì´ìŠ¤ë„ ë°©ì–´
         if (slider.handleRect != null && t.IsChildOf(slider.handleRect)) return true;
 
         return false;
     }
 
-    private void SetFocusIndicators(bool bgm, bool sfx) // Ãß°¡
+    private void SetFocusIndicators(bool bgm, bool sfx) // ì¶”ê°€
     {
         if (bgmFocusIndicator != null && bgmFocusIndicator.gameObject.activeSelf != bgm)
             bgmFocusIndicator.gameObject.SetActive(bgm);
@@ -202,34 +207,25 @@ public class OptionManager : MonoBehaviour
 
     private void CurrentLanguageDisplay()
     {
-        if (currentLan == null)
+        if (currentLan == null || Parser.Instance == null)
         {
             return;
         }
-        switch (Parser.Instance.currentLanguage)
+
+        if (LocalizationManager.TryGetById(Parser.Instance.currentLanguage, out LanguageDefinition def) && def != null)
         {
-            case 0:
-                currentLan.text = "English(EN)";
-                break;
-            case 1:
-                currentLan.text = "Japanese(JP)";
-                break;
-            case 2:
-                currentLan.text = "Korean(KR)";
-                break;
-                //case 3:
-                //currentLan.text = "Traditional Chinese(CHT)";
-                //break;
-                //case 4:
-                //currentLan.text = "Simplified Chinese(CHS)";
-                //break;
+            currentLan.text = def.DisplayName;
+            return;
         }
+
+        LanguageDefinition fallback = LocalizationManager.GetDefaultLanguage();
+        currentLan.text = fallback != null ? fallback.DisplayName : string.Empty;
     }
 
     public void OnOption()
     {
         configBox.SetActive(true);
-        SetFocusIndicators(false, false); // Ãß°¡ (ÃÊ±â¿£ µå·Ó´Ù¿î Æ÷Ä¿½º)
+        SetFocusIndicators(false, false); // ì¶”ê°€ (ì´ˆê¸°ì—” ë“œë¡­ë‹¤ìš´ í¬ì»¤ìŠ¤)
         CurrentLanguageDisplay();
         LanguageDropdownSetting();
         ApplyCurrentVolumeSettings(false);
@@ -239,23 +235,18 @@ public class OptionManager : MonoBehaviour
     {
         ApplyCurrentVolumeSettings(true);
 
-        if (dropdownValue != Parser.Instance.currentLanguage)
+        if (selectedLanguageId != Parser.Instance.currentLanguage)
         {
             if (languageChangePopup)
             {
-                // ¾ð¾î º¯°æ È®ÀÎ ÆË¾÷ Ç¥½Ã
+                // ì–¸ì–´ ë³€ê²½ í™•ì¸ íŒì—… í‘œì‹œ
                 string confirmMessage = Parser.Instance.FindStringByEnum("TXT_OPTION_QUESTION");
                 menuCanvas.interactable = false;
                 PopupUI.Instance.SetCanvas(menuCanvas)
                     .PopupType(PopupType.select)
                     .SetMessage(confirmMessage)
                     .OnYes(() => {
-                        Parser.Instance.currentLanguage = dropdownValue;
-                        Parser.Instance.SaveGameConfig(dropdownValue, GetSafeVolume(mBGMSoundSlider.value), GetSafeVolume(mSFXSoundSlider.value));
-                        ApplyCurrentVolumeSettings(false);
-                        Parser.Instance.StringTextParser(dropdownValue);
-                        RefreshWorldTimeDisplayLanguage();
-                        CompleteOptionClose();
+                        ApplyLanguageChangeAndClose(selectedLanguageId);
                     })
                     .OnNo(() => {
                         Parser.Instance.SaveGameConfig(Parser.Instance.currentLanguage, GetSafeVolume(mBGMSoundSlider.value), GetSafeVolume(mSFXSoundSlider.value));
@@ -265,12 +256,7 @@ public class OptionManager : MonoBehaviour
             }
             else
             {
-                Parser.Instance.currentLanguage = dropdownValue;
-                Parser.Instance.SaveGameConfig(dropdownValue, GetSafeVolume(mBGMSoundSlider.value), GetSafeVolume(mSFXSoundSlider.value));
-                ApplyCurrentVolumeSettings(false);
-                Parser.Instance.StringTextParser(dropdownValue);
-                RefreshWorldTimeDisplayLanguage();
-                CompleteOptionClose();
+                ApplyLanguageChangeAndClose(selectedLanguageId);
             }
         }
         else
@@ -279,9 +265,36 @@ public class OptionManager : MonoBehaviour
         }
     }
 
+    private void ApplyLanguageChangeAndClose(int targetLanguageId)
+    {
+        bool changed = Parser.Instance.TrySetLanguage(targetLanguageId);
+        int effectiveLanguageId = Parser.Instance.currentLanguage;
+        if (mBGMSoundSlider != null && mSFXSoundSlider != null)
+        {
+            Parser.Instance.SaveGameConfig(
+                effectiveLanguageId,
+                GetSafeVolume(mBGMSoundSlider.value),
+                GetSafeVolume(mSFXSoundSlider.value));
+        }
+        else
+        {
+            Option existing = Serializer.Load<Option>("option");
+            float bgm = existing != null ? GetSafeVolume(existing.bgmVolume) : 1.0f;
+            float sfx = existing != null ? GetSafeVolume(existing.sfxVolume) : 1.0f;
+            Parser.Instance.SaveGameConfig(effectiveLanguageId, bgm, sfx);
+        }
+
+        ApplyCurrentVolumeSettings(false);
+        if (changed)
+        {
+            RefreshWorldTimeDisplayLanguage();
+        }
+        CompleteOptionClose();
+    }
+
     private void CompleteOptionClose()
     {
-        SetFocusIndicators(false, false); // Ãß°¡
+        SetFocusIndicators(false, false); // ì¶”ê°€
         LabelTextSetting();
         CurrentLanguageDisplay();
         menuCanvas.interactable = true;
@@ -294,6 +307,7 @@ public class OptionManager : MonoBehaviour
         if (systemMenu != null)
         {
             systemMenu.OptionBtnToggle(true);
+            systemMenu.LabelTextSetting();
         }
         startBtn.Select();
         configBox.SetActive(false);
@@ -306,21 +320,67 @@ public class OptionManager : MonoBehaviour
 
     public void LanguageDropdownSetting()
     {
+        if (languageDropdown == null)
+        {
+            return;
+        }
+
+        dropdownOptions.Clear();
         languageDropdown.ClearOptions();
-        languageDropdown.options.Add(new TMP_Dropdown.OptionData("English(EN)"));
-        languageDropdown.options.Add(new TMP_Dropdown.OptionData("Japanese(JP)"));
-        languageDropdown.options.Add(new TMP_Dropdown.OptionData("Korean(KR)"));
-        //languageDropdown.options.Add(new TMP_Dropdown.OptionData("Traditional Chinese(CHT)"));
-        //languageDropdown.options.Add(new TMP_Dropdown.OptionData("Simplified Chinese(CHS)"));
-        languageDropdown.value = Parser.Instance.currentLanguage;
-        dropdownValue = Parser.Instance.currentLanguage;
+
+        IReadOnlyList<LanguageDefinition> enabledLanguages = LocalizationManager.GetEnabledLanguages();
+        for (int i = 0; i < enabledLanguages.Count; i++)
+        {
+            LanguageDefinition def = enabledLanguages[i];
+            dropdownOptions.Add(def);
+            languageDropdown.options.Add(new TMP_Dropdown.OptionData(def.DisplayName));
+        }
+
+        int currentLanguageId = Parser.Instance != null
+            ? Parser.Instance.currentLanguage
+            : LocalizationManager.DefaultLanguageId;
+
+        int selectedIndex = FindDropdownIndexByLanguageId(currentLanguageId);
+        if (selectedIndex < 0)
+        {
+            selectedIndex = FindDropdownIndexByLanguageId(LocalizationManager.DefaultLanguageId);
+        }
+        if (selectedIndex < 0)
+        {
+            selectedIndex = 0;
+        }
+
+        selectedLanguageId = selectedIndex < dropdownOptions.Count
+            ? dropdownOptions[selectedIndex].ID
+            : LocalizationManager.DefaultLanguageId;
+
+        languageDropdown.SetValueWithoutNotify(selectedIndex);
         languageDropdown.RefreshShownValue();
         languageDropdown.Select();
     }
 
     public void OnDropdownEvent(int _index)
     {
-        dropdownValue = languageDropdown.value;
+        // ì£¼ì˜: Option.prefab / Menu.prefabì˜ onValueChangedê°€ ì •ì  int(0) ëª¨ë“œë¡œ ë°”ì¸ë”©ë˜ì–´ ìžˆìœ¼ë¯€ë¡œ
+        // ì‹¤ì œ ì„ íƒ ìˆœë²ˆì€ languageDropdown.valueì—ì„œ ì½ì–´ ì˜êµ¬ ì–¸ì–´ IDë¡œ ë§¤í•‘í•œë‹¤.
+        int dropdownIndex = languageDropdown != null ? languageDropdown.value : _index;
+        if (dropdownIndex >= 0 && dropdownIndex < dropdownOptions.Count)
+        {
+            selectedLanguageId = dropdownOptions[dropdownIndex].ID;
+        }
+    }
+
+    private int FindDropdownIndexByLanguageId(int languageId)
+    {
+        for (int i = 0; i < dropdownOptions.Count; i++)
+        {
+            if (dropdownOptions[i].ID == languageId)
+            {
+                return i;
+            }
+        }
+
+        return -1;
     }
 
     public void BGMValueChanged()
@@ -349,7 +409,7 @@ public class OptionManager : MonoBehaviour
     {
         isLoadingVolumeSettings = true;
 
-        // ÀúÀåµÈ º¼·ý °ªÀ¸·Î ½½¶óÀÌ´õ ¼³Á¤
+        // ì €ìž¥ëœ ë³¼ë¥¨ ê°’ìœ¼ë¡œ ìŠ¬ë¼ì´ë” ì„¤ì •
         Option option = Serializer.Load<Option>("option");
         if (option != null)
         {

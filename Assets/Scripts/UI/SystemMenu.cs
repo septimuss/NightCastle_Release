@@ -34,16 +34,16 @@ public class SystemMenu : MonoBehaviour
         gamepadManager.Initialize(menuCanvas, configBtn);
         Inventory.Instance.TextBoxReset();
     }
-    private void LabelTextSetting()
+    public void LabelTextSetting()
     {
         string config = Parser.Instance.FindStringByEnum("SYS_GAME_CONFIG");
         string key = Parser.Instance.FindStringByEnum("SYS_KEYBOARD_SETTING");
         string pad = Parser.Instance.FindStringByEnum("SYS_GAMEPAD_SETTING");
         string title = Parser.Instance.FindStringByEnum("SYS_RETURN_TITLE");
-        gameConfig.text = config;
-        keySetting.text = key;
-        padSetting.text = pad;
-        returnTitle.text = title;
+        if (gameConfig != null) gameConfig.text = config;
+        if (keySetting != null) keySetting.text = key;
+        if (padSetting != null) padSetting.text = pad;
+        if (returnTitle != null) returnTitle.text = title;
     }
     public void OptionBtnToggle(bool toggle)
     {

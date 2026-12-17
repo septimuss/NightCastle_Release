@@ -1,0 +1,204 @@
+Index|Enum|Text
+1001|NAME_ENOCH|エノク
+1002|NAME_REBECCA|レベッカ
+1003|NAME_ELIGOS|ドラコミル
+1004|NAME_ANGEL|カタリナ
+1005|NAME_ASSASSIN|ジャファル
+1006|NAME_SABER|ダリウス
+1007|NAME_LILITH|リリス
+1090|NAME_BENKA|ベンカ
+1091|NAME_SERENE|セレーネ
+1092|NAME_DOCDOR|ラシード
+1093|NAME_NIGHTKING|ラドゥ バトリー
+2001|TXT_LEVEL_UP_RESULT|眠っている間に浄化された霊魂がエノクに力を与えます.\n<color=yellow>レベルが上昇しました！</color>
+2002|TXT_PURIFICATION_QUESTION|礼拝堂を浄化するためにレベッカを呼びますか？ \n<color=Red> 浄化の儀式の途中でエノクまたはレベッカが死亡するとゲームオーバーになります。
+2003|TXT_PURIFICATION_FAIL|真夜中を過ぎると、次の日の朝まで浄化の儀式を始めることができません。
+2004|TXT_QUITGAME_QUESTION|ゲームを終了しますか？\n保存されていない内容は消えます。
+2005|TXT_INN_QUESTION|次の日の朝まで寝ますか？\n<color=yellow>HPとSPが回復し、ソウルがMAXの状態であれば、レベルが上昇します。</color>
+2006|TXT_INN_QUESTION_STAY|しばらく休憩しましょうか？\n<color=yellow>HPとSPが回復し、時間が経過せずにゲームを保存することができます。</color>
+2007|TXT_INN_SAVED|ゲームが保存されました。
+2008|TXT_MENU_NAME_EQUIP|装備
+2009|TXT_MENU_NAME_INVENTOTRY|星座石
+2010|TXT_MENU_NAME_BIBLE|バイブル
+2011|TXT_MENU_NAME_SYSTEM|システム
+2012|TXT_MENU_DESC_EQUIP|装備武器を変更することができます。
+2013|TXT_MENU_DESC_INVENTOTRY|集めた星座石の効果を確認することができます。
+2014|TXT_MENU_DESC_BIBLE|バイブルの効果を確認し、装着スロットを変更することができます。
+2015|TXT_MENU_DESC_SYSTEM|言語変更やサウンド調整、キー設定などを行うことができます。
+2016|TXT_MENU_BIBLE_HELP|バイブルを方向キースロットに装着してください。
+2017|TXT_OPTION_QUESTION|言語を変更しますか？
+2018|TXT_TUTO_BASIC|攻撃：{GLYPH:Player/Attack}\nジャンプ：{GLYPH:Player/Jump}\n座る：{GLYPH:Player/Down}
+2019|TXT_TUTO_MENU|{GLYPH:Player/Menu}を押して<color=Red>メニュー</color>を開き、<color=Red>バイブル</color>をスロットに装備してください。\nバイブルを装備した状態で{GLYPH:Player/Bible}を押していると<color=yellow>永昌</color>が始まります。ゲージがいっぱいになったら{GLYPH:UI/Navigate}を押して該当スロットのバイブルを発動することができます。
+2020|TXT_TUTO_BIBLE|
+2021|TXT_SMITH_LEVEL_FAIL|エノクの現在のレベル以上に強化することはできません。
+2022|TXT_SMITH_LEVEL_QUESTION|強化しますか？\n必要なソウル：{0}
+2023|TXT_SMITH_RESULT_FAIL|ソウルが足りません。
+2024|TXT_SMITH_RESULT_SUCCESS|強化が完了しました。
+2025|TXT_LAB_LEVEL_FAIL|エノクの現在のレベル以上に強化することはできません。
+2026|TXT_LAB_LEVEL_QUESTION|強化しますか？\n必要なソウル：{0}
+2027|TXT_LAB_RESULT_FAIL|ソウルが足りません。
+2028|TXT_LAB_RESULT_SUCCESS|強化が完了しました。
+2029|TXT_INN_TOP|旅館
+2030|TXT_SMITH_TOP|武器精錬所
+2031|TXT_LAB_TOP|聖書研究所
+2032|TXT_TIMEOVER_1|エノクとレベッカの調査は、ついに終わりを迎えた。\n二人は城の中を探索し、失われた騎士たちの行方を突き止めた。
+2033|TXT_TIMEOVER_2|騎士たちは無事に帰還することは叶わなかったが、\nその名誉だけは最後まで守り抜かれた。
+2034|TXT_TIMEOVER_3|すべてが終わったかのように思えた。\nしかし……本当にこれで良いのだろうか。
+2035|TXT_TIMEOVER_4|この堕落の源は、一体何だったのか。\n城で起こったすべての真実は、いまだ闇の中に隠されたままだ。
+2036|TXT_TIMEOVER_5|だが今となっては……すでに遅すぎた。\nそれぞれの持ち場へ戻る時が来たのである。
+2037|TXT_TIMEOVER_6|城はただ黙して巨大な影を落とし、\n最後まで何ひとつ答えを返さなかった。
+2038|TXT_ENDING_1|企画 シナリオ：Septimus
+2039|TXT_ENDING_2|グラフィック：刹那
+2040|TXT_ENDING_3|プログラミング：agla78
+2041|TXT_ENDING_4|音楽：Septimus
+2042|TXT_ENDING_5|THANK YOU FOR PLAYING!
+2043|TXT_QUESTION_SAVE|ゲームを保存しますか？
+2044|TXT_QUESTION_TELEPORT|神秘の扉の向こうに <color=Red>礼拝堂</color>がかすかに見えます。\nすぐに<color=Red>礼拝堂</color>へ移動されますか？
+2045|TXT_DEMO_END|デモ版はゲーム内時間で5日間体験いただけます。\n\nTHANK YOU FOR PLAYING!
+2046|TXT_KEY_SAVED|キー設定が保存されました。\nコントローラー使用時は<color=Red>STEAM INPUTを解除して</color>ください。
+2047|TXT_TUTO_DAY1|<color=Red>闇が近づいています。</color>拠点へ戻る準備をしてください。\nソウルを集め、明日に備えましょう。
+2048|TXT_TUTO_DAY2|1日の始まりは<color=yellow>マップ</color>を確認し、探索計画を立てることから。\n新しい地域を進むときは、<color=Red>ショートカットの解放</color>や<color=Red>礼拝堂の浄化</color>を想定して進めると良いでしょう。
+2049|TXT_TUTO_DAY3|城の敵は毎日<color=Red>7:00と18:00</color>の2回リスポーンします。\n<color=Red>0:00から翌朝</color>までは、悪霊を除いて誰も城に残っていません。
+2050|TXT_TUTO_DAY4|一部の敵の飛び道具は <color=yellow>しゃがむ</color>ことで回避でき、近接攻撃で<color=Red>破壊</color>できるものもあります。
+2051|TXT_TUTO_DAY5|<color=Red>5日ごとに城の敵は強くなります。\n</color>攻撃パターンが変化する敵もいるため、<color=Red>各5日目の翌日</color>は特に注意し、無理に遠くまで探索しないようにしましょう。
+2052|TXT_POPUP_VENKA|拠点の<color=yellow>宿屋</color>が解放されました。\n宿屋では回復はもちろん、<color=Red>ゲームをセーブ</color>できます。夜になる前に<color=yellow>安全に帰還</color>できるよう時間配分を心がけてください。
+2053|TXT_LAB_MAX_LEVEL|最大レベルに達したため、これ以上強化できません。
+2054|TXT_INN_QUESTION_ALERT|レベルアップに必要なソウルが足りません。\nそれでも休んで翌朝まで進めますか？
+2055|TXT_SAVE_SLOT_NEW_GAME|ニューゲームのスロットを選択してください。
+2056|TXT_SAVE_SLOT_CONTINUE|続けるスロットを選択してください。
+2057|TXT_SAVE_SLOT_SAVE|保存するスロットを選択してください。
+2058|TXT_SAVE_SLOT|スロット {0}  -  {1}
+2059|TXT_SAVE_SLOT_EMPTY|空き
+2060|TXT_SAVE_SLOT_OCCUPIED|使用中
+2061|TXT_SAVE_SLOT_OVERWRITE|スロット {0} は使用中です。上書きしますか？
+2062|TXT_SAVE_LOAD_FAILED|ゲームを読み込めませんでした。セーブファイルが破損している可能性があります。
+2063|TXT_SAVE_FAILED|ゲームを保存できませんでした。以前のセーブデータは保持されています。
+2064|BTN_CANCEL|キャンセル
+2065|TXT_SAVE_SLOT_LEVEL|レベル {0}
+2066|BTN_CLOSE|閉じる
+2067|TXT_INN_QUESTION_LASTDAY|翌日になると旅が終わります。\n今回の宿泊はセーブされません。続けますか？
+3001|BTN_YES|YES
+3002|BTN_NO|NO
+3003|BTN_OK|OK
+3004|BTN_INN_REST|泊まる
+3005|BTN_INN_STAY|休息
+3006|BTN_LEAVE|去る
+3007|BTN_TALK|会話
+3008|BTN_LAB_ENHANCE|バイブル強化
+3009|BTN_SMITH_ENHANCE|武器強化
+3010|BTN_REBECCA_TRANS|転送
+3011|MAP_CHAPEL|現在の礼拝堂
+3012|MAP_CHAPEL_HIDDEN|廃墟の礼拝堂
+3013|MAP_BOSS_ROOM|ボス部屋
+3014|MAP_DEVICE_ROOM|装置の部屋
+3015|MAP_HEALING_ROOM|回復の部屋
+3016|MAP_SUN_ROOM|太陽の部屋
+3017|MAP_MOON_ROOM|月の部屋
+3018|MAP_DEVICE_DOOR|装置で開く扉
+3019|MAP_BREAKABLE_DOOR|破壊可能な扉
+3020|MAP_SUN_GATE|太陽の扉
+3021|MAP_MOON_GATE|月の扉
+3022|MAP_NAVIGATION|マップ移動
+3023|MAP_ZOOM|拡大 / 縮小
+3024|MAP_CLOSE|閉じる
+3025|MAP_MAP_INFO|マップ情報
+3026|SYS_GAME_CONFIG|ゲーム設定
+3027|SYS_KEYBOARD_SETTING|キーボード設定
+3028|SYS_GAMEPAD_SETTING|ゲームパッド設定
+3029|SYS_RETURN_TITLE|タイトルに戻る
+3030|CONFIG_LANGUAGE|言語
+3031|CONFIG_BGM|BGM
+3032|CONFIG_SFX|効果音
+3033|KEY_ATTACK|攻撃
+3034|KEY_JUMP|ジャンプ
+3035|KEY_BIBLE|バイブル
+3036|KEY_MENU|メニュー
+3037|KEY_DASH|ダッシュ
+3038|KEY_MAP|マップ
+3039|KEY_RESET|初期化
+3040|KEY_CONFIRM|確認
+3041|KEY_CANCEL|キャンセル
+4001|LABEL_LEVEL|レベル
+4002|LABEL_HP|生命力
+4003|LABEL_SP|精神力
+4004|LABEL_ATK|攻撃力
+4005|LABEL_DEF|防御力
+4006|LABEL_DAY|日目
+4007|LABEL_HOUR|時
+9001|INTRO_SCRIPT_1|神聖帝国ユラティオヌス。\nその燦然たる栄光の地...
+9002|INTRO_SCRIPT_2|平和の時代を迎えていたが、\n辺境の一つの要塞で奇妙な出来事が起こり始めた。
+9003|INTRO_SCRIPT_3|神王レナスは聖都から精鋭の騎士たちを派遣したが、\n彼らもまた消息を絶った。
+9004|INTRO_SCRIPT_4|やがて最後の騎士エノク レスタードと修道女レベッカが、\n真相を解き明かすために立ち上がる。
+9005|INTRO_SCRIPT_5|彼らに与えられた時間は、わずか<color=Red>30日</color>...
+5001|ITEM_NAME_1|アリエス
+5002|ITEM_NAME_2|タウラス
+5003|ITEM_NAME_3|ジェミニ
+5004|ITEM_NAME_4|キャンサー
+5005|ITEM_NAME_5|レオ
+5006|ITEM_NAME_6|ヴァルゴ
+5007|ITEM_NAME_7|ライブラ
+5008|ITEM_NAME_8|スコーピウス
+5009|ITEM_NAME_9|サジタリウス
+5010|ITEM_NAME_10|カプリコーン
+5011|ITEM_NAME_11|アクエリアス
+5012|ITEM_NAME_12|ピスケス
+5013|ITEM_NAME_13|信仰の剣
+5014|ITEM_NAME_14|理想の槍
+5015|ITEM_NAME_15|野心の大剣
+5016|ITEM_NAME_16|自由の短剣
+5017|ITEM_NAME_17|平等の弓
+5020|ITEM_NAME_20|レッドハーブ
+5021|ITEM_NAME_21|ブルーハーブ
+5022|ITEM_NAME_22|黄金の霊薬
+5025|ITEM_NAME_25|神聖な光線
+5026|ITEM_NAME_26|癒しの祈り
+5027|ITEM_NAME_27|闇の球体
+5028|ITEM_NAME_28|輝きの冠
+5029|ITEM_NAME_29|四つの聖なる道
+5030|ITEM_NAME_30|犠牲
+6001|ITEM_DESC_1| <color=Yellow>スタミナゲージ</color>が1つ以上満タンになっているとき、{GLYPH:Player/Dash}を押すと\n<color=Red>ダッシュ</color>を使用できます。\n<color=Red>ダッシュ</color>中はダメージを受けません。
+6002|ITEM_DESC_2|<color=Red>SP</color>回復速度が上昇します。
+6003|ITEM_DESC_3|ジャンプ後、<color=Red>もう一度ジャンプ</color>が使用できます。
+6004|ITEM_DESC_4|<color=Red>バイブル</color>詠唱速度が上昇します。
+6005|ITEM_DESC_5|<color=Red>スタミナ</color>回復速度が上昇します。
+6006|ITEM_DESC_6|空中から一度だけ<color=Red>ダッシュ</color>を使用できます。
+6007|ITEM_DESC_7|<color=Red>夜</color>になると周囲を照らします。
+6008|ITEM_DESC_8|攻撃で<color=Red>特定の壁</color>を破壊できます。
+6009|ITEM_DESC_9|<color=Red>真夜中に現れる敵</color>にもダメージを与えることができます。
+6010|ITEM_DESC_10|<color=Red>HP</color>が0になった時、<color=Red>1</color>で生き残ります。この効果は1日に<color=Red>1回のみ</color>発動します。
+6011|ITEM_DESC_11|<color=Red>ダッシュ</color>中に <color=Red>空中</color>を移動できます。
+6012|ITEM_DESC_12|{GLYPH:Player/Map}を押すと\n<color=Red>マップ</color>を確認できます。
+6013|ITEM_DESC_13|素早い攻撃を繰り出せる軽量の片手剣。
+6014|ITEM_DESC_14|攻撃距離が長く速度も適度な突き用の槍。
+6015|ITEM_DESC_15|遅いが攻撃範囲が広い強力な大剣。
+6016|ITEM_DESC_16|攻撃力は低いが遠距離から素早く攻撃できる投擲短剣。
+6017|ITEM_DESC_17|望む方向に攻撃できる弓。攻撃ボタンを押す時間で距離調節、方向キーで角度調節が可能。
+6020|ITEM_DESC_20|最大生命力が10増加します。
+6021|ITEM_DESC_21|最大精神力が10増加します。
+6022|ITEM_DESC_22|スタミナゲージが追加されます。
+6025|ITEM_DESC_25|垂直方向に敵を貫通し、ダメージを与える聖なる光の柱。
+6026|ITEM_DESC_26|効果時間中、一定周期でHPを回復する。
+6027|ITEM_DESC_27|左右方向に敵を貫通しながらダメージを与える黒い球体を発射する。
+6028|ITEM_DESC_28|効果時間中、周囲に4つの盾が生成される。盾は敵に接触するとダメージを与え消滅する。
+6029|ITEM_DESC_29|対角線上の4方向に輝く球体を発射する。球体は壁に接触すると反射し、敵にダメージを与える。
+6030|ITEM_DESC_30|効果時間中、攻撃力が上昇するが、防御力が低下する。
+2068|TXT_DIFFICULTY_SELECT|難易度を選んでください。
+2069|BTN_DIFFICULTY_CHANGE|難易度変更
+2070|DIFFICULTY_EASY|かんたん
+2071|DIFFICULTY_NORMAL|ふつう
+2072|DIFFICULTY_HARD|むずかしい
+2073|TXT_DIFFICULTY_CURRENT|現在の難易度：{0}
+2074|TXT_DIFFICULTY_SAVE_NOTICE|変更した難易度は次のゲーム保存時に記録されます。
+2101|TXT_TUTO_BIBLE_STEP_1|{GLYPH:Player/Menu}を押してメニューを開いてください。
+2102|TXT_TUTO_BIBLE_STEP_2|バイブルメニューを開いてください。
+2103|TXT_TUTO_BIBLE_STEP_3|{item}を選択してください。
+2104|TXT_TUTO_BIBLE_STEP_4|好きな方向スロットに装備してください。
+2105|TXT_TUTO_BIBLE_STEP_5|{GLYPH:UI/Cancle}を押して前の画面に戻ってください。
+2106|TXT_TUTO_BIBLE_STEP_6|{GLYPH:UI/Cancle}を押してメニューを閉じてください。
+2107|TXT_TUTO_BIBLE_STEP_7|{GLYPH:Player/Bible}を長押しして詠唱してください。
+2108|TXT_TUTO_BIBLE_STEP_8|{GLYPH:Player/Bible}を押したまま{dir}を入力して発動してください。
+2109|TXT_TUTO_DIR_UP|上 (↑)
+2110|TXT_TUTO_DIR_RIGHT|右 (→)
+2111|TXT_TUTO_DIR_DOWN|下 (↓)
+2112|TXT_TUTO_DIR_LEFT|左 (←)
+2113|TXT_TUTO_VIDEO_CONFIRM|{GLYPH:UI/Confirm}を押して続行してください。

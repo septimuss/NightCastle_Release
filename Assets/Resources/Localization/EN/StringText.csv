@@ -1,0 +1,204 @@
+Index|Enum|Text
+1001|NAME_ENOCH|Enoch
+1002|NAME_REBECCA|Rebbeca
+1003|NAME_ELIGOS|Dorakomiru
+1004|NAME_ANGEL|Katarina
+1005|NAME_ASSASSIN|Ja’far
+1006|NAME_SABER|Darius
+1007|NAME_LILITH|Lilith
+1090|NAME_BENKA|Venka
+1091|NAME_SERENE|Serene
+1092|NAME_DOCDOR|Rashid
+1093|NAME_NIGHTKING|Radu Bathory
+2001|TXT_LEVEL_UP_RESULT|The souls purified in his sleep grant Enoch power.\n<color=yellow>You've leveled up!</color>
+2002|TXT_PURIFICATION_QUESTION|Should I call Rebecca to purify the chapel? \n<color=Red>If Enoch or Rebecca dies during the purification ritual, it's game over.</color>
+2003|TXT_PURIFICATION_FAIL|If it's after midnight, you can't start the purification ritual until the next morning.
+2004|TXT_QUITGAME_QUESTION|Are you sure you want to quit the game?\nYour unsaved content will be lost.
+2005|TXT_INN_QUESTION|Should I sleep until the next morning? \n<color=yellow>If your HP and SP are restored and your Soul is at MAX, your level will increase.</color>
+2006|TXT_INN_QUESTION_STAY|Want to take a break? \n<color=yellow>You can save your game without time elapsing. </color>
+2007|TXT_INN_SAVED|Your game has been saved.
+2008|TXT_MENU_NAME_EQUIP|EQUIP
+2009|TXT_MENU_NAME_INVENTOTRY|INVENTORY
+2010|TXT_MENU_NAME_BIBLE|BIBLE
+2011|TXT_MENU_NAME_SYSTEM|SYSTEM
+2012|TXT_MENU_DESC_EQUIP|You can change your equipped weapon.
+2013|TXT_MENU_DESC_INVENTOTRY|You can see the effects of the constellation stones you've collected.
+2014|TXT_MENU_DESC_BIBLE|You can check the effectiveness of the bible and change the hotkey slot.
+2015|TXT_MENU_DESC_SYSTEM|You can change the language, adjust the sound, and configure the key settings.
+2016|TXT_MENU_BIBLE_HELP|Attach the Bible to a directional key slot.
+2017|TXT_OPTION_QUESTION|Would you like to change the language?
+2018|TXT_TUTO_BASIC|Attack: {GLYPH:Player/Attack}\nJump: {GLYPH:Player/Jump}\nSit: {GLYPH:Player/Down}
+2019|TXT_TUTO_MENU|Press {GLYPH:Player/Menu} to open the <color=Red>menu</color> and equip the <color=Red>Bible</color> in the slot.\nWhile equipped with a Bible, holding down {GLYPH:Player/Bible} will initiate <color=yellow>Eternal Prosperity</color>. Once the gauge is full, press {GLYPH:UI/Navigate} to activate the Bible for that slot.
+2020|TXT_TUTO_BIBLE|While equipped with a Bible, holding down {GLYPH:Player/Bible} will initiate <color=yellow>Eternal Prosperity</color>. Once the gauge is full, press {GLYPH:UI/Navigate} to activate the Bible for that slot.
+2021|TXT_SMITH_LEVEL_FAIL|You cannot upgrade beyond Enoch's current level.
+2022|TXT_SMITH_LEVEL_QUESTION|Do you want to upgrade?\nRequired Souls: {0}
+2023|TXT_SMITH_RESULT_FAIL|Not enough Souls.
+2024|TXT_SMITH_RESULT_SUCCESS|Upgrade complete.
+2025|TXT_LAB_LEVEL_FAIL|You cannot upgrade beyond Enoch's current level.
+2026|TXT_LAB_LEVEL_QUESTION|Do you want to upgrade?\nRequired Souls: {0}
+2027|TXT_LAB_RESULT_FAIL|Not enough Souls.
+2028|TXT_LAB_RESULT_SUCCESS|Upgrade complete.
+2029|TXT_INN_TOP|Inn
+2030|TXT_SMITH_TOP|Weapons Refinery
+2031|TXT_LAB_TOP|Bible Institute
+2032|TXT_TIMEOVER_1|Enoch and Rebecca’s investigation had finally come to an end.\nThey searched every corner of the castle, uncovering the fate of the missing knights.
+2033|TXT_TIMEOVER_2|Though the knights could not return alive,\ntheir names and honor were preserved to the very end.
+2034|TXT_TIMEOVER_3|It seemed as if all had been concluded.\nAnd yet… was this truly enough?
+2035|TXT_TIMEOVER_4|What was the true source of this corruption?\nThe truth behind what transpired within these walls still lay hidden in darkness.
+2036|TXT_TIMEOVER_5|But now… it was already too late.\nThe time had come to return to their posts.
+2037|TXT_TIMEOVER_6|The castle cast its vast, silent shadow,\noffering no answer until the very end.
+2038|TXT_ENDING_1|Planning & Scenario: Septimus
+2039|TXT_ENDING_2|Graphics: 刹那
+2040|TXT_ENDING_3|Programming: agla78
+2041|TXT_ENDING_4|Music: Septimus
+2042|TXT_ENDING_5|THANK YOU FOR PLAYING!
+2043|TXT_QUESTION_SAVE|Would you like to save your game?
+2044|TXT_QUESTION_TELEPORT|Beyond the mysterious door, <color=Red>the chapel</color> appears faintly. \nWould you like to proceed to <color=Red>the chapel</color> immediately?
+2045|TXT_DEMO_END|The demo version can be experienced for 5 days in-game time.\n\nTHANK YOU FOR PLAYING!
+2046|TXT_KEY_SAVED|Key settings have been saved.\nWhen using a controller, <color=Red>disable STEAM INPUT</color>.
+2047|TXT_TUTO_DAY1|<color=Red>Darkness is approaching.</color> Prepare to return to the base. \nGather souls and get ready for tomorrow.
+2048|TXT_TUTO_DAY2|Begin each day by checking the <color=yellow>map</color> and planning your exploration. \nWhen venturing into new areas, proceed with the expectation of <color=Red>unlocking shortcuts</color> or <color=Red>purifying chapels.</color>
+2049|TXT_TUTO_DAY3|Enemies in the castle respawn twice a day at <color=Red>7:00 and 18:00.\n</color> From <color=Red>0:00 until the next morning,</color> no one remains in the castle except wraiths.
+2050|TXT_TUTO_DAY4|Some enemy projectiles can be avoided by <color=yellow>crouching</color>, and some can be <color=Red>destroyed with melee attacks.</color>
+2051|TXT_TUTO_DAY5|<color=Red>Every 5 days the castle’s enemies grow stronger. </color>Some even change their attack patterns, so on the day after <color=Red>each 5-day mark</color>, be especially cautious and avoid pushing too far.
+2052|TXT_POPUP_VENKA|The <color=yellow>inn</color> at the base is now unlocked.\nAt the inn, you can recover and <color=Red>save your game.</color>Please manage your time well so you can <color=yellow>safely return</color> before nightfall.
+2053|TXT_LAB_MAX_LEVEL|You have reached the maximum level and can no longer upgrade.
+2054|TXT_INN_QUESTION_ALERT|You do not have enough Souls to level up.\nRest anyway and proceed to the next morning?
+2055|TXT_SAVE_SLOT_NEW_GAME|Select a slot for a new game.
+2056|TXT_SAVE_SLOT_CONTINUE|Select a slot to continue.
+2057|TXT_SAVE_SLOT_SAVE|Select a slot to save.
+2058|TXT_SAVE_SLOT|SLOT {0}  -  {1}
+2059|TXT_SAVE_SLOT_EMPTY|EMPTY
+2060|TXT_SAVE_SLOT_OCCUPIED|OCCUPIED
+2061|TXT_SAVE_SLOT_OVERWRITE|Slot {0} is already in use. Overwrite it?
+2062|TXT_SAVE_LOAD_FAILED|Failed to load the game. The save file may be damaged.
+2063|TXT_SAVE_FAILED|Failed to save the game. Your previous save has been preserved.
+2064|BTN_CANCEL|CANCEL
+2065|TXT_SAVE_SLOT_LEVEL|LEVEL {0}
+2066|BTN_CLOSE|CLOSE
+2067|TXT_INN_QUESTION_LASTDAY|The next day will bring your journey to an end.\nThis stay will not be saved. Do you want to continue?
+3001|BTN_YES|YES
+3002|BTN_NO|NO
+3003|BTN_OK|OK
+3004|BTN_INN_REST|Stay
+3005|BTN_INN_STAY|Rest
+3006|BTN_LEAVE|Leave
+3007|BTN_TALK|Talk
+3008|BTN_LAB_ENHANCE|Bible Upgrade
+3009|BTN_SMITH_ENHANCE|Weapon Upgrade
+3010|BTN_REBECCA_TRANS|Transmission
+3011|MAP_CHAPEL|Current Chapel
+3012|MAP_CHAPEL_HIDDEN|Abandoned Chapel
+3013|MAP_BOSS_ROOM|Boss Room
+3014|MAP_DEVICE_ROOM|Device Room
+3015|MAP_HEALING_ROOM|Healing Room
+3016|MAP_SUN_ROOM|Sun Room
+3017|MAP_MOON_ROOM|Moon Room
+3018|MAP_DEVICE_DOOR|Device Door
+3019|MAP_BREAKABLE_DOOR|Breakable Door
+3020|MAP_SUN_GATE|Sun Gate
+3021|MAP_MOON_GATE|Moon Gate
+3022|MAP_NAVIGATION|Navigation
+3023|MAP_ZOOM|Zoom In / Zoom Out
+3024|MAP_CLOSE|Close
+3025|MAP_MAP_INFO|MAP INFO
+3026|SYS_GAME_CONFIG|Game Config
+3027|SYS_KEYBOARD_SETTING|Keyboard Settings
+3028|SYS_GAMEPAD_SETTING|Gamepad Settings
+3029|SYS_RETURN_TITLE|Return to Title
+3030|CONFIG_LANGUAGE|Language
+3031|CONFIG_BGM|BGM Volume
+3032|CONFIG_SFX|SFX Volume
+3033|KEY_ATTACK|Attack
+3034|KEY_JUMP|Jump
+3035|KEY_BIBLE|Bible
+3036|KEY_MENU|Menu
+3037|KEY_DASH|Dash
+3038|KEY_MAP|Map
+3039|KEY_RESET|Reset
+3040|KEY_CONFIRM|Confirm
+3041|KEY_CANCEL|Cancel
+4001|LABEL_LEVEL|Level
+4002|LABEL_HP|Hit Points
+4003|LABEL_SP|Spirit Points
+4004|LABEL_ATK|Attack Power
+4005|LABEL_DEF|Defense
+4006|LABEL_DAY|DAY
+4007|LABEL_HOUR|HOUR
+9001|INTRO_SCRIPT_1|The Holy Empire of Yurationus.\nthe land of resplendent glory...
+9002|INTRO_SCRIPT_2|Though it had entered an era of peace,\nstrange happenings began in a border stronghold.
+9003|INTRO_SCRIPT_3|The God-King Renas dispatched elite knights from the Holy Capital,\nyet their reports ceased as well.
+9004|INTRO_SCRIPT_4|At last, the final knight Enoch Lestard and the nun Rebecca\nset forth to uncover the truth.
+9005|INTRO_SCRIPT_5|The time granted to them is a mere <color=Red>30 days</color>...
+5001|ITEM_NAME_1|Aries
+5002|ITEM_NAME_2|Taurus
+5003|ITEM_NAME_3|Gemini
+5004|ITEM_NAME_4|Cancer
+5005|ITEM_NAME_5|Leo
+5006|ITEM_NAME_6|Virgo
+5007|ITEM_NAME_7|Libra
+5008|ITEM_NAME_8|Scorpius
+5009|ITEM_NAME_9|Sagittarius
+5010|ITEM_NAME_10|Capricorn
+5011|ITEM_NAME_11|Aquarius
+5012|ITEM_NAME_12|Pisces
+5013|ITEM_NAME_13|Sword of Faith
+5014|ITEM_NAME_14|Spear of Ideals
+5015|ITEM_NAME_15|Sword of Ambition
+5016|ITEM_NAME_16|Dagger of Liberty
+5017|ITEM_NAME_17|Bow of Equality
+5020|ITEM_NAME_20|Red Herb
+5021|ITEM_NAME_21|Blue Herb
+5022|ITEM_NAME_22|Golden Elixir
+5025|ITEM_NAME_25|Divine Ray
+5026|ITEM_NAME_26|Healing Prayer
+5027|ITEM_NAME_27|Sphere of Darkness
+5028|ITEM_NAME_28|Crown of Radiance
+5029|ITEM_NAME_29|Fourfold Sacred Path
+5030|ITEM_NAME_30|Immolation
+6001|ITEM_DESC_1| When the <color=Yellow>Stamina Gauge</color> is fully charged at least once, press {GLYPH:Player/Dash} to use the <color=Red>Dash</color>.\nYou take no damage while performing the <color=Red>Dash</color>.
+6002|ITEM_DESC_2|<color=Red>SP</color> recovery speed increases.
+6003|ITEM_DESC_3|After jumping, you can use <color=Red>a second jump</color>.
+6004|ITEM_DESC_4|<color=Red>Bible</color> incantation speed increases.
+6005|ITEM_DESC_5|<color=Red>Stamina</color> recovery speed increases.
+6006|ITEM_DESC_6|<color=Red>Dash</color> can be used only once in mid-air.
+6007|ITEM_DESC_7|<color=Red>Night</color> illuminates the surroundings.
+6008|ITEM_DESC_8|Attacks can destroy <color=Red>specific walls</color>.
+6009|ITEM_DESC_9|You can also deal damage to enemies that appear at <color=Red>midnight</color>.
+6010|ITEM_DESC_10|When <color=Red>HP</color> reaches 0, survives with <color=Red>1</color>. This effect activates <color=Red>only once per day</color>.
+6011|ITEM_DESC_11|When using <color=Red>dash</color>, you can move through <color=Red>air</color>.
+6012|ITEM_DESC_12|Press {GLYPH:Player/Map} to view the <color=Red>map</color>.
+6013|ITEM_DESC_13|A light one-handed sword capable of continuous attacks.
+6014|ITEM_DESC_14|A spear with a long reach and moderate speed, designed for thrusting.
+6015|ITEM_DESC_15|A powerful greatsword that is slow but has a large attack range.
+6016|ITEM_DESC_16|A throwing dagger with low attack power but capable of rapid attacks from a distance
+6017|ITEM_DESC_17|A bow that can attack in any desired direction. Adjust distance by holding the attack button longer, and adjust angle using the directional keys.
+6020|ITEM_DESC_20|Maximum Hit Points increases by 10.
+6021|ITEM_DESC_21|Maximum Spirit Points increases by 10.
+6022|ITEM_DESC_22|The Stamina gauge gains one additional segment.
+6025|ITEM_DESC_25|A vertical pillar of holy light that pierces enemies and deals damage.
+6026|ITEM_DESC_26|Restores HP at regular intervals during the effect duration.
+6027|ITEM_DESC_27|Fires a black orb that pierces enemies in both directions, dealing damage.
+6028|ITEM_DESC_28|Creates 4 protective shields around the user during the effect duration. Shields deal damage to enemies upon contact and then disappear.
+6029|ITEM_DESC_29|Fires glowing orbs in 4 diagonal directions. Orbs reflect off walls and deal damage to enemies.
+6030|ITEM_DESC_30|Attack power increases during the effect duration, but defense power decreases.
+2068|TXT_DIFFICULTY_SELECT|Select difficulty
+2069|BTN_DIFFICULTY_CHANGE|DIFFICULTY
+2070|DIFFICULTY_EASY|EASY
+2071|DIFFICULTY_NORMAL|NORMAL
+2072|DIFFICULTY_HARD|HARD
+2073|TXT_DIFFICULTY_CURRENT|Current difficulty: {0}
+2074|TXT_DIFFICULTY_SAVE_NOTICE|Difficulty changes will be recorded the next time you save.
+2101|TXT_TUTO_BIBLE_STEP_1|Press {GLYPH:Player/Menu} to open the menu.
+2102|TXT_TUTO_BIBLE_STEP_2|Open the Bible menu.
+2103|TXT_TUTO_BIBLE_STEP_3|Select {item}.
+2104|TXT_TUTO_BIBLE_STEP_4|Equip it to any direction slot.
+2105|TXT_TUTO_BIBLE_STEP_5|Press {GLYPH:UI/Cancle} to return to the previous screen.
+2106|TXT_TUTO_BIBLE_STEP_6|Press {GLYPH:UI/Cancle} to close the menu.
+2107|TXT_TUTO_BIBLE_STEP_7|Hold {GLYPH:Player/Bible} to begin casting.
+2108|TXT_TUTO_BIBLE_STEP_8|While holding {GLYPH:Player/Bible}, press {dir} to cast.
+2109|TXT_TUTO_DIR_UP|Up (↑)
+2110|TXT_TUTO_DIR_RIGHT|Right (→)
+2111|TXT_TUTO_DIR_DOWN|Down (↓)
+2112|TXT_TUTO_DIR_LEFT|Left (←)
+2113|TXT_TUTO_VIDEO_CONFIRM|Press {GLYPH:UI/Confirm} to continue.
