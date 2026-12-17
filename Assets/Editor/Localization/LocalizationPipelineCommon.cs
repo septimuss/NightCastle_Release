@@ -9,14 +9,13 @@ using UnityEngine;
 namespace NightCastle.Editor.Localization
 {
     /// <summary>
-    /// Phase 1 로컬라이제이션 파이프라인 경로 상수.
-    /// Phase 5에서 통합 원본 CSV를 Assets/Localization/Source/로 이관할 때
-    /// SourceDirectoryAssetPath 상수만 변경하면 Exporter/Validator가 일괄 반영된다.
+    /// 로컬라이제이션 파이프라인 경로 상수.
+    /// 통합 편집 원본 CSV는 Resources 외부(Assets/Localization/Source)에 보관하며,
+    /// Exporter/Validator가 이 상수를 통해 일괄 참조한다.
     /// </summary>
     public static class LocalizationPipelinePaths
     {
-        // Phase 5 이관 시 "Assets/Localization/Source"로 변경
-        public const string SourceDirectoryAssetPath = "Assets/Resources";
+        public const string SourceDirectoryAssetPath = "Assets/Localization/Source";
         public const string SourceStringTextFileName = "StringText.csv";
         public const string SourceDialogTextFileName = "DialogText.csv";
 

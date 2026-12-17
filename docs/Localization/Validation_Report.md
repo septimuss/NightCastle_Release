@@ -5,7 +5,7 @@
 | 항목 | 결과 |
 |---|---|
 | **전체 판정** | **PASS (구조 오류 0건)** |
-| **통합 원본 경로** | `Assets/Resources/StringText.csv`, `Assets/Resources/DialogText.csv` |
+| **통합 원본 경로** | `Assets/Localization/Source/StringText.csv`, `Assets/Localization/Source/DialogText.csv` |
 | **언어 설정 파일** | `Assets/Resources/Localization/LanguageConfig.csv` (5개 언어) |
 | **StringText 행 수** | 203행 |
 | **DialogText 행 수** | 354행 |

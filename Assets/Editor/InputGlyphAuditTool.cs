@@ -13,7 +13,7 @@ public static class InputGlyphAuditTool
 {
     private const string ActionMapsAssetPath = "Assets/Resources/InputActions/ActionMaps.inputactions";
     private const string FontImageAssetPath = "Assets/TextMesh Pro/Resources/Sprite Assets/font_image.asset";
-    private const string StringTextCsvAssetPath = "Assets/Resources/StringText.csv";
+    private const string StringTextCsvAssetPath = "Assets/Localization/Source/StringText.csv";
 
     private static readonly Regex ResidualKeySpriteRegex = new Regex(
         @"<sprite\s+name\s*=\s*""(?:key_|pad_)[^""]*""\s*/?>",
