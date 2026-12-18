@@ -18,9 +18,28 @@ public class ChapelSelectionUI : MonoBehaviour
 
     public bool IsChapelSelectionActive => isChapelSelectionActive;
 
+    private void Awake()
+    {
+        EnsureChapelMoveController();
+    }
+
     private void Start()
     {
-        chapelSelectionPanel.SetActive(false);
+        if (chapelSelectionPanel != null)
+        {
+            chapelSelectionPanel.SetActive(false);
+        }
+    }
+
+    private ChapelMoveController EnsureChapelMoveController()
+    {
+        if (chapelMoveController == null)
+        {
+            chapelMoveController = GetComponent<ChapelMoveController>()
+                ?? GetComponentInParent<ChapelMoveController>()
+                ?? gameObject.AddComponent<ChapelMoveController>();
+        }
+        return chapelMoveController;
     }
 
     public void ShowChapelSelection()
@@ -53,25 +72,29 @@ public class ChapelSelectionUI : MonoBehaviour
         InputManager.Instance.SwitchActionMap("ChapelSelection");
     }
 
-    public void HideChapelSelection()
+    public void HideChapelSelection(bool returnToMenu = true)
     {
         isChapelSelectionActive = false;
-        chapelSelectionPanel.SetActive(false);
+        if (chapelSelectionPanel != null)
+        {
+            chapelSelectionPanel.SetActive(false);
+        }
+        ClearChapelButtons();
 
         if (MapUI.Instance != null && MapUI.Instance.isMapVisible)
         {
-            MapUI.Instance.ToggleMap();
+            MapUI.Instance.CloseMapFromChapelSelection();
         }
 
-        if (MapUI.Instance != null && MapUI.Instance.isMapVisible)
+        if (!returnToMenu)
         {
-            MapUI.Instance.ShowMapControl();
+            return;
         }
 
         var transmissionManager = FindFirstObjectByType<TransmissionManager>();
         if (transmissionManager != null)
         {
-            transmissionManager.LeaveToGame();
+            transmissionManager.ReturnFromMap();
         }
         else
         {
@@ -237,10 +260,13 @@ public class ChapelSelectionUI : MonoBehaviour
         if (chapelButtons.Count == 0 || currentSelectedIndex >= chapelButtons.Count) return;
 
         var selectedButton = chapelButtons[currentSelectedIndex];
-        Debug.Log($"Selected Chapel: {selectedButton.ChapelName}, RoomId: {selectedButton.RoomId}");
-        HideChapelSelection();
-        chapelMoveController.SetTargetChapelName(selectedButton.ChapelName);
-        chapelMoveController.MoveToEmptyChapel();
+        string targetChapelName = selectedButton.ChapelName;
+        Debug.Log($"Selected Chapel: {targetChapelName}, RoomId: {selectedButton.RoomId}");
+
+        var moveController = EnsureChapelMoveController();
+        HideChapelSelection(returnToMenu: false);
+        moveController.SetTargetChapelName(targetChapelName);
+        moveController.MoveToEmptyChapel();
     }
 
     private void UpdateButtonSelection()

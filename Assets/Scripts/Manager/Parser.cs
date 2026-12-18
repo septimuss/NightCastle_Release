@@ -110,6 +110,9 @@ public class Parser : Singleton<Parser>, ILocalizationTarget
     // chapel 내의 시설인 무기강화의 좌표
     [System.NonSerialized]
     public Vector2 smithPos = new Vector2(-14f, 3.1f);
+    // chapel 내의 레베카 앞 복귀 좌표
+    [System.NonSerialized]
+    public Vector2 rebeccaPos = new Vector2(0f, 3.1f);
 
     // resource폴더 내의 item sprite를 배열로 저장
     public string itemSpritePath;

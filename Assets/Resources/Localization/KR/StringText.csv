@@ -77,6 +77,7 @@ Index|Enum|Text
 2065|TXT_SAVE_SLOT_LEVEL|레벨 {0}
 2066|BTN_CLOSE|닫기
 2067|TXT_INN_QUESTION_LASTDAY|다음 날이 되면 여정이 끝납니다.\n이번 숙박은 저장되지 않습니다. 계속하시겠어요?
+2068|TXT_CHAPEL_TOP|예배당
 3001|BTN_YES|YES
 3002|BTN_NO|NO
 3003|BTN_OK|OK

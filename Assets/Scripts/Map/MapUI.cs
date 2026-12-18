@@ -51,7 +51,8 @@ public class MapUI : MonoBehaviour
     [Header("Map Settings")]
     public float cellSize = 50f;
     public float refreshInterval = 0.2f;
-    public string mapPrefabName = "MapPrefab"; // ObjectPool에 등록된 이름
+    [SerializeField] private GameObject mapCellPrefab;
+    public string mapPrefabName = "MapPrefab"; // 기존 인스펙터 직렬화 호환용 (자체 풀링 전환으로 미사용)
 
     [Header("World Grid Settings")]
     private const float GRID_CELL_WIDTH = 20f;   // 단일 그리드 셀의 너비
@@ -86,7 +87,9 @@ public class MapUI : MonoBehaviour
     private bool glyphLabelsInitialized;
 
     private Dictionary<Vector2Int, GameObject> mapCells = new Dictionary<Vector2Int, GameObject>();
+    private readonly Stack<GameObject> mapCellPool = new Stack<GameObject>();
     private Coroutine refreshCoroutine;
+    private Coroutine fadeCoroutine;
     private Transform playerTransform;
     private CameraBoundaryManager currentBoundary;
     private CanvasGroup mapCanvasGroup; // CanvasGroup 추가
@@ -406,8 +409,54 @@ public class MapUI : MonoBehaviour
         RefreshChapelControlLabels();
     }
 
+    private static bool IsChapelContextScene()
+    {
+        string activeScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+        return activeScene == "Chapel" || activeScene == "Rebecca";
+    }
+
+    public void CloseMapFromChapelSelection()
+    {
+        isMapVisible = false;
+        if (refreshCoroutine != null)
+        {
+            StopCoroutine(refreshCoroutine);
+            refreshCoroutine = null;
+        }
+        if (fadeCoroutine != null)
+        {
+            StopCoroutine(fadeCoroutine);
+            fadeCoroutine = null;
+        }
+        ShowMapControl();
+        if (gameObject.activeInHierarchy)
+        {
+            fadeCoroutine = StartCoroutine(FadeOut());
+        }
+        else
+        {
+            if (mapCanvasGroup != null)
+            {
+                mapCanvasGroup.interactable = false;
+                mapCanvasGroup.blocksRaycasts = false;
+                mapCanvasGroup.alpha = 0f;
+            }
+            if (mapUIPanel != null)
+            {
+                mapUIPanel.SetActive(false);
+            }
+        }
+    }
+
     public void ToggleMap()
     {
+        // 맵을 닫을 때 ChapelSelectionUI가 활성화되어 있으면 취소 경로로 위임
+        if (isMapVisible && chapelSelectionUI != null && chapelSelectionUI.IsChapelSelectionActive)
+        {
+            chapelSelectionUI.HideChapelSelection(returnToMenu: true);
+            return;
+        }
+
         isMapVisible = !isMapVisible;
 
         if (isMapVisible)
@@ -422,7 +471,11 @@ public class MapUI : MonoBehaviour
             {
                 ShowChapelControl();
             }
-            StartCoroutine(FadeIn());
+            if (fadeCoroutine != null)
+            {
+                StopCoroutine(fadeCoroutine);
+            }
+            fadeCoroutine = StartCoroutine(FadeIn());
             RefreshMap();
             // 맵이 표시된 직후 플레이어 위치 갱신하고 맵 중앙에 배치
             UpdatePlayerPosition();
@@ -436,13 +489,11 @@ public class MapUI : MonoBehaviour
         }
         else
         {
-            // 맵을 닫을 때 ChapelSelectionUI도 함께 정리
-            if (chapelSelectionUI != null && chapelSelectionUI.IsChapelSelectionActive)
+            if (fadeCoroutine != null)
             {
-                chapelSelectionUI.HideChapelSelection();
-                return; // ChapelSelectionUI에서 다시 ToggleMap을 호출하므로 여기서 종료
+                StopCoroutine(fadeCoroutine);
             }
-            StartCoroutine(FadeOut());
+            fadeCoroutine = StartCoroutine(FadeOut());
             if (refreshCoroutine != null)
             {
                 StopCoroutine(refreshCoroutine);
@@ -458,6 +509,7 @@ public class MapUI : MonoBehaviour
         mapCanvasGroup.interactable = true;
         mapCanvasGroup.blocksRaycasts = true;
         yield return null;
+        fadeCoroutine = null;
     }
 
     IEnumerator FadeOut()
@@ -466,6 +518,7 @@ public class MapUI : MonoBehaviour
         mapCanvasGroup.blocksRaycasts = false;
         mapCanvasGroup.alpha = 0f;
         yield return null;
+        fadeCoroutine = null;
         mapUIPanel.SetActive(false);
     }
 
@@ -478,20 +531,58 @@ public class MapUI : MonoBehaviour
         }
     }
 
+    private GameObject EnsureMapCellPrefab()
+    {
+        if (mapCellPrefab == null)
+        {
+            mapCellPrefab = Resources.Load<GameObject>("Prefabs/UI/MapPrefab");
+        }
+        if (mapCellPrefab == null)
+        {
+            Debug.LogError("[MapUI] MapPrefab을 찾을 수 없습니다: Resources/Prefabs/UI/MapPrefab");
+        }
+        return mapCellPrefab;
+    }
+
+    private GameObject GetOrCreateMapCell()
+    {
+        while (mapCellPool.Count > 0)
+        {
+            var cell = mapCellPool.Pop();
+            if (cell != null)
+            {
+                cell.transform.SetParent(mapContainer, false);
+                cell.SetActive(true);
+                return cell;
+            }
+        }
+
+        var prefab = EnsureMapCellPrefab();
+        if (prefab == null) return null;
+
+        return Instantiate(prefab, mapContainer, false);
+    }
+
+    private void ReleaseAllMapCells()
+    {
+        foreach (var cell in mapCells.Values)
+        {
+            if (cell != null)
+            {
+                cell.SetActive(false);
+                mapCellPool.Push(cell);
+            }
+        }
+        mapCells.Clear();
+    }
+
     public void RefreshMap()
     {
         var allMapData = MapManager.Instance.GetAllMapData();
         if (allMapData == null || allMapData.Count == 0) return;
 
-        // 기존 셀 정리
-        foreach (var cell in mapCells.Values)
-        {
-            if (cell != null && cell.TryGetComponent<PoolAble>(out var poolable))
-            {
-                poolable.ReleaseObject();
-            }
-        }
-        mapCells.Clear();
+        // 기존 셀 정리 (자체 풀로 반환)
+        ReleaseAllMapCells();
         // Chapel 선택 버튼들도 함께 정리
         ClearChapelSelectionButtons();
         // 모든 Room의 셀 생성
@@ -510,8 +601,8 @@ public class MapUI : MonoBehaviour
 
     void CreateMapCell(SavedGridData gridData)
     {
-        // ObjectPool에서 MapPrefab 가져오기
-        var cellObject = ObjectPoolManager.instance.GetGo(mapPrefabName, Vector3.zero);
+        // MapUI 자체 풀에서 MapPrefab 가져오기
+        var cellObject = GetOrCreateMapCell();
         if (cellObject == null) return;
 
         // UI 컨테이너에 부모 설정
@@ -519,6 +610,16 @@ public class MapUI : MonoBehaviour
 
         var mapCell = cellObject.GetComponent<MapCell>();
         if (mapCell == null) return;
+
+        // MapUI가 비활성 상태에서 새로 Instantiate된 경우 Awake 전이므로 컴포넌트 참조 보정
+        if (mapCell.rectTransform == null)
+        {
+            mapCell.TryGetComponent(out mapCell.rectTransform);
+        }
+        if (mapCell.cellImage == null)
+        {
+            mapCell.TryGetComponent(out mapCell.cellImage);
+        }
 
         // 셀 초기화
         mapCell.ResetCell();
@@ -559,6 +660,11 @@ public class MapUI : MonoBehaviour
         // 아이콘 설정
         SetupCellIcon(mapCell, gridData);
 
+        if (mapCells.TryGetValue(gridData.position, out var existingCell) && existingCell != null && existingCell != cellObject)
+        {
+            existingCell.SetActive(false);
+            mapCellPool.Push(existingCell);
+        }
         mapCells[gridData.position] = cellObject;
     }
 
@@ -622,6 +728,43 @@ public class MapUI : MonoBehaviour
 
     void UpdatePlayerPosition()
     {
+        if (IsChapelContextScene() && DataBase.Instance != null && !string.IsNullOrEmpty(DataBase.Instance.chapelSceneName))
+        {
+            string chapelRoomId = ExtractRoomIdFromChapelName(DataBase.Instance.chapelSceneName);
+            var mapDataList = MapManager.Instance != null ? MapManager.Instance.GetAllMapData() : null;
+            var chapelMapData = mapDataList?.Find(data => data.roomId.ToString() == chapelRoomId);
+
+            if (chapelMapData != null && chapelMapData.gridDataList != null && chapelMapData.gridDataList.Count > 0 && playerMarker != null)
+            {
+                Vector2 centerGrid = Vector2.zero;
+                int count = 0;
+                foreach (var grid in chapelMapData.gridDataList)
+                {
+                    if (grid.cellType == CellType.EmptyChapel)
+                    {
+                        centerGrid += new Vector2(grid.position.x, grid.position.y);
+                        count++;
+                    }
+                }
+                if (count == 0)
+                {
+                    foreach (var grid in chapelMapData.gridDataList)
+                    {
+                        centerGrid += new Vector2(grid.position.x, grid.position.y);
+                        count++;
+                    }
+                }
+                centerGrid /= count;
+
+                playerMarker.rectTransform.anchoredPosition = new Vector2(
+                    centerGrid.x * cellSize,
+                    centerGrid.y * cellSize
+                );
+                playerMarker.transform.SetAsLastSibling();
+                return;
+            }
+        }
+
         if (playerTransform == null)
         {
             playerTransform = GameObject.FindGameObjectWithTag("PlayerBody")?.transform;
@@ -651,28 +794,6 @@ public class MapUI : MonoBehaviour
         {
             currentBoundary = currentRoomBoundary;
             MapManager.Instance.UpdateMapData(currentBoundary);
-        }
-        // 현재 씬이 Chapel인지 확인
-        bool isInChapel = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "Chapel";
-        if (isInChapel && !string.IsNullOrEmpty(DataBase.Instance.chapelSceneName))
-        {
-            // Chapel에서는 해당 EmptyChapel의 중심에 플레이어 마커 표시
-            string chapelRoomId = ExtractRoomIdFromChapelName(DataBase.Instance.chapelSceneName);
-
-            var mapDataList = MapManager.Instance.GetAllMapData();
-            var chapelMapData = mapDataList.Find(data => data.roomId.ToString() == chapelRoomId);
-
-            if (chapelMapData != null && chapelMapData.gridDataList.Count > 0)
-            {
-                // EmptyChapel의 중심 좌표 계산
-                Vector2Int roomCenter = chapelMapData.gridDataList[0].position + chapelMapData.gridDataList[1].position;
-                playerMarker.rectTransform.anchoredPosition = new Vector2(
-                    (roomCenter.x * (cellSize * 0.5f)),
-                    (roomCenter.y * (cellSize * 0.5f))
-                );
-                playerMarker.transform.SetAsLastSibling();
-                return; // Chapel에서는 여기서 종료
-            }
         }
 
         // 플레이어 마커 위치 업데이트
@@ -855,13 +976,7 @@ public class MapUI : MonoBehaviour
 
     void OnDestroy()
     {
-        // MapUI가 파괴될 때 모든 맵 셀 해제
-        foreach (var cell in mapCells.Values)
-        {
-            if (cell != null && cell.TryGetComponent<PoolAble>(out var poolable))
-            {
-                poolable.ReleaseObject();
-            }
-        }
+        mapCells.Clear();
+        mapCellPool.Clear();
     }
 }

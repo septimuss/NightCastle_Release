@@ -26,10 +26,28 @@ public class ObjectPoolManager : MonoBehaviour
 
     private void Awake()
     {
-        if (instance == null) instance = this;
-        else Destroy(gameObject);
+        if (instance == null)
+        {
+            instance = this;
+        }
+        else if (instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
 
         Init();
+    }
+
+    private void OnDestroy()
+    {
+        if (instance == this)
+        {
+            instance = null;
+        }
+        objectPoolDic.Clear();
+        goDic.Clear();
+        IsReady = false;
     }
 
     private void Init()
@@ -82,6 +100,8 @@ public class ObjectPoolManager : MonoBehaviour
     // 대여
     private void OnTakeFromPool(GameObject poolGo)
     {
+        if (poolGo == null) return;
+
         // 위치/회전 동시 세팅
         poolGo.transform.SetPositionAndRotation(objectPos, objectRot);
         poolGo.SetActive(true);
@@ -90,9 +110,14 @@ public class ObjectPoolManager : MonoBehaviour
     // 반환
     private void OnReturnedToPool(GameObject poolGo)
     {
+        if (poolGo == null) return;
+
         // (선택) 프리팹 기본 회전으로 되돌리기 — 다음 사용 시 예측 가능
-        var prefab = goDic[poolGo.name.Replace("(Clone)", "").Trim()];
-        poolGo.transform.rotation = prefab.transform.rotation;
+        string key = poolGo.name.Replace("(Clone)", "").Trim();
+        if (goDic.TryGetValue(key, out var prefab) && prefab != null)
+        {
+            poolGo.transform.rotation = prefab.transform.rotation;
+        }
 
         poolGo.SetActive(false);
     }
@@ -100,7 +125,10 @@ public class ObjectPoolManager : MonoBehaviour
     // 삭제
     private void OnDestroyPoolObject(GameObject poolGo)
     {
-        Destroy(poolGo);
+        if (poolGo != null)
+        {
+            Destroy(poolGo);
+        }
     }
 
     // 위치만 지정
@@ -112,7 +140,7 @@ public class ObjectPoolManager : MonoBehaviour
     // 위치+회전 지정(원하면 회전까지 전달)
     public GameObject GetGo(string goName, Vector2 pos, Quaternion? rot)
     {
-        if (!goDic.ContainsKey(goName))
+        if (this == null || !goDic.ContainsKey(goName))
         {
             Debug.LogFormat("{0} 이 이름이 오브젝트 풀에 없습니다.", goName);
             return null;
@@ -122,6 +150,23 @@ public class ObjectPoolManager : MonoBehaviour
         objectPos = pos;
         objectRot = rot ?? goDic[goName].transform.rotation; // 기본은 프리팹 회전
 
-        return objectPoolDic[goName].Get();
+        var pool = objectPoolDic[goName];
+        GameObject result = pool.Get();
+
+        // 씬 언로드 등으로 이미 파괴된 풀 엔트리가 섞여 있으면 폐기하고 유효한 인스턴스 확보
+        int guard = 0;
+        while (result == null && guard < 128)
+        {
+            guard++;
+            result = pool.Get();
+        }
+
+        if (result == null)
+        {
+            result = CreatePooledItem();
+            OnTakeFromPool(result);
+        }
+
+        return result;
     }
 }

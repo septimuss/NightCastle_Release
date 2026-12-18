@@ -5,16 +5,16 @@ using UnityEngine;
 public class ChapelMoveController : MonoBehaviour
 {
     [Header("Chapel Move Settings")]
-    [SerializeField] public string targetEmptyChapelName; // ÀÌµ¿ÇÒ EmptyChapel ¾À ÀÌ¸§ (ÀÎ½ºÆåÅÍ¿¡¼­ ÀÔ·Â)
+    [SerializeField] public string targetEmptyChapelName; // ì´ë™í•  EmptyChapel ì”¬ ì´ë¦„ (ì¸ìŠ¤í™í„°ì—ì„œ ì…ë ¥)
 
     /// <summary>
-    /// ÁöÁ¤µÈ EmptyChapel·Î ÀÌµ¿ÇÏ´Â ¸Ş¼­µå
+    /// ì§€ì •ëœ EmptyChapelë¡œ ì´ë™í•˜ëŠ” ë©”ì„œë“œ
     /// </summary>
     public void MoveToEmptyChapel()
     {
         if (string.IsNullOrEmpty(targetEmptyChapelName))
         {
-            Debug.LogError("targetEmptyChapelNameÀÌ ¼³Á¤µÇÁö ¾Ê¾Ò½À´Ï´Ù.");
+            Debug.LogError("targetEmptyChapelNameì´ ì„¤ì •ë˜ì§€ ì•Šì•˜ìŠµë‹ˆë‹¤.");
             return;
         }
 
@@ -23,33 +23,45 @@ public class ChapelMoveController : MonoBehaviour
 
     private IEnumerator ChapelMoveSequence()
     {
-        // ÇöÀç °ÔÀÓ µ¥ÀÌÅÍ ÀúÀå
+        // í˜„ì¬ ê²Œì„ ë°ì´í„° ì €ì¥
         DataBase.Instance.SaveToDataBase();
 
-        // chapelSceneName º¯°æ (chapel·Î ´ëÃ¼µÇ´Â ±¸Á¶)
+        // chapelSceneName ë³€ê²½ (chapelë¡œ ëŒ€ì²´ë˜ëŠ” êµ¬ì¡°)
         DataBase.Instance.chapelSceneName = targetEmptyChapelName;
 
-        // ¾À ·Îµù ½ÃÀÛ
+        // ì”¬ ë¡œë”© ì‹œì‘
         LoadingSceneController.Instance.LoadScene("Chapel", OnSceneLoadComplete);
 
         yield return null;
     }
 
     /// <summary>
-    /// ¾À ·Îµå ¿Ï·á ÈÄ È£ÃâµÇ´Â Äİ¹é ¸Ş¼­µå
-    /// MoveToStartPoint¿Í µ¿ÀÏÇÑ ·ÎÁ÷ Àû¿ë
+    /// ì”¬ ë¡œë“œ ì™„ë£Œ í›„ í˜¸ì¶œë˜ëŠ” ì½œë°± ë©”ì„œë“œ
+    /// MoveToStartPointì™€ ë™ì¼í•œ ë¡œì§ ì ìš©
     /// </summary>
     private void OnSceneLoadComplete()
     {
-        // ÀúÀåµÈ µ¥ÀÌÅÍ ·Îµå
+        // ì €ì¥ëœ ë°ì´í„° ë¡œë“œ
         DataBase.Instance.LoadFromDataBase();
 
-        // ÇÃ·¹ÀÌ¾î Ä³¸¯ÅÍ¸¦ loadPos À§Ä¡¿¡ »ı¼º
+        // í”Œë ˆì´ì–´ ìºë¦­í„°ë¥¼ loadPos ìœ„ì¹˜ì— ìƒì„±
         DataBase.Instance.CreatePlayerCharacter(Parser.Instance.loadPos);
+
+        // ë³„ë„ ìƒì  ì”¬(Rebecca) ì§„ì… ì‹œ ì •ì§€ëë˜ ì‹œê°„Â·UIÂ·ìŠ¤íƒœë¯¸ë‚˜Â·ì…ë ¥Â·ì¼ì‹œì •ì§€ ë³µì›
+        WorldTime.WorldTime.Instance.StartWorldTime();
+        InGameUIManager.Instance.UISetActive(true);
+        DataBase.Instance.staminaManager.SwitchStaminaRegen(true);
+        DataBase.Instance.PauseGame(false);
+        InputManager.Instance.SwitchActionMap("Player");
+
+        if (MapManager.Instance != null)
+        {
+            MapManager.Instance.UpdateCurrentChapelInMap();
+        }
     }
 
     /// <summary>
-    /// ¿ÜºÎ¿¡¼­ targetEmptyChapelNameÀ» ¼³Á¤ÇÏ´Â ¸Ş¼­µå
+    /// ì™¸ë¶€ì—ì„œ targetEmptyChapelNameì„ ì„¤ì •í•˜ëŠ” ë©”ì„œë“œ
     /// </summary>
     public void SetTargetChapelName(string chapelName)
     {

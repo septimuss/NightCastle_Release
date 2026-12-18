@@ -13,6 +13,7 @@ enum SceneMoveType
     Inn,
     Laboratory,
     Smith,
+    Rebecca,
 }
 
 public class SceneMoveController : MonoBehaviour

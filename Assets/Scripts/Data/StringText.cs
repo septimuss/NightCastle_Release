@@ -54,6 +54,7 @@ public enum EStringType
     TXT_INN_TOP,
     TXT_SMITH_TOP,
     TXT_LAB_TOP,
+    TXT_CHAPEL_TOP,
     TXT_TIMEOVER_1,
     TXT_TIMEOVER_2,
     TXT_TIMEOVER_3,
