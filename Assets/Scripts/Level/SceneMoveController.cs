@@ -29,6 +29,7 @@ public class SceneMoveController : MonoBehaviour
     private List<ChapelInfo> emptyChapels;
     private ChapelInfo chapelInfo;
     private bool notGameSceneMove;
+    private RebeccaChapelVisual rebeccaChapelVisual;
 
     private void Awake()
     {
@@ -36,6 +37,7 @@ public class SceneMoveController : MonoBehaviour
         {
             interactionManager = _manager;
         }
+        TryGetComponent(out rebeccaChapelVisual);
 
     }
 
@@ -57,6 +59,12 @@ public class SceneMoveController : MonoBehaviour
 
     private void HandleInteraction()
     {
+        // Chapel 레베카: 미출력 1회성 대사가 있으면 씬 이동 대신 인게임에서 대사를 재생한다.
+        if (rebeccaChapelVisual != null && rebeccaChapelVisual.TryStartPendingDialog())
+        {
+            return;
+        }
+
         InputManager.Instance.SaveCurrentActionMap();
         SceneMoveDataGenerate();
     }

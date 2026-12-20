@@ -12,6 +12,7 @@ public class SmithManager : MonoBehaviour
 {
     [Header("UI Components")]
     [SerializeField] private CanvasGroup canvas;
+    [SerializeField] private CanvasGroup soulpanel;
     [SerializeField] private GameObject menuBox;
     [SerializeField] private GameObject enhanceUI;
     [SerializeField] private Button enhanceButton;
@@ -99,6 +100,8 @@ public class SmithManager : MonoBehaviour
     {
         menuBox.SetActive(false);
         enhanceUI.SetActive(false);
+        UpdateSoulDisplay();
+        SoulPanelDisplay(true);
         ShowMainMenu();
         //StartCoroutine(WaitForDialog(1f, helloDialogId, ShowMainMenu));
     }
@@ -107,6 +110,7 @@ public class SmithManager : MonoBehaviour
     {
         yield return new WaitForSecondsRealtime(wait);
         shopNpcController.SetTalking(true);
+        SoulPanelDisplay(false);
         NPCDialogManager.ShowUIDialog(dialogId, false, action, dialogContextKey);
     }
 
@@ -114,6 +118,7 @@ public class SmithManager : MonoBehaviour
     {
         canvas.interactable = true;
         menuBox.SetActive(true);
+        SoulPanelDisplay(true);
         enhanceUI.SetActive(false);
         enhanceButton.Select();
         shopNpcController.ResetExpression();
@@ -128,6 +133,7 @@ public class SmithManager : MonoBehaviour
     {
         canvas.interactable = false;
         menuBox.SetActive(false);
+        SoulPanelDisplay(false);
         StartCoroutine(WaitForDialog(1f, talkDialogId, ShowMainMenu));
     }
 
@@ -135,6 +141,7 @@ public class SmithManager : MonoBehaviour
     {
         canvas.interactable = false;
         menuBox.SetActive(false);
+        SoulPanelDisplay(false);
         shopNpcController.SetSmiling(true);
         StartCoroutine(WaitForDialog(1f, byeDialogId, LeaveToGame));
     }
@@ -356,12 +363,22 @@ public class SmithManager : MonoBehaviour
         FocusWeaponButton();
         UpdateWeaponButtonSelection();
     }
-
+    private void SoulPanelDisplay(bool visible)
+    {
+        if (visible)
+        {
+            soulpanel.alpha = 1f;
+        }
+        else
+        {
+            soulpanel.alpha = 0f;
+        }
+    }
     private void UpdateSoulDisplay()
     {
         if (currentSoulText != null)
         {
-            currentSoulText.text = $"Souls: {DataBase.Instance.currentSoul}";
+            currentSoulText.text = $"{DataBase.Instance.currentSoul}";
         }
     }
 

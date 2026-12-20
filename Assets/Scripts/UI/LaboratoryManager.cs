@@ -13,6 +13,7 @@ public class LaboratoryManager : MonoBehaviour
 {
     [Header("UI Components")]
     [SerializeField] private CanvasGroup canvas;
+    [SerializeField] private CanvasGroup soulpanel;
     [SerializeField] private GameObject menuBox;
     [SerializeField] private GameObject enhanceUI;
     [SerializeField] private Button enhanceButton;
@@ -49,6 +50,7 @@ public class LaboratoryManager : MonoBehaviour
     {
         DataBase.Instance.staminaManager.SwitchStaminaRegen(false);
         menuBox.SetActive(false);
+        UpdateSoulDisplay();
         var interaction = DataBase.Instance.interactions.Find(x => x.id == first);
         if (interaction != null)
         {
@@ -100,6 +102,7 @@ public class LaboratoryManager : MonoBehaviour
     {
         menuBox.SetActive(false);
         enhanceUI.SetActive(false);
+        SoulPanelDisplay(true);
         ShowMainMenu();
         //StartCoroutine(WaitForDialog(1f, helloDialogId, ShowMainMenu));
     }
@@ -108,6 +111,7 @@ public class LaboratoryManager : MonoBehaviour
     {
         yield return new WaitForSecondsRealtime(wait);
         shopNpcController.SetTalking(true);
+        SoulPanelDisplay(false);
         NPCDialogManager.ShowUIDialog(dialogId, false, action, dialogContextKey);
     }
 
@@ -115,6 +119,7 @@ public class LaboratoryManager : MonoBehaviour
     {
         canvas.interactable = true;
         menuBox.SetActive(true);
+        SoulPanelDisplay(true);
         enhanceUI.SetActive(false);
         enhanceButton.Select();
         shopNpcController.ResetExpression();
@@ -129,6 +134,7 @@ public class LaboratoryManager : MonoBehaviour
     {
         canvas.interactable = false;
         menuBox.SetActive(false);
+        SoulPanelDisplay(false);
         StartCoroutine(WaitForDialog(1f, talkDialogId, ShowMainMenu));
     }
 
@@ -136,6 +142,7 @@ public class LaboratoryManager : MonoBehaviour
     {
         canvas.interactable = false;
         menuBox.SetActive(false);
+        SoulPanelDisplay(false);
         shopNpcController.SetSmiling(true);
         StartCoroutine(WaitForDialog(1f, byeDialogId, LeaveToGame));
     }
@@ -376,12 +383,22 @@ public class LaboratoryManager : MonoBehaviour
         UpdateBibleButtonSelection();
     }
 
-
+    private void SoulPanelDisplay(bool visible)
+    {
+        if (visible)
+        {
+            soulpanel.alpha = 1f;
+        }
+        else
+        {
+            soulpanel.alpha = 0f;
+        }
+    }
     private void UpdateSoulDisplay()
     {
         if (currentSoulText != null)
         {
-            currentSoulText.text = $"Souls: {DataBase.Instance.currentSoul}";
+            currentSoulText.text = $"{DataBase.Instance.currentSoul}";
         }
     }
 

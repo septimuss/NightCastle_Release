@@ -22,22 +22,11 @@ public class TransmissionManager : MonoBehaviour
     [Header("Dialog ID")]
     [SerializeField] private float waitDuration = 0.5f;
     [SerializeField] private string dialogContextKey = "Rebecca";
-    [SerializeField] private int nightBossMeetDialogId = 2100;
     [SerializeField] private int transmissionOpendDialogId = 2020;
-    [SerializeField] private int innOpendDialogId = 2200;
-    [SerializeField] private int smithOpendDialogId = 2300;
-    [SerializeField] private int labOpendDialogId = 2400;
-    [SerializeField] private int saberOpendDialogId = 2500;
-    [SerializeField] private int assassinOpendDialogId = 2600;
-    [SerializeField] private int angelOpendDialogId = 2700;
-    [SerializeField] private int eligosOpendDialogId = 2800;
-    [SerializeField] private int nightbossOpendDialogId = 2900;
 
     [SerializeField] private int normalDialogId = 2000;
     [SerializeField] private int talkDialogId = 2020;
     [SerializeField] private int byeDialogId = 0;
-
-    private int pendingDialogId; // 이번에 "처음" 출력할 대사 ID (없으면 0)
 
     private void Awake()
     {
@@ -55,24 +44,9 @@ public class TransmissionManager : MonoBehaviour
         menuBox.SetActive(false);
         canvas.interactable = false;
 
-        EvaluateFirstTimeDialog();
-
+        // 조건 달성형 1회성 대사(2100, 2200~2900)는 Chapel 씬 인게임(RebeccaChapelVisual)에서 모두 소진된 뒤 진입하므로
+        // 여기서는 본래 레베카 씬 플로우만 수행한다.
         bool isTransmissionActive = GetTransmissionCondition();
-
-        if (pendingDialogId != 0)
-        {
-            EnsureInteractionRecorded(pendingDialogId);
-
-            if (isTransmissionActive)
-            {
-                StartCoroutine(WaitForDialog(waitDuration, pendingDialogId, ShowTransmissionMenu));
-            }
-            else
-            {
-                StartCoroutine(WaitForDialog(waitDuration, pendingDialogId, LeaveToChapel));
-            }
-            return;
-        }
 
         if (isTransmissionActive)
         {
@@ -82,7 +56,7 @@ public class TransmissionManager : MonoBehaviour
             }
             else
             {
-                EnsureInteractionRecorded(transmissionOpendDialogId);
+                RecordInteractionOnce(transmissionOpendDialogId);
                 StartCoroutine(WaitForDialog(waitDuration, transmissionOpendDialogId, ShowTransmissionMenu));
             }
         }
@@ -159,20 +133,6 @@ public class TransmissionManager : MonoBehaviour
             && DataBase.Instance.interactions.Exists(x => x.id == dialogId);
     }
 
-    private void EvaluateFirstTimeDialog()
-    {
-        pendingDialogId = EvaluatePendingFirstTimeDialogId(
-            nightBossMeetDialogId,
-            innOpendDialogId,
-            smithOpendDialogId,
-            labOpendDialogId,
-            saberOpendDialogId,
-            assassinOpendDialogId,
-            angelOpendDialogId,
-            eligosOpendDialogId,
-            nightbossOpendDialogId);
-    }
-
     private bool IsRecorded(int dialogId)
     {
         return IsInteractionRecorded(dialogId);
@@ -186,9 +146,9 @@ public class TransmissionManager : MonoBehaviour
     /// <summary>
     /// dialogId가 아직 기록되지 않았다면 interactions에 1회용으로 기록
     /// </summary>
-    private void EnsureInteractionRecorded(int dialogId)
+    public static void RecordInteractionOnce(int dialogId)
     {
-        if (dialogId == 0) return;
+        if (dialogId == 0 || DataBase.Instance == null || DataBase.Instance.interactions == null) return;
         var exists = DataBase.Instance.interactions.Find(x => x.id == dialogId);
         if (exists != null) return;
 

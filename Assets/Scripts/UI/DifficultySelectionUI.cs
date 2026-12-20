@@ -12,7 +12,6 @@ public class DifficultySelectionUI : MonoBehaviour, ICancelHandler
     [SerializeField] private Button[] difficultyButtons;
     [SerializeField] private TMP_Text[] difficultyTexts;
     [SerializeField] private TMP_Text currentText;
-    [SerializeField] private TMP_Text saveNoticeText;
     [SerializeField] private Button cancelButton;
     [SerializeField] private TMP_Text cancelText;
 
@@ -70,8 +69,6 @@ public class DifficultySelectionUI : MonoBehaviour, ICancelHandler
                 DifficultySettings.NameKey(DifficultySettings.FromSelectionIndex(i)));
         currentText.text = string.Format(Parser.Instance.FindStringByEnum("TXT_DIFFICULTY_CURRENT"),
             Parser.Instance.FindStringByEnum(DifficultySettings.NameKey(current)));
-        saveNoticeText.text = Parser.Instance.FindStringByEnum("TXT_DIFFICULTY_SAVE_NOTICE");
-        saveNoticeText.gameObject.SetActive(showSaveNotice);
         cancelText.text = Parser.Instance.FindStringByEnum("BTN_CANCEL");
         rootCanvasGroup.ignoreParentGroups = true;
         rootCanvasGroup.alpha = 1f;
