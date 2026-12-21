@@ -28,7 +28,7 @@ public class SaveSlotUI : MonoBehaviour, ICancelHandler
     private const string ResourcePath = "Prefabs/UI/SaveSlotUI";
 
     [SerializeField] private CanvasGroup rootCanvasGroup;
-    [SerializeField] private TMP_Text[] titleTexts;
+    [SerializeField] private TMP_Text titleText;
     [SerializeField] private SlotView[] slotViews;
     [SerializeField] private Button closeButton;
     [SerializeField] private TMP_Text closeButtonText;
@@ -122,13 +122,9 @@ public class SaveSlotUI : MonoBehaviour, ICancelHandler
     {
         if (!ValidateReferences(true)) return;
 
-        string title = GetModeTitle();
-        for (int index = 0; index < titleTexts.Length; index++)
-        {
-            titleTexts[index].text = title;
-        }
+        titleText.text = GetModeTitle();
 
-        closeButtonText.text = GetText("BTN_CLOSE", "Close");
+        closeButtonText.text = GetText("BTN_CANCEL", "Cancle");
         string emptyText = GetText("TXT_SAVE_SLOT_EMPTY", "Empty");
         string levelFormat = GetText("TXT_SAVE_SLOT_LEVEL", "LEVEL {0}");
         string loadFailedText = GetText("TXT_SAVE_LOAD_FAILED", "Failed to load the game.");
@@ -196,18 +192,7 @@ public class SaveSlotUI : MonoBehaviour, ICancelHandler
     {
         bool valid = true;
         if (rootCanvasGroup == null) valid &= MissingReference(nameof(rootCanvasGroup), logErrors);
-        if (titleTexts == null || titleTexts.Length == 0)
-        {
-            valid &= MissingReference(nameof(titleTexts), logErrors);
-        }
-        else
-        {
-            for (int index = 0; index < titleTexts.Length; index++)
-            {
-                if (titleTexts[index] == null)
-                    valid &= MissingReference($"{nameof(titleTexts)}[{index}]", logErrors);
-            }
-        }
+        if (titleText == null) valid &= MissingReference(nameof(titleText), logErrors);
 
         if (slotViews == null || slotViews.Length != SaveSlotManager.SlotCount)
         {

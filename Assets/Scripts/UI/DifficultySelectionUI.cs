@@ -8,10 +8,9 @@ using UnityEngine.UI;
 public class DifficultySelectionUI : MonoBehaviour, ICancelHandler
 {
     [SerializeField] private CanvasGroup rootCanvasGroup;
-    [SerializeField] private TMP_Text[] titleTexts;
+    [SerializeField] private TMP_Text titleText;
     [SerializeField] private Button[] difficultyButtons;
     [SerializeField] private TMP_Text[] difficultyTexts;
-    [SerializeField] private TMP_Text currentText;
     [SerializeField] private Button cancelButton;
     [SerializeField] private TMP_Text cancelText;
 
@@ -62,13 +61,10 @@ public class DifficultySelectionUI : MonoBehaviour, ICancelHandler
             background.interactable = false;
             background.blocksRaycasts = false;
         }
-        foreach (TMP_Text title in titleTexts)
-            title.text = Parser.Instance.FindStringByEnum("TXT_DIFFICULTY_SELECT");
+        titleText.text = Parser.Instance.FindStringByEnum("TXT_DIFFICULTY_SELECT");
         for (int i = 0; i < difficultyTexts.Length; i++)
             difficultyTexts[i].text = Parser.Instance.FindStringByEnum(
                 DifficultySettings.NameKey(DifficultySettings.FromSelectionIndex(i)));
-        currentText.text = string.Format(Parser.Instance.FindStringByEnum("TXT_DIFFICULTY_CURRENT"),
-            Parser.Instance.FindStringByEnum(DifficultySettings.NameKey(current)));
         cancelText.text = Parser.Instance.FindStringByEnum("BTN_CANCEL");
         rootCanvasGroup.ignoreParentGroups = true;
         rootCanvasGroup.alpha = 1f;

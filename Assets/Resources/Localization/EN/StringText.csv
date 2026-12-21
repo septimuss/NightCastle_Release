@@ -182,13 +182,10 @@ Index|Enum|Text
 6028|ITEM_DESC_28|Creates 4 protective shields around the user during the effect duration. Shields deal damage to enemies upon contact and then disappear.
 6029|ITEM_DESC_29|Fires glowing orbs in 4 diagonal directions. Orbs reflect off walls and deal damage to enemies.
 6030|ITEM_DESC_30|Attack power increases during the effect duration, but defense power decreases.
-2068|TXT_DIFFICULTY_SELECT|Select difficulty
 2069|BTN_DIFFICULTY_CHANGE|DIFFICULTY
 2070|DIFFICULTY_EASY|EASY
 2071|DIFFICULTY_NORMAL|NORMAL
 2072|DIFFICULTY_HARD|HARD
-2073|TXT_DIFFICULTY_CURRENT|Current difficulty: {0}
-2074|TXT_DIFFICULTY_SAVE_NOTICE|Difficulty changes will be recorded the next time you save.
 2101|TXT_TUTO_BIBLE_STEP_1|Press {GLYPH:Player/Menu} to open the menu.
 2102|TXT_TUTO_BIBLE_STEP_2|Open the Bible menu.
 2103|TXT_TUTO_BIBLE_STEP_3|Select {item}.
@@ -202,3 +199,12 @@ Index|Enum|Text
 2111|TXT_TUTO_DIR_DOWN|Down (↓)
 2112|TXT_TUTO_DIR_LEFT|Left (←)
 2113|TXT_TUTO_VIDEO_CONFIRM|Press {GLYPH:UI/Confirm} to continue.
+3042|BTN_START|
+3043|BTN_CONTINUE|
+3044|BTN_OPTION|
+3045|BTN_QUIT|
+3046|BTN_CONFIG|
+3047|BTN_KEYBOARD_SET|
+3048|BTN_GAMEPAD_SET|
+2068|TXT_DIFFICULTY_SELECT|
+2073|TXT_CHAPEL_TOP|CHAPEL

@@ -1,6 +1,7 @@
 using Asset.Scripts.Manager;
 using System;
 using System.Collections;
+using TMPro;
 using UI.Popups;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,12 +10,19 @@ public class TitleMenu : MonoBehaviour
 {
     [SerializeField] private Button pressZ;
     [SerializeField] private Button startBtn;
+    [SerializeField] private TMP_Text startText;
     [SerializeField] private Button continueBtn;
+    [SerializeField] private TMP_Text continueText;
     [SerializeField] private Button optionBtn;
+    [SerializeField] private TMP_Text optionText;
     [SerializeField] private Button configBtn;
+    [SerializeField] private TMP_Text configText;
     [SerializeField] private Button keyboardBtn;
+    [SerializeField] private TMP_Text keyboardText;
     [SerializeField] private Button gamepadBtn;
+    [SerializeField] private TMP_Text gamepadText;
     [SerializeField] private Button quitBtn;
+    [SerializeField] private TMP_Text quitText;
     [SerializeField] private CanvasGroup menuCanvas;
     [SerializeField] private CanvasGroup logoCanvas;
     [SerializeField] private CanvasGroup titleCanvas;
@@ -47,6 +55,13 @@ public class TitleMenu : MonoBehaviour
         optionManager.Initialize(menuCanvas, optionBtn);
         keyboardManager.Initialize(menuCanvas, optionBtn);
         gamepadManager.Initialize(menuCanvas, optionBtn);
+        startText.text = Parser.Instance.FindStringByEnum("BTN_START");
+        continueText.text = Parser.Instance.FindStringByEnum("BTN_CONTINUE");
+        optionText.text = Parser.Instance.FindStringByEnum("BTN_OPTION");
+        quitText.text = Parser.Instance.FindStringByEnum("BTN_QUIT");
+        configText.text = Parser.Instance.FindStringByEnum("BTN_CONFIG");
+        keyboardText.text = Parser.Instance.FindStringByEnum("BTN_KEYBOARD_SET");
+        gamepadText.text = Parser.Instance.FindStringByEnum("BTN_GAMEPAD_SET");
         StartCoroutine(WaitForFadeout(1f));
     }
 

@@ -149,13 +149,6 @@ Index|GroupID|CharacterID|Emotion|Text
 2083|2080|102|normal|Sir Mircea is said to have headed for the castle’s spire.
 2091|2090|102|normal|What method could there be to stand against an immortal being?
 2092|2090|102|normal|I have a feeling the Zodiac Stones may hold the key.
-2151|2150|102|normal|The gods have not directly intervened in this world for a very long time.
-2152|2150|102|normal|Through prayer, we merely stir a small ripple in the unconscious of Lord Gnosis, and receive its echo in return.
-2153|2150|102|normal|But Lilith, who lost her divinity, is different./Because hers is an immortal soul, she seeks to incarnate and overturn the order of the world.
-2154|2150|102|normal|The Order has stopped her many times, but to think she was hiding in the Batory bloodline...
-2155|2150|102|normal|It will be a difficult battle./Enoch, you must return safely.
-2161|2160|102|normal|As of today, the exploration of Batory Castle will come to an end.
-2162|2160|102|normal|Whatever the outcome, I believe our journey was not meaningless.
 2101|2100|101|normal|Rebecca! / What on earth is this castle?!
 2102|2100|101|normal|Little white ghosts rushed me, statues were glaring, and then suddenly a lord wearing a crown and wielding a great sword…
 2103|2100|102|normal|Honestly… I told you not to wander around at night…
@@ -173,6 +166,13 @@ Index|GroupID|CharacterID|Emotion|Text
 2115|2100|101|normal|Understood. / I’ll make sure to return before midnight whenever possible.
 2116|2100|102|normal|… …
 2117|2100|101|normal|…Don’t look at me like that—I will come back.
+2151|2150|102|normal|The gods have not directly intervened in this world for a very long time.
+2152|2150|102|normal|Through prayer, we merely stir a small ripple in the unconscious of Lord Gnosis, and receive its echo in return.
+2153|2150|102|normal|But Lilith, who lost her divinity, is different./Because hers is an immortal soul, she seeks to incarnate and overturn the order of the world.
+2154|2150|102|normal|The Order has stopped her many times, but to think she was hiding in the Batory bloodline...
+2155|2150|102|normal|It will be a difficult battle./Enoch, you must return safely.
+2161|2160|102|normal|As of today, the exploration of Batory Castle will come to an end.
+2162|2160|102|normal|Whatever the outcome, I believe our journey was not meaningless.
 2201|2200|102|normal|Venka is a precious sister to me, like my own blood sister.
 2202|2200|102|normal|Thank you so much for saving her, Enoch.
 2203|2200|101|normal|I only did what had to be done.
@@ -257,11 +257,17 @@ Index|GroupID|CharacterID|Emotion|Text
 2912|2900|102|normal|May the gods’ blessing be with you…
 3001|3000|901|normal|Welcome! 
 3002|3000|901|normal|Need a break? Or maybe you're looking for a good night's sleep?
-3011|3010|901|normal|When your soul is full, don't push yourself—come back!
-3021|3020|901|normal|Finally, my last day in this castle...
-3022|3020|901|normal|Let's give it our all until the very end, with no regrets!
-3031|3030|901|normal|Sir Enoch. It looks like you’ve gathered enough Souls now.
-3032|3030|901|normal|Why don’t you stop for today, rest, and continue exploring tomorrow when you’re stronger?
+3011|3010|901|normal|Sir Enoch. It looks like you’ve gathered enough Souls now.
+3012|3010|901|normal|Why don’t you stop for today, rest, and continue exploring tomorrow when you’re stronger?
+3021|3020|901|normal|
+3031|3030|901|normal|
+3032|3030|902|normal|
+3041|3040|901|normal|
+3042|3040|901|normal|
+3051|3050|901|normal|
+3052|3050|901|normal|
+3061|3060|901|normal|Finally, my last day in this castle...
+3062|3060|901|normal|Let's give it our all until the very end, with no regrets!
 3101|3100|101|normal|What are you doing here?
 3102|3100|901|normal|You are... Enoch Lestard?
 3103|3100|901|normal|So Rebecca finally came to visit us!
@@ -276,6 +282,19 @@ Index|GroupID|CharacterID|Emotion|Text
 3201|3200|901|normal|Oh! Thank you so much for helping me earlier!
 3202|3200|901|normal|I'll formally introduce myself./I'm Venka, in charge of managing the accommodations.
 3203|3200|901|normal|I'll do my best to ensure this mission is completed safely!
+3301|3300|901|normal|When your soul is full, don't push yourself—come back!
+3311|3310|901|normal|
+3312|3310|901|normal|
+3321|3320|901|normal|
+3322|3320|901|normal|
+3331|3330|901|normal|
+3332|3330|901|normal|
+3341|3340|901|normal|
+3342|3340|901|normal|
+3351|3350|901|normal|
+3352|3350|901|normal|
+3361|3360|901|normal|
+3362|3360|901|normal|
 4001|4000|902|normal|Which weapon are you planning to upgrade this time?
 4011|4010|902|normal|Each weapon has different characteristics, so think carefully before deciding.
 4101|4100|101|normal|Are you the forgemaster Serene? / I heard about you from Venka.

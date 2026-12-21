@@ -77,7 +77,6 @@ Index|Enum|Text
 2065|TXT_SAVE_SLOT_LEVEL|레벨 {0}
 2066|BTN_CLOSE|닫기
 2067|TXT_INN_QUESTION_LASTDAY|다음 날이 되면 여정이 끝납니다.\n이번 숙박은 저장되지 않습니다. 계속하시겠어요?
-2068|TXT_CHAPEL_TOP|예배당
 3001|BTN_YES|YES
 3002|BTN_NO|NO
 3003|BTN_OK|OK
@@ -183,13 +182,10 @@ Index|Enum|Text
 6028|ITEM_DESC_28|효과 시간동안 주변에 4개의 방패가 생성된다. 방패는 적에게 닿으면 피해를 입히고 사라진다.
 6029|ITEM_DESC_29|대각선 4방향으로 빛나는 구체를 발사. 구체는 벽에 닿으면 반사되며 적에게 피해를 입힌다.
 6030|ITEM_DESC_30|효과 시간동안 공격력이 증가하지만, 방어력이 감소한다.
-2068|TXT_DIFFICULTY_SELECT|난이도를 선택하세요.
 2069|BTN_DIFFICULTY_CHANGE|난이도 변경
 2070|DIFFICULTY_EASY|쉬움
 2071|DIFFICULTY_NORMAL|보통
 2072|DIFFICULTY_HARD|어려움
-2073|TXT_DIFFICULTY_CURRENT|현재 난이도: {0}
-2074|TXT_DIFFICULTY_SAVE_NOTICE|변경한 난이도는 다음 게임 저장 시 기록됩니다.
 2101|TXT_TUTO_BIBLE_STEP_1|{GLYPH:Player/Menu} 키를 눌러 메뉴를 여세요.
 2102|TXT_TUTO_BIBLE_STEP_2|바이블 메뉴를 여세요.
 2103|TXT_TUTO_BIBLE_STEP_3|{item}을(를) 선택하세요.
@@ -203,3 +199,12 @@ Index|Enum|Text
 2111|TXT_TUTO_DIR_DOWN|아래 (↓)
 2112|TXT_TUTO_DIR_LEFT|왼쪽 (←)
 2113|TXT_TUTO_VIDEO_CONFIRM|{GLYPH:UI/Confirm} 키를 눌러 계속하세요.
+3042|BTN_START|시작하기
+3043|BTN_CONTINUE|계속하기
+3044|BTN_OPTION|옵션
+3045|BTN_QUIT|종료
+3046|BTN_CONFIG|컨피그
+3047|BTN_KEYBOARD_SET|키보드 세팅
+3048|BTN_GAMEPAD_SET|게임패드 세팅
+2068|TXT_DIFFICULTY_SELECT|난이도를 선택하세요.
+2073|TXT_CHAPEL_TOP|예배당
