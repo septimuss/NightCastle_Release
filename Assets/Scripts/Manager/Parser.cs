@@ -64,6 +64,15 @@ public class Parser : Singleton<Parser>, ILocalizationTarget
     public List<Magic> magics = new List<Magic>();
     public Dictionary<(int, int), Magic> magicsDict;
 
+    // 바이블 추가 능력(Lv.5 / Lv.10) 목록 및 사전
+    public List<BibleAbilityDefinition> bibleAbilities = new List<BibleAbilityDefinition>();
+    public Dictionary<(int, int), BibleAbilityDefinition> bibleAbilitiesDict =
+        new Dictionary<(int, int), BibleAbilityDefinition>();
+    private readonly List<BibleAbilityDiagnostic> lastBibleAbilityDiagnostics = new List<BibleAbilityDiagnostic>();
+    private readonly HashSet<string> loggedBibleAbilityDiagnostics = new HashSet<string>(System.StringComparer.Ordinal);
+    private string lastBibleAbilitySourceName = BibleAbilityLoader.DefaultSourceName;
+    public IReadOnlyList<BibleAbilityDiagnostic> LastBibleAbilityDiagnostics => lastBibleAbilityDiagnostics;
+
     // 무기 목록을 weapons에 배열로 저장
     public List<Weapon> weapons = new List<Weapon>();
     public Dictionary<(int, int), Weapon> weaponDict;
@@ -283,6 +292,7 @@ public class Parser : Singleton<Parser>, ILocalizationTarget
             }
         }
         magicsDict = DataUtils.ToDictionary(magics, s => (s.magicId, s.level));
+        LoadBibleAbilitiesFromResources();
 
         // 무기 정보
         TextAsset weaponCsv = Resources.Load<TextAsset>("Weapon");
@@ -457,7 +467,144 @@ public class Parser : Singleton<Parser>, ILocalizationTarget
         }
 
         // 5단계: 데이터 및 폰트 교체가 모두 완료된 뒤 UI 텍스트·레이아웃 갱신 이벤트 발행
+        ValidateBibleAbilityDescriptionsAfterLocalization();
         OnLanguageChanged?.Invoke(currentLanguage);
+    }
+
+    public BibleAbilityLoadResult LoadBibleAbilitiesFromResources(BibleAbilityRuleCatalog ruleCatalog = null)
+    {
+        lastBibleAbilitySourceName = BibleAbilityLoader.DefaultSourceName;
+        BibleAbilityLoadResult result = BibleAbilityLoader.LoadFromResources(itemDict, magicsDict, ruleCatalog);
+        ApplyBibleAbilityLoadResult(result);
+        return result;
+    }
+
+    public BibleAbilityLoadResult ReloadBibleAbilitiesFromCsv(
+        string csvText,
+        string sourceName = BibleAbilityLoader.DefaultSourceName,
+        BibleAbilityRuleCatalog ruleCatalog = null)
+    {
+        lastBibleAbilitySourceName = string.IsNullOrWhiteSpace(sourceName)
+            ? BibleAbilityLoader.DefaultSourceName
+            : sourceName;
+        BibleAbilityLoadResult result = BibleAbilityLoader.Parse(csvText, lastBibleAbilitySourceName, itemDict, magicsDict, ruleCatalog);
+        ApplyBibleAbilityLoadResult(result);
+        return result;
+    }
+
+    public bool TryGetBibleAbility(int magicId, int unlockLevel, out BibleAbilityDefinition definition)
+    {
+        if (bibleAbilitiesDict != null && bibleAbilitiesDict.TryGetValue((magicId, unlockLevel), out definition))
+        {
+            return true;
+        }
+
+        definition = null;
+        return false;
+    }
+
+    private void ApplyBibleAbilityLoadResult(BibleAbilityLoadResult result)
+    {
+        var nextDict = new Dictionary<(int, int), BibleAbilityDefinition>();
+        var nextList = new List<BibleAbilityDefinition>();
+
+        if (result != null && result.Abilities != null)
+        {
+            foreach (KeyValuePair<(int magicId, int unlockLevel), BibleAbilityDefinition> kv in result.Abilities)
+            {
+                nextDict.Add(kv.Key, kv.Value);
+                nextList.Add(kv.Value);
+            }
+        }
+
+        // 임시 사전에 검증된 결과로 원자적 교체 (이전 행이 남지 않도록 보장)
+        bibleAbilitiesDict = nextDict;
+        bibleAbilities = nextList;
+
+        lastBibleAbilityDiagnostics.Clear();
+        if (result != null && result.Diagnostics != null)
+        {
+            for (int i = 0; i < result.Diagnostics.Count; i++)
+            {
+                BibleAbilityDiagnostic diagnostic = result.Diagnostics[i];
+                lastBibleAbilityDiagnostics.Add(diagnostic);
+
+                if (result.HasFileOrHeaderError)
+                {
+                    string dedupKey = $"BibleAbilityHeader:{diagnostic.Code}:{diagnostic.FileName}:{diagnostic.Reason}";
+                    if (loggedBibleAbilityDiagnostics.Add(dedupKey))
+                    {
+                        Debug.LogError(diagnostic.FormatMessage());
+                    }
+                }
+                else if (diagnostic.Severity == BibleAbilityDiagnosticSeverity.Error)
+                {
+                    Debug.LogError(diagnostic.FormatMessage());
+                }
+                else
+                {
+                    Debug.LogWarning(diagnostic.FormatMessage());
+                }
+            }
+        }
+
+        ValidateBibleAbilityDescriptionsAfterLocalization();
+    }
+
+    public IReadOnlyList<BibleAbilityDiagnostic> ValidateBibleAbilityDescriptionsAfterLocalization()
+    {
+        if (bibleAbilitiesDict == null || bibleAbilitiesDict.Count == 0)
+        {
+            return System.Array.Empty<BibleAbilityDiagnostic>();
+        }
+
+        List<BibleAbilityDiagnostic> diagnostics = BibleAbilityLoader.ValidateLoadedDescriptions(
+            bibleAbilitiesDict,
+            HasLocalizedStringForKey,
+            lastBibleAbilitySourceName);
+
+        for (int i = 0; i < diagnostics.Count; i++)
+        {
+            BibleAbilityDiagnostic diagnostic = diagnostics[i];
+            string dedupKey = $"BibleAbilityDesc:{currentLanguage}:{diagnostic.MagicId}:{diagnostic.UnlockLevel}:{diagnostic.Reason}";
+            if (loggedBibleAbilityDiagnostics.Add(dedupKey))
+            {
+                Debug.LogWarning(diagnostic.FormatMessage());
+            }
+        }
+
+        return diagnostics;
+    }
+
+    private bool HasLocalizedStringForKey(string descriptionKey)
+    {
+        if (string.IsNullOrWhiteSpace(descriptionKey))
+        {
+            return false;
+        }
+
+        if (!System.Enum.TryParse<EStringType>(descriptionKey, false, out EStringType enumValue) ||
+            !System.Enum.IsDefined(typeof(EStringType), enumValue))
+        {
+            return false;
+        }
+
+        if (stringByEnum != null &&
+            stringByEnum.TryGetValue(enumValue, out StringText entry) &&
+            entry != null &&
+            !string.IsNullOrWhiteSpace(entry.stringText))
+        {
+            return true;
+        }
+
+        if (enFallbackStringByEnum != null &&
+            enFallbackStringByEnum.TryGetValue(enumValue, out string enText) &&
+            !string.IsNullOrWhiteSpace(enText))
+        {
+            return true;
+        }
+
+        return false;
     }
 
     public void SaveGameConfig(int _language, float _bgmVolume, float _sfxVolume)
