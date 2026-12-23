@@ -31,6 +31,7 @@ public class EnemySummoner : MonoBehaviour
     [SerializeField] private float summonDelay = 0.1f;
 
     // 소환된 적들을 추적하기 위한 리스트
+    private readonly Dictionary<GameObject, EnemyController.DeadDelegate> deathHandlers = new();
     private List<GameObject> summonedEnemies = new List<GameObject>();
 
     private void OnDisable()
@@ -132,7 +133,10 @@ public class EnemySummoner : MonoBehaviour
                     {
                         enemyController.Rotation();
                     }
-                    enemyController.OnDeadEvent += () => RemoveSummonedEnemy(summonedEnemy);
+                    Unsubscribe(summonedEnemy);
+                    EnemyController.DeadDelegate handler = () => RemoveSummonedEnemy(summonedEnemy);
+                    deathHandlers.Add(summonedEnemy, handler);
+                    enemyController.OnDeadEvent += handler;
                 }
             }
 
@@ -222,19 +226,20 @@ public class EnemySummoner : MonoBehaviour
             // lifetime 설정
             if (data.lifetime > 0f)
             {
-                StartCoroutine(LifetimeCoroutine(enemy, data.lifetime));
+                StartCoroutine(LifetimeCoroutine(enemy, data.lifetime, controller.SpawnGeneration));
             }
         }
     }
     /// <summary>
     /// 소환된 적의 생명시간 관리 코루틴
     /// </summary>
-    private IEnumerator LifetimeCoroutine(GameObject enemy, float lifetime)
+    private IEnumerator LifetimeCoroutine(GameObject enemy, float lifetime, int generation)
     {
         yield return new WaitForSeconds(lifetime);
 
         // 적이 아직 활성화되어 있고 리스트에 있다면 제거
-        if (enemy != null && enemy.activeInHierarchy && summonedEnemies.Contains(enemy))
+        if (enemy != null && enemy.activeInHierarchy && summonedEnemies.Contains(enemy) &&
+            enemy.GetComponent<EnemyController>().SpawnGeneration == generation)
         {
             if (enemy.TryGetComponent<EnemyController>(out var controller))
             {
@@ -246,7 +251,15 @@ public class EnemySummoner : MonoBehaviour
     }
     private void RemoveSummonedEnemy(GameObject enemy)
     {
+        Unsubscribe(enemy);
         summonedEnemies.Remove(enemy);
+    }
+
+    private void Unsubscribe(GameObject enemy)
+    {
+        if (deathHandlers.Remove(enemy, out var handler) && enemy &&
+            enemy.TryGetComponent<EnemyController>(out var controller))
+            controller.OnDeadEvent -= handler;
     }
 
     /// <summary>
@@ -256,6 +269,7 @@ public class EnemySummoner : MonoBehaviour
     {
         foreach (var enemy in summonedEnemies)
         {
+            Unsubscribe(enemy);
             if (enemy != null && enemy.activeInHierarchy)
             {
                 if (enemy.TryGetComponent<EnemyController>(out var controller))
@@ -273,7 +287,13 @@ public class EnemySummoner : MonoBehaviour
     public int GetSummonedEnemyCount()
     {
         // null이거나 비활성화된 객체 제거
-        summonedEnemies.RemoveAll(enemy => enemy == null || !enemy.activeInHierarchy);
+        for (int i = summonedEnemies.Count - 1; i >= 0; i--)
+        {
+            var enemy = summonedEnemies[i];
+            if (enemy && enemy.activeInHierarchy) continue;
+            Unsubscribe(enemy);
+            summonedEnemies.RemoveAt(i);
+        }
         return summonedEnemies.Count;
     }
 

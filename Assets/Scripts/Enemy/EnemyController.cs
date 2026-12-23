@@ -39,7 +39,24 @@ public class EnemyController : PoolAble
     [SerializeField] public bool playDeathFX = true; // 사망 시 연출 표시 여부
     [SerializeField] private bool drop = true; // 사망 시 소울을 드랍하면 체크
     [SerializeField] private string hitFXName = "Fx_Hit";
-    [SerializeField] private string deathPrefabName;
+    [SerializeField] private string deathPrefabName; // Legacy migration inventory only
+    [SerializeField] private DeathEffectProfile deathProfile;
+    public DeathCompletion DeathResult { get; private set; }
+    private readonly DeathVisualSnapshot deathPose = new();
+    private int deathGeneration;
+    public int SpawnGeneration => deathGeneration;
+
+    private void OnDisable()
+    {
+        UnityEngine.Rendering.RenderPipelineManager.beginCameraRendering -= CachePose;
+    }
+
+    private void CachePose(UnityEngine.Rendering.ScriptableRenderContext context, Camera camera)
+    {
+        if (!isDead && camera.cameraType == CameraType.Game && activeSprite &&
+            (camera.cullingMask & (1 << activeSprite.layer)) != 0)
+            deathPose.Capture();
+    }
     [SerializeField] private CinemachineImpulseSource impulseSource; // 쉐이킹용 Impulse Source
     [HideInInspector] public bool disableDropOnDeath = false;   // 소환수가 드롭을 하지 않도록 하는 플래그 추가
 
@@ -160,6 +177,11 @@ public class EnemyController : PoolAble
             }
             sightCheck = GetComponentInChildren<EnemySightCheck>();
         }
+        deathGeneration++;
+        disableDropOnDeath = false;
+        DeathResult = null;
+        deathPose.Bind(activeSprite);
+        UnityEngine.Rendering.RenderPipelineManager.beginCameraRendering += CachePose;
         lastPosition = transform.position;
         hasLastPosition = true;
         statsManager.SetBaseStats(statsManager.charaterId, statsManager.currentLevel);
@@ -187,11 +209,10 @@ public class EnemyController : PoolAble
     {
         if (!isDead)
         {
-            Damaged();
             if (statsManager.stats.currentHp <= 0)
-            {
-                Dead(playDeathFX, drop);
-            }
+                ResolveDeath(playDeathFX, drop, true);
+            else
+                Damaged();
         }
         // 이동 방향(델타) 계산용 캐시
         lastPosition = transform.position;
@@ -216,19 +237,53 @@ public class EnemyController : PoolAble
         }
     }
 
-    public void Dead(bool deathFX, bool drop)
+    public void Dead(bool deathFX, bool drop) => ResolveDeath(deathFX, drop, false);
+
+    private void ResolveDeath(bool deathFX, bool drop, bool lethal)
     {
-        if (isDead) return; // 중복 호출 방어
-        isDead = true;
-        if (OnDeadEvent != null)
+        if (isDead)
         {
-            OnDeadEvent();
-        }
+            if (DeathCompletion.Trace) DeathResult?.Log("duplicate " + System.Environment.StackTrace);
+            return;
+        } // 중복 호출 방어
+        isDead = true;
+        DeathResult = new DeathCompletion();
+        if (DeathCompletion.Trace) DeathResult.Log($"{name} gen={deathGeneration} lethal={lethal} hp={statsManager.stats.currentHp} fx={deathFX} drop={drop} disabled={disableDropOnDeath} boss={isBoss}");
+        if (!lethal && DeathCompletion.Trace) DeathResult.Log(System.Environment.StackTrace);
         if (deathFX)
         {
-            var fx = ObjectPoolManager.instance.GetGo(deathPrefabName, transform.position);
-            fx.transform.localScale = new Vector2(transform.localScale.x, transform.localScale.y);
+            DeathEffectController fx = null;
+            try
+            {
+                if (deathPose.parts.Count == 0) deathPose.Capture();
+                if (deathPose.parts.Count == 0) DeathResult.Finish("no pose");
+                else
+                {
+                    if (DeathCompletion.Trace) DeathResult.Log("sprite=" + deathPose.parts[0].sprite.name);
+                    var go = ObjectPoolManager.instance.GetGo("DeathEffect", transform.position);
+                    if (go && go.TryGetComponent(out fx))
+                        fx.Play(deathPose, isBoss, DeathResult, deathProfile);
+                    else DeathResult.Finish("pool unavailable");
+                }
+            }
+            catch (System.Exception ex)
+            {
+                DeathResult.Finish("lease failed");
+                Debug.LogException(ex);
+                if (fx) fx.End("lease failed");
+            }
+            try
+            {
+                if (isBoss && bossName == EStringType.NAME_ELIGOS)
+                    GameObject.Find("ObjectMover")?.GetComponent<ObjectMover>()?.MoveToOriginal();
+                if (SoundManager.Instance)
+                    SoundManager.Instance.PlaySound2D("enemyDead", 0f, false, SoundType.SFX);
+            }
+            catch (System.Exception ex) { Debug.LogException(ex); }
         }
+        else DeathResult.Finish("skipped");
+        if (lethal) Damaged();
+        OnDeadEvent?.Invoke();
         if (drop && !disableDropOnDeath)
         {
             dropInfo.DropSoul(effect.fxNode.transform.position);

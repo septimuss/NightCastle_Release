@@ -155,10 +155,12 @@ public class BossEventController : MonoBehaviour
 
     private void OnBossDefeated()
     {
-        StartCoroutine(BossDefeatedSequence());
+        var enemy = currentBoss.GetComponent<EnemyController>();
+        enemy.OnDeadEvent -= OnBossDefeated;
+        StartCoroutine(BossDefeatedSequence(enemy.DeathResult));
     }
 
-    private IEnumerator BossDefeatedSequence()
+    private IEnumerator BossDefeatedSequence(DeathCompletion result)
     {
         // 보스 처치 기록
         DataBase.Instance.SetBossDefeated(bossId);
@@ -174,6 +176,9 @@ public class BossEventController : MonoBehaviour
         yield return new WaitForSeconds(1f);
 
 
+        while (result != null && !result.Done) yield return null;
+        if (!gameObject.scene.isLoaded) yield break;
+        result?.Log("boss follow-up");
         if (lastBoss)
         {
             EndingSceneLoad();
