@@ -1,4 +1,4 @@
-﻿Index|GroupID|CharacterID|Emotion|EN|JP|KR|CHT|CHS
+Index|GroupID|CharacterID|Emotion|EN|JP|KR|CHT|CHS
 1001|1000|102|normal|I’ve been waiting. / Holy Knight Enoch Lestard.|お待ちしていました。/ 神聖騎士エノク レスタード。|기다리고 있었습니다. /신성기사 에녹 레스타드.|一直在恭候大駕。 /神聖騎士 伊諾克·萊斯塔德。|一直在恭候大驾。 /神圣骑士 伊诺克·莱斯塔德。
 1002|1000|101|normal|And you are?|あなたは？|당신은?|您是？|您是？
 1003|1000|102|normal|I am Rebecca, dispatched from the Order. / I’ll be accompanying this mission. Pleased to work with you.|教団から派遣されたレベッカです。/ 今回の任務に同行します。よろしくお願いします。|교단에서 파견된 레베카입니다./이번 임무에 동행하게 되었죠. 잘 부탁합니다.|我是教團派遣的蕾貝卡。/將會隨行參與這次任務。請多指教。|我是教团派遣的蕾贝卡。/将会随行参与这次任务。请多指教。
@@ -149,13 +149,6 @@
 2083|2080|102|normal|Sir Mircea is said to have headed for the castle’s spire.|ミルチャ様は城の尖塔へ向かったと伝えられています。|미르체님은 성의 첨탑으로 향하셨다고 합니다.|DUMMY|DUMMY
 2091|2090|102|normal|What method could there be to stand against an immortal being?|不滅の存在に立ち向かう方法など、あるのでしょうか？|불멸의 존재와 맞설 수 있는 방법이 뭐가 있을까요?|DUMMY|DUMMY
 2092|2090|102|normal|I have a feeling the Zodiac Stones may hold the key.|もしかすると星座石がその鍵を握っているのかもしれない、そんな予感がします。|어쩌면 성좌석이 그 열쇠를 쥐고 있을지도 모른다는 예감이 듭니다.|DUMMY|DUMMY
-2151|2150|102|normal|The gods have not directly intervened in this world for a very long time.|神々は遠い昔から、この世界に直接関与しておられません。|신들은 오래전부터 이 세계에 직접 관여하지 않으십니다.|DUMMY|DUMMY
-2152|2150|102|normal|Through prayer, we merely stir a small ripple in the unconscious of Lord Gnosis, and receive its echo in return.|私たちは祈りを通じて主神グノーシスの無意識に小さな波紋を起こし、その反響が返ってくるだけなのです。|우리는 기도를 통해 주신 그노시스의 무의식에 작은 파문을 일으키고, 그 반향이 다시 돌아오는 것뿐이죠.|DUMMY|DUMMY
-2153|2150|102|normal|But Lilith, who lost her divinity, is different./Because hers is an immortal soul, she seeks to incarnate and overturn the order of the world.|ですが、神格を失ったリリスは違います。/不滅の魂であるがゆえに、受肉して世界の秩序を崩そうとしているのです。|하지만 신격을 잃은 릴리스는 다릅니다./불멸의 영혼이기에, 수육하여 세계의 질서를 무너뜨리려 하죠.|DUMMY|DUMMY
-2154|2150|102|normal|The Order has stopped her many times, but to think she was hiding in the Batory bloodline...|教団は何度も彼女を阻んできましたが、まさかバトリーの血統に潜んでいたなんて……|교단은 여러번 그녀를 막아냈지만, 설마 바토리의 혈통에 숨어있었다니...|DUMMY|DUMMY
-2155|2150|102|normal|It will be a difficult battle./Enoch, you must return safely.|厳しい戦いになるでしょう。/エノク、必ず無事に戻ってきてください。|힘겨운 싸움이 될거예요./에녹. 반드시 무사히 돌아오셔야 해요.|DUMMY|DUMMY
-2161|2160|102|normal|As of today, the exploration of Batory Castle will come to an end.|今日をもって、バトリー城の探索は幕を下ろします。|오늘로서 바토리 성의 탐색은 막을 내리게 됩니다.|DUMMY|DUMMY
-2162|2160|102|normal|Whatever the outcome, I believe our journey was not meaningless.|結果がどうであれ、私たちの旅は無意味ではなかったと信じています。|결과와 상관없이 우리의 여정은 무의미한 것이 아니였다고 믿어요.|DUMMY|DUMMY
 2101|2100|101|normal|Rebecca! / What on earth is this castle?!|レベッカ！ / この城はいったい何なんだ！？|레베카!/이 성은 대체 뭐야!?|蕾貝卡！/這座城堡到底是怎麼回事！？|蕾贝卡！/这座城堡到底是怎么回事！？
 2102|2100|101|normal|Little white ghosts rushed me, statues were glaring, and then suddenly a lord wearing a crown and wielding a great sword…|白く小さな幽霊が飛びかかってきて、石像は睨みつけ、突然、王冠をかぶって大剣を持った君主が……|하얗고 작은 유령들이 달려들고 석상이 노려보고 갑자기 왕관을 쓰고 큰 칼을 든 군주가..|白色的小幽靈撲過來，石像瞪著人，突然還有戴著王冠拿著大劍的君主……|白色的小幽灵扑过来，石像瞪着人，突然还有戴着王冠拿着大剑的君主……
 2103|2100|102|normal|Honestly… I told you not to wander around at night…|まったく……夜は出歩かないでって、あれほど申し上げたのに……|정말... 밤에는 돌아다니지 말라고 그렇게 말씀드렸는데...|真是的……我不是說過晚上不要四處走動嗎……|真是的……我不是说过晚上不要四处走动吗……
@@ -173,6 +166,13 @@
 2115|2100|101|normal|Understood. / I’ll make sure to return before midnight whenever possible.|分かった。/ できるだけ真夜中になる前に必ず戻る。|알겠다./가급적 자정 전에는 반드시 복귀하지.|明白了。/我會儘量在午夜前返回。|明白了。/我会尽量在午夜前返回。
 2116|2100|102|normal|… …|…… ……|... ...|…… ……|…… ……
 2117|2100|101|normal|…Don’t look at me like that—I will come back.|……必ず戻る。そんな目で見ないでくれ。|...꼭 돌아올테니 그런 눈으로 보지마.|……我一定會回來的，別用那種眼神看我。|……我一定会回来的，别用那种眼神看我。
+2151|2150|102|normal|The gods have not directly intervened in this world for a very long time.|神々は遠い昔から、この世界に直接関与しておられません。|신들은 오래전부터 이 세계에 직접 관여하지 않으십니다.|DUMMY|DUMMY
+2152|2150|102|normal|Through prayer, we merely stir a small ripple in the unconscious of Lord Gnosis, and receive its echo in return.|私たちは祈りを通じて主神グノーシスの無意識に小さな波紋を起こし、その反響が返ってくるだけなのです。|우리는 기도를 통해 주신 그노시스의 무의식에 작은 파문을 일으키고, 그 반향이 다시 돌아오는 것뿐이죠.|DUMMY|DUMMY
+2153|2150|102|normal|But Lilith, who lost her divinity, is different./Because hers is an immortal soul, she seeks to incarnate and overturn the order of the world.|ですが、神格を失ったリリスは違います。/不滅の魂であるがゆえに、受肉して世界の秩序を崩そうとしているのです。|하지만 신격을 잃은 릴리스는 다릅니다./불멸의 영혼이기에, 수육하여 세계의 질서를 무너뜨리려 하죠.|DUMMY|DUMMY
+2154|2150|102|normal|The Order has stopped her many times, but to think she was hiding in the Batory bloodline...|教団は何度も彼女を阻んできましたが、まさかバトリーの血統に潜んでいたなんて……|교단은 여러번 그녀를 막아냈지만, 설마 바토리의 혈통에 숨어있었다니...|DUMMY|DUMMY
+2155|2150|102|normal|It will be a difficult battle./Enoch, you must return safely.|厳しい戦いになるでしょう。/エノク、必ず無事に戻ってきてください。|힘겨운 싸움이 될거예요./에녹. 반드시 무사히 돌아오셔야 해요.|DUMMY|DUMMY
+2161|2160|102|normal|As of today, the exploration of Batory Castle will come to an end.|今日をもって、バトリー城の探索は幕を下ろします。|오늘로서 바토리 성의 탐색은 막을 내리게 됩니다.|DUMMY|DUMMY
+2162|2160|102|normal|Whatever the outcome, I believe our journey was not meaningless.|結果がどうであれ、私たちの旅は無意味ではなかったと信じています。|결과와 상관없이 우리의 여정은 무의미한 것이 아니였다고 믿어요.|DUMMY|DUMMY
 2201|2200|102|normal|Venka is a precious sister to me, like my own blood sister.|ベンカは私にとって実の妹も同然の大切な存在です。|벤카는 저에게 친동생이나 마찬가지인 소중한 자매입니다.|溫卡對我來說就像親妹妹一樣，是重要的姐妹。|文卡对我来说就像亲妹妹一样，是重要的姐妹。
 2202|2200|102|normal|Thank you so much for saving her, Enoch.|助けてくれて本当にありがとうございます、エノク。|구해줘서 정말 고마워요. 에녹.|謝謝你救了她。伊諾克。|谢谢你救了她。伊诺克。
 2203|2200|101|normal|I only did what had to be done.|なすべきことをしたまでだ。|해야할 일을 했을 뿐이다.|我只是做了該做的事。|我只是做了该做的事。
@@ -257,11 +257,20 @@
 2912|2900|102|normal|May the gods’ blessing be with you…|どうか神々の加護があらんことを……|부디 신들의 가호가 함께 하시길...|願諸神的加護與你同在……|愿诸神的加护与你同在……
 3001|3000|901|normal|Welcome! |いらっしゃいませ！|어서오세요!|歡迎回來！|欢迎回来！
 3002|3000|901|normal|Need a break? Or maybe you're looking for a good night's sleep?|少し休息が必要ですか？/それとも快適なベッドでゆっくり休むのはいかがですか？|잠시 휴식이 필요하신가요? /아니면 편안한 침대에서 푹 쉬는건 어떠세요?|需要稍微休息一下嗎？/還是在舒適的床上好好睡一覺呢？|需要稍微休息一下吗？/还是在舒适的床上好好睡一觉呢？
-3011|3010|901|normal|When your soul is full, don't push yourself—come back!|ソウルが満タンになったら無理しないで戻ってきてください！|소울이 가득차면 무리하지말고 돌아오세요!|靈魂滿了的話不要勉強，快回來喔！|灵魂满了的话不要勉强，快回来喔！
-3021|3020|901|normal|Finally, my last day in this castle...|ついにこの城で過ごす最後の日ですね…|마침내 이 성에서 보내는 마지막 날이네요...|DUMMY|DUMMY
-3022|3020|901|normal|Let's give it our all until the very end, with no regrets!|最後まで後悔なく、精一杯頑張ってみようよ！|끝까지 후회없이 최선을 다해봐요!|DUMMY|DUMMY
-3031|3030|901|normal|Sir Enoch. It looks like you’ve gathered enough Souls now.|エノク様。今、十分なソウルが集まったようです。|에녹님. 지금 충분한 소울이 모인 것 같아요.|DUMMY|DUMMY
-3032|3030|901|normal|Why don’t you stop for today, rest, and continue exploring tomorrow when you’re stronger?|今日はこの辺で休み、明日さらに強くなった状態で探索を続けてはいかがでしょうか？|오늘은 그만 쉬고 내일 더 강해진 상태로 탐색을 이어 나가시는게 어떨까요?|DUMMY|DUMMY
+3011|3010|901|normal|Sir Enoch. It looks like you’ve gathered enough Souls now.|エノク様。今、十分なソウルが集まったようです。|에녹님. 지금 충분한 소울이 모인 것 같아요.|DUMMY|DUMMY
+3012|3010|901|normal|Why don’t you stop for today, rest, and continue exploring tomorrow when you’re stronger?|今日はこの辺で休み、明日さらに強くなった状態で探索を続けてはいかがでしょうか？|오늘은 그만 쉬고 내일 더 강해진 상태로 탐색을 이어 나가시는게 어떨까요?|DUMMY|DUMMY
+3021|3020|901|normal|||앗, 에녹님! 이른 아침부터 무슨 일이신가요?/혹시 어디 다치신 건 아니죠? 무리하지 말고 잠시 숨을 고르세요!||
+3031|3030|901|normal|||어서 오세요, 에녹님! 오늘 하루도 정말 수고 많으셨어요./어느새 해가 저물었으니 오늘은 여기서 푹 쉬어 가세요!||
+3041|3040|901|normal|||어서 오세요, 에녹님!/요즘 성 안의 공기가 전보다 훨씬 차갑고 무거워진 것 같아요.||
+3042|3040|902|normal|||예배당 밖에서 들려오는 소리도 더 거칠어졌어요./부디 조심하셔야 해요!||
+3051|3050|901|normal|||에녹님, 무사히 돌아오셔서 정말 다행이에요!/조금 전부터 예배당 너머로 무시무시한 악의가 몰려오는 게 느껴져요...||
+3052|3050|901|normal|||성 안의 마물들이 훨씬 흉포해졌을 거예요./이럴 때일수록 무리하지 마시고 충분히 쉬어가세요!||
+3061|3060|901|normal|||에녹님... 바깥의 악의가 예배당 결계를 두드리는 것만 같아요./이제는 마주치는 적 하나하나가 치명적일 거예요.||
+3062|3060|901|normal|||제발 몸을 아끼세요!/세레네 언니나 라시드 씨의 도움도 꼭 챙기시고요!||
+3071|3070|901|normal|||아앗, 에녹님...! /이제는 이 숙소 안까지 숨이 막힐 정도로 짙은 악의가 스며들고 있어요.||
+3072|3070|901|normal|||성의 힘이 절정에 달한 것 같아요.../잠시라도 눈을 붙이시면서 몸 상태를 꼭 챙기셔야 해요!||
+3081|3080|901|normal|Finally, my last day in this castle...|ついにこの城で過ごす最後の日ですね…|정말로 이 성에서의 마지막 탐색이네요...|DUMMY|DUMMY
+3082|3080|901|normal|Let's give it our all until the very end, with no regrets!|最後まで後悔なく、精一杯頑張ってみようよ！|여기서 따뜻한 차를 준비하고 기다릴게요./부디 무사히, 웃으면서 다시 만나요, 에녹님!|DUMMY|DUMMY
 3101|3100|101|normal|What are you doing here?|ここで何をしているんだ？|여기서 뭘 하고 있지?|在這裡做什麼？|在这里做什么？
 3102|3100|901|normal|You are... Enoch Lestard?|あなたは…エノク レスタード？|당신은... 에녹 레스타드?|你是……伊諾克·萊斯塔德？|你是……伊诺克·莱斯塔德？
 3103|3100|901|normal|So Rebecca finally came to visit us!|それではレベッカお姉さんがついに来てくださったんですね！|그렇다면 레베카 언니가 드디어 와주셨군요!|這麼說蕾貝卡姐姐終於來了！|这么说蕾贝卡姐姐终于来了！
@@ -276,8 +285,23 @@
 3201|3200|901|normal|Oh! Thank you so much for helping me earlier!|あっ！さっき助けてくださって本当にありがとうございました！|앗! 아까 도와주셔서 정말 감사했어요!|啊！剛才謝謝你的幫助！|啊！刚才谢谢你的帮助！
 3202|3200|901|normal|I'll formally introduce myself./I'm Venka, in charge of managing the accommodations.|正式にご挨拶申し上げます。/私は宿泊施設管理を担当するベンカです。|정식으로 인사드릴게요./저는 숙소관리를 담당하는 벤카입니다.|正式向您問候。/我是負責管理宿所的溫卡。|正式向您问候。/我是负责管理宿所的文卡。
 3203|3200|901|normal|I'll do my best to ensure this mission is completed safely!|今回の任務が無事に完了できるよう最善を尽くします！|이번 임무가 무사히 완료될 수 있도록 최선을 다할게요!|為了能平安完成這次任務，我會盡全力的！|为了能平安完成这次任务，我会尽全力的！
-4001|4000|902|normal|Which weapon are you planning to upgrade this time?|今度はどの武器を強化するつもりだ？|이번엔 어떤 무기를 강화할 셈이지?|這次打算強化什麼武器？|这次打算强化什么武器？
-4011|4010|902|normal|Each weapon has different characteristics, so think carefully before deciding.|武器ごとに特徴が異なるので、よく考えて決めるように。|무기마다 특징이 다르니까 잘 생각해서 결정하도록.||
+3301|3300|901|normal|When your soul is full, don't push yourself—come back!|ソウルが満タンになったら無理しないで戻ってきてください！|소울이 가득차면 무리하지말고 돌아오세요!|靈魂滿了的話不要勉強，快回來喔！|灵魂满了的话不要勉强，快回来喔！
+3311|3310|901|normal|||벌써 나가시는군요, 에녹님!/방금 레베카 언니가 성의 기운이 조금씩 변하고 있다고 했어요.||
+3312|3310|901|normal|||마물들이 전보다 강해졌을지도 모르니 꼭 조심해서 다녀오세요!||
+3321|3320|901|normal|||에녹님, 잠깐만요!/어제보다 성의 악의가 훨씬 짙어져서 바깥이 더 위험해졌대요.||
+3322|3320|901|normal|||조금이라도 힘에 부치면 무리하지 말고 바로 숙소로 돌아오셔야 해요!||
+3331|3330|901|normal|||이 성의 어둠이 점점 더 무겁게 짓누르는 기분이에요.../새로운 악마들도 더 강해졌을 텐데 정말 걱정돼요.||
+3332|3330|901|normal|||에녹님이 무사히 돌아오시길 벤카가 여기서 계속 기도하고 있을게요!/부디 조심해서 다녀오세요!||
+3341|3340|901|normal|||에녹님... 바깥의 악의가 예배당 결계를 두드리는 것만 같아요./이제는 마주치는 적 하나하나가 치명적일 거예요.||
+3342|3340|901|normal|||제발 몸을 아끼세요! /세레네 언니나 라시드 씨의 도움도 꼭 챙기시고요!||
+3351|3350|901|normal|||성의 악의가 이제 감당하기 어려울 만큼 강해졌어요.../솔직히 벤카는 조금 무섭기도 해요.||
+3352|3350|901|normal|||하지만 에녹님을 믿어요!/반드시 살아서 돌아오셔야 해요, 약속이에요!||
+3361|3360|901|normal|||여기서 따뜻한 차를 준비하고 기다릴게요.||
+3362|3360|901|normal|||부디 무사히 임무를 마치고 웃으면서 다시 만나요, 에녹님!||
+4001|4000|902|normal|||무사히 돌아온 모양이네./뭐, 걱정해서 하는 말은 아니다. 강화할 무기나 빨리 내놓도록.||
+4011|4010|902|normal|||아침부터 웬일이야? 탐색 나가기 전에 무기부터 손보려는 건가?/그래, 준비는 철저할수록 좋지.||
+4021|4020|902|normal|||늦은 시간까지 돌아다니다니, 멍청한 짓은 하지 마.||
+4022|4020|902|normal|||밤의 성이 얼마나 위험한지 알면서... 무기는 얼른 봐줄 테니 서둘러.||
 4101|4100|101|normal|Are you the forgemaster Serene? / I heard about you from Venka.|あなたが製錬師セレネか？ / ベンカから聞いた。|네가 제련사 세레네인가?/벤카에게서 들었다.|你是鍛造師賽琳嗎？/聽溫卡說了。|你是锻造师赛琳吗？/听文卡说了。
 4102|4100|902|normal|Ah… Venka is safe as well? / Thank you, O God.|ああ……ベンカも無事なのか。/ 感謝します、神よ。|아아.. 벤카도 무사했나./감사합니다. 신이시여.|啊啊……溫卡也沒事嗎。/感謝神。|啊啊……文卡也没事吗。/感谢神。
 4103|4100|101|normal|I am Enoch Lestard, here to investigate the castle.|俺は城を調査しに来たエノク レスタードだ。|나는 성을 조사하러온 에녹 레스타드다.|我是來調查城堡的伊諾克·萊斯塔德。|我是来调查城堡的伊诺克·莱斯塔德。
@@ -295,9 +319,23 @@
 4301|4300|902|normal|The higher a weapon’s level gets, the more Souls it takes to upgrade.|武器レベルが上がるほど、強化に必要なソウルは多くなる。|무기 레벨이 증가할수록 강화할 때 더 많은 소울이 필요해져.||
 4302|4300|902|normal|But the amount its attack power increases stays the same.|だが、攻撃力の上昇幅は一定だ。|하지만 공격력이 증가하는 폭은 일정하다.||
 4303|4300|902|normal|So focusing on a single weapon is inefficient./It’s better to raise the levels of various weapons.|だから一つの武器だけに偏るのは効率が悪い。/さまざまな武器のレベルを上げておくといい。|그러니 한가지 무기에만 치중하는건 효율이 떨어져./다양한 무기의 레벨을 올려두는게 좋아.||
-4311|4310|902|normal|weapon level 5 test|weapon level 5 test|weapon level 5 test||
+4311|4310|902|normal|||잠깐, 벌써 이 레벨까지 올린 거냐?||
+4312|4310|902|normal|||뭐, 내 실력이 뛰어나서 그런 것도 있지만... 네 집념도 제법 대단하군.||
+4321|4320|902|normal|||다리우스의 '야심의 대검'이라... 거친 주인을 닮았군.||
+4322|4320|902|normal|||넓은 범위와 막강한 위력은 매력적이지만, 느린 속도와 큰 빈틈을 감당할 자신이 있나?||
+4331|4330|902|normal|||제파르님이 애용하던 '자유의 단검'인가..||
+4332|4330|902|normal|||원거리에서 빠르게 연타할 수 있어 다루기 편하지만, 위력은 낮으니 꾸준히 몰아붙여야 해.||
+4341|4340|902|normal|||'평등의 활'을 다루려면 냉정함이 필요해.||
+4342|4340|902|normal|||어느 각도든 원거리에서 꿰뚫을 수 있지만, 시위를 당기는 동안 이동할 수 없다는 약점을 절대 잊지 마.||
+4351|4350|902|normal|||성창의 기사가 지니던 '이상의 창'인가...||
+4352|4350|902|normal|||사정거리도 길어 다루기 좋지만 공중 공격 판정이 좁다는 단점이 있어. 그 점만 염두에 두고 싸우도록.||
+4361|4360|101|normal|||세레네. 이 성좌석에서 지금까지와는 다른 기운이 느껴진다.||
+4362|4360|902|normal|||이건... 신의 축복이 응축된 신성한 힘이군.||
+4363|4360|902|normal|||평범한 성좌석이 아니다./바토리의 불사성마저 꿰뚫을 수 있는 유일한 열쇠야.||
+4364|4360|101|normal|||마침내 그 유령과 정면으로 맞설 수단이 생긴건가.||
+4365|4360|902|normal|||그렇다고 방심하진 마./아무리 강대한 힘이라도 결국 다루는 건 너 자신이니까.||
+4401|4400|902|normal|||자, 그럼 다녀와./세인트의 이름으로 네 앞길에 신의 가호가 함께하길 빌어주지.||
 5001|5000|903|normal|Hmm… that Bible is truly interesting. / Could you let me see it for a moment?|ふむ……そのバイブルは実に興味深いな。/ 少し見せてもらえるか？|흠... 그 바이블은 흥미롭군./잠시 보여주겠나?|嗯……那本聖典真有趣。/能借我看一下嗎？|嗯……那本圣典真有趣。/能借我看一下吗？
-5011|5010|903|normal|This castle is truly a dreadful place. / Let’s finish whatever mission you’ve got and get out.|この城は本当にひどい場所だ。/ さっさと任務とやらを片付けて出よう。|이 성은 정말 끔찍한 곳이야./얼른 임무인지를 해결하고 떠나자고.||
 5101|5100|903|normal|Whoa there, you, sir knight. / Mind giving me a hand?|おっと、そこの騎士殿。/ ちょっと手を貸してくれないか？|어이쿠. 거기 기사양반./나 좀 도와달라고?|哎呀。那邊的騎士老爺。/能不能幫幫我？|哎呀。那边的骑士老爷。/能不能帮帮我？
 5102|5100|101|normal|Are you Rashid? / Why did you come all the way to such a dangerous place?|お前がラシードか？/ なぜこんな危険な場所まで来た？|네가 라시드인가?/왜 이런 위험한 곳까지 왔지?|你是拉希德嗎？/為什麼來這種危險的地方？|你是拉希德吗？/为什么来这种危险的地方？
 5103|5100|903|normal|I was trying to look into the golems around here… / and before long I was cornered.|この辺りのゴーレムを調べようとしたら……/ すぐに窮地に追い込まれてしまってね。|이 근처 골렘들을 살펴보려 했더니.../금새 궁지에 몰렸지 뭐야?|我想調查這附近的魔像……/馬上就陷入困境了不是嗎？|我想调查这附近的魔像……/马上就陷入困境了不是吗？
@@ -316,6 +354,7 @@
 5351|5350|903|normal|It’s your only means of healing, so you’d do well to strengthen it properly, sir knight.|唯一の回復手段だから、しっかり強化しておくといいと思うぜ、騎士殿。|유일한 치유수단이니까 확실히 강화해두는게 좋을거라고 기사양반.||
 5352|5350|903|normal|In the case of Immolation, upgrading it grants a larger attack power increase when activated.|犠牲の場合は、強化すると発動時により大きな攻撃力上昇を得られる。|희생같은 경우는 강화하면 발동 시 더 큰 공격력증가를 얻을 수 있어.||
 5353|5350|903|normal|It lowers your defense, so there is risk, but if you’re confident in your skill, it’s an appealing Bible.|防御力が下がるからリスクはあるが、腕に自信があるなら魅力的なバイブルだな。|방어력이 감소하니 리스크는 있지만, 실력에 자신있다면 매력적인 바이블이지.||
+5401|5400|903|normal|This castle is truly a dreadful place. / Let’s finish whatever mission you’ve got and get out.|この城は本当にひどい場所だ。/ さっさと任務とやらを片付けて出よう。|이 성은 정말 끔찍한 곳이야./얼른 임무인지를 해결하고 떠나자고.||
 6001|6000|306|normal|Oh… knight of the God-King. / All is already too late.|おお……神王の騎士よ。/ すべては手遅れだ。|오오... 신왕의 기사여./이미 모든 것이 늦었도다.|喔喔……神王的騎士啊。/一切都已經太遲了。|喔喔……神王的骑士啊。/一切都已经太迟了。
 6002|6000|306|normal|Return to whence you came.|来たるべき所へ帰るがよい。|그대가 온 곳으로 돌아갈지어다.|回到你來的地方去吧。|回到你来的地方去吧。
 6101|6100|306|normal|M-my… my daughter… / D-don’t you lay a hand on her!|わ、我が……娘に…/さ、触れるなぁぁっ！！|내... 내 딸에 /손...손대지마아아앗!!|對……對我的女兒 /不……不許出手啊啊啊！！|对……对我的女儿 /不……不许出手啊啊啊！！
@@ -353,3 +392,7 @@
 7302|7300|305|normal|You humans must not stand still.|人間は立ち止まってはなりません。|당신들 인간은 멈춰서서는 안됩니다.|你們人類不能停下腳步。|你们人类不能停下脚步。
 7303|7300|305|normal|At the end of that journey, we shall meet again.|その旅路の果てで、私たちはまた相まみえるでしょう。|그 여로의 끝에 우리는 다시 만나겠죠.|在那旅途的盡頭我們會再相見吧。|在那旅途的尽头我们会再相见吧。
 7304|7300|305|normal|Until then, please…|それまで、どうか……|그때까지 부디...|到那時為止請……|到那时为止请……
+5011|5010|903|normal|||벌써 탐색 나갈 채비를 마친 건가?||
+5012|5010|903|normal|||너무 무리하진 마.\댁이 멀쩡해야 우리도 얼른 이 성을 빠져나갈 수 있으니까.||
+5021|5020|102|normal|||해가 저물도록 돌아다니다 왔나.||
+5022|5020|903|normal|||이 시간엔 나도 촛불 아래서 바이블이나 들춰보는 게 일과지./자, 뭘 도와줄까?||

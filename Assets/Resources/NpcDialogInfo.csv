@@ -1,0 +1,37 @@
+RuleId,RuleName,ContextKey,BaseDialogGroupId,OverrideDialogGroupId,Priority,PlayOnce,ConditionType,ExpectedBool,IntValue,StringKey,CompareValue,Invert
+R001,after save venka,Rebecca,2000,2010,101,FALSE,OpenedShop,TRUE,0,inn,0,FALSE
+R002,day4,Rebecca,2020,2030,100,FALSE,CurrentDayAtLeast,FALSE,4,,0,FALSE
+R003,post save selene,Rebecca,2020,2040,102,FALSE,DefeatedBoss,TRUE,0,Saber,0,FALSE
+R004,after save selene,Rebecca,2020,2050,103,FALSE,OpenedShop,TRUE,0,smith,0,FALSE
+R005,post save rashid,Rebecca,2020,2060,104,FALSE,DefeatedBoss,TRUE,0,Assassin,0,FALSE
+R006,after save rashid,Rebecca,2020,2070,105,FALSE,OpenedShop,TRUE,0,lab,0,FALSE
+R007,last knight,Rebecca,2020,2080,106,FALSE,DefeatedBoss,TRUE,0,Angel,0,FALSE
+R008,find immotal,Rebecca,2020,2090,107,FALSE,DefeatedBoss,TRUE,0,Eligos,0,FALSE
+R009,last boss,Rebecca,2020,2150,108,FALSE,DefeatedBoss,TRUE,0,NightBoss,0,FALSE
+R010,last day30,Rebecca,2020,2160,200,FALSE,CurrentDayAtLeast,FALSE,30,,0,FALSE
+R011,Venka Soul Full,Venka,3000,3010,100,FALSE,SoulFull,TRUE,0,,0,FALSE
+R012,venka morning,Venka,3000,3020,101,FALSE,CurrentHourAtLeast,TRUE,6,,1,FALSE
+R012,venka morning,Venka,3000,3020,101,FALSE,CurrentHourAtMost,TRUE,10,,1,FALSE
+R013,venka night,Venka,3000,3030,101,FALSE,CurrentHourAtLeast,TRUE,18,,1,FALSE
+R013,venka night,Venka,3000,3030,101,FALSE,CurrentHourAtMost,TRUE,5,,1,FALSE
+R014,venka d10,Venka,3000,3040,102,FALSE,CurrentDayAtLeast,TRUE,10,,1,FALSE
+R015,venka d15,Venka,3000,3050,102,FALSE,CurrentDayAtLeast,TRUE,15,,1,FALSE
+R016,venka d20,Venka,3000,3060,102,FALSE,CurrentDayAtLeast,TRUE,20,,1,FALSE
+R017,venka d25,Venka,3000,3070,102,FALSE,CurrentDayAtLeast,TRUE,25,,1,FALSE
+R018,venka d30,Venka,3000,3080,102,FALSE,CurrentDayAtLeast,TRUE,30,,1,FALSE
+R019,serene morning,Serene,4000,4010,101,FALSE,CurrentHourAtLeast,TRUE,6,,1,FALSE
+R019,serene morning,Serene,4000,4010,101,FALSE,CurrentHourAtMost,TRUE,10,,1,FALSE
+R020,serene night,Serene,4000,4020,101,FALSE,CurrentHourAtLeast,TRUE,18,,1,FALSE
+R020,serene night,Serene,4000,4020,101,FALSE,CurrentHourAtMost,TRUE,5,,1,FALSE
+R021,weapon level 20,Serene,4300,4310,102,TRUE,WeaponLevelAtLeast,FALSE,15,,20,FALSE
+R022,kill saber,Serene,4300,4320,101,TRUE,DefeatedBoss,TRUE,0,Saber,0,FALSE
+R023,kill assassin,Serene,4300,4330,101,TRUE,DefeatedBoss,TRUE,0,Assassin,0,FALSE
+R024,kill angel,Serene,4300,4340,101,TRUE,DefeatedBoss,TRUE,0,Angel,0,FALSE
+R025,kill eligos,Serene,4300,4350,101,TRUE,DefeatedBoss,TRUE,0,Eligos,0,FALSE
+R026,has Sagittarius,Serene,4300,4360,103,TRUE,HasItem,TRUE,9,,0,FALSE
+R027,rashid morning,Rashid,5000,5010,101,FALSE,CurrentHourAtLeast,TRUE,6,,1,FALSE
+R027,rashid morning,Rashid,5000,5010,101,FALSE,CurrentHourAtMost,TRUE,10,,1,FALSE
+R028,rashid night,Rashid,5000,5020,101,FALSE,CurrentHourAtLeast,TRUE,18,,1,FALSE
+R028,rashid night,Rashid,5000,5020,101,FALSE,CurrentHourAtMost,TRUE,5,,1,FALSE
+R029,have heal,Rashid,5300,5310,102,TRUE,HasItem,TRUE,26,,0,FALSE
+R030,has enhance,Rashid,5300,5350,106,TRUE,HasItem,TRUE,30,,0,FALSE

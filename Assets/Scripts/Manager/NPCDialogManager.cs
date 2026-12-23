@@ -1,21 +1,39 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.Text;
 using UnityEngine;
 
 public class NPCDialogManager : Singleton<NPCDialogManager>
 {
-    [Header("Dynamic NPC Dialog Rules")]
-    [SerializeField] private List<NPCDialogRule> dialogRules = new List<NPCDialogRule>();
+    private const string DialogInfoResourcePath = "NpcDialogInfo";
+
+    private static List<NPCDialogRule> cachedDialogRules;
+    private static bool isCsvLoaded;
+
+    private List<NPCDialogRule> dialogRules = new List<NPCDialogRule>();
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStaticCache()
+    {
+        cachedDialogRules = null;
+        isCsvLoaded = false;
+    }
+
+    private void Awake()
+    {
+        EnsureDialogRulesLoaded();
+    }
 
     public static int ResolveDialogGroupIdForUI(int defaultDialogGroupId, string contextKey = "")
     {
-        NPCDialogManager npcDialogManager = UnityEngine.Object.FindFirstObjectByType<NPCDialogManager>();
-        if (npcDialogManager == null)
+        NPCDialogRule bestRule = ResolveMatchingRuleForUI(defaultDialogGroupId, contextKey);
+        if (bestRule == null || bestRule.overrideDialogGroupId <= 0)
         {
             return defaultDialogGroupId;
         }
 
-        return npcDialogManager.ResolveDialogGroupId(defaultDialogGroupId, contextKey);
+        return bestRule.overrideDialogGroupId;
     }
 
     public static void ShowUIDialog(int defaultDialogGroupId, bool pauseGame, Action action = null, string contextKey = "")
@@ -26,9 +44,25 @@ public class NPCDialogManager : Singleton<NPCDialogManager>
             return;
         }
 
-        int resolvedDialogGroupId = ResolveDialogGroupIdForUI(defaultDialogGroupId, contextKey);
+        NPCDialogRule bestRule = ResolveMatchingRuleForUI(defaultDialogGroupId, contextKey);
+        int resolvedDialogGroupId = bestRule != null && bestRule.overrideDialogGroupId > 0
+            ? bestRule.overrideDialogGroupId
+            : defaultDialogGroupId;
+
+        if (bestRule != null && bestRule.playOnce && bestRule.overrideDialogGroupId > 0)
+        {
+            RecordPlayOnceInteraction(bestRule.overrideDialogGroupId);
+        }
+
         DialogUI.Instance.DialogDataGenerete(resolvedDialogGroupId, pauseGame, action);
         DialogUI.Instance.ShowDialog();
+    }
+
+    public void ReloadDialogRulesFromCsv()
+    {
+        cachedDialogRules = LoadDialogRulesFromCsv();
+        isCsvLoaded = true;
+        dialogRules = cachedDialogRules;
     }
 
     public int EvaluateFirstTimeDialog(int defaultDialogGroupId)
@@ -48,24 +82,89 @@ public class NPCDialogManager : Singleton<NPCDialogManager>
 
     public int ResolveDialogGroupId(int defaultDialogGroupId, string contextKey)
     {
-        if (dialogRules == null || dialogRules.Count == 0)
+        NPCDialogRule bestRule = ResolveMatchingRule(defaultDialogGroupId, contextKey);
+        if (bestRule == null || bestRule.overrideDialogGroupId <= 0)
         {
             return defaultDialogGroupId;
+        }
+
+        return bestRule.overrideDialogGroupId;
+    }
+
+    private NPCDialogRule ResolveMatchingRule(int defaultDialogGroupId, string contextKey)
+    {
+        EnsureDialogRulesLoaded();
+        return ResolveMatchingRuleInternal(dialogRules, defaultDialogGroupId, contextKey);
+    }
+
+    private static NPCDialogRule ResolveMatchingRuleForUI(int defaultDialogGroupId, string contextKey)
+    {
+        NPCDialogManager npcDialogManager = UnityEngine.Object.FindFirstObjectByType<NPCDialogManager>();
+        if (npcDialogManager != null)
+        {
+            return npcDialogManager.ResolveMatchingRule(defaultDialogGroupId, contextKey);
+        }
+
+        EnsureStaticDialogRulesLoaded();
+        return ResolveMatchingRuleInternal(cachedDialogRules, defaultDialogGroupId, contextKey);
+    }
+
+    private static void RecordPlayOnceInteraction(int dialogGroupId)
+    {
+        if (dialogGroupId <= 0 || DataBase.Instance == null || DataBase.Instance.interactions == null)
+        {
+            return;
+        }
+
+        if (NPCDialogCondition.IsInteractionCompleted(DataBase.Instance, dialogGroupId))
+        {
+            return;
+        }
+
+        var interaction = new Interaction
+        {
+            id = dialogGroupId,
+            active = false,
+            loop = false
+        };
+        DataBase.Instance.interactions.Add(interaction);
+    }
+
+    private void EnsureDialogRulesLoaded()
+    {
+        EnsureStaticDialogRulesLoaded();
+        dialogRules = cachedDialogRules;
+    }
+
+    private static void EnsureStaticDialogRulesLoaded()
+    {
+        if (!isCsvLoaded || cachedDialogRules == null)
+        {
+            cachedDialogRules = LoadDialogRulesFromCsv();
+            isCsvLoaded = true;
+        }
+    }
+
+    private static NPCDialogRule ResolveMatchingRuleInternal(List<NPCDialogRule> rules, int defaultDialogGroupId, string contextKey)
+    {
+        if (rules == null || rules.Count == 0)
+        {
+            return null;
         }
 
         NPCDialogRule bestRule = null;
         int bestPriority = int.MinValue;
 
-        for (int i = 0; i < dialogRules.Count; i++)
+        for (int i = 0; i < rules.Count; i++)
         {
-            NPCDialogRule rule = dialogRules[i];
+            NPCDialogRule rule = rules[i];
             if (rule == null || !rule.IsMatch(defaultDialogGroupId, contextKey))
             {
                 continue;
             }
 
             // 우선순위가 같으면 리스트에서 뒤에 있는 규칙이 이긴다.
-            // 인스펙터에서 아래쪽 규칙으로 임시 덮어쓰기를 하기 쉽게 하기 위함.
+            // CSV에서 아래쪽 규칙으로 임시 덮어쓰기를 하기 쉽게 하기 위함.
             if (bestRule == null || rule.priority >= bestPriority)
             {
                 bestRule = rule;
@@ -73,12 +172,228 @@ public class NPCDialogManager : Singleton<NPCDialogManager>
             }
         }
 
-        if (bestRule == null || bestRule.overrideDialogGroupId <= 0)
+        return bestRule;
+    }
+
+    private static List<NPCDialogRule> LoadDialogRulesFromCsv()
+    {
+        TextAsset csvAsset = Resources.Load<TextAsset>(DialogInfoResourcePath);
+        if (csvAsset == null)
         {
-            return defaultDialogGroupId;
+            Debug.LogWarning($"[NPCDialogManager] Failed to load CSV at Resources/{DialogInfoResourcePath}.csv");
+            return new List<NPCDialogRule>();
         }
 
-        return bestRule.overrideDialogGroupId;
+        List<NPCDialogRule> parsedRules = ParseDialogRulesFromCsv(csvAsset.text);
+        if (parsedRules.Count == 0)
+        {
+            Debug.LogWarning($"[NPCDialogManager] No valid dialog rules found in Resources/{DialogInfoResourcePath}.csv");
+        }
+
+        return parsedRules;
+    }
+
+    private static List<NPCDialogRule> ParseDialogRulesFromCsv(string csvText)
+    {
+        List<NPCDialogRule> rules = new List<NPCDialogRule>();
+        if (string.IsNullOrEmpty(csvText))
+        {
+            return rules;
+        }
+
+        if (csvText[0] == '\uFEFF')
+        {
+            csvText = csvText.Substring(1);
+        }
+
+        Dictionary<string, NPCDialogRule> ruleById = new Dictionary<string, NPCDialogRule>(StringComparer.Ordinal);
+        string[] lines = csvText.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None);
+
+        for (int lineIndex = 0; lineIndex < lines.Length; lineIndex++)
+        {
+            if (lineIndex == 0)
+            {
+                continue;
+            }
+
+            string rawLine = lines[lineIndex];
+            if (string.IsNullOrWhiteSpace(rawLine))
+            {
+                continue;
+            }
+
+            if (rawLine.TrimStart().StartsWith("#", StringComparison.Ordinal))
+            {
+                continue;
+            }
+
+            if (rawLine.EndsWith("\r", StringComparison.Ordinal))
+            {
+                rawLine = rawLine.Substring(0, rawLine.Length - 1);
+            }
+
+            List<string> fields = SplitCsvLine(rawLine);
+            string ruleId = GetField(fields, 0).Trim();
+            if (string.IsNullOrEmpty(ruleId))
+            {
+                Debug.LogWarning($"[NPCDialogManager] Skipping CSV line {lineIndex + 1}: missing RuleId.");
+                continue;
+            }
+
+            string conditionTypeRaw = GetField(fields, 7).Trim();
+            bool hasCondition = !string.IsNullOrEmpty(conditionTypeRaw);
+            NPCDialogConditionType parsedConditionType = NPCDialogConditionType.Always;
+
+            if (hasCondition)
+            {
+                if (!Enum.TryParse(conditionTypeRaw, true, out parsedConditionType) ||
+                    !Enum.IsDefined(typeof(NPCDialogConditionType), parsedConditionType))
+                {
+                    Debug.LogWarning($"[NPCDialogManager] Skipping CSV line {lineIndex + 1} (RuleId={ruleId}): invalid ConditionType '{conditionTypeRaw}'.");
+                    continue;
+                }
+            }
+
+            if (!ruleById.TryGetValue(ruleId, out NPCDialogRule rule))
+            {
+                rule = new NPCDialogRule
+                {
+                    ruleName = GetField(fields, 1),
+                    contextKey = GetField(fields, 2).Trim(),
+                    baseDialogGroupId = ParseInt(GetField(fields, 3), 0),
+                    overrideDialogGroupId = ParseInt(GetField(fields, 4), 0),
+                    priority = ParseInt(GetField(fields, 5), 0),
+                    playOnce = ParseBool(GetField(fields, 6), false),
+                    conditions = new List<NPCDialogCondition>()
+                };
+
+                ruleById.Add(ruleId, rule);
+                rules.Add(rule);
+            }
+
+            if (hasCondition)
+            {
+                NPCDialogCondition condition = new NPCDialogCondition
+                {
+                    conditionType = parsedConditionType,
+                    expectedBool = ParseBool(GetField(fields, 8), true),
+                    intValue = ParseInt(GetField(fields, 9), 0),
+                    stringKey = GetField(fields, 10).Trim(),
+                    compareValue = ParseInt(GetField(fields, 11), 1),
+                    invert = ParseBool(GetField(fields, 12), false)
+                };
+
+                rule.conditions.Add(condition);
+            }
+        }
+
+        return rules;
+    }
+
+    private static List<string> SplitCsvLine(string line)
+    {
+        List<string> fields = new List<string>();
+        if (line == null)
+        {
+            return fields;
+        }
+
+        StringBuilder current = new StringBuilder();
+        bool inQuotes = false;
+
+        for (int i = 0; i < line.Length; i++)
+        {
+            char c = line[i];
+            if (inQuotes)
+            {
+                if (c == '"')
+                {
+                    if (i + 1 < line.Length && line[i + 1] == '"')
+                    {
+                        current.Append('"');
+                        i++;
+                    }
+                    else
+                    {
+                        inQuotes = false;
+                    }
+                }
+                else
+                {
+                    current.Append(c);
+                }
+            }
+            else
+            {
+                if (c == '"' && current.Length == 0)
+                {
+                    inQuotes = true;
+                }
+                else if (c == ',')
+                {
+                    fields.Add(current.ToString());
+                    current.Clear();
+                }
+                else
+                {
+                    current.Append(c);
+                }
+            }
+        }
+
+        fields.Add(current.ToString());
+        return fields;
+    }
+
+    private static string GetField(List<string> fields, int index)
+    {
+        if (fields == null || index < 0 || index >= fields.Count)
+        {
+            return string.Empty;
+        }
+
+        return fields[index] ?? string.Empty;
+    }
+
+    private static int ParseInt(string raw, int defaultValue)
+    {
+        if (string.IsNullOrWhiteSpace(raw))
+        {
+            return defaultValue;
+        }
+
+        if (int.TryParse(raw.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out int parsed))
+        {
+            return parsed;
+        }
+
+        return defaultValue;
+    }
+
+    private static bool ParseBool(string raw, bool defaultValue)
+    {
+        if (string.IsNullOrWhiteSpace(raw))
+        {
+            return defaultValue;
+        }
+
+        string trimmed = raw.Trim();
+        if (bool.TryParse(trimmed, out bool parsed))
+        {
+            return parsed;
+        }
+
+        if (trimmed == "1")
+        {
+            return true;
+        }
+
+        if (trimmed == "0")
+        {
+            return false;
+        }
+
+        return defaultValue;
     }
 }
 
@@ -95,6 +410,7 @@ public class NPCDialogRule
 
     public int overrideDialogGroupId;
     public int priority;
+    public bool playOnce;
     public List<NPCDialogCondition> conditions = new List<NPCDialogCondition>();
 
     public bool IsMatch(int currentDialogGroupId, string currentContextKey)
@@ -105,6 +421,12 @@ public class NPCDialogRule
         }
 
         if (!string.IsNullOrEmpty(contextKey) && !string.Equals(contextKey, currentContextKey, StringComparison.Ordinal))
+        {
+            return false;
+        }
+
+        if (playOnce && overrideDialogGroupId > 0 && DataBase.Instance != null &&
+            NPCDialogCondition.IsInteractionCompleted(DataBase.Instance, overrideDialogGroupId))
         {
             return false;
         }
@@ -257,7 +579,7 @@ public class NPCDialogCondition
         return dict != null && !string.IsNullOrEmpty(key) && dict.TryGetValue(key, out bool value) && value;
     }
 
-    private static bool IsInteractionCompleted(DataBase db, int interactionId)
+    internal static bool IsInteractionCompleted(DataBase db, int interactionId)
     {
         if (db.interactions == null)
         {
