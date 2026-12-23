@@ -20,7 +20,7 @@ public class PlayerCombat : Combat
     }
     public void FireBowProjectile(float dir, float speedX, float speedY)
     {
-        if (projectiles != null && bowProjectileId >= 0 && projectiles.Length > bowProjectileId)
+        if (projectiles != null && projectiles.Length > 0)
         {
             int damage = statsManager.stats.atk;
             RangeAttack(bowProjectileId, damage, Mathf.Sign(speedX), Mathf.Abs(speedX), speedY);
