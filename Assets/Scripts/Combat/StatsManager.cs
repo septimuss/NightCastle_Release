@@ -243,29 +243,28 @@ public class StatsManager : MonoBehaviour
 
     }
 
+    private const float DefenseConstantK = 100f;
+
     public int DamageCaculator(int _atk, int _def, bool _magic, bool _body)
     {
-        int damage;
+        float effectiveDef = Mathf.Max(0f, _def);
         if (_magic)
         {
-            // 마법이면 방어력 절반
-            damage = _atk - Mathf.RoundToInt(_def * 0.5f);
+            // 마법이면 방어력 절반 적용
+            effectiveDef *= 0.5f;
         }
-        else
-        {
-            damage = _atk - _def;
-        }
+
+        float mitigation = DefenseConstantK / (DefenseConstantK + effectiveDef);
+        float rawDamage = Mathf.Max(0f, _atk) * mitigation;
+
         if (_body)
         {
-            // 몸에 닿은거면 데미지 절반 처리
-            damage = Mathf.RoundToInt(damage * 0.5f);
+            // 몸통 접촉 기본 배율 유지 (적별 세부 조정은 Track 3 사용자 담당)
+            rawDamage *= 0.5f;
         }
-        if (damage <= 0)
-        {
-            // 데미지 0이하면 최소 1
-            damage = 1;
-        }
-        return damage;
+
+        int damage = Mathf.RoundToInt(rawDamage);
+        return Mathf.Max(1, damage);
     }
 
     public void TakeDamage(int _damage, Vector2 _knockDir, float _forceX, float _forceY, bool _magic)

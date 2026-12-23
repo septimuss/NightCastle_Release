@@ -233,7 +233,8 @@ public class MenuDetailPanel : MonoBehaviour
         }
 
         sb.Append('\n')
-          .Append(lblAtk).Append(": ").Append(wAtk).Append(' ').Append(FormatSignedDelta(wDeltaAtk))
+          .Append(lblAtk).Append(": ").Append(wAtk).Append("% ")
+          .Append(FormatSignedPercentDelta(wDeltaAtk))
           .Append("   ")
           .Append(lblDef).Append(": ").Append(wDef).Append(' ').Append(FormatSignedDelta(wDeltaDef));
 
@@ -363,6 +364,22 @@ public class MenuDetailPanel : MonoBehaviour
     private static string FormatPercent(float ratio)
     {
         return (ratio * 100f).ToString("0.#", CultureInfo.InvariantCulture) + "%";
+    }
+
+    private static string FormatSignedPercentDelta(int delta)
+    {
+        if (delta == 0)
+        {
+            return string.Empty;
+        }
+
+        string color = GetDeltaColor(delta);
+        if (delta > 0)
+        {
+            return $"<color={color}>(+{delta}%)</color>";
+        }
+
+        return $"<color={color}>({delta}%)</color>";
     }
 
     private static string FormatSignedDelta(int delta)

@@ -3,19 +3,22 @@ using UnityEngine;
 
 public class SoulInfo : PoolAble
 {
+    [Header("Soul Value")]
+    [SerializeField] private int soulValue = 1;
+
     [Header("Soul Animation")]
     [SerializeField] private int dropForce = 250;
-    [SerializeField] private float dropableTime = 0.35f; // ÀÌ ½Ã°£ ÀÌÈÄºÎÅÍ ÇÃ·¹ÀÌ¾î¿¡°Ô ²ø¸²
+    [SerializeField] private float dropableTime = 0.35f; // ì´ ì‹œê°„ ì´í›„ë¶€í„° í”Œë ˆì´ì–´ì—ê²Œ ëŒë¦¼
     [SerializeField] private float moveSpeed = 12f;
 
     [Header("Visuals")]
-    [SerializeField] private TrailRenderer trail; // <- ²¿¸® ÃÊ±âÈ­¿ë
+    [SerializeField] private TrailRenderer trail; // <- ê¼¬ë¦¬ ì´ˆê¸°í™”ìš©
 
     private bool dropFinish;
     private bool canPickup;
     private Rigidbody2D itemRig;
 
-    // ÄÚ·çÆ¾ ºĞ¸® (µå·Ó/Æ®·¹ÀÏ)
+    // ì½”ë£¨í‹´ ë¶„ë¦¬ (ë“œë¡­/íŠ¸ë ˆì¼)
     private Coroutine dropCo;
     private Coroutine trailCo;
 
@@ -27,36 +30,36 @@ public class SoulInfo : PoolAble
 
     private void OnEnable()
     {
-        // »óÅÂ ¸®¼Â
+        // ìƒíƒœ ë¦¬ì…‹
         canPickup = false;
         dropFinish = false;
 
         if (dropCo != null) StopCoroutine(dropCo);
         if (trailCo != null) StopCoroutine(trailCo);
 
-        // ¹°¸® ÃÊ±âÈ­ (ÀÌÀü »ç¿ë ÈçÀû Á¦°Å)
+        // ë¬¼ë¦¬ ì´ˆê¸°í™” (ì´ì „ ì‚¬ìš© í”ì  ì œê±°)
         if (itemRig != null)
         {
-            itemRig.linearVelocity = Vector2.zero;   // 2022+¿¡¼± linearVelocity, ±¸¹öÀüÀÌ¸é velocity »ç¿ë
+            itemRig.linearVelocity = Vector2.zero;   // 2022+ì—ì„  linearVelocity, êµ¬ë²„ì „ì´ë©´ velocity ì‚¬ìš©
             itemRig.angularVelocity = 0f;
         }
 
-        // ---- Trail ÃÊ±âÈ­ Æ÷ÀÎÆ® ----
+        // ---- Trail ì´ˆê¸°í™” í¬ì¸íŠ¸ ----
         if (trail != null)
         {
-            trail.emitting = false;  // ¸ÕÀú ²ô°í
-            trail.Clear();           // Áï½Ã ¸ğµç ¼¼±×¸ÕÆ® »èÁ¦
+            trail.emitting = false;  // ë¨¼ì € ë„ê³ 
+            trail.Clear();           // ì¦‰ì‹œ ëª¨ë“  ì„¸ê·¸ë¨¼íŠ¸ ì‚­ì œ
         }
-        // ÇÑ ¹øÀÇ ¹°¸® ÇÁ·¹ÀÓ ÀÌÈÄ ´Ù½Ã ÄÒ´Ù(½ºÆù ÅÚ·¹Æ÷Æ® ÀÜ»ó ¹æÁö)
+        // í•œ ë²ˆì˜ ë¬¼ë¦¬ í”„ë ˆì„ ì´í›„ ë‹¤ì‹œ ì¼ ë‹¤(ìŠ¤í° í…”ë ˆí¬íŠ¸ ì”ìƒ ë°©ì§€)
         trailCo = StartCoroutine(ReenableTrailNextFixedUpdate());
 
-        // µå·Ó ¾Ö´Ï¸ŞÀÌ¼Ç ½ÃÀÛ
+        // ë“œë¡­ ì• ë‹ˆë©”ì´ì…˜ ì‹œì‘
         dropCo = StartCoroutine(IDropAnimation());
     }
 
     private IEnumerator ReenableTrailNextFixedUpdate()
     {
-        // È°¼ºÈ­ ¼ø°£ÀÇ À§Ä¡ º¯°æÀÌ ²¿¸®·Î ±×·ÁÁöÁö ¾Êµµ·Ï ÇÑ ÇÁ·¹ÀÓ ´ë±â
+        // í™œì„±í™” ìˆœê°„ì˜ ìœ„ì¹˜ ë³€ê²½ì´ ê¼¬ë¦¬ë¡œ ê·¸ë ¤ì§€ì§€ ì•Šë„ë¡ í•œ í”„ë ˆì„ ëŒ€ê¸°
         yield return new WaitForFixedUpdate();
         if (trail != null && gameObject.activeInHierarchy)
             trail.emitting = true;
@@ -66,7 +69,7 @@ public class SoulInfo : PoolAble
     {
         if (itemRig != null)
         {
-            // AddForce Àü¿¡ Ç×»ó ¼Óµµ´Â 0À¸·Î
+            // AddForce ì „ì— í•­ìƒ ì†ë„ëŠ” 0ìœ¼ë¡œ
             itemRig.linearVelocity = Vector2.zero;
             itemRig.angularVelocity = 0f;
 
@@ -75,8 +78,8 @@ public class SoulInfo : PoolAble
         }
 
         yield return new WaitForSeconds(dropableTime);
-        dropFinish = true; // ÀÌÁ¦ ÇÃ·¹ÀÌ¾î¿¡°Ô ¼­¼­È÷ ²ø¸²
-        canPickup = true; // ÀÌÁ¦ ÁıÀ» ¼ö ÀÖÀ½
+        dropFinish = true; // ì´ì œ í”Œë ˆì´ì–´ì—ê²Œ ì„œì„œíˆ ëŒë¦¼
+        canPickup = true; // ì´ì œ ì§‘ì„ ìˆ˜ ìˆìŒ
     }
 
     private void FixedUpdate()
@@ -91,23 +94,23 @@ public class SoulInfo : PoolAble
     }
 
     private void OnTriggerEnter2D(Collider2D other) => TryPickup(other);
-    private void OnTriggerStay2D(Collider2D other) => TryPickup(other); // <- °ãÄ£ »óÅÂ¿¡¼­ canPickup ÀüÈ¯ ´ëºñ
+    private void OnTriggerStay2D(Collider2D other) => TryPickup(other); // <- ê²¹ì¹œ ìƒíƒœì—ì„œ canPickup ì „í™˜ ëŒ€ë¹„
 
     private void TryPickup(Collider2D other)
     {
         if (!canPickup) return;
         if (!other.CompareTag("PlayerBody")) return;
 
-        // È¹µæ Ã³¸®
+        // íšë“ ì²˜ë¦¬
         SoundManager.Instance.PlaySound2D("getSoul", 0f, false, SoundType.SFX);
-        DataBase.Instance.CalculateSoul(1);
+        DataBase.Instance.CalculateSoul(Mathf.Max(1, soulValue));
 
-        ReleaseObject(); // Ç® º¹±Í
+        ReleaseObject(); // í’€ ë³µê·€
     }
 
     private void OnDisable()
     {
-        // ÄÚ·çÆ¾ Á¤¸®
+        // ì½”ë£¨í‹´ ì •ë¦¬
         if (dropCo != null) StopCoroutine(dropCo);
         if (trailCo != null) StopCoroutine(trailCo);
         dropCo = trailCo = null;
@@ -121,7 +124,7 @@ public class SoulInfo : PoolAble
             itemRig.angularVelocity = 0f;
         }
 
-        // ºñÈ°¼ºÈ­ ½Ã¿¡µµ Æ®·¹ÀÏÀ» Áö¿ö ´ÙÀ½ Àç»ç¿ë ´ëºñ
+        // ë¹„í™œì„±í™” ì‹œì—ë„ íŠ¸ë ˆì¼ì„ ì§€ì›Œ ë‹¤ìŒ ì¬ì‚¬ìš© ëŒ€ë¹„
         if (trail != null)
         {
             trail.emitting = false;

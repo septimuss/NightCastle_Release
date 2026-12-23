@@ -10,6 +10,8 @@ using UnityEngine.UI;
 
 public class SmithManager : MonoBehaviour
 {
+    private const int MaxWeaponLevel = 30;
+
     [Header("UI Components")]
     [SerializeField] private CanvasGroup canvas;
     [SerializeField] private CanvasGroup soulpanel;
@@ -283,8 +285,8 @@ public class SmithManager : MonoBehaviour
         int currentWeaponLevel = DataBase.Instance.GetWeaponLevel(selectedWeapon.itemId);
         int playerLevel = DataBase.Instance.playerStats.level;
 
-        // 에녹의 레벨을 넘는지 체크
-        if (currentWeaponLevel >= playerLevel)
+        // 무기 테이블 최대 레벨(30) 또는 에녹의 현재 레벨 상한 체크
+        if (currentWeaponLevel >= MaxWeaponLevel || currentWeaponLevel >= playerLevel)
         {
             string levelLimitMessage = Parser.Instance.FindStringByEnum("TXT_SMITH_LEVEL_FAIL");
 

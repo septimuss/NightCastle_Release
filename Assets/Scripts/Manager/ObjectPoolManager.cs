@@ -131,6 +131,11 @@ public class ObjectPoolManager : MonoBehaviour
         }
     }
 
+    public bool HasPool(string _name)
+    {
+        return !string.IsNullOrEmpty(_name) && objectPoolDic.ContainsKey(_name);
+    }
+
     // 위치만 지정
     public GameObject GetGo(string goName, Vector2 pos)
     {

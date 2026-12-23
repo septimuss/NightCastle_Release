@@ -5,7 +5,6 @@ public class PlayerCombat : Combat
 {
     [Header("Bow Settings")]
     public int bowProjectileId = 0; // 활 발사체 ID
-    public int bowBaseDamage = 50; // 활 기본 데미지
     [Header("Dagger Settings")]
     public int daggerProjectileId = 4; // 활 발사체 ID
     public int daggerBaseDamage = 0; // 단검 기본 데미지
@@ -21,9 +20,9 @@ public class PlayerCombat : Combat
     }
     public void FireBowProjectile(float dir, float speedX, float speedY)
     {
-        if (projectiles != null && projectiles.Length >= bowProjectileId)
+        if (projectiles != null && bowProjectileId >= 0 && projectiles.Length > bowProjectileId)
         {
-            int damage = bowBaseDamage + statsManager.stats.atk;
+            int damage = statsManager.stats.atk;
             RangeAttack(bowProjectileId, damage, Mathf.Sign(speedX), Mathf.Abs(speedX), speedY);
         }
     }

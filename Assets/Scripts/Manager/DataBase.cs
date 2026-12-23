@@ -1226,6 +1226,15 @@ public class DataBase : Singleton<DataBase>
             weaponLevels[weaponId] = 2; // 1에서 2로 증가
         }
     }
+    private static int ApplyWeaponAtkMultiplier(int baseAtk, int weaponAtkPercent)
+    {
+        if (weaponAtkPercent <= 0)
+        {
+            return Mathf.Max(0, baseAtk);
+        }
+        return Mathf.Max(1, Mathf.RoundToInt(baseAtk * (weaponAtkPercent / 100f)));
+    }
+
     public void EquipWeapon(Item _weapon)
     {
         // 무기 슬롯은 비워둘수가 없음. 장착하려는 무기가 없으면 리턴.
@@ -1244,11 +1253,11 @@ public class DataBase : Singleton<DataBase>
             }
             equippedWeapon = _weapon;
 
-            // 무기 레벨에 따른 스탯 적용
+            // 무기 레벨에 따른 스탯 적용 (ATK는 % 배율 승산, DEF는 기존 가산 유지)
             int weaponLevel = GetWeaponLevel(_weapon.itemId);
             if (Parser.Instance.weaponDict.TryGetValue((_weapon.itemId, weaponLevel), out Weapon weaponData))
             {
-                CalculateAtk(weaponData.atkValue);
+                playerStats.atk = ApplyWeaponAtkMultiplier(playerStats.atk, weaponData.atkValue);
                 CalculateDef(weaponData.defValue);
             }
 
@@ -1377,7 +1386,7 @@ public class DataBase : Singleton<DataBase>
             baseDef = statData.def;
         }
 
-        int curWeaponAtk = 0;
+        int curWeaponAtkPct = 100;
         int curWeaponDef = 0;
         if (equippedWeapon != null &&
             equippedWeapon.itemId != 0 &&
@@ -1385,11 +1394,13 @@ public class DataBase : Singleton<DataBase>
             Parser.Instance.weaponDict != null &&
             Parser.Instance.weaponDict.TryGetValue((equippedWeapon.itemId, GetWeaponLevel(equippedWeapon.itemId)), out Weapon curWeaponData))
         {
-            curWeaponAtk = curWeaponData.atkValue;
+            curWeaponAtkPct = curWeaponData.atkValue;
             curWeaponDef = curWeaponData.defValue;
         }
 
-        int currentTotalAtk = hasBaseStats ? Mathf.Max(0, baseAtk + curWeaponAtk) : playerStats.atk;
+        int currentTotalAtk = hasBaseStats
+            ? ApplyWeaponAtkMultiplier(baseAtk, curWeaponAtkPct)
+            : playerStats.atk;
         int currentTotalDef = hasBaseStats ? Mathf.Max(0, baseDef + curWeaponDef) : playerStats.def;
 
         if (candidateWeapon == null || candidateWeapon.itemId == 0)
@@ -1397,19 +1408,27 @@ public class DataBase : Singleton<DataBase>
             return (currentTotalAtk, currentTotalDef, 0, 0);
         }
 
-        int candWeaponAtk = 0;
+        int candWeaponAtkPct = 100;
         int candWeaponDef = 0;
         if (Parser.Instance != null &&
             Parser.Instance.weaponDict != null &&
             Parser.Instance.weaponDict.TryGetValue((candidateWeapon.itemId, GetWeaponLevel(candidateWeapon.itemId)), out Weapon candWeaponData))
         {
-            candWeaponAtk = candWeaponData.atkValue;
+            candWeaponAtkPct = candWeaponData.atkValue;
             candWeaponDef = candWeaponData.defValue;
         }
 
-        int newAtk = hasBaseStats
-            ? Mathf.Max(0, baseAtk + candWeaponAtk)
-            : Mathf.Max(0, currentTotalAtk - curWeaponAtk + candWeaponAtk);
+        int newAtk;
+        if (hasBaseStats)
+        {
+            newAtk = ApplyWeaponAtkMultiplier(baseAtk, candWeaponAtkPct);
+        }
+        else
+        {
+            float estimatedBase = curWeaponAtkPct > 0 ? currentTotalAtk / (curWeaponAtkPct / 100f) : currentTotalAtk;
+            newAtk = Mathf.Max(1, Mathf.RoundToInt(estimatedBase * (candWeaponAtkPct / 100f)));
+        }
+
         int newDef = hasBaseStats
             ? Mathf.Max(0, baseDef + candWeaponDef)
             : Mathf.Max(0, currentTotalDef - curWeaponDef + candWeaponDef);
@@ -1590,12 +1609,29 @@ public class DataBase : Singleton<DataBase>
         equippedBible[_slot] = new Item();
         currentMagic[_slot] = new Magic();
     }
+    private const string SoulItemPoolName = "SoulItem";
+    private const string LargeSoulItemPoolName = "SoulItem10";
+    private const int LargeSoulUnit = 10;
+
     public void CreateSoul(Vector2 _pos, int _min, int max)
     {
         int soulAmount = Random.Range(_min, max + 1);
-        for (int i = 0; i < soulAmount; i++)
+        if (soulAmount <= 0 || ObjectPoolManager.instance == null)
         {
-            ObjectPoolManager.instance.GetGo("SoulItem", _pos);
+            return;
+        }
+
+        bool canSpawnLarge = ObjectPoolManager.instance.HasPool(LargeSoulItemPoolName);
+        int largeCount = canSpawnLarge ? soulAmount / LargeSoulUnit : 0;
+        int smallCount = soulAmount - (largeCount * LargeSoulUnit);
+
+        for (int i = 0; i < largeCount; i++)
+        {
+            ObjectPoolManager.instance.GetGo(LargeSoulItemPoolName, _pos);
+        }
+        for (int i = 0; i < smallCount; i++)
+        {
+            ObjectPoolManager.instance.GetGo(SoulItemPoolName, _pos);
         }
     }
     // Bible 레벨업 후 장착 중인 슬롯 갱신

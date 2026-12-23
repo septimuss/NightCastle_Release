@@ -7,6 +7,7 @@ public class BehaviourEnochCasting : StateMachineBehaviour
     private BehaviourEnochEntry entry;
     public string fxName;
     public float castDelay;
+    public float castFillPerSecond = 120f; // 기존 60fps * 2f = 120f/sec 기준 보존
     private float timer;
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
@@ -23,11 +24,11 @@ public class BehaviourEnochCasting : StateMachineBehaviour
 
     override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        if(timer <= 0)
+        if (timer <= 0f)
         {
             if (animator.GetBool("cast"))
             {
-                entry.controller.currentCastTime += 2f;
+                entry.controller.currentCastTime += castFillPerSecond * Time.deltaTime;
                 if (entry.controller.currentCastTime >= entry.controller.castTime)
                 {
                     entry.controller.CheckCastableMagic();
