@@ -35,6 +35,8 @@ public class DialogUI : MonoBehaviour
     #region Singleton
     private static DialogUI instance;
 
+    public static bool HasInstance => instance != null;
+
     public static DialogUI Instance
     {
         get

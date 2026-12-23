@@ -81,8 +81,13 @@ public class DataBase : Singleton<DataBase>
 
     [Header("현재 장비")]
     public Item equippedWeapon;
+    public Item subEquippedWeapon; // 보조무기 슬롯 (없으면 null 또는 itemId == 0)
     public Item[] equippedBible;
     public Magic[] currentMagic;
+
+    public event Action<Item, Item> OnWeaponChanged;
+
+    public bool HasSubWeapon => subEquippedWeapon != null && subEquippedWeapon.itemId != 0;
     [Header("Bible Magic Level 정보")]
     public Dictionary<int, int> bibleLevels = new Dictionary<int, int>(); // bibleId(itemId), currentLevel
     [Header("Weapon Level 정보")]
@@ -182,6 +187,7 @@ public class DataBase : Singleton<DataBase>
         }
 
         // 초기 무기 장착 (테스트 모드가 아니면)
+        subEquippedWeapon = null;
         if (Parser.Instance.itemDict.TryGetValue(initWeaponID, out Item _initWeapon) && !testMode)
         {
             equippedWeapon = _initWeapon;
@@ -347,6 +353,7 @@ public class DataBase : Singleton<DataBase>
         savedata.saveCurrentLevel = playerStats.level;
         savedata.saveInventoryItems = DataUtils.ToList(inventoryItems);
         savedata.saveEquipedWeapon = equippedWeapon;
+        savedata.saveSubWeapon = subEquippedWeapon;
         savedata.saveEquipedBible = equippedBible;
         savedata.saveCurrentMagic = currentMagic;
         savedata.saveCurrentTime = WorldTime.WorldTime.Instance.currentTime;
@@ -502,6 +509,9 @@ public class DataBase : Singleton<DataBase>
             ? DataUtils.ToDictionary(savedata.saveInventoryItems, s => s.itemId)
             : new Dictionary<int, Item>();
         equippedWeapon = savedata.saveEquipedWeapon;
+        subEquippedWeapon = savedata.saveSubWeapon != null && savedata.saveSubWeapon.itemId != 0
+            ? savedata.saveSubWeapon
+            : null;
         equippedBible = savedata.saveEquipedBible ?? new Item[4];
         currentMagic = savedata.saveCurrentMagic ?? new Magic[4];
         introClear = savedata.saveIntroClear;
@@ -621,13 +631,29 @@ public class DataBase : Singleton<DataBase>
             }
         }
 
-        // 2) 장착 무기도 Item.csv 마스터 데이터 기준으로 갱신한다.
+        // 2) 장착 무기(주무기/보조무기)도 Item.csv 마스터 데이터 기준으로 갱신한다.
         if (equippedWeapon != null && equippedWeapon.itemId != 0)
         {
             if (Parser.Instance.TryGetItemById(equippedWeapon.itemId, out var masterWeapon))
             {
                 equippedWeapon = masterWeapon;
             }
+        }
+
+        if (subEquippedWeapon != null && subEquippedWeapon.itemId != 0)
+        {
+            if (equippedWeapon != null && subEquippedWeapon.itemId == equippedWeapon.itemId)
+            {
+                subEquippedWeapon = null;
+            }
+            else if (Parser.Instance.TryGetItemById(subEquippedWeapon.itemId, out var masterSubWeapon))
+            {
+                subEquippedWeapon = masterSubWeapon;
+            }
+        }
+        else
+        {
+            subEquippedWeapon = null;
         }
 
         // 3) 장착 바이블도 Item.csv 마스터 데이터 기준으로 갱신한다.
@@ -1126,6 +1152,10 @@ public class DataBase : Singleton<DataBase>
     public void ChangeAnimationLayer()
     {
         Item equip = equippedWeapon;
+        if (animator == null || equip == null || equip.itemId == 0)
+        {
+            return;
+        }
         switch (equip.itemSubType)
         {
             case EItemSubType.sword:
@@ -1224,14 +1254,167 @@ public class DataBase : Singleton<DataBase>
 
             ForwardToStats();
         }
-        if (_weapon.itemSubType == EItemSubType.bow)
+        if (playerController != null)
         {
-            playerController.EquipBow(true);
+            if (_weapon.itemSubType == EItemSubType.bow)
+            {
+                playerController.EquipBow(true);
+            }
+            else
+            {
+                playerController.EquipBow(false);
+            }
         }
-        else
+
+        OnWeaponChanged?.Invoke(equippedWeapon, subEquippedWeapon);
+    }
+
+    public void EquipWeaponToMain(Item weapon)
+    {
+        if (weapon == null || weapon.itemId == 0)
         {
-            playerController.EquipBow(false);
+            return;
         }
+
+        if (equippedWeapon != null && equippedWeapon.itemId == weapon.itemId)
+        {
+            return;
+        }
+
+        if (subEquippedWeapon != null && subEquippedWeapon.itemId == weapon.itemId)
+        {
+            SwapEquippedWeapon();
+            return;
+        }
+
+        if (equippedWeapon != null && equippedWeapon.itemId != 0)
+        {
+            subEquippedWeapon = equippedWeapon;
+        }
+
+        EquipWeapon(weapon);
+        ChangeAnimationLayer();
+    }
+
+    public void EquipWeaponToSlot(Item weapon, int slotIndex)
+    {
+        if (weapon == null || weapon.itemId == 0)
+        {
+            return;
+        }
+
+        if (slotIndex == 0)
+        {
+            if (equippedWeapon != null && equippedWeapon.itemId == weapon.itemId)
+            {
+                return;
+            }
+
+            if (subEquippedWeapon != null && subEquippedWeapon.itemId == weapon.itemId)
+            {
+                SwapEquippedWeapon();
+                return;
+            }
+
+            EquipWeapon(weapon);
+            ChangeAnimationLayer();
+        }
+        else if (slotIndex == 1)
+        {
+            if (equippedWeapon != null && equippedWeapon.itemId == weapon.itemId)
+            {
+                return;
+            }
+
+            if (subEquippedWeapon != null && subEquippedWeapon.itemId == weapon.itemId)
+            {
+                return;
+            }
+
+            subEquippedWeapon = weapon;
+            OnWeaponChanged?.Invoke(equippedWeapon, subEquippedWeapon);
+        }
+    }
+
+    public bool SwapEquippedWeapon()
+    {
+        if (subEquippedWeapon == null || subEquippedWeapon.itemId == 0)
+        {
+            return false;
+        }
+
+        Item prevMain = equippedWeapon;
+        Item nextMain = subEquippedWeapon;
+        subEquippedWeapon = prevMain != null && prevMain.itemId != 0 ? prevMain : null;
+
+        EquipWeapon(nextMain);
+        ChangeAnimationLayer();
+        return true;
+    }
+
+    public void ClearSubWeapon()
+    {
+        if (subEquippedWeapon == null)
+        {
+            return;
+        }
+
+        subEquippedWeapon = null;
+        OnWeaponChanged?.Invoke(equippedWeapon, subEquippedWeapon);
+    }
+
+    public (int newAtk, int newDef, int deltaAtk, int deltaDef) PreviewWeaponEquipStats(Item candidateWeapon)
+    {
+        int baseAtk = playerStats.atk;
+        int baseDef = playerStats.def;
+        bool hasBaseStats = false;
+        if (Parser.Instance != null &&
+            Parser.Instance.statsDict != null &&
+            Parser.Instance.statsDict.TryGetValue((playerStats.id, playerStats.level), out Stats statData))
+        {
+            hasBaseStats = true;
+            baseAtk = statData.atk;
+            baseDef = statData.def;
+        }
+
+        int curWeaponAtk = 0;
+        int curWeaponDef = 0;
+        if (equippedWeapon != null &&
+            equippedWeapon.itemId != 0 &&
+            Parser.Instance != null &&
+            Parser.Instance.weaponDict != null &&
+            Parser.Instance.weaponDict.TryGetValue((equippedWeapon.itemId, GetWeaponLevel(equippedWeapon.itemId)), out Weapon curWeaponData))
+        {
+            curWeaponAtk = curWeaponData.atkValue;
+            curWeaponDef = curWeaponData.defValue;
+        }
+
+        int currentTotalAtk = hasBaseStats ? Mathf.Max(0, baseAtk + curWeaponAtk) : playerStats.atk;
+        int currentTotalDef = hasBaseStats ? Mathf.Max(0, baseDef + curWeaponDef) : playerStats.def;
+
+        if (candidateWeapon == null || candidateWeapon.itemId == 0)
+        {
+            return (currentTotalAtk, currentTotalDef, 0, 0);
+        }
+
+        int candWeaponAtk = 0;
+        int candWeaponDef = 0;
+        if (Parser.Instance != null &&
+            Parser.Instance.weaponDict != null &&
+            Parser.Instance.weaponDict.TryGetValue((candidateWeapon.itemId, GetWeaponLevel(candidateWeapon.itemId)), out Weapon candWeaponData))
+        {
+            candWeaponAtk = candWeaponData.atkValue;
+            candWeaponDef = candWeaponData.defValue;
+        }
+
+        int newAtk = hasBaseStats
+            ? Mathf.Max(0, baseAtk + candWeaponAtk)
+            : Mathf.Max(0, currentTotalAtk - curWeaponAtk + candWeaponAtk);
+        int newDef = hasBaseStats
+            ? Mathf.Max(0, baseDef + candWeaponDef)
+            : Mathf.Max(0, currentTotalDef - curWeaponDef + candWeaponDef);
+
+        return (newAtk, newDef, newAtk - currentTotalAtk, newDef - currentTotalDef);
     }
     public void EquipStone()
     {

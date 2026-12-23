@@ -1,5 +1,6 @@
 ﻿using Asset.Scripts.Interface;
 using Asset.Scripts.Scene;
+using UI.Popups;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -8,7 +9,6 @@ namespace Asset.Scripts.Manager
     public class GameStateManager : Singleton<GameStateManager>
     {
 
-        [HideInInspector] public Inventory inventory;
         [HideInInspector] public InGameUIManager ingameUI;
         [HideInInspector] public DaynightManager daynightManager;
         [HideInInspector] public RoomManager roomManager;
@@ -60,7 +60,8 @@ namespace Asset.Scripts.Manager
         {
             //
             //PlayerPrefs.DeleteAll();
-            inventory = Inventory.Instance;
+            _ = MenuUIController.Instance;
+            _ = PopupUI.Instance;
             InputManager.Instance.gameObject.SetActive(true);
         }
 

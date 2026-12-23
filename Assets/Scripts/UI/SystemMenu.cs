@@ -15,11 +15,12 @@ public class SystemMenu : MonoBehaviour
     [SerializeField] private Button gamepadBtn;
     [SerializeField] private Button keyboardBtn;
     [SerializeField] private Button returnBtn;
-    [SerializeField] private Menu menu;
     [SerializeField] private OptionManager optionManager;
     [SerializeField] private KeySettingManager keyboardManager;
     [SerializeField] private KeySettingManager gamepadManager;
     [SerializeField] private CanvasGroup menuCanvas; // 메뉴 캔버스 참조 추가
+
+    private IMenuController MenuCtrl => MenuService.Current;
 
     [Header("Labels")]
     [SerializeField] private TMP_Text gameConfig;
@@ -32,7 +33,7 @@ public class SystemMenu : MonoBehaviour
         optionManager.Initialize(menuCanvas, configBtn);
         keyboardManager.Initialize(menuCanvas, configBtn);
         gamepadManager.Initialize(menuCanvas, configBtn);
-        Inventory.Instance.TextBoxReset();
+        MenuCtrl?.ClearDetailPanel();
     }
     public void LabelTextSetting()
     {
@@ -55,7 +56,7 @@ public class SystemMenu : MonoBehaviour
     public void OnSystemOpen()
     {
         TutorialInputGate gate = TutorialManager.ActiveInputGate;
-        if (gate != null && gate.IsActive && (menu == null || !menu.inSubMenu))
+        if (gate != null && gate.IsActive && (MenuCtrl == null || !MenuCtrl.IsInSubMenu))
         {
             return;
         }
@@ -66,19 +67,19 @@ public class SystemMenu : MonoBehaviour
     }
     public void OnConfig()
     {
-        menu.inSystemMenu = true;
+        if (MenuCtrl != null) MenuCtrl.IsInSystemSubMenu = true;
         OptionBtnToggle(false);
         optionManager.OnOption();
     }
     public void OnKeyboardConfig()
     {
-        menu.inSystemMenu = true;
+        if (MenuCtrl != null) MenuCtrl.IsInSystemSubMenu = true;
         OptionBtnToggle(false);
         keyboardManager.Show();
     }
     public void OnGamepadConfig()
     {
-        menu.inSystemMenu = true;
+        if (MenuCtrl != null) MenuCtrl.IsInSystemSubMenu = true;
         OptionBtnToggle(false);
         gamepadManager.Show();
     }
@@ -92,7 +93,7 @@ public class SystemMenu : MonoBehaviour
 
         PopupUI.Instance.SetCanvas(menuCanvas) // 캔버스 전달
             .PopupType(PopupType.select)
-            .SetMessage(menu.returnTitlePopup)
+            .SetMessage(Parser.Instance.FindStringByEnum("TXT_QUITGAME_QUESTION"))
             .OnYes(OnSelectYes)
             .OnNo(OnSelectNo)
             .Show();
@@ -102,7 +103,7 @@ public class SystemMenu : MonoBehaviour
     private void OnSelectYes()
     {
         PopupUI.Instance.ResetPopup();
-        menu.CloseMenu();
+        MenuCtrl?.CloseMenu();
         GameStateManager.Instance.activeState.SwitchState();
     }
 

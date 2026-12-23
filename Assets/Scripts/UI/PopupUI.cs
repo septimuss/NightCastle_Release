@@ -22,8 +22,60 @@ namespace UI.Popups
         select,
         talk,
     }
-    public class PopupUI : Singleton<PopupUI>
+    public class PopupUI : MonoBehaviour
     {
+        private const string PopupPrefabResourcePath = "Prefabs/UI/PopupUI";
+
+        private static PopupUI instance;
+        private static bool isApplicationQuit = false;
+
+        public static bool HasInstance => instance != null;
+
+        public static PopupUI Instance
+        {
+            get
+            {
+                if (isApplicationQuit)
+                {
+                    return null;
+                }
+
+                if (instance == null)
+                {
+                    PopupUI existing = FindFirstObjectByType<PopupUI>();
+                    if (existing != null)
+                    {
+                        instance = existing;
+                    }
+                    else
+                    {
+                        instance = Create();
+                    }
+                }
+
+                return instance;
+            }
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            instance = null;
+            isApplicationQuit = false;
+        }
+
+        private static PopupUI Create()
+        {
+            PopupUI prefab = Resources.Load<PopupUI>(PopupPrefabResourcePath);
+            if (prefab == null)
+            {
+                Debug.LogError($"[PopupUI] Failed to load prefab at Resources/{PopupPrefabResourcePath}.");
+                return null;
+            }
+
+            return Instantiate(prefab);
+        }
+
         [SerializeField] public GameObject messagePopup;
         [SerializeField] public GameObject selectPopup;
         [SerializeField] TextMeshProUGUI messageUIText;
@@ -32,6 +84,9 @@ namespace UI.Popups
         [SerializeField] GameObject yesButton;
         [SerializeField] GameObject noButton;
 
+        public bool IsAnyPopupActive =>
+            (messagePopup != null && messagePopup.activeInHierarchy) ||
+            (selectPopup != null && selectPopup.activeInHierarchy);
 
         private Popup popup = new Popup();
         private Button closeBT;
@@ -42,12 +97,17 @@ namespace UI.Popups
         // 팝업을 열기 전에 활성화되었던 캔버스
         private CanvasGroup lastActiveCanvas;
 
-        //singleton pattern
-        //public static PopupUI Instance;
-
         private void Awake()
         {
-            //Instance = this;
+            if (instance != null && instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
+            instance = this;
+            DontDestroyOnLoad(gameObject);
+
             closeBT = closeButton.GetComponent<Button>();
             yesBT = yesButton.GetComponent<Button>();
             noBT = noButton.GetComponent<Button>();
@@ -57,6 +117,19 @@ namespace UI.Popups
             closeBT.onClick.AddListener(CloseResult);
             yesBT.onClick.AddListener(YesResult);
             noBT.onClick.AddListener(NoResult);
+        }
+
+        private void OnApplicationQuit()
+        {
+            isApplicationQuit = true;
+        }
+
+        private void OnDestroy()
+        {
+            if (instance == this)
+            {
+                instance = null;
+            }
         }
         public PopupUI SetCanvas(CanvasGroup canvas)
         {
@@ -179,7 +252,7 @@ namespace UI.Popups
 
         private bool IsPopupActive()
         {
-            return messagePopup.activeInHierarchy || selectPopup.activeInHierarchy;
+            return IsAnyPopupActive;
         }
         public void ResetPopup()
         {

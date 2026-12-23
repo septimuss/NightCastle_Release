@@ -35,6 +35,16 @@ public class LaboratoryManager : MonoBehaviour
     [SerializeField] private int talkDialogId;
     [SerializeField] private int byeDialogId;
 
+    private static LaboratoryManager activeInstance;
+
+    public static bool IsAnyEnhanceUIActive => activeInstance != null && activeInstance.IsEnhanceUIActive();
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStaticState()
+    {
+        activeInstance = null;
+    }
+
     private List<GameObject> bibleButtons = new List<GameObject>();
     private Item selectedBible;
     private int selectedBibleIndex = -1;
@@ -43,7 +53,21 @@ public class LaboratoryManager : MonoBehaviour
 
     private void Awake()
     {
+        activeInstance = this;
         SetupButtonTexts();
+    }
+
+    private void OnEnable()
+    {
+        activeInstance = this;
+    }
+
+    private void OnDestroy()
+    {
+        if (activeInstance == this)
+        {
+            activeInstance = null;
+        }
     }
 
     private void Start()
@@ -75,7 +99,7 @@ public class LaboratoryManager : MonoBehaviour
     // enhanceUI 상태 확인 메서드
     public bool IsEnhanceUIActive()
     {
-        return enhanceUI.activeInHierarchy;
+        return enhanceUI != null && enhanceUI.activeInHierarchy;
     }
 
     // 팝업 상태 확인 메서드

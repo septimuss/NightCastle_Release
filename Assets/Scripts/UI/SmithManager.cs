@@ -34,6 +34,16 @@ public class SmithManager : MonoBehaviour
     [SerializeField] private int talkDialogId;
     [SerializeField] private int byeDialogId;
 
+    private static SmithManager activeInstance;
+
+    public static bool IsAnyEnhanceUIActive => activeInstance != null && activeInstance.IsEnhanceUIActive();
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStaticState()
+    {
+        activeInstance = null;
+    }
+
     private List<GameObject> weaponButtons = new List<GameObject>();
     private Item selectedWeapon;
     private int selectedWeaponIndex = -1;
@@ -41,7 +51,21 @@ public class SmithManager : MonoBehaviour
 
     private void Awake()
     {
+        activeInstance = this;
         SetupButtonTexts();
+    }
+
+    private void OnEnable()
+    {
+        activeInstance = this;
+    }
+
+    private void OnDestroy()
+    {
+        if (activeInstance == this)
+        {
+            activeInstance = null;
+        }
     }
 
     private void Start()
@@ -73,7 +97,7 @@ public class SmithManager : MonoBehaviour
     // enhanceUI 상태 확인 메서드
     public bool IsEnhanceUIActive()
     {
-        return enhanceUI.activeInHierarchy;
+        return enhanceUI != null && enhanceUI.activeInHierarchy;
     }
 
     // 팝업 상태 확인 메서드

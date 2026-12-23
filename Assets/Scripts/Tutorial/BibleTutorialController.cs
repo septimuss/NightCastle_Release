@@ -35,7 +35,8 @@ public class BibleTutorialController : MonoBehaviour
     private int savedSp;
     private Coroutine completionDelayCoroutine;
 
-    private Menu menu;
+    private IMenuController menuController;
+    private IBibleTutorialMenuBridge bibleBridge;
     private PlayerController playerController;
     private DataBase cachedDataBase;
     private InputManager cachedInputManager;
@@ -43,14 +44,19 @@ public class BibleTutorialController : MonoBehaviour
     private WorldTime.WorldTime cachedWorldTime;
     private TutorialOverlayUI cachedOverlayUI;
 
-    private Menu subscribedMenu;
+    private IMenuController subscribedMenu;
+    private IBibleTutorialMenuBridge subscribedBibleBridge;
     private PlayerController subscribedPlayerController;
     private TutorialManager subscribedTutorialManager;
     private InputManager subscribedInputManager;
     private readonly List<RebindUI> subscribedRebindUIs = new List<RebindUI>();
     private Action onCompleted;
 
-    public bool Begin(Menu targetMenu, PlayerController targetPlayer, Action onCompleteCallback)
+    public bool Begin(
+        IMenuController targetMenu,
+        IBibleTutorialMenuBridge targetBibleBridge,
+        PlayerController targetPlayer,
+        Action onCompleteCallback)
     {
         if (isRunning)
         {
@@ -59,14 +65,13 @@ public class BibleTutorialController : MonoBehaviour
 
         DataBase db = DataBase.Instance;
         InputManager input = InputManager.Instance;
-        Inventory inventory = Inventory.Instance;
         TutorialManager tutorialManager = TutorialManager.Instance;
 
         if (targetMenu == null ||
+            targetBibleBridge == null ||
             targetPlayer == null ||
             db == null ||
             input == null ||
-            inventory == null ||
             tutorialManager == null)
         {
             return false;
@@ -79,7 +84,8 @@ public class BibleTutorialController : MonoBehaviour
 
         StopCompletionDelayCoroutine();
 
-        menu = targetMenu;
+        menuController = targetMenu;
+        bibleBridge = targetBibleBridge;
         playerController = targetPlayer;
         cachedDataBase = db;
         cachedInputManager = input;
@@ -147,15 +153,15 @@ public class BibleTutorialController : MonoBehaviour
             activeTutorialManager.InputGate.ClearGate();
         }
 
-        if (menu != null)
+        if (menuController != null)
         {
-            if (menu.inSubMenu)
+            if (menuController.IsInSubMenu)
             {
-                menu.OutSubMenu();
+                menuController.ExitSubMenu();
             }
-            if (menu.inMenu)
+            if (menuController.IsMenuOpen)
             {
-                menu.CloseMenu();
+                menuController.CloseMenu();
             }
         }
 
@@ -276,7 +282,7 @@ public class BibleTutorialController : MonoBehaviour
                 gate.SetGate(
                     TutorialAllowedInput.UiNavigate | TutorialAllowedInput.UiConfirm,
                     allowedSubMenuIndex: BibleSubMenuIndex);
-                RectTransform bibleMenuRect = menu != null ? menu.GetMenuButtonRect(BibleSubMenuIndex) : null;
+                RectTransform bibleMenuRect = bibleBridge != null ? bibleBridge.GetMenuTabButtonRect(BibleSubMenuIndex) : null;
                 if (bibleMenuRect != null)
                 {
                     overlay.ShowForRectTarget(bibleMenuRect, message, uiHighlightPadding, TutorialArrowDirection.Left);
@@ -292,7 +298,7 @@ public class BibleTutorialController : MonoBehaviour
                     TutorialAllowedInput.UiNavigate | TutorialAllowedInput.UiConfirm,
                     allowedBibleItemId: TargetBibleId,
                     blockBibleUnequip: true);
-                RectTransform targetSlotRect = FindBibleSlotRect(TargetBibleId);
+                RectTransform targetSlotRect = bibleBridge != null ? bibleBridge.GetBibleSlotRect(TargetBibleId) : null;
                 if (targetSlotRect != null)
                 {
                     overlay.ShowForRectTarget(targetSlotRect, message, uiHighlightPadding, TutorialArrowDirection.Down);
@@ -308,7 +314,8 @@ public class BibleTutorialController : MonoBehaviour
                     TutorialAllowedInput.UiNavigate | TutorialAllowedInput.UiConfirm,
                     blockBibleUnequip: true,
                     allowBibleEquipSlotClick: true);
-                CollectBibleEquipSlotRects(equipSlotRectBuffer);
+                equipSlotRectBuffer.Clear();
+                bibleBridge?.CollectBibleEquipSlotRects(equipSlotRectBuffer);
                 if (equipSlotRectBuffer.Count > 0)
                 {
                     overlay.ShowForRectTargets(equipSlotRectBuffer, message, uiHighlightPadding, TutorialArrowDirection.Down);
@@ -386,7 +393,7 @@ public class BibleTutorialController : MonoBehaviour
             return;
         }
 
-        if (menu != null && menu.inMenu)
+        if (menuController != null && menuController.IsMenuOpen)
         {
             EnterStep(BibleTutorialStep.OpenBibleSubMenu);
         }
@@ -417,9 +424,7 @@ public class BibleTutorialController : MonoBehaviour
             return;
         }
 
-        if (Inventory.Instance != null &&
-            Inventory.Instance.selectedBibleSlot != null &&
-            Inventory.Instance.selectedBibleSlot.bibleSlotIndex == TargetBibleId)
+        if (bibleBridge != null && bibleBridge.SelectedBibleItemIdForEquip == TargetBibleId)
         {
             EnterStep(BibleTutorialStep.EquipDirection);
         }
@@ -466,7 +471,7 @@ public class BibleTutorialController : MonoBehaviour
             return;
         }
 
-        if (menu != null && !menu.inSubMenu && menu.inMenu)
+        if (menuController != null && !menuController.IsInSubMenu && menuController.IsMenuOpen)
         {
             EnterStep(BibleTutorialStep.CloseMenu);
         }
@@ -479,7 +484,7 @@ public class BibleTutorialController : MonoBehaviour
             return;
         }
 
-        if (menu != null && !menu.inMenu)
+        if (menuController != null && !menuController.IsMenuOpen)
         {
             InputManager activeInput = cachedInputManager != null
                 ? cachedInputManager
@@ -716,7 +721,8 @@ public class BibleTutorialController : MonoBehaviour
             HideExistingOverlayIfPresent();
         }
 
-        menu = null;
+        menuController = null;
+        bibleBridge = null;
         playerController = null;
         cachedDataBase = null;
         cachedInputManager = null;
@@ -747,17 +753,21 @@ public class BibleTutorialController : MonoBehaviour
     {
         UnsubscribeEvents();
 
-        if (menu != null)
+        if (menuController != null)
         {
-            menu.OnMenuOpened += HandleMenuOpened;
-            menu.OnSubMenuEntered += HandleSubMenuEntered;
-            menu.OnSubMenuExited += HandleSubMenuExited;
-            menu.OnMenuClosed += HandleMenuClosed;
-            subscribedMenu = menu;
+            menuController.OnMenuOpened += HandleMenuOpened;
+            menuController.OnSubMenuEntered += HandleSubMenuEntered;
+            menuController.OnSubMenuExited += HandleSubMenuExited;
+            menuController.OnMenuClosed += HandleMenuClosed;
+            subscribedMenu = menuController;
         }
 
-        BibleSlot.OnBibleSlotSelectedForEquip += HandleBibleSlotSelectedForEquip;
-        BibleEquipSlot.OnBibleEquipped += HandleBibleEquipped;
+        if (bibleBridge != null)
+        {
+            bibleBridge.OnBibleSlotSelectedForEquip += HandleBibleSlotSelectedForEquip;
+            bibleBridge.OnBibleEquipped += HandleBibleEquipped;
+            subscribedBibleBridge = bibleBridge;
+        }
 
         if (playerController != null)
         {
@@ -820,8 +830,12 @@ public class BibleTutorialController : MonoBehaviour
         }
         subscribedMenu = null;
 
-        BibleSlot.OnBibleSlotSelectedForEquip -= HandleBibleSlotSelectedForEquip;
-        BibleEquipSlot.OnBibleEquipped -= HandleBibleEquipped;
+        if (subscribedBibleBridge != null)
+        {
+            subscribedBibleBridge.OnBibleSlotSelectedForEquip -= HandleBibleSlotSelectedForEquip;
+            subscribedBibleBridge.OnBibleEquipped -= HandleBibleEquipped;
+        }
+        subscribedBibleBridge = null;
 
         if (subscribedPlayerController != null)
         {
@@ -922,9 +936,9 @@ public class BibleTutorialController : MonoBehaviour
         {
             DataBase.Instance.EquipBible(targetBible, targetSlot);
             EquippedSlotIndex = targetSlot;
-            if (Inventory.Instance != null && menu != null && menu.inSubMenu)
+            if (bibleBridge != null && menuController != null && menuController.IsInSubMenu)
             {
-                Inventory.Instance.ShowBibleEquipSlotItem();
+                bibleBridge.RefreshBibleEquipSlots();
             }
         }
     }
@@ -936,9 +950,9 @@ public class BibleTutorialController : MonoBehaviour
             return;
         }
 
-        if (menu != null && menu.inMenu && !menu.inSubMenu)
+        if (menuController != null && menuController.IsMenuOpen && !menuController.IsInSubMenu && bibleBridge != null)
         {
-            GameObject btn = menu.GetMenuButton(BibleSubMenuIndex) ?? menu.GetMenuButton(0);
+            GameObject btn = bibleBridge.GetMenuTabButton(BibleSubMenuIndex) ?? bibleBridge.GetMenuTabButton(0);
             if (btn != null && btn.activeInHierarchy)
             {
                 EventSystem.current.SetSelectedGameObject(btn);
@@ -953,12 +967,12 @@ public class BibleTutorialController : MonoBehaviour
             return;
         }
 
-        if (menu != null && menu.inSubMenu)
+        if (menuController != null && menuController.IsInSubMenu && bibleBridge != null)
         {
-            BibleSlot slot = FindBibleSlot(TargetBibleId);
-            if (slot != null && slot.gameObject.activeInHierarchy)
+            GameObject slotObj = bibleBridge.GetBibleSlotObject(TargetBibleId);
+            if (slotObj != null && slotObj.activeInHierarchy)
             {
-                EventSystem.current.SetSelectedGameObject(slot.gameObject);
+                EventSystem.current.SetSelectedGameObject(slotObj);
             }
         }
     }
@@ -970,56 +984,12 @@ public class BibleTutorialController : MonoBehaviour
             return;
         }
 
-        if (menu != null && menu.inSubMenu &&
-            Inventory.Instance != null &&
-            Inventory.Instance.bibleEquipDefaultSlotObj != null &&
-            Inventory.Instance.bibleEquipDefaultSlotObj.activeInHierarchy)
+        if (menuController != null && menuController.IsInSubMenu && bibleBridge != null)
         {
-            EventSystem.current.SetSelectedGameObject(Inventory.Instance.bibleEquipDefaultSlotObj);
-        }
-    }
-
-    private static BibleSlot FindBibleSlot(int bibleItemId)
-    {
-        if (Inventory.Instance == null || Inventory.Instance.bibleSlots == null)
-        {
-            return null;
-        }
-
-        BibleSlot[] slots = Inventory.Instance.bibleSlots;
-        for (int i = 0; i < slots.Length; i++)
-        {
-            if (slots[i] != null && slots[i].bibleSlotIndex == bibleItemId)
+            GameObject defaultEquipSlotObj = bibleBridge.GetDefaultBibleEquipSlotObject();
+            if (defaultEquipSlotObj != null && defaultEquipSlotObj.activeInHierarchy)
             {
-                return slots[i];
-            }
-        }
-
-        return null;
-    }
-
-    private static RectTransform FindBibleSlotRect(int bibleItemId)
-    {
-        BibleSlot slot = FindBibleSlot(bibleItemId);
-        return slot != null ? slot.GetComponent<RectTransform>() : null;
-    }
-
-    private static void CollectBibleEquipSlotRects(List<RectTransform> buffer)
-    {
-        buffer.Clear();
-        if (Inventory.Instance == null || Inventory.Instance.bibleEquipSlots == null)
-        {
-            return;
-        }
-
-        BibleEquipSlot[] slots = Inventory.Instance.bibleEquipSlots;
-        for (int i = 0; i < slots.Length; i++)
-        {
-            if (slots[i] == null) continue;
-            RectTransform rt = slots[i].GetComponent<RectTransform>();
-            if (rt != null)
-            {
-                buffer.Add(rt);
+                EventSystem.current.SetSelectedGameObject(defaultEquipSlotObj);
             }
         }
     }

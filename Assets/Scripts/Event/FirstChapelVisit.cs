@@ -144,10 +144,8 @@ public class FirstChapelVisit : MonoBehaviour
 
         DataBase db = DataBase.Instance;
         InputManager input = InputManager.Instance;
-        Inventory inventory = Inventory.Instance;
-        Menu menu = inventory != null && inventory.menu != null
-            ? inventory.menu
-            : FindFirstObjectByType<Menu>();
+        IMenuController menuController = MenuService.Current;
+        IBibleTutorialMenuBridge bibleBridge = MenuService.BibleTutorialBridge;
         PlayerController playerController = db != null && db.playerController != null
             ? db.playerController
             : (input != null && input.pc != null ? input.pc : FindFirstObjectByType<PlayerController>());
@@ -156,7 +154,7 @@ public class FirstChapelVisit : MonoBehaviour
                               db.inventoryItems != null &&
                               db.inventoryItems.ContainsKey(BibleTutorialController.TargetBibleId);
 
-        if (db == null || input == null || inventory == null || menu == null || playerController == null || !hasTargetBible)
+        if (db == null || input == null || menuController == null || bibleBridge == null || playerController == null || !hasTargetBible)
         {
             Debug.LogWarning("[FirstChapelVisit] 바이블 튜토리얼 필수 참조가 누락되어 저장 흐름으로 안전 폴백합니다.");
             if (TutorialManager.HasInstance)
@@ -176,7 +174,7 @@ public class FirstChapelVisit : MonoBehaviour
             bibleTutorialController = gameObject.AddComponent<BibleTutorialController>();
         }
 
-        if (!bibleTutorialController.Begin(menu, playerController, OnBibleTutorialCompleted))
+        if (!bibleTutorialController.Begin(menuController, bibleBridge, playerController, OnBibleTutorialCompleted))
         {
             Debug.LogWarning("[FirstChapelVisit] 바이블 튜토리얼 시작에 실패하여 저장 흐름으로 안전 폴백합니다.");
             if (TutorialManager.HasInstance)

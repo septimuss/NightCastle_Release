@@ -1,4 +1,5 @@
 using System;
+using UI.Popups;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
@@ -8,7 +9,6 @@ public class InputManager : MonoBehaviour
 {
     [HideInInspector] public PlayerController pc;
     [HideInInspector] public Animator animator;
-    private Menu menu;
     [HideInInspector] public PlayerInput playerInput;
     [HideInInspector] public RebindUI rebindUI;
     [HideInInspector] public InputGlyphManager glyphManager;
@@ -70,7 +70,6 @@ public class InputManager : MonoBehaviour
             return;
         }
         DontDestroyOnLoad(gameObject);
-        menu = FindFirstObjectByType<Menu>();
         TryGetComponent(out playerInput);
         TryGetComponent(out rebindUI);
         glyphManager = GetComponent<InputGlyphManager>() ?? gameObject.AddComponent<InputGlyphManager>();
@@ -619,6 +618,46 @@ public class InputManager : MonoBehaviour
             animator.SetBool("cast", false);
         }
     }
+
+    public bool CanSwapWeaponNow()
+    {
+        DataBase db = DataBase.Instance;
+        if (db == null || !db.HasSubWeapon) return false;
+
+        if (IsTutorialGateActive()) return false;
+        if (MenuService.HasActiveMenu) return false;
+        if (PopupUI.HasInstance && PopupUI.Instance.IsAnyPopupActive) return false;
+        if (DialogUI.HasInstance && DialogUI.Instance.gameObject.activeInHierarchy) return false;
+        if (MapUI.HasInstance && MapUI.Instance.isMapVisible) return false;
+        if (SmithManager.IsAnyEnhanceUIActive || LaboratoryManager.IsAnyEnhanceUIActive) return false;
+
+        if (db.isPlayerDead || db.isInputBlocked) return false;
+        if (pc == null || animator == null) return false;
+
+        if (pc.dead || pc.damaged || pc.inputattack || pc.isAiming || pc.dashing ||
+            animator.GetBool("cast") || pc.castFinished)
+        {
+            return false;
+        }
+
+        if (pc.inAir || pc.airDashing || pc.doubleJumping || !pc.GetGrounded() || !animator.GetBool("grounded"))
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    public void OnWeaponSwap(InputAction.CallbackContext context)
+    {
+        TrackInputDevice(context);
+        if (!context.performed || !CanSwapWeaponNow()) return;
+
+        if (DataBase.Instance.SwapEquippedWeapon())
+        {
+            SoundManager.Instance?.PlaySound2D("confirm", 0f, false, SoundType.SFX);
+        }
+    }
     public void OnOpenMenu(InputAction.CallbackContext context)
     {
         TrackInputDevice(context);
@@ -630,10 +669,10 @@ public class InputManager : MonoBehaviour
                 return;
             }
 
-            if (menu == null) menu = FindFirstObjectByType<Menu>();
-            if (menu != null)
+            IMenuController menuCtrl = MenuService.Current;
+            if (menuCtrl != null)
             {
-                menu.OpenMenu();
+                menuCtrl.OpenMenu();
             }
         }
     }
@@ -757,21 +796,21 @@ public class InputManager : MonoBehaviour
                     return;
                 }
 
-                if (menu == null) menu = FindFirstObjectByType<Menu>();
-                if (menu != null)
+                IMenuController menuCtrl = MenuService.Current;
+                if (menuCtrl != null)
                 {
-                    if (menu.inSubMenu)
+                    if (menuCtrl.IsInSubMenu)
                     {
                         if (gate.CanOutSubMenu())
                         {
-                            menu.OutSubMenu();
+                            menuCtrl.ExitSubMenu();
                         }
                     }
-                    else if (menu.inMenu)
+                    else if (menuCtrl.IsMenuOpen)
                     {
                         if (gate.CanCloseMenu())
                         {
-                            menu.CloseMenu();
+                            menuCtrl.CloseMenu();
                         }
                     }
                 }
@@ -793,13 +832,17 @@ public class InputManager : MonoBehaviour
                 return;
             }
             // 기존 메뉴 cancel 로직
-            if (menu.inSubMenu)
+            IMenuController activeMenu = MenuService.Current;
+            if (activeMenu != null)
             {
-                menu.OutSubMenu();
-            }
-            else if (menu.inMenu)
-            {
-                menu.CloseMenu();
+                if (activeMenu.IsInSubMenu)
+                {
+                    activeMenu.ExitSubMenu();
+                }
+                else if (activeMenu.IsMenuOpen)
+                {
+                    activeMenu.CloseMenu();
+                }
             }
         }
     }

@@ -348,6 +348,15 @@ namespace ControlMap
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""WeaponSwap"",
+                    ""type"": ""Button"",
+                    ""id"": ""e4a7c8b1-92d5-4f3a-b610-7c2e9a4d5f81"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -667,6 +676,28 @@ namespace ControlMap
                     ""processors"": """",
                     ""groups"": "";GamePad"",
                     ""action"": ""Down"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""a1f3d90c-6b4e-4c28-9e71-3d8b5a2f6e10"",
+                    ""path"": ""<Keyboard>/v"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""PC;KeyBoard"",
+                    ""action"": ""WeaponSwap"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""b2e4c81d-7c5f-4d39-8f82-4e9c6b3a7f21"",
+                    ""path"": ""<Gamepad>/leftTrigger"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";GamePad"",
+                    ""action"": ""WeaponSwap"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1244,6 +1275,7 @@ namespace ControlMap
             m_Player_Down = m_Player.FindAction("Down", throwIfNotFound: true);
             m_Player_Left = m_Player.FindAction("Left", throwIfNotFound: true);
             m_Player_Right = m_Player.FindAction("Right", throwIfNotFound: true);
+            m_Player_WeaponSwap = m_Player.FindAction("WeaponSwap", throwIfNotFound: true);
             // IntroPlayer
             m_IntroPlayer = asset.FindActionMap("IntroPlayer", throwIfNotFound: true);
             m_IntroPlayer_Move = m_IntroPlayer.FindAction("Move", throwIfNotFound: true);
@@ -1475,6 +1507,7 @@ namespace ControlMap
         private readonly InputAction m_Player_Down;
         private readonly InputAction m_Player_Left;
         private readonly InputAction m_Player_Right;
+        private readonly InputAction m_Player_WeaponSwap;
         /// <summary>
         /// Provides access to input actions defined in input action map "Player".
         /// </summary>
@@ -1530,6 +1563,10 @@ namespace ControlMap
             /// Provides access to the underlying input action "Player/Right".
             /// </summary>
             public InputAction @Right => m_Wrapper.m_Player_Right;
+            /// <summary>
+            /// Provides access to the underlying input action "Player/WeaponSwap".
+            /// </summary>
+            public InputAction @WeaponSwap => m_Wrapper.m_Player_WeaponSwap;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -1589,6 +1626,9 @@ namespace ControlMap
                 @Right.started += instance.OnRight;
                 @Right.performed += instance.OnRight;
                 @Right.canceled += instance.OnRight;
+                @WeaponSwap.started += instance.OnWeaponSwap;
+                @WeaponSwap.performed += instance.OnWeaponSwap;
+                @WeaponSwap.canceled += instance.OnWeaponSwap;
             }
 
             /// <summary>
@@ -1633,6 +1673,9 @@ namespace ControlMap
                 @Right.started -= instance.OnRight;
                 @Right.performed -= instance.OnRight;
                 @Right.canceled -= instance.OnRight;
+                @WeaponSwap.started -= instance.OnWeaponSwap;
+                @WeaponSwap.performed -= instance.OnWeaponSwap;
+                @WeaponSwap.canceled -= instance.OnWeaponSwap;
             }
 
             /// <summary>
@@ -2192,6 +2235,13 @@ namespace ControlMap
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnRight(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "WeaponSwap" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnWeaponSwap(InputAction.CallbackContext context);
         }
         /// <summary>
         /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "IntroPlayer" which allows adding and removing callbacks.

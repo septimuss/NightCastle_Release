@@ -208,3 +208,14 @@ Index|Enum|EN|JP|KR|CHT|CHS
 3048|BTN_GAMEPAD_SET|||게임패드 세팅||
 2068|TXT_DIFFICULTY_SELECT|||난이도를 선택하세요.||
 2073|TXT_CHAPEL_TOP|CHAPEL|CHAPEL|예배당||
+4008|LABEL_MENU_TITLE|MENU|メニュー|메뉴|選單|菜单
+4009|LABEL_MAIN_WEAPON|MAIN|メイン|주무기|主武器|主武器
+4010|LABEL_SUB_WEAPON|SUB|サブ|보조무기|副武器|副武器
+4011|LABEL_COST|SP Cost|消費SP|소모 SP|消耗 SP|消耗 SP
+4012|LABEL_DAMAGE_RATIO|Damage|威力倍率|피해 배율|傷害倍率|伤害倍率
+4013|LABEL_HP_RECOVERY|HP Heal|HP回復|HP 회복|HP 回復|HP 恢复
+4014|LABEL_SP_RECOVERY|SP Heal|SP回復|SP 회복|SP 回復|SP 恢复
+4015|LABEL_DURATION|Duration|持続時間|지속 시간|持續時間|持续时间
+4016|LABEL_TICK|Interval|発動間隔|발동 주기|觸發間隔|触发间隔
+4017|TXT_MENU_WEAPON_HELP|Select a slot to equip the weapon.|武器を装備するスロットを選択してください。|무기를 장착할 슬롯을 선택하세요.|請選擇要裝備武器的欄位。|请选择要装备武器的栏位。
+4018|LABEL_KEY_WEAPON_SWAP|Swap Weapon|武器切替|무기 교체|切換武器|切换武器

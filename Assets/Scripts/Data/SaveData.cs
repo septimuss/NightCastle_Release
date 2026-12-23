@@ -107,6 +107,7 @@ public class SaveData
     public int saveCurrentSoul;
     public List<Item> saveInventoryItems;
     public Item saveEquipedWeapon;
+    public Item saveSubWeapon; // Missing in older saves: null (미장착)
     public Item[] saveEquipedBible;
     public Magic[] saveCurrentMagic;
     public CurrentTime saveCurrentTime;

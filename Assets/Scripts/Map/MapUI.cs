@@ -9,6 +9,8 @@ public class MapUI : MonoBehaviour
     #region Singleton
     private static MapUI instance;
 
+    public static bool HasInstance => instance != null;
+
     public static MapUI Instance
     {
         get

@@ -112,18 +112,12 @@ public class TutorialTrigger : MonoBehaviour
             return true;
         }
 
-        PopupUI activePopup = FindFirstObjectByType<PopupUI>();
-        if (activePopup != null &&
-            ((activePopup.messagePopup != null && activePopup.messagePopup.activeInHierarchy) ||
-             (activePopup.selectPopup != null && activePopup.selectPopup.activeInHierarchy)))
+        if (PopupUI.HasInstance && PopupUI.Instance.IsAnyPopupActive)
         {
             return true;
         }
 
-        Inventory activeInventory = FindFirstObjectByType<Inventory>();
-        if (activeInventory != null &&
-            activeInventory.menu != null &&
-            (activeInventory.menu.inMenu || activeInventory.menu.inSubMenu))
+        if (MenuService.HasActiveMenu)
         {
             return true;
         }

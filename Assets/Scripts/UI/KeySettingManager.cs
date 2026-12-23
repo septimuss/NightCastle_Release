@@ -19,6 +19,7 @@ public class KeySettingManager : MonoBehaviour
     [SerializeField] private TMP_Text menuLabel;
     [SerializeField] private TMP_Text dashLabel;
     [SerializeField] private TMP_Text mapLabel;
+    [SerializeField] private TMP_Text weaponSwapLabel;
     [SerializeField] private TMP_Text resetLabel;
     [SerializeField] private TMP_Text closeLabel;
 
@@ -55,6 +56,10 @@ public class KeySettingManager : MonoBehaviour
         menuLabel.text = menu;
         dashLabel.text = dash;
         mapLabel.text = map;
+        if (weaponSwapLabel != null)
+        {
+            weaponSwapLabel.text = MenuDetailPanel.GetLocalized("LABEL_KEY_WEAPON_SWAP", "Swap Weapon");
+        }
         resetLabel.text = reset;
         closeLabel.text = close;
     }
@@ -64,7 +69,7 @@ public class KeySettingManager : MonoBehaviour
         keySettingBox.SetActive(true);
         LabelTextSetting();
         firstBtn.Select();
-        // ÆäÀÌÁö°¡ º¸ÀÏ ¶§ ÇöÀç °ªÀ¸·Î ¶óº§ ÀüºÎ ÃÊ±âÈ­
+        // í˜ì´ì§€ê°€ ë³´ì¼ ë•Œ í˜„ì¬ ê°’ìœ¼ë¡œ ë¼ë²¨ ì „ë¶€ ì´ˆê¸°í™”
         RefreshAll();
     }
 
@@ -81,17 +86,17 @@ public class KeySettingManager : MonoBehaviour
         {
             systemMenu.OptionBtnToggle(true);
         }
-        if (Inventory.Instance != null)
+        if (MenuService.Current != null)
         {
-            Inventory.Instance.menu.inSystemMenu = false;
+            MenuService.Current.IsInSystemSubMenu = false;
         }
         string savedMsg = Parser.Instance.FindStringByEnum("TXT_KEY_SAVED");
-        // ´Ü¼ø ¸Ş½ÃÁö ÆË¾÷ È£Ãâ
+        // ë‹¨ìˆœ ë©”ì‹œì§€ íŒì—… í˜¸ì¶œ
         PopupUI.Instance
-            .PopupType(PopupType.message) // È®ÀÎ¸¸ ÀÖ´Â ¸Ş½ÃÁö ÆË¾÷
+            .PopupType(PopupType.message) // í™•ì¸ë§Œ ìˆëŠ” ë©”ì‹œì§€ íŒì—…
             .SetMessage(savedMsg)
-            .OnClose(() => { OnClosePopup(); }) // ´İÈû ÈÄ »óÅÂ ÃÊ±âÈ­
-            .Show(); // ³»ºÎ¿¡¼­ InputManager.Instance.SwitchActionMap("UI") È£ÃâµÊ
+            .OnClose(() => { OnClosePopup(); }) // ë‹«í˜ í›„ ìƒíƒœ ì´ˆê¸°í™”
+            .Show(); // ë‚´ë¶€ì—ì„œ InputManager.Instance.SwitchActionMap("UI") í˜¸ì¶œë¨
         keySettingBox.SetActive(false);
     }
     private void OnClosePopup()

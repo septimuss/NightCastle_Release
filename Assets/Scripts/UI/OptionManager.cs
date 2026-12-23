@@ -311,10 +311,10 @@ public class OptionManager : MonoBehaviour
         }
         startBtn.Select();
         configBox.SetActive(false);
-        if (Inventory.Instance != null)
+        if (MenuService.Current != null)
         {
-            Inventory.Instance.menu.StringParsing();
-            Inventory.Instance.menu.inSystemMenu = false;
+            MenuService.Current.RefreshLocalization();
+            MenuService.Current.IsInSystemSubMenu = false;
         }
     }
 
