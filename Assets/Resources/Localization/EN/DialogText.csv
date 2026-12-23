@@ -261,13 +261,16 @@ Index|GroupID|CharacterID|Emotion|Text
 3012|3010|901|normal|Why don’t you stop for today, rest, and continue exploring tomorrow when you’re stronger?
 3021|3020|901|normal|
 3031|3030|901|normal|
-3032|3030|902|normal|
 3041|3040|901|normal|
-3042|3040|901|normal|
+3042|3040|902|normal|
 3051|3050|901|normal|
 3052|3050|901|normal|
-3061|3060|901|normal|Finally, my last day in this castle...
-3062|3060|901|normal|Let's give it our all until the very end, with no regrets!
+3061|3060|901|normal|
+3062|3060|901|normal|
+3071|3070|901|normal|
+3072|3070|901|normal|
+3081|3080|901|normal|Finally, my last day in this castle...
+3082|3080|901|normal|Let's give it our all until the very end, with no regrets!
 3101|3100|101|normal|What are you doing here?
 3102|3100|901|normal|You are... Enoch Lestard?
 3103|3100|901|normal|So Rebecca finally came to visit us!
@@ -295,8 +298,10 @@ Index|GroupID|CharacterID|Emotion|Text
 3352|3350|901|normal|
 3361|3360|901|normal|
 3362|3360|901|normal|
-4001|4000|902|normal|Which weapon are you planning to upgrade this time?
-4011|4010|902|normal|Each weapon has different characteristics, so think carefully before deciding.
+4001|4000|902|normal|
+4011|4010|902|normal|
+4021|4020|902|normal|
+4022|4020|902|normal|
 4101|4100|101|normal|Are you the forgemaster Serene? / I heard about you from Venka.
 4102|4100|902|normal|Ah… Venka is safe as well? / Thank you, O God.
 4103|4100|101|normal|I am Enoch Lestard, here to investigate the castle.
@@ -314,9 +319,23 @@ Index|GroupID|CharacterID|Emotion|Text
 4301|4300|902|normal|The higher a weapon’s level gets, the more Souls it takes to upgrade.
 4302|4300|902|normal|But the amount its attack power increases stays the same.
 4303|4300|902|normal|So focusing on a single weapon is inefficient./It’s better to raise the levels of various weapons.
-4311|4310|902|normal|weapon level 5 test
+4311|4310|902|normal|
+4312|4310|902|normal|
+4321|4320|902|normal|
+4322|4320|902|normal|
+4331|4330|902|normal|
+4332|4330|902|normal|
+4341|4340|902|normal|
+4342|4340|902|normal|
+4351|4350|902|normal|
+4352|4350|902|normal|
+4361|4360|101|normal|
+4362|4360|902|normal|
+4363|4360|902|normal|
+4364|4360|101|normal|
+4365|4360|902|normal|
+4401|4400|902|normal|
 5001|5000|903|normal|Hmm… that Bible is truly interesting. / Could you let me see it for a moment?
-5011|5010|903|normal|This castle is truly a dreadful place. / Let’s finish whatever mission you’ve got and get out.
 5101|5100|903|normal|Whoa there, you, sir knight. / Mind giving me a hand?
 5102|5100|101|normal|Are you Rashid? / Why did you come all the way to such a dangerous place?
 5103|5100|903|normal|I was trying to look into the golems around here… / and before long I was cornered.
@@ -335,6 +354,7 @@ Index|GroupID|CharacterID|Emotion|Text
 5351|5350|903|normal|It’s your only means of healing, so you’d do well to strengthen it properly, sir knight.
 5352|5350|903|normal|In the case of Immolation, upgrading it grants a larger attack power increase when activated.
 5353|5350|903|normal|It lowers your defense, so there is risk, but if you’re confident in your skill, it’s an appealing Bible.
+5401|5400|903|normal|This castle is truly a dreadful place. / Let’s finish whatever mission you’ve got and get out.
 6001|6000|306|normal|Oh… knight of the God-King. / All is already too late.
 6002|6000|306|normal|Return to whence you came.
 6101|6100|306|normal|M-my… my daughter… / D-don’t you lay a hand on her!
@@ -372,3 +392,7 @@ Index|GroupID|CharacterID|Emotion|Text
 7302|7300|305|normal|You humans must not stand still.
 7303|7300|305|normal|At the end of that journey, we shall meet again.
 7304|7300|305|normal|Until then, please…
+5011|5010|903|normal|
+5012|5010|903|normal|
+5021|5020|102|normal|
+5022|5020|903|normal|

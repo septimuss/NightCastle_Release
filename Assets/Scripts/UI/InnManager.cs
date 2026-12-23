@@ -28,7 +28,6 @@ public class InnManager : MonoBehaviour
     [SerializeField] private int first;
     [SerializeField] private int hello;
     [SerializeField] private int bye;
-    [SerializeField] private int last;
 
     private string popupString;
     private int pendingSaveSlot;
@@ -49,15 +48,7 @@ public class InnManager : MonoBehaviour
         var interaction = DataBase.Instance.interactions.Find(x => x.id == first);
         if (interaction != null)
         {
-            if (WorldTime.WorldTime.Instance.LastdayCheck())
-            {
-                StartCoroutine(WaitForDialog(waitDuration, last, InitShop));
-            }
-            else
-            {
-                StartCoroutine(WaitForDialog(waitDuration, hello, InitShop));
-            }
-
+            StartCoroutine(WaitForDialog(waitDuration, hello, InitShop));
         }
         else
         {
