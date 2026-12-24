@@ -17,7 +17,7 @@ public class StatusEffect
 {
     public EffectType effectType;
     public float duration;
-    public float tickInterval; // »õ·Î¿î ¼Ó¼º
+    public float tickInterval; // ìƒˆë¡œìš´ ì†ì„±
     public Action onStart;
     public Action onTick;
     public Action onEnd;
@@ -51,14 +51,14 @@ public class StatusEffect
 
         if (tickInterval > 0f && tickTimer >= tickInterval)
         {
-            tickTimer -= tickInterval; // ´©ÀûµÈ ½Ã°£ Ã³¸®
+            tickTimer -= tickInterval; // ëˆ„ì ëœ ì‹œê°„ ì²˜ë¦¬
             onTick?.Invoke();
         }
 
         if (remainingTime <= 0f)
         {
             onEnd?.Invoke();
-            return true; // Á¾·áµÊ
+            return true; // ì¢…ë£Œë¨
         }
 
         return false;
@@ -70,15 +70,17 @@ public class EffectManager : MonoBehaviour
 {
     private List<StatusEffect> activeEffects = new List<StatusEffect>();
 
+    public int ActiveEffectCount => activeEffects.Count;
+
     public void AddEffect(StatusEffect effect)
     {
         effect.onStart?.Invoke();
         activeEffects.Add(effect);
-        if (InGameUIManager.Instance != null && effect.effectType == EffectType.Heal)
+        if (InGameUIManager.HasInstance && InGameUIManager.Instance != null && effect.effectType == EffectType.Heal)
         {
             InGameUIManager.Instance.ShowRegeneIcon(true);
         }
-        if (InGameUIManager.Instance != null && effect.effectType == EffectType.RiskBoost)
+        if (InGameUIManager.HasInstance && InGameUIManager.Instance != null && effect.effectType == EffectType.RiskBoost)
         {
             InGameUIManager.Instance.ShowExileIcon(true);
         }
@@ -87,6 +89,21 @@ public class EffectManager : MonoBehaviour
     public bool HasEffect(EffectType type)
     {
         return activeEffects.Exists(e => e.effectType == type);
+    }
+
+    public bool TryGetEffect(EffectType type, out StatusEffect effect)
+    {
+        for (int i = 0; i < activeEffects.Count; i++)
+        {
+            if (activeEffects[i].effectType == type)
+            {
+                effect = activeEffects[i];
+                return true;
+            }
+        }
+
+        effect = null;
+        return false;
     }
 
     public void RemoveEffect(EffectType type)
@@ -101,15 +118,19 @@ public class EffectManager : MonoBehaviour
         }
     }
 
-    void Update()
+    public void AdvanceEffects(float deltaTime)
     {
-        float dt = Time.deltaTime;
         for (int i = activeEffects.Count - 1; i >= 0; i--)
         {
-            if (activeEffects[i].Update(dt))
+            if (activeEffects[i].Update(deltaTime))
             {
                 activeEffects.RemoveAt(i);
             }
         }
+    }
+
+    void Update()
+    {
+        AdvanceEffects(Time.deltaTime);
     }
 }

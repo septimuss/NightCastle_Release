@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -10,21 +11,21 @@ public class OrbitProjectile : MonoBehaviour
     [SerializeField][Range(1, 8)] private int projectileCount = 4;
     [SerializeField] private float radius = 2f;
     [SerializeField] private float rotateSpeed = 90f; // degree per second
-    [SerializeField] private bool clockwise = true; // È¸Àü ¹æÇâ °íÁ¤
+    [SerializeField] private bool clockwise = true; // íšŒì „ ë°©í–¥ ê³ ì •
 
     private List<GameObject> orbitProjectiles = new List<GameObject>();
     private float currentAngle = 0f;
     private bool isActive = false;
 
-    // Ä³½Ì¿ë º¯¼öµé
+    // ìºì‹±ìš© ë³€ìˆ˜ë“¤
     private Vector3 reusableOffset = Vector3.zero;
     private float[] preCalculatedAngles;
     private int nullCheckCounter = 0;
-    private const int NULL_CHECK_INTERVAL = 10; // 10ÇÁ·¹ÀÓ¸¶´Ù Ã¼Å©
+    private const int NULL_CHECK_INTERVAL = 10; // 10í”„ë ˆì„ë§ˆë‹¤ ì²´í¬
 
     private void Start()
     {
-        // °¢µµ ¹Ì¸® °è»ê
+        // ê°ë„ ë¯¸ë¦¬ ê³„ì‚°
         PreCalculateAngles();
     }
     private void PreCalculateAngles()
@@ -39,21 +40,35 @@ public class OrbitProjectile : MonoBehaviour
 
     public void ActiveBarrier(int power)
     {
-        // ±âÁ¸ projectileµé Á¦°Å
+        TryActiveBarrier(power, null);
+    }
+
+    public virtual bool TryActiveBarrier(int power, Action<ProjectileController> onProjectileSpawned = null)
+    {
+        // íƒ€ê²Ÿ ë˜ëŠ” í’€ì´ ì—†ìœ¼ë©´ ê¸°ì¡´ ìƒíƒœë¥¼ ìœ ì§€í•œ ì±„ ì‹¤íŒ¨ ë°˜í™˜
+        if (target == null || ObjectPoolManager.instance == null || !ObjectPoolManager.instance.HasPool(projectilePrefabName))
+        {
+            return false;
+        }
+
+        if (preCalculatedAngles == null || preCalculatedAngles.Length != projectileCount)
+        {
+            PreCalculateAngles();
+        }
+
+        // ê¸°ì¡´ projectileë“¤ ì œê±°
         ClearProjectiles();
 
-        // Å¸°ÙÀÌ ¾øÀ¸¸é ¸®ÅÏ
-        if (target == null) return;
-
-        // »õ·Î¿î projectileµé »ı¼º
-        CreateOrbitProjectiles(power);
-        isActive = true;
+        // ìƒˆë¡œìš´ projectileë“¤ ìƒì„±
+        CreateOrbitProjectiles(power, onProjectileSpawned);
+        isActive = orbitProjectiles.Count > 0;
+        return isActive;
     }
 
     public void DisableBarrier()
     {
-        // projectileµéÀº ÀÚÃ¼ lifeTimeÀÌ³ª hitÀ¸·Î releaseµÇ¹Ç·Î 
-        // ¿©±â¼­´Â ´Ü¼øÈ÷ ºñÈ°¼ºÈ­¸¸ Ã³¸®
+        // projectileë“¤ì€ ìì²´ lifeTimeì´ë‚˜ hitìœ¼ë¡œ releaseë˜ë¯€ë¡œ 
+        // ì—¬ê¸°ì„œëŠ” ë‹¨ìˆœíˆ ë¹„í™œì„±í™”ë§Œ ì²˜ë¦¬
         isActive = false;
         orbitProjectiles.Clear();
     }
@@ -62,7 +77,7 @@ public class OrbitProjectile : MonoBehaviour
     {
         if (!isActive || target == null || orbitProjectiles.Count == 0) return;
 
-        // null Ã¼Å©¸¦ °£ÇæÀûÀ¸·Î¸¸ ¼öÇà
+        // null ì²´í¬ë¥¼ ê°„í—ì ìœ¼ë¡œë§Œ ìˆ˜í–‰
         nullCheckCounter++;
         if (nullCheckCounter >= NULL_CHECK_INTERVAL)
         {
@@ -78,53 +93,54 @@ public class OrbitProjectile : MonoBehaviour
     }
 
 
-    private void CreateOrbitProjectiles(int power)
+    private void CreateOrbitProjectiles(int power, Action<ProjectileController> onProjectileSpawned)
     {
         for (int i = 0; i < projectileCount; i++)
         {
             GameObject projectile = ObjectPoolManager.instance.GetGo(projectilePrefabName, target.position);
             if (projectile != null)
             {
-                // ProjectileController ¼³Á¤
+                // ProjectileController ì„¤ì •
                 if (projectile.TryGetComponent<ProjectileController>(out var controller))
                 {
                     controller.power = power;
+                    onProjectileSpawned?.Invoke(controller);
                 }
 
                 orbitProjectiles.Add(projectile);
             }
         }
 
-        // ÃÊ±â °¢µµ ¼³Á¤
+        // ì´ˆê¸° ê°ë„ ì„¤ì •
         currentAngle = 0f;
 
-        // ÃÊ±â À§Ä¡ ¼³Á¤
+        // ì´ˆê¸° ìœ„ì¹˜ ì„¤ì •
         //UpdateRotation();
     }
 
     private void UpdateRotation()
     {
-        // È¸Àü °¢µµ ¾÷µ¥ÀÌÆ®
+        // íšŒì „ ê°ë„ ì—…ë°ì´íŠ¸
         float speedMultiplier = clockwise ? 1f : -1f;
         currentAngle += rotateSpeed * speedMultiplier * Time.fixedDeltaTime;
         if (currentAngle >= 360f) currentAngle -= 360f;
         if (currentAngle < 0f) currentAngle += 360f;
 
-        Vector3 targetPos = target.position; // ÇÑ¹ø¸¸ ÂüÁ¶
+        Vector3 targetPos = target.position; // í•œë²ˆë§Œ ì°¸ì¡°
 
         for (int i = 0; i < orbitProjectiles.Count; i++)
         {
             GameObject projectile = orbitProjectiles[i];
             if (projectile == null) continue;
 
-            // ¹Ì¸® °è»êµÈ °¢µµ »ç¿ë
+            // ë¯¸ë¦¬ ê³„ì‚°ëœ ê°ë„ ì‚¬ìš©
             float totalAngle = (currentAngle + preCalculatedAngles[i]) * Mathf.Deg2Rad;
 
-            // ±âÁ¸ Vector3 Àç»ç¿ë
+            // ê¸°ì¡´ Vector3 ì¬ì‚¬ìš©
             reusableOffset.x = Mathf.Cos(totalAngle) * radius;
             reusableOffset.y = Mathf.Sin(totalAngle) * radius;
 
-            // Transform Á÷Á¢ ¼öÁ¤ (new Vector3 »ı¼º ¹æÁö)
+            // Transform ì§ì ‘ ìˆ˜ì • (new Vector3 ìƒì„± ë°©ì§€)
             Transform projectileTransform = projectile.transform;
             projectileTransform.position = targetPos + reusableOffset;
             projectileTransform.rotation = Quaternion.AngleAxis(totalAngle * Mathf.Rad2Deg + 90f, Vector3.forward);
@@ -154,7 +170,7 @@ public class OrbitProjectile : MonoBehaviour
                 if (orbitProjectiles[i].TryGetComponent<ProjectileController>(out var controller))
                 {
                     controller.CleanUp();
-                    // ProjectileControllerÀÇ CleanUp¿¡¼­ ReleaseObject È£ÃâµÊ
+                    // ProjectileControllerì˜ CleanUpì—ì„œ ReleaseObject í˜¸ì¶œë¨
                 }
             }
         }
@@ -163,14 +179,14 @@ public class OrbitProjectile : MonoBehaviour
 
     private void OnDestroy()
     {
-        // Destroy ½Ã¿¡¸¸ °­Á¦ Á¤¸®
+        // Destroy ì‹œì—ë§Œ ê°•ì œ ì •ë¦¬
         if (orbitProjectiles.Count > 0)
         {
             ClearProjectiles();
         }
     }
 
-    // µğ¹ö±×¿ë ±âÁî¸ğ
+    // ë””ë²„ê·¸ìš© ê¸°ì¦ˆëª¨
     private void OnDrawGizmosSelected()
     {
         if (target != null)
@@ -178,7 +194,7 @@ public class OrbitProjectile : MonoBehaviour
             Gizmos.color = Color.cyan;
             Gizmos.DrawWireSphere(target.position, radius);
 
-            // projectile À§Ä¡ Ç¥½Ã
+            // projectile ìœ„ì¹˜ í‘œì‹œ
             if (Application.isPlaying && isActive)
             {
                 float angleStep = 360f / projectileCount;

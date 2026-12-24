@@ -81,8 +81,23 @@ public class ProjectileController : PoolAble
     private float homingElapsedTime; // 유도 시작 후 경과 시간
     private bool init;
     private Quaternion initRotation;
+    private Vector3 initLocalScale = Vector3.one;
+    private float initDamageMultiplier = 1f;
+    private bool defaultsCaptured;
+    private BoxCollider2D cachedBoxCollider;
+    private Vector2 initBoxColliderSize;
+    private Vector2 initBoxColliderOffset;
+    private CircleCollider2D cachedCircleCollider;
+    private float initCircleColliderRadius;
+    private Vector2 initCircleColliderOffset;
+    private CapsuleCollider2D cachedCapsuleCollider;
+    private Vector2 initCapsuleColliderSize;
+    private Vector2 initCapsuleColliderOffset;
     private Coroutine spineRoutine;
     private readonly Dictionary<StatsManager, float> areaDamageTimers = new();
+    private readonly BibleProjectileRuntimeState bibleRuntimeState = new BibleProjectileRuntimeState();
+
+    public BibleProjectileRuntimeState BibleState => bibleRuntimeState;
 
     private void Awake()
     {
@@ -94,11 +109,97 @@ public class ProjectileController : PoolAble
         {
             trailRenderer = _trailRenderer;
         }
+        CaptureInitialDefaults();
+    }
+
+    public void CaptureInitialDefaults(bool force = false)
+    {
+        if (defaultsCaptured && !force)
+        {
+            CaptureMissingColliders();
+            return;
+        }
+
+        defaultsCaptured = true;
         initRotation = transform.localRotation;
+        initLocalScale = transform.localScale;
+        initDamageMultiplier = damageMultiplier;
+
+        cachedBoxCollider = null;
+        cachedCircleCollider = null;
+        cachedCapsuleCollider = null;
+        CaptureMissingColliders();
+    }
+
+    private void CaptureMissingColliders()
+    {
+        if (cachedBoxCollider == null && TryGetComponent(out BoxCollider2D box))
+        {
+            cachedBoxCollider = box;
+            initBoxColliderSize = box.size;
+            initBoxColliderOffset = box.offset;
+        }
+
+        if (cachedCircleCollider == null && TryGetComponent(out CircleCollider2D circle))
+        {
+            cachedCircleCollider = circle;
+            initCircleColliderRadius = circle.radius;
+            initCircleColliderOffset = circle.offset;
+        }
+
+        if (cachedCapsuleCollider == null && TryGetComponent(out CapsuleCollider2D capsule))
+        {
+            cachedCapsuleCollider = capsule;
+            initCapsuleColliderSize = capsule.size;
+            initCapsuleColliderOffset = capsule.offset;
+        }
+    }
+
+    public void ConfigureBibleCast(BibleCastContext context, int basePower)
+    {
+        CaptureInitialDefaults();
+        ResetBibleRuntimeState();
+        bibleRuntimeState.CopyFrom(context, basePower);
+        if (gameObject.activeSelf)
+        {
+            init = true;
+        }
+    }
+
+    public void ResetBibleRuntimeState()
+    {
+        CaptureInitialDefaults();
+
+        damageMultiplier = initDamageMultiplier;
+        transform.localScale = initLocalScale;
+
+        if (cachedBoxCollider != null)
+        {
+            cachedBoxCollider.size = initBoxColliderSize;
+            cachedBoxCollider.offset = initBoxColliderOffset;
+        }
+
+        if (cachedCircleCollider != null)
+        {
+            cachedCircleCollider.radius = initCircleColliderRadius;
+            cachedCircleCollider.offset = initCircleColliderOffset;
+        }
+
+        if (cachedCapsuleCollider != null)
+        {
+            cachedCapsuleCollider.size = initCapsuleColliderSize;
+            cachedCapsuleCollider.offset = initCapsuleColliderOffset;
+        }
+
+        target = null;
+        moveDir = Vector2.zero;
+        shootDir = 0f;
+        bibleRuntimeState.Reset();
     }
 
     private void OnEnable()
     {
+        CaptureInitialDefaults();
         init = true;
         areaDamageTimers.Clear();
 
@@ -110,6 +211,11 @@ public class ProjectileController : PoolAble
         {
             SpineProjectile();
         }
+    }
+
+    private void OnDisable()
+    {
+        ResetBibleRuntimeState();
     }
 
     private void FixedUpdate()
@@ -578,6 +684,7 @@ public class ProjectileController : PoolAble
         areaDamageTimers.Clear();
         count = 0f;
         homingElapsedTime = 0f;
+        power = 0;
         if (rigidBody != null)
         {
             rigidBody.linearVelocity = new Vector2(0f, 0f);
@@ -596,10 +703,18 @@ public class ProjectileController : PoolAble
         // 함정용 변수 초기화
         isTrapProjectile = false;
         trapDamageRatio = 0.1f;
+        ResetBibleRuntimeState();
         if (init)
         {
             init = false;
-            ReleaseObject();
+            if (Pool != null)
+            {
+                ReleaseObject();
+            }
+            else
+            {
+                gameObject.SetActive(false);
+            }
         }
     }
 }

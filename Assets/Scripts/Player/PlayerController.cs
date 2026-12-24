@@ -122,6 +122,49 @@ public class PlayerController : MonoBehaviour
     private float dashStartY;
     private RigidbodyConstraints2D savedConstraints;
 
+    private IBibleCastDataProvider bibleCastDataProviderOverride;
+    private DataBase bibleCastDataBaseOverride;
+    private Parser bibleCastParserOverride;
+    private Func<BibleCastContext, int, int> bibleCastPowerModifierOverride;
+    private RuntimeBibleCastDataProvider defaultBibleCastDataProvider;
+
+    private sealed class RuntimeBibleCastDataProvider : IBibleCastDataProvider
+    {
+        private readonly PlayerController owner;
+
+        public RuntimeBibleCastDataProvider(PlayerController owner)
+        {
+            this.owner = owner;
+        }
+
+        public int GetBibleLevel(int magicId)
+        {
+            DataBase db = owner.GetActiveDataBase();
+            return db != null ? db.GetBibleLevel(magicId) : BibleAbilityResolver.MinBibleLevel;
+        }
+
+        public bool TryGetMagic(int magicId, int level, out Magic magic)
+        {
+            Parser parser = owner.GetActiveParser();
+            if (parser != null &&
+                parser.magicsDict != null &&
+                parser.magicsDict.TryGetValue((magicId, level), out magic) &&
+                magic != null)
+            {
+                return true;
+            }
+
+            magic = null;
+            return false;
+        }
+
+        public IReadOnlyDictionary<(int magicId, int unlockLevel), BibleAbilityDefinition> GetBibleAbilities()
+        {
+            Parser parser = owner.GetActiveParser();
+            return parser != null ? parser.bibleAbilitiesDict : null;
+        }
+    }
+
     private void Awake()
     {
         TryGetComponent(out body);
@@ -130,21 +173,29 @@ public class PlayerController : MonoBehaviour
         TryGetComponent(out playerBoxCollider);
         TryGetComponent(out playerCapsuleCollider);
         TryGetComponent(out lamp);
-        if (transform.GetChild(0).TryGetComponent(out Animator _animator))
+        if (transform.childCount > 0)
         {
-            animator = _animator;
-        }
-        if (transform.GetChild(0).TryGetComponent(out FXManager _effect))
-        {
-            fxManager = _effect;
-        }
-        if (transform.GetChild(0).TryGetComponent(out PlayerCombat _combat))
-        {
-            combat = _combat;
+            Transform firstChild = transform.GetChild(0);
+            if (firstChild.TryGetComponent(out Animator _animator))
+            {
+                animator = _animator;
+            }
+            if (firstChild.TryGetComponent(out FXManager _effect))
+            {
+                fxManager = _effect;
+            }
+            if (firstChild.TryGetComponent(out PlayerCombat _combat))
+            {
+                combat = _combat;
+            }
         }
         if (TryGetComponent(out ReviveController _revive))
         {
-            DataBase.Instance.reviveController = _revive;
+            DataBase db = GetActiveDataBase();
+            if (db != null)
+            {
+                db.reviveController = _revive;
+            }
         }
         // 인스펙터에서 안 넣어도 new로 초기화되어 안전
         if (platformRef == null) platformRef = new PlatformRef2D();
@@ -803,139 +854,510 @@ public class PlayerController : MonoBehaviour
         body.linearVelocity = new Vector2(gameObject.transform.localScale.x * moveSpeed * _multiply, 0f);
     }
 
+    public void SetBibleCastOverrides(
+        IBibleCastDataProvider dataProvider = null,
+        DataBase dataBaseOverride = null,
+        Parser parserOverride = null,
+        Func<BibleCastContext, int, int> powerModifier = null)
+    {
+        bibleCastDataProviderOverride = dataProvider;
+        bibleCastDataBaseOverride = dataBaseOverride;
+        bibleCastParserOverride = parserOverride;
+        bibleCastPowerModifierOverride = powerModifier;
+    }
+
+    public void ResetBibleCastOverrides()
+    {
+        bibleCastDataProviderOverride = null;
+        bibleCastDataBaseOverride = null;
+        bibleCastParserOverride = null;
+        bibleCastPowerModifierOverride = null;
+    }
+
+    public void BindBibleCastComponents(
+        StatsManager stats = null,
+        PlayerCombat playerCombat = null,
+        FXManager fx = null,
+        OrbitProjectile orbitProjectile = null,
+        GameObject castingBarObject = null,
+        GameObject[] iconObjects = null)
+    {
+        if (stats != null) statsManager = stats;
+        if (playerCombat != null) combat = playerCombat;
+        if (fx != null) fxManager = fx;
+        if (orbitProjectile != null) orbit = orbitProjectile;
+        if (castingBarObject != null) castingBar = castingBarObject;
+        if (iconObjects != null) magicIcons = iconObjects;
+    }
+
+    private DataBase GetActiveDataBase()
+    {
+        return bibleCastDataBaseOverride != null ? bibleCastDataBaseOverride : DataBase.Instance;
+    }
+
+    private Parser GetActiveParser()
+    {
+        return bibleCastParserOverride != null ? bibleCastParserOverride : Parser.Instance;
+    }
+
+    private EffectManager GetActiveEffectManager()
+    {
+        DataBase db = GetActiveDataBase();
+        return db != null ? db.effectManager : null;
+    }
+
+    private IBibleCastDataProvider GetDefaultBibleCastDataProvider()
+    {
+        if (defaultBibleCastDataProvider == null)
+        {
+            defaultBibleCastDataProvider = new RuntimeBibleCastDataProvider(this);
+        }
+
+        return defaultBibleCastDataProvider;
+    }
+
+    private static bool IsSupportedBibleMagicType(EMagicType magicType)
+    {
+        switch (magicType)
+        {
+            case EMagicType.holyray:
+            case EMagicType.heal:
+            case EMagicType.megido:
+            case EMagicType.barrier:
+            case EMagicType.bounce:
+            case EMagicType.enhance:
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    private bool HasEnoughSpForCast(int cost)
+    {
+        if (tutorialIgnoreSpCost)
+        {
+            return true;
+        }
+
+        return statsManager != null && cost < statsManager.stats.currentSp;
+    }
+
+    private bool HasBlockingDuplicateBibleEffect(EMagicType magicType)
+    {
+        EffectManager effectManager = GetActiveEffectManager();
+        if (effectManager == null)
+        {
+            return false;
+        }
+
+        switch (magicType)
+        {
+            case EMagicType.heal:
+                return effectManager.HasEffect(EffectType.Heal);
+            case EMagicType.enhance:
+                return effectManager.HasEffect(EffectType.RiskBoost);
+            default:
+                return false;
+        }
+    }
+
+    private bool HasRequiredBibleExecutionComponents(EMagicType magicType)
+    {
+        switch (magicType)
+        {
+            case EMagicType.holyray:
+            case EMagicType.megido:
+            case EMagicType.bounce:
+                return combat != null && statsManager != null;
+            case EMagicType.barrier:
+                return orbit != null && statsManager != null;
+            case EMagicType.heal:
+            case EMagicType.enhance:
+                return GetActiveDataBase() != null && GetActiveEffectManager() != null;
+            default:
+                return false;
+        }
+    }
+
+    private int ResolveEffectiveMagicPower(BibleCastContext context, int basePower)
+    {
+        if (bibleCastPowerModifierOverride != null)
+        {
+            return bibleCastPowerModifierOverride(context, basePower);
+        }
+
+        return basePower;
+    }
+
+    private static void ConfigureSpawnedBibleProjectile(
+        ProjectileController projectile,
+        BibleCastContext context,
+        int basePower)
+    {
+        if (projectile == null)
+        {
+            return;
+        }
+
+        projectile.ConfigureBibleCast(context, basePower);
+    }
+
+    public bool TryBuildBibleCastContext(int magicId, out BibleCastContext context)
+    {
+        IBibleCastDataProvider provider = bibleCastDataProviderOverride ?? GetDefaultBibleCastDataProvider();
+        return BibleAbilityResolver.TryBuildBibleCastContext(magicId, provider, out context);
+    }
+
+    public bool CanCastBibleForIcon(BibleCastContext context)
+    {
+        if (context == null)
+        {
+            return false;
+        }
+
+        return IsSupportedBibleMagicType(context.MagicType) &&
+               HasEnoughSpForCast(context.Cost) &&
+               !HasBlockingDuplicateBibleEffect(context.MagicType);
+    }
+
+    public bool CanCastBible(BibleCastContext context)
+    {
+        if (!CanCastBibleForIcon(context))
+        {
+            return false;
+        }
+
+        return HasRequiredBibleExecutionComponents(context.MagicType);
+    }
+
     public void CastingBarSwitch(bool _switch)
     {
-        if(castingBar != null)
+        if (castingBar == null)
         {
-            castingBar.SetActive(_switch);
+            return;
+        }
+
+        castingBar.SetActive(_switch);
+        if (statsManager != null)
+        {
             statsManager.SwitchResenSP(!_switch);
-            for (int i = 0; i < DataBase.Instance.currentMagic.Length; i++)
+        }
+
+        DataBase db = GetActiveDataBase();
+        if (db == null || db.currentMagic == null)
+        {
+            return;
+        }
+
+        if (castable == null || castable.Length != db.currentMagic.Length)
+        {
+            castable = new bool[db.currentMagic.Length];
+        }
+
+        for (int i = 0; i < db.currentMagic.Length; i++)
+        {
+            Magic slotMagic = db.currentMagic[i];
+            bool hasMagic = slotMagic != null && !string.IsNullOrEmpty(slotMagic.magicName);
+            bool hasIcon = magicIcons != null && i < magicIcons.Length && magicIcons[i] != null;
+
+            if (hasMagic)
             {
-                if (DataBase.Instance.currentMagic[i].magicName != null && DataBase.Instance.currentMagic[i].magicName != "")
+                if (hasIcon)
                 {
                     magicIcons[i].SetActive(true);
-                    bool enoughSp = tutorialIgnoreSpCost || (DataBase.Instance.currentMagic[i].cost < statsManager.stats.currentSp);
-                    if (enoughSp)
-                    {
-                        ShowCastableMagic(i);
-                        castable[i] = true;
-                    }
-                    else
-                    {
-                        ShowUnableCastMagic(i);
-                        castable[i] = false;
-                    }
+                }
+
+                bool canCast;
+                if (slotMagic.magicId > 0 && TryBuildBibleCastContext(slotMagic.magicId, out BibleCastContext context))
+                {
+                    canCast = CanCastBibleForIcon(context);
                 }
                 else
                 {
-                    magicIcons[i].SetActive(false);
+                    canCast = IsSupportedBibleMagicType(slotMagic.magicType) &&
+                              HasEnoughSpForCast(slotMagic.cost) &&
+                              !HasBlockingDuplicateBibleEffect(slotMagic.magicType);
+                }
+
+                if (canCast)
+                {
+                    ShowCastableMagic(i);
+                    castable[i] = true;
+                }
+                else
+                {
+                    ShowUnableCastMagic(i);
                     castable[i] = false;
                 }
             }
+            else
+            {
+                if (hasIcon)
+                {
+                    magicIcons[i].SetActive(false);
+                }
+                castable[i] = false;
+            }
         }
     }
+
     public void CheckCastableMagic()
     {
         castFinished = true;
     }
 
-    private void ShowCastableMagic(int _slot)
+    private void SetMagicIconVisual(int _slot, Color32 color)
     {
-        if(magicIcons[_slot].TryGetComponent(out Image _image))
+        if (magicIcons == null || _slot < 0 || _slot >= magicIcons.Length || magicIcons[_slot] == null)
         {
-            _image.sprite = Parser.Instance.GetSprite(DataBase.Instance.equippedBible[_slot].itemSprite, Parser.Instance.itemSprites);
-            _image.color = new Color32(255, 255, 255, 255);
+            return;
         }
-    }
-    private void ShowUnableCastMagic(int _slot)
-    {
+
         if (magicIcons[_slot].TryGetComponent(out Image _image))
         {
-            _image.sprite = Parser.Instance.GetSprite(DataBase.Instance.equippedBible[_slot].itemSprite, Parser.Instance.itemSprites);
-            _image.color = new Color32(125, 125, 125, 255);
+            DataBase db = GetActiveDataBase();
+            Parser parser = GetActiveParser();
+            if (db != null &&
+                db.equippedBible != null &&
+                _slot < db.equippedBible.Length &&
+                db.equippedBible[_slot] != null &&
+                !string.IsNullOrEmpty(db.equippedBible[_slot].itemSprite) &&
+                parser != null &&
+                parser.itemSprites != null)
+            {
+                _image.sprite = parser.GetSprite(db.equippedBible[_slot].itemSprite, parser.itemSprites);
+            }
+
+            _image.color = color;
         }
     }
+
+    private void ShowCastableMagic(int _slot)
+    {
+        SetMagicIconVisual(_slot, new Color32(255, 255, 255, 255));
+    }
+
+    private void ShowUnableCastMagic(int _slot)
+    {
+        SetMagicIconVisual(_slot, new Color32(125, 125, 125, 255));
+    }
+
     public void MagicCast(int _id)
     {
-        Magic magic;
-        int magicLevel = DataBase.Instance.GetBibleLevel(_id);
-        if (magicLevel > 10)
-            magicLevel = 10;
-        if (Parser.Instance.magicsDict.TryGetValue((_id, magicLevel), out magic))
+        TryMagicCast(_id);
+    }
+
+    public bool TryMagicCast(int _id)
+    {
+        if (!TryBuildBibleCastContext(_id, out BibleCastContext context))
         {
-            switch (magic.magicType)
+            return false;
+        }
+
+        if (!CanCastBible(context))
+        {
+            return false;
+        }
+
+        if (!TryApplyBible(context))
+        {
+            return false;
+        }
+
+        DataBase db = GetActiveDataBase();
+        if (db != null)
+        {
+            db.CalculateCurrentSp(-context.Cost);
+        }
+
+        OnMagicCastSucceeded?.Invoke(_id);
+        return true;
+    }
+
+    public bool TryApplyBible(BibleCastContext context)
+    {
+        if (context == null || !IsSupportedBibleMagicType(context.MagicType))
+        {
+            return false;
+        }
+
+        if (HasBlockingDuplicateBibleEffect(context.MagicType))
+        {
+            return false;
+        }
+
+        switch (context.MagicType)
+        {
+            case EMagicType.holyray:
             {
-                case EMagicType.holyray:
-                    // 마법 데미지는 MP를 추종
-                    int holyrayDamage = Mathf.RoundToInt(magic.damageRatio * statsManager.stats.mp);
-                    combat.SinglePositionAttack(holyrayDamage, holylayPrefabName, 0, animator.transform.parent.position);
-                    break;
-                case EMagicType.heal:
-                    // 총 회복량은 최대 HP 대비 HPRecovery 비율로 계산하고, 10틱으로 나누어 회복한다.
+                if (combat == null || statsManager == null)
+                {
+                    return false;
+                }
+
+                // 마법 데미지는 MP를 추종
+                int baseDamage = Mathf.RoundToInt(context.DamageRatio * statsManager.stats.mp);
+                int holyrayDamage = ResolveEffectiveMagicPower(context, baseDamage);
+                Vector2 spawnPosition = animator != null && animator.transform.parent != null
+                    ? (Vector2)animator.transform.parent.position
+                    : (Vector2)transform.position;
+
+                combat.SinglePositionAttack(
+                    holyrayDamage,
+                    holylayPrefabName,
+                    0,
+                    spawnPosition,
+                    null,
+                    null,
+                    projectile => ConfigureSpawnedBibleProjectile(projectile, context, holyrayDamage));
+                return true;
+            }
+
+            case EMagicType.heal:
+            {
+                DataBase db = GetActiveDataBase();
+                EffectManager effectManager = db != null ? db.effectManager : null;
+                if (db == null || effectManager == null || effectManager.HasEffect(EffectType.Heal))
+                {
+                    return false;
+                }
+
+                // 총 회복량은 최대 HP 대비 HPRecovery 비율로 계산하고, 시작 시 확정한 값을 10틱에 적용한다.
+                int healPerTick = db.HpRegene(context.HpRecovery, HealTickCount);
+                float healTickInterval = Mathf.Max(0.01f, context.Tick);
+                float healDuration = healTickInterval * HealTickCount;
+
+                if (fxManager != null)
+                {
                     fxManager.PlayFX("Fx_Heal", transform.position, attach: true);
-                    if (DataBase.Instance.effectManager.HasEffect(EffectType.Heal))
-                        break;
+                }
 
-                    int healPerTick = DataBase.Instance.HpRegene(magic.hpRecovery, HealTickCount);
-                    float healTickInterval = Mathf.Max(0.01f, magic.tick);
-                    float healDuration = healTickInterval * HealTickCount;
+                effectManager.AddEffect(new StatusEffect(
+                    EffectType.Heal,
+                    healDuration,
+                    healTickInterval,
+                    () =>
+                    {
+                        if (fxManager != null)
+                        {
+                            fxManager.CreateParticle("Regene", fxManager.fxNode, attach: true);
+                        }
+                    },
+                    () => db.CalculateCurrentHp(healPerTick),
+                    () => RegeneClear()));
+                return true;
+            }
 
-                    DataBase.Instance.effectManager.AddEffect(new StatusEffect(EffectType.Heal, healDuration, healTickInterval,
-                    () => fxManager.CreateParticle("Regene", fxManager.fxNode, attach: true),
-                    () => DataBase.Instance.CalculateCurrentHp(healPerTick),
-                    () => RegeneClear()
-                    ));
+            case EMagicType.megido:
+            {
+                if (combat == null || statsManager == null)
+                {
+                    return false;
+                }
 
-                    break;
-                case EMagicType.megido:
-                    int megidoDamage = Mathf.RoundToInt(magic.damageRatio * statsManager.stats.mp);
-                    combat.RangeAttack(1, megidoDamage, dir, 1f, 0f);
-                    combat.RangeAttack(2, megidoDamage, dir * -1, 1f, 0f);
-                    break;
-                case EMagicType.barrier:
-                    orbit.ActiveBarrier(Mathf.RoundToInt(magic.damageRatio * statsManager.stats.mp));
-                    break;
+                int baseDamage = Mathf.RoundToInt(context.DamageRatio * statsManager.stats.mp);
+                int megidoDamage = ResolveEffectiveMagicPower(context, baseDamage);
+                Action<ProjectileController> configureProjectile =
+                    projectile => ConfigureSpawnedBibleProjectile(projectile, context, megidoDamage);
 
-                case EMagicType.bounce:
-                    int boundDamage = Mathf.RoundToInt(magic.damageRatio * statsManager.stats.mp);
-                    float speed = 3f;
-                    combat.RangeAttack(3, boundDamage, dir, speed, speed);
-                    combat.RangeAttack(3, boundDamage, dir * -1f, speed, speed);
-                    combat.RangeAttack(3, boundDamage, dir, speed, -speed);
-                    combat.RangeAttack(3, boundDamage, dir * -1f, speed, -speed);
-                    break;
-                case EMagicType.enhance:
-                    int atk = Mathf.RoundToInt(DataBase.Instance.playerStats.atk * magic.atkRatio);
-                    int def = Mathf.RoundToInt(DataBase.Instance.playerStats.def * magic.defRatio);
+                combat.RangeAttack(1, megidoDamage, dir, 1f, 0f, configureProjectile);
+                combat.RangeAttack(2, megidoDamage, dir * -1, 1f, 0f, configureProjectile);
+                return true;
+            }
+
+            case EMagicType.barrier:
+            {
+                if (orbit == null || statsManager == null)
+                {
+                    return false;
+                }
+
+                int baseDamage = Mathf.RoundToInt(context.DamageRatio * statsManager.stats.mp);
+                int barrierDamage = ResolveEffectiveMagicPower(context, baseDamage);
+                return orbit.TryActiveBarrier(
+                    barrierDamage,
+                    projectile => ConfigureSpawnedBibleProjectile(projectile, context, barrierDamage));
+            }
+
+            case EMagicType.bounce:
+            {
+                if (combat == null || statsManager == null)
+                {
+                    return false;
+                }
+
+                int baseDamage = Mathf.RoundToInt(context.DamageRatio * statsManager.stats.mp);
+                int boundDamage = ResolveEffectiveMagicPower(context, baseDamage);
+                float speed = 3f;
+                Action<ProjectileController> configureProjectile =
+                    projectile => ConfigureSpawnedBibleProjectile(projectile, context, boundDamage);
+
+                combat.RangeAttack(3, boundDamage, dir, speed, speed, configureProjectile);
+                combat.RangeAttack(3, boundDamage, dir * -1f, speed, speed, configureProjectile);
+                combat.RangeAttack(3, boundDamage, dir, speed, -speed, configureProjectile);
+                combat.RangeAttack(3, boundDamage, dir * -1f, speed, -speed, configureProjectile);
+                return true;
+            }
+
+            case EMagicType.enhance:
+            {
+                DataBase db = GetActiveDataBase();
+                EffectManager effectManager = db != null ? db.effectManager : null;
+                if (db == null || effectManager == null || effectManager.HasEffect(EffectType.RiskBoost))
+                {
+                    return false;
+                }
+
+                int atk = Mathf.RoundToInt(db.playerStats.atk * context.AtkRatio);
+                int def = Mathf.RoundToInt(db.playerStats.def * context.DefRatio);
+                float duration = context.Duration;
+                float tick = context.Tick;
+
+                if (fxManager != null)
+                {
                     fxManager.PlayFX("Fx_Exile", transform.position, attach: true);
-                    if (DataBase.Instance.effectManager.HasEffect(EffectType.RiskBoost))
-                        break;
-                    DataBase.Instance.effectManager.AddEffect(new StatusEffect(EffectType.RiskBoost, magic.duration, magic.tick,
+                }
+
+                effectManager.AddEffect(new StatusEffect(
+                    EffectType.RiskBoost,
+                    duration,
+                    tick,
                     () => EnhanceCacurate(atk, -def),
                     null,
-                    () => EnhanceCacurate(-atk, def)
-                    ));
-                    break;
+                    () => EnhanceCacurate(-atk, def)));
+                return true;
             }
-            DataBase.Instance.CalculateCurrentSp(-magic.cost);
-            OnMagicCastSucceeded?.Invoke(_id);
+
+            default:
+                return false;
         }
     }
+
     private void RegeneClear()
     {
-        if (InGameUIManager.Instance != null)
+        if (InGameUIManager.HasInstance && InGameUIManager.Instance != null)
         {
             InGameUIManager.Instance.ShowRegeneIcon(false);
         }
-        fxManager.Clear();
+
+        if (fxManager != null)
+        {
+            fxManager.Clear();
+        }
     }
+
     private void EnhanceCacurate(int _atk, int _def)
     {
-        DataBase.Instance.CalculateAtk(_atk);
-        DataBase.Instance.CalculateDef(_def);
+        DataBase db = GetActiveDataBase();
+        if (db != null)
+        {
+            db.CalculateAtk(_atk);
+            db.CalculateDef(_def);
+        }
+
         if (_atk < 0)
         {
-            if (InGameUIManager.Instance != null)
+            if (InGameUIManager.HasInstance && InGameUIManager.Instance != null)
             {
                 InGameUIManager.Instance.ShowExileIcon(false);
             }

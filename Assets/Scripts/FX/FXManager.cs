@@ -38,6 +38,10 @@ public class FXManager : MonoBehaviour
                 mpb = new MaterialPropertyBlock();
             }
         }
+        if (spriteRenderer == null)
+        {
+            return;
+        }
         spriteRenderer.GetPropertyBlock(mpb);
         mpb.SetFloat("_HitEffectGlow", 0f);
         mpb.SetFloat("_HitEffectBlend", 0f);
@@ -112,7 +116,7 @@ public class FXManager : MonoBehaviour
     /// - facingRef: localScale.x를 참조할 transform
     /// 반환: 생성된 FX GameObject
     /// </summary>
-    public GameObject PlayFX(
+    public virtual GameObject PlayFX(
     string prefabName,
     Vector3 worldPos,
     bool attach = false,
@@ -218,7 +222,7 @@ public class FXManager : MonoBehaviour
     /// - matchRotation: 부모 회전과 일치시킬지
     /// 반환: 생성된 FX GameObject
     /// </summary>
-    public GameObject CreateParticle(
+    public virtual GameObject CreateParticle(
         string name,
         Transform node = null,
         bool attach = false,
@@ -296,7 +300,7 @@ public class FXManager : MonoBehaviour
     /// 이 매니저가 생성한 FX 전부 정리.
     /// (자동 수명으로 비활성화된 항목도 포함, 종료 후 트래킹 클리어)
     /// </summary>
-    public void Clear()
+    public virtual void Clear()
     {
         if (_spawnedFX.Count == 0) return;
 

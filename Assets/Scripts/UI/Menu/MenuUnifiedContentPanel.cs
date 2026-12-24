@@ -16,17 +16,17 @@ public class MenuUnifiedContentPanel : MonoBehaviour
 
     private const float WeaponGridHeight = 330f;
     private const int WeaponColumns = 5;
-    private static readonly Vector2 WeaponCellSize = new Vector2(150f, 150f);
+    private static readonly Vector2 WeaponCellSize = new Vector2(144f, 144f);
     private static readonly Vector2 WeaponSpacing = new Vector2(32f, 24f);
 
     private const float BibleGridHeight = 350f;
     private const int BibleColumns = 5;
-    private static readonly Vector2 BibleCellSize = new Vector2(132f, 132f);
+    private static readonly Vector2 BibleCellSize = new Vector2(144f, 144f);
     private static readonly Vector2 BibleSpacing = new Vector2(36f, 22f);
 
     private const float StoneGridHeight = 896f;
     private const int StoneColumns = 4;
-    private static readonly Vector2 StoneCellSize = new Vector2(160f, 160f);
+    private static readonly Vector2 StoneCellSize = new Vector2(144f, 144f);
     private static readonly Vector2 StoneSpacing = new Vector2(64f, 56f);
 
     [Header("Shared Grid")]

@@ -236,7 +236,7 @@ namespace ControlMap
                 {
                     ""name"": """",
                     ""id"": ""33a1547d-28a3-4453-90b3-91f1d68e2ddd"",
-                    ""path"": ""<Keyboard>/space"",
+                    ""path"": ""<Keyboard>/x"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": "";KeyBoard"",
@@ -1199,7 +1199,7 @@ namespace ControlMap
                 {
                     ""name"": """",
                     ""id"": ""9ff2491e-7cdb-4f1f-b6c5-eef931fb53c0"",
-                    ""path"": ""<Keyboard>/space"",
+                    ""path"": ""<Keyboard>/x"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": "";KeyBoard"",

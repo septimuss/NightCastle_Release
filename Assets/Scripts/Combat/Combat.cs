@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -132,21 +133,49 @@ public class Combat : MonoBehaviour
 
     public virtual void RangeAttack(int _id, int _damage, float _dir, float _x, float _y)
     {
+        RangeAttack(_id, _damage, _dir, _x, _y, null);
+    }
+
+    public virtual void RangeAttack(
+        int _id,
+        int _damage,
+        float _dir,
+        float _x,
+        float _y,
+        Action<ProjectileController> onProjectileSpawned)
+    {
+        if (projectiles == null)
+        {
+            return;
+        }
+
         foreach (Projectile bullet in projectiles)
         {
-            if(bullet.id == _id)
+            if (bullet.id == _id)
             {
                 muzzles = bullet.muzzle;
                 projectileName = bullet.prefab.name;
                 foreach (Transform pos in muzzles)
                 {
                     var projectile = ObjectPoolManager.instance.GetGo(projectileName, pos.position);
-                    ProjectileController rangeWeapon = projectile.GetComponent<ProjectileController>();
-                    if (_damage == 0)
+                    if (projectile == null)
                     {
-                        _damage = statsManager.stats.atk;
+                        continue;
                     }
-                    rangeWeapon.ShootProjectile(_damage, _dir, _x, _y);
+
+                    ProjectileController rangeWeapon = projectile.GetComponent<ProjectileController>();
+                    if (rangeWeapon == null)
+                    {
+                        continue;
+                    }
+
+                    int finalDamage = _damage;
+                    if (finalDamage == 0 && statsManager != null)
+                    {
+                        finalDamage = statsManager.stats.atk;
+                    }
+                    rangeWeapon.ShootProjectile(finalDamage, _dir, _x, _y);
+                    onProjectileSpawned?.Invoke(rangeWeapon);
                 }
             }
         }
@@ -205,7 +234,13 @@ public class Combat : MonoBehaviour
         }
     }
 
-    private IEnumerator CoPreFx(int _damage, string _projectileName, string _fxName, float _dir, Vector2 _pos)
+    private IEnumerator CoPreFx(
+        int _damage,
+        string _projectileName,
+        string _fxName,
+        float _dir,
+        Vector2 _pos,
+        Action<ProjectileController> onProjectileSpawned = null)
     {
         if (_fxName != "")
         {
@@ -218,16 +253,26 @@ public class Combat : MonoBehaviour
             yield return new WaitForSeconds(fx.lifeTime);
         }
         var projectile = ObjectPoolManager.instance.GetGo(_projectileName, _pos);
+        if (projectile == null)
+        {
+            yield break;
+        }
         if (_dir != 0f)
         {
             projectile.transform.localScale = new Vector2(_dir, projectile.transform.localScale.y);
         }
         ProjectileController rangeWeapon = projectile.GetComponent<ProjectileController>();
-        if (_damage == 0)
+        if (rangeWeapon == null)
         {
-            _damage = statsManager.stats.atk;
+            yield break;
         }
-        rangeWeapon.power = _damage;
+        int finalDamage = _damage;
+        if (finalDamage == 0 && statsManager != null)
+        {
+            finalDamage = statsManager.stats.atk;
+        }
+        rangeWeapon.power = finalDamage;
+        onProjectileSpawned?.Invoke(rangeWeapon);
     }
 
     public virtual void SinglePositionAttack(
@@ -239,23 +284,45 @@ public class Combat : MonoBehaviour
         Quaternion? _rot = null // ← 선택 인자 (생략 가능)
     )
     {
+        SinglePositionAttack(_damage, _projectileName, _dir, _pos, _fxName, _rot, null);
+    }
+
+    public virtual void SinglePositionAttack(
+        int _damage,
+        string _projectileName,
+        float _dir,
+        Vector2 _pos,
+        string _fxName,
+        Quaternion? _rot,
+        Action<ProjectileController> onProjectileSpawned)
+    {
         if (!string.IsNullOrEmpty(_fxName))
         {
-            StartCoroutine(CoPreFx(_damage, _projectileName, _fxName, _dir, _pos));
+            StartCoroutine(CoPreFx(_damage, _projectileName, _fxName, _dir, _pos, onProjectileSpawned));
         }
         else
         {
             // 회전: null이면 프리팹 기본 회전(풀 쪽에서 처리)
 
             var projectile = ObjectPoolManager.instance.GetGo(_projectileName, _pos, _rot);
+            if (projectile == null)
+            {
+                return;
+            }
             var rangeWeapon = projectile.GetComponent<ProjectileController>();
+            if (rangeWeapon == null)
+            {
+                return;
+            }
             if (_dir != 0f)
             {
                 projectile.transform.localScale = new Vector2(_dir, projectile.transform.localScale.y);
                 rangeWeapon.moveDir = new Vector2(projectile.transform.localScale.x, projectile.transform.localScale.y);
             }
-            if (_damage == 0) _damage = statsManager.stats.atk;
-            rangeWeapon.power = _damage;
+            int finalDamage = _damage;
+            if (finalDamage == 0 && statsManager != null) finalDamage = statsManager.stats.atk;
+            rangeWeapon.power = finalDamage;
+            onProjectileSpawned?.Invoke(rangeWeapon);
         }
     }
 
