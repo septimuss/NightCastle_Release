@@ -88,6 +88,7 @@ public class MenuUnifiedContentPanel : MonoBehaviour
         EnsureBiblePanelInitialized();
 
         currentTab = tabIndex;
+        if (currentTab == TabBible) bibleEquipPanel?.Preview(null, false);
         hoveredItem = null;
         ClearPendingWeaponState();
         pendingBibleForEquip = null;
@@ -229,6 +230,7 @@ public class MenuUnifiedContentPanel : MonoBehaviour
         else if (currentTab == TabBible && bibleEquipPanel != null)
         {
             bibleEquipPanel.RefreshDisplay();
+            if (currentTab == TabBible) bibleEquipPanel?.Preview(hoveredItem, pendingBibleForEquip != null);
         }
     }
 
@@ -270,6 +272,7 @@ public class MenuUnifiedContentPanel : MonoBehaviour
     public void RefreshBibleEquipSlots()
     {
         bibleEquipPanel?.RefreshDisplay();
+        if (currentTab == TabBible) bibleEquipPanel?.Preview(hoveredItem, pendingBibleForEquip != null);
         if (currentTab == TabBible && gameObject.activeInHierarchy)
         {
             RefreshBibleGridDisplay();
@@ -363,7 +366,7 @@ public class MenuUnifiedContentPanel : MonoBehaviour
 
                 if (isOwned)
                 {
-                    Sprite icon = GetItemSprite(parser, item);
+                    Sprite icon = MenuItemSlotView.GetItemSprite(parser, item);
                     Sprite badge = GetWeaponBadgeSprite(item.itemId, mainId, subId);
                     bool isDimmed = pendingWeaponForEquip != null && pendingWeaponForEquip.itemId == item.itemId;
                     slot.Bind(item, icon, true, badge, isDimmed, HandleSlotSelected, HandleWeaponSlotClicked);
@@ -404,7 +407,7 @@ public class MenuUnifiedContentPanel : MonoBehaviour
             {
                 Item item = i < cachedTabItems.Count ? cachedTabItems[i] : null;
                 bool isOwned = item != null && IsItemOwned(db, item.itemId);
-                Sprite icon = isOwned ? GetItemSprite(parser, item) : null;
+                Sprite icon = isOwned ? MenuItemSlotView.GetItemSprite(parser, item) : null;
 
                 slot.gameObject.SetActive(true);
                 slot.Bind(isOwned ? item : null, icon, isOwned, null, false, HandleSlotSelected, null);
@@ -447,7 +450,7 @@ public class MenuUnifiedContentPanel : MonoBehaviour
 
                 if (isOwned)
                 {
-                    Sprite icon = GetItemSprite(parser, item);
+                    Sprite icon = MenuItemSlotView.GetItemSprite(parser, item);
                     int equippedDir = FindEquippedBibleSlotIndex(db, item.itemId);
                     bool isEquipped = equippedDir >= 0;
                     Sprite badge = GetBibleBadgeSprite(equippedDir);
@@ -471,6 +474,7 @@ public class MenuUnifiedContentPanel : MonoBehaviour
 
         GridSlotNavigator.BuildNavigation(activeSelectables, BibleColumns, wrapHorizontal: true, wrapVertical: true);
         bibleEquipPanel?.RefreshDisplay();
+        if (currentTab == TabBible) bibleEquipPanel?.Preview(hoveredItem, pendingBibleForEquip != null);
         ForceRebuildGrid();
     }
 
@@ -490,7 +494,7 @@ public class MenuUnifiedContentPanel : MonoBehaviour
             }
 
             Item item = slot.BoundItem;
-            Sprite icon = GetItemSprite(parser, item);
+            Sprite icon = MenuItemSlotView.GetItemSprite(parser, item);
             Sprite badge = GetWeaponBadgeSprite(item.itemId, mainId, subId);
             bool isDimmed = pendingWeaponForEquip != null && pendingWeaponForEquip.itemId == item.itemId;
             slot.Bind(item, icon, true, badge, isDimmed, HandleSlotSelected, HandleWeaponSlotClicked);
@@ -517,7 +521,7 @@ public class MenuUnifiedContentPanel : MonoBehaviour
             }
 
             Item item = slot.BoundItem;
-            Sprite icon = GetItemSprite(parser, item);
+            Sprite icon = MenuItemSlotView.GetItemSprite(parser, item);
             int equippedDir = FindEquippedBibleSlotIndex(db, item.itemId);
             bool isEquipped = equippedDir >= 0;
             Sprite badge = GetBibleBadgeSprite(equippedDir);
@@ -527,6 +531,7 @@ public class MenuUnifiedContentPanel : MonoBehaviour
         }
 
         bibleEquipPanel?.RefreshDisplay();
+        if (currentTab == TabBible) bibleEquipPanel?.Preview(hoveredItem, pendingBibleForEquip != null);
     }
 
     private void HandleSlotSelected(MenuItemSlotView slot)
@@ -537,6 +542,7 @@ public class MenuUnifiedContentPanel : MonoBehaviour
         }
 
         hoveredItem = slot.IsOwned ? slot.BoundItem : null;
+        if (currentTab == TabBible) bibleEquipPanel?.Preview(hoveredItem, pendingBibleForEquip != null);
 
         if (hoveredItem != null)
         {
@@ -711,6 +717,7 @@ public class MenuUnifiedContentPanel : MonoBehaviour
 
         pendingBibleForEquip = clickedBible;
         pendingBibleSlotView = slot;
+        bibleEquipPanel?.Preview(clickedBible, true);
         slot.SetDimmed(true);
 
         SoundManager.Instance?.PlaySound2D("confirm", 0f, false, SoundType.SFX);
@@ -765,6 +772,7 @@ public class MenuUnifiedContentPanel : MonoBehaviour
 
         hoveredItem = itemToEquip;
         detailPanel?.ShowItem(itemToEquip);
+        bibleEquipPanel?.Preview(itemToEquip, false);
         OnBibleEquipped?.Invoke(slotIndex, itemToEquip.itemId);
     }
 
@@ -973,16 +981,6 @@ public class MenuUnifiedContentPanel : MonoBehaviour
         }
 
         return -1;
-    }
-
-    private static Sprite GetItemSprite(Parser parser, Item item)
-    {
-        if (parser == null || parser.itemSprites == null || item == null || string.IsNullOrEmpty(item.itemSprite))
-        {
-            return null;
-        }
-
-        return parser.GetSprite(item.itemSprite, parser.itemSprites);
     }
 
     private static void SetEventSystemSelection(GameObject target)

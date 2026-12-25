@@ -37,12 +37,77 @@ public class BibleEquipPanel : MonoBehaviour
         bound = true;
     }
 
+    private Item preview;
+    private bool choosingDirection;
+    private bool tutorial;
+    private bool expanded;
+    private float extraHeight;
+
+    private static bool TutorialActive()
+    {
+        var gate = TutorialManager.ActiveInputGate;
+        return gate != null && gate.IsActive;
+    }
+
+    private void LateUpdate()
+    {
+        if (tutorial != TutorialActive()) DrawHelp();
+    }
+
+    private void OnDisable()
+    {
+        preview = null;
+        choosingDirection = false;
+        SetExpanded(false);
+    }
+
+    public void Preview(Item item, bool choosing)
+    {
+        preview = item;
+        choosingDirection = choosing;
+        DrawHelp();
+    }
+
+    private void DrawHelp()
+    {
+        tutorial = TutorialActive();
+        if (helpText == null) return;
+        string lines = "";
+        if (!tutorial && !choosingDirection && preview != null && preview.itemType == EItemType.bible)
+            lines = BibleAbilityTextFormatter.Lines(preview.itemId, DataBase.Instance.GetBibleLevel(preview.itemId));
+        helpText.enableAutoSizing = false;
+        helpText.fontSize = 57f;
+        helpText.richText = true;
+        helpText.raycastTarget = false;
+        helpText.text = lines.Length == 0
+            ? MenuDetailPanel.GetLocalized("TXT_MENU_BIBLE_HELP", "Attach the Bible to a directional key slot.")
+            : lines;
+        SetExpanded(lines.Contains("\n"));
+    }
+
+    // Preserve the bottom edge. Only move the lower slot when the designed
+    // footer does not already reserve two lines. Up, Right, Down, Left.
+    private void SetExpanded(bool value)
+    {
+        if (expanded == value || helpText == null) return;
+        var rect = helpText.rectTransform;
+        if (value)
+            extraHeight = Mathf.Max(0f, helpText.GetPreferredValues("Ag\nAg").y + 8f - rect.rect.height);
+        float delta = value ? extraHeight : -extraHeight;
+        rect.offsetMax += Vector2.up * delta;
+        if (directionButtons != null && directionButtons.Length == 4)
+        {
+            for (int i = 1; i < 4; i++)
+                if (directionButtons[i] != null)
+                    ((RectTransform)directionButtons[i].transform).anchoredPosition +=
+                        Vector2.up * delta * (i == 2 ? 1f : 0.5f);
+        }
+        expanded = value;
+    }
+
     public void RefreshDisplay()
     {
-        if (helpText != null)
-        {
-            helpText.text = MenuDetailPanel.GetLocalized("TXT_MENU_BIBLE_HELP", "Attach the Bible to a directional key slot.");
-        }
+        DrawHelp();
 
         DataBase db = DataBase.Instance;
         Parser parser = Parser.Instance;
