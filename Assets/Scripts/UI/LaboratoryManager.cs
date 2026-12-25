@@ -1,10 +1,13 @@
 using System;
 using System.Collections;
-using UnityEngine.EventSystems;
+using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UI.Popups;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
+using static System.Collections.Specialized.BitVector32;
 
 public class LaboratoryManager : MonoBehaviour
 {
@@ -20,9 +23,8 @@ public class LaboratoryManager : MonoBehaviour
     [SerializeField] private ShopNpcController shopNpcController;
 
     [Header("Enhancement UI")]
-    [SerializeField] private LabBibleGridPanel gridPanel;
-    [SerializeField] private LabBibleDetailPanel detailPanel;
-    [SerializeField] private RectTransform portrait;
+    [SerializeField] private Transform bibleContainer;
+    [SerializeField] private GameObject bibleButtonPrefab;
     [SerializeField] private TMP_Text currentSoulText;
 
     [Header("Dialog IDs")]
@@ -43,154 +45,30 @@ public class LaboratoryManager : MonoBehaviour
         activeInstance = null;
     }
 
-    private int selectedBibleId, selectedIndex;
+    private List<GameObject> bibleButtons = new List<GameObject>();
     private Item selectedBible;
-    private bool isPopupActive, awaitingYes;
-    private LabBiblePreviewBuilder.Preview quote;
-    private Vector2 originalPosition;
+    private int selectedBibleIndex = -1;
+    private bool isPopupActive = false;
+    private const int MaxBibleLevel = 10;
 
     private void Awake()
     {
         activeInstance = this;
-        originalPosition = portrait.anchoredPosition;
         SetupButtonTexts();
     }
 
     private void OnEnable()
     {
         activeInstance = this;
-        Parser.OnLanguageChanged += LanguageChanged;
     }
 
-    private void OnDisable()
+    private void OnDestroy()
     {
-        Parser.OnLanguageChanged -= LanguageChanged;
-        if (activeInstance == this) activeInstance = null;
-    }
-
-    private void LanguageChanged(int language)
-    {
-        SetupButtonTexts();
-        RefreshDetails();
-    }
-
-    private void ShowEnhanceUI()
-    {
-        if (isPopupActive || IsEnhanceUIActive()) return;
-        menuBox.SetActive(false);
-        portrait.anchoredPosition = originalPosition + new Vector2(-1030, -150);
-        enhanceUI.SetActive(true);
-        Rebuild(true);
-    }
-
-    private void Rebuild(bool focus)
-    {
-        var items = LabBibleGridPanel.Owned(Parser.Instance.items, DataBase.Instance.inventoryItems);
-        var slot = gridPanel.Populate(items, selectedBibleId, selectedIndex, OnSlotSelected, OnSlotClicked);
-        UpdateSoulDisplay();
-        if (slot == null)
+        if (activeInstance == this)
         {
-            selectedBible = null;
-            selectedBibleId = selectedIndex = 0;
-            if (focus && EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
-            RefreshDetails();
-            return;
+            activeInstance = null;
         }
-        SelectSlot(slot);
-        if (focus) slot.Button.Select();
     }
-
-    private void SelectSlot(MenuItemSlotView slot)
-    {
-        selectedBible = slot.BoundItem;
-        selectedBibleId = slot.BoundItemId;
-        selectedIndex = gridPanel.Reveal(slot);
-        RefreshDetails();
-    }
-
-    private void OnSlotSelected(MenuItemSlotView slot)
-    {
-        if (!isPopupActive && IsEnhanceUIActive()) SelectSlot(slot);
-    }
-
-    private static LabBiblePreviewBuilder.Preview Read(int id)
-    {
-        var db = DataBase.Instance;
-        return LabBiblePreviewBuilder.Build(id, db.GetBibleLevel(id), db.playerStats.level,
-            db.currentSoul, db.enhanceCostBible, Parser.Instance.magicsDict);
-    }
-
-    public void RefreshDetails()
-    {
-        if (IsEnhanceUIActive())
-            detailPanel.Render(selectedBible, selectedBible == null ? default : Read(selectedBibleId));
-    }
-
-    private void OnSlotClicked(MenuItemSlotView slot)
-    {
-        if (isPopupActive || !IsEnhanceUIActive() || !slot.IsOwned) return;
-        if (!DataBase.Instance.inventoryItems.ContainsKey(slot.BoundItemId)) { Rebuild(true); return; }
-        slot.Button.Select();
-        SelectSlot(slot);
-        quote = Read(slot.BoundItemId);
-        isPopupActive = true;
-        gridPanel.Lock(true);
-        canvas.interactable = false;
-        var popup = PopupUI.Instance;
-        BibleAbilityTextFormatter.ApplyStyle(popup.messagePopup);
-        BibleAbilityTextFormatter.ApplyStyle(popup.selectPopup);
-        if (!quote.CanUpgrade) { Result(quote.Reason); return; }
-
-        string question = string.Format(Parser.Instance.FindStringByEnum("TXT_LAB_LEVEL_QUESTION"), quote.Cost.ToString("N0"));
-        string extra = BibleAbilityTextFormatter.UnlockLine(quote.Id, quote.Level);
-        awaitingYes = true;
-        popup.SetCanvas(canvas).PopupType(PopupType.select)
-            .SetMessage(extra.Length == 0 ? question : question + "\n" + extra)
-            .OnYes(ConfirmEnhancement).OnNo(FinishPopup).Show();
-    }
-
-    private void ConfirmEnhancement()
-    {
-        if (!awaitingYes || !isPopupActive) return;
-        awaitingYes = false;
-        var db = DataBase.Instance;
-        var live = Read(quote.Id);
-        if (selectedBibleId != quote.Id || !db.inventoryItems.ContainsKey(quote.Id) ||
-            !LabBiblePreviewBuilder.CanConfirm(quote, live))
-        {
-            Rebuild(false);
-            Result(live.Reason ?? "LAB_CHANGED");
-            return;
-        }
-        db.CalculateSoul(-quote.Cost);
-        db.UpgradeBibleLevel(quote.Id);
-        Rebuild(false);
-        Result("TXT_LAB_RESULT_SUCCESS");
-    }
-
-    private void Result(string key)
-    {
-        PopupUI.Instance.SetCanvas(canvas).PopupType(PopupType.message)
-            .SetMessage(Parser.Instance.FindStringByEnum(key)).OnClose(FinishPopup).Show();
-    }
-
-    private void FinishPopup()
-    {
-        awaitingYes = false;
-        PopupUI.Instance.ResetPopup();
-        StartCoroutine(RestoreFocus());
-    }
-
-    private IEnumerator RestoreFocus()
-    {
-        // Wait until PopupUI has completed RestoreUIState and submit has been released for this frame.
-        yield return null;
-        canvas.interactable = true;
-        gridPanel.Lock(false);
-        isPopupActive = false;
-        if (IsEnhanceUIActive()) Rebuild(true);
-    }
-
 
     private void Start()
     {
@@ -233,7 +111,7 @@ public class LaboratoryManager : MonoBehaviour
     // enhanceUI 닫기 메서드
     public void CloseEnhanceUI()
     {
-        if (!isPopupActive) ShowMainMenu();
+        ShowMainMenu();
     }
     private void SetupButtonTexts()
     {
@@ -263,7 +141,6 @@ public class LaboratoryManager : MonoBehaviour
 
     private void ShowMainMenu()
     {
-        portrait.anchoredPosition = originalPosition;
         canvas.interactable = true;
         menuBox.SetActive(true);
         SoulPanelDisplay(true);
@@ -294,6 +171,242 @@ public class LaboratoryManager : MonoBehaviour
         StartCoroutine(WaitForDialog(1f, byeDialogId, LeaveToGame));
     }
 
+    private void ShowEnhanceUI()
+    {
+        menuBox.SetActive(false);
+        enhanceUI.SetActive(true);
+        CreateBibleButtons();
+        UpdateSoulDisplay();
+
+        // 첫 번째 바이블 버튼 선택
+        if (bibleButtons.Count > 0)
+        {
+            bibleButtons[0].GetComponent<Button>().Select();
+            selectedBibleIndex = 0;
+        }
+    }
+
+    private void CreateBibleButtons()
+    {
+        // 기존 버튼들 제거
+        ClearBibleButtons();
+
+        // 인벤토리에서 바이블 아이템만 필터링
+        var bibleItems = DataBase.Instance.inventoryItems.Values
+            .Where(item => item.itemType == EItemType.bible)
+            .ToList();
+
+        for (int i = 0; i < bibleItems.Count; i++)
+        {
+            CreateBibleButton(bibleItems[i], i);
+        }
+    }
+
+    private void CreateBibleButton(Item bible, int index)
+    {
+        GameObject buttonObj = Instantiate(bibleButtonPrefab, bibleContainer);
+        Button button = buttonObj.GetComponent<Button>();
+
+        // 네비게이션 설정
+        Navigation nav = button.navigation;
+        nav.mode = Navigation.Mode.Automatic; // 자동 네비게이션
+        button.navigation = nav;
+
+        // 바이블 정보 설정
+        SetupBibleButton(buttonObj, bible);
+
+        // 버튼 이벤트 설정
+        int capturedIndex = index;
+        button.onClick.AddListener(() => SelectBible(bible, capturedIndex));
+
+        bibleButtons.Add(buttonObj);
+    }
+
+    private void SetupBibleButton(GameObject buttonObj, Item bible)
+    {
+        // 바이블 아이콘 설정
+        Image iconImage = buttonObj.transform.Find("Icon")?.GetComponent<Image>();
+        if (iconImage != null)
+        {
+            iconImage.sprite = Parser.Instance.GetSprite(bible.itemSprite, Parser.Instance.itemSprites);
+        }
+
+        // 바이블 이름 설정
+        TMP_Text nameText = buttonObj.transform.Find("Name")?.GetComponent<TMP_Text>();
+        if (nameText != null)
+        {
+            nameText.text = Parser.Instance.FindStringByEnum(bible.itemName.ToString());
+        }
+
+        // 현재 레벨 표시
+        TMP_Text levelText = buttonObj.transform.Find("Level")?.GetComponent<TMP_Text>();
+        if (levelText != null)
+        {
+            int currentLevel = DataBase.Instance.GetBibleLevel(bible.itemId);
+            levelText.text = (currentLevel >= MaxBibleLevel) ? "Lv:MAX" : $"Lv:{currentLevel}";
+        }
+
+        // 강화 비용 표시
+        TMP_Text costText = buttonObj.transform.Find("Cost")?.GetComponent<TMP_Text>();
+        if (costText != null)
+        {
+            int currentLevel = DataBase.Instance.GetBibleLevel(bible.itemId);
+            if (currentLevel >= MaxBibleLevel)
+            {
+                costText.text = "-";
+                costText.color = Color.white;
+            }
+            else
+            {
+                int enhanceCost = CalculateEnhanceCost(bible);
+                costText.text = $"{enhanceCost}";
+                costText.color = (DataBase.Instance.currentSoul < enhanceCost) ? Color.red : Color.white;
+            }
+        }
+    }
+
+    private void SelectBible(Item bible, int index)
+    {
+        selectedBible = bible;
+        selectedBibleIndex = index;
+
+        // 선택된 바이블 하이라이트 처리
+        UpdateBibleButtonSelection();
+
+        // 강화 확인 팝업 바로 호출
+        ShowEnhanceConfirmPopup();
+    }
+    private void ShowEnhanceConfirmPopup()
+    {
+        if (selectedBible.itemId == 0) return;
+
+        int currentBibleLevel = DataBase.Instance.GetBibleLevel(selectedBible.itemId);
+        int playerLevel = DataBase.Instance.playerStats.level;
+
+        // 최대 레벨인지 체크
+        if (currentBibleLevel >= MaxBibleLevel)
+        {
+            string maxLevelMessage = Parser.Instance.FindStringByEnum("TXT_LAB_MAX_LEVEL");
+            if (string.IsNullOrEmpty(maxLevelMessage))
+                maxLevelMessage = "최대 레벨에 도달해 더 이상 레벨업할 수 없습니다.";
+
+            canvas.interactable = false;
+            isPopupActive = true;
+
+            PopupUI.Instance.SetCanvas(canvas)
+                .PopupType(PopupType.message)
+                .SetMessage(maxLevelMessage)
+                .OnClose(() => {
+                    isPopupActive = false;
+                    canvas.interactable = true;
+                    PopupUI.Instance.ResetPopup();
+                    FocusBibleButton();
+                })
+                .Show();
+            return;
+        }
+
+
+        // 에녹의 레벨을 넘는지 체크
+        if (currentBibleLevel >= playerLevel)
+        {
+            string levelLimitMessage = Parser.Instance.FindStringByEnum("TXT_LAB_LEVEL_FAIL");
+
+            canvas.interactable = false;
+            isPopupActive = true;
+
+            PopupUI.Instance.SetCanvas(canvas)
+                .PopupType(PopupType.message)
+                .SetMessage(levelLimitMessage)
+                .OnClose(() => {
+                    isPopupActive = false;
+                    canvas.interactable = true;
+                    PopupUI.Instance.ResetPopup();
+                    FocusBibleButton();
+                })
+                .Show();
+            return;
+        }
+
+        int enhanceCost = CalculateEnhanceCost(selectedBible);
+        string bibleNameText = Parser.Instance.FindStringByEnum(selectedBible.itemName.ToString());
+        var template = Parser.Instance.FindStringByEnum("TXT_LAB_LEVEL_QUESTION");
+        var message = string.Format(template, enhanceCost.ToString("N0"));
+
+        string confirmMessage = message;
+
+        canvas.interactable = false;
+        isPopupActive = true;
+
+        PopupUI.Instance.SetCanvas(canvas)
+            .PopupType(PopupType.select)
+            .SetMessage(confirmMessage)
+            .OnYes(ConfirmEnhancement)
+            .OnNo(ResetEnhanceUI)
+            .Show();
+    }
+    private void UpdateBibleButtonSelection()
+    {
+        for (int i = 0; i < bibleButtons.Count; i++)
+        {
+            Image background = bibleButtons[i].GetComponent<Image>();
+            if (i == selectedBibleIndex)
+            {
+                background.color = Color.yellow; // 선택된 아이템 하이라이트
+            }
+            else
+            {
+                background.color = Color.white;
+            }
+        }
+    }
+
+
+
+    private void ConfirmEnhancement()
+    {
+        isPopupActive = true; // 팝업 활성화
+        int enhanceCost = CalculateEnhanceCost(selectedBible);
+
+        if (DataBase.Instance.currentSoul >= enhanceCost)
+        {
+            // 소울 차감
+            DataBase.Instance.CalculateSoul(-enhanceCost);
+
+            // 바이블 레벨 상승
+            DataBase.Instance.UpgradeBibleLevel(selectedBible.itemId);
+
+            // UI 업데이트
+            UpdateSoulDisplay();
+            RefreshBibleButtons();
+
+            string successMessage = Parser.Instance.FindStringByEnum("TXT_LAB_RESULT_SUCCESS");
+            PopupUI.Instance.SetCanvas(canvas)
+                .PopupType(PopupType.message)
+                .SetMessage(successMessage)
+                .OnClose(ResetEnhanceUI)
+                .Show();
+        }
+        else
+        {
+            string failMessage = Parser.Instance.FindStringByEnum("TXT_LAB_RESULT_FAIL");
+            PopupUI.Instance.SetCanvas(canvas)
+                .PopupType(PopupType.message)
+                .SetMessage(failMessage)
+                .OnClose(ResetEnhanceUI)
+                .Show();
+        }
+    }
+
+    private void ResetEnhanceUI()
+    {
+        isPopupActive = false; // 팝업 비활성화
+        canvas.interactable = true;
+        PopupUI.Instance.ResetPopup();
+        FocusBibleButton();
+        UpdateBibleButtonSelection();
+    }
+
     private void SoulPanelDisplay(bool visible)
     {
         if (visible)
@@ -313,6 +426,38 @@ public class LaboratoryManager : MonoBehaviour
         }
     }
 
+    private void RefreshBibleButtons()
+    {
+        // 기존 버튼들의 정보만 업데이트
+        var bibleItems = DataBase.Instance.inventoryItems.Values
+            .Where(item => item.itemType == EItemType.bible)
+            .ToList();
+
+        for (int i = 0; i < bibleButtons.Count && i < bibleItems.Count; i++)
+        {
+            SetupBibleButton(bibleButtons[i], bibleItems[i]);
+        }
+    }
+
+    private void ClearBibleButtons()
+    {
+        foreach (var button in bibleButtons)
+        {
+            if (button != null)
+                Destroy(button);
+        }
+        bibleButtons.Clear();
+        selectedBible = new Item();
+        selectedBibleIndex = -1;
+    }
+
+    private int CalculateEnhanceCost(Item bible)
+    {
+        int currentLevel = DataBase.Instance.GetBibleLevel(bible.itemId);
+        // 레벨별 강화 비용 계산 (예: 레벨 * 100)
+        return currentLevel * DataBase.Instance.enhanceCostBible;
+    }
+
     private void LeaveToGame()
     {
         shopNpcController.SetTalking(false);
@@ -327,5 +472,15 @@ public class LaboratoryManager : MonoBehaviour
         InGameUIManager.Instance.UISetActive(true);
         DataBase.Instance.staminaManager.SwitchStaminaRegen(true);
         InputManager.Instance.LoadCurrentActionMap();
+    }
+    private void FocusBibleButton(int index = -1)
+    {
+        if (bibleButtons == null || bibleButtons.Count == 0) return;
+
+        int target = (index >= 0) ? index : selectedBibleIndex;
+        if (target < 0 || target >= bibleButtons.Count) target = 0;
+
+        var btn = bibleButtons[target].GetComponent<Button>();
+        if (btn != null) btn.Select();
     }
 }

@@ -97,16 +97,6 @@ public class MenuItemSlotView : MonoBehaviour, ISelectHandler, IDeselectHandler
         }
     }
 
-    internal static Sprite GetItemSprite(Parser parser, Item item)
-    {
-        if (parser == null || parser.itemSprites == null || item == null || string.IsNullOrEmpty(item.itemSprite))
-        {
-            return null;
-        }
-
-        return parser.GetSprite(item.itemSprite, parser.itemSprites);
-    }
-
     public void SetDimmed(bool isDimmed)
     {
         if (iconImage != null)

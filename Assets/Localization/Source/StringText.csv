@@ -219,29 +219,3 @@ Index|Enum|EN|JP|KR|CHT|CHS
 4016|LABEL_TICK|Interval|発動間隔|발동 주기|觸發間隔|触发间隔
 4017|TXT_MENU_WEAPON_HELP|Select a slot to equip the weapon.|武器を装備するスロットを選択してください。|무기를 장착할 슬롯을 선택하세요.|請選擇要裝備武器的欄位。|请选择要装备武器的栏位。
 4018|LABEL_KEY_WEAPON_SWAP|Swap Weapon|武器切替|무기 교체|切換武器|切换武器
-4201|BIBLE_UI_LOCKED|Locked|未解放|잠김|未解鎖|未解锁
-4202|BIBLE_UI_ACTIVE|Active|発動中|적용|已啟用|已启用
-4203|BIBLE_UI_REPLACED|Upgraded|強化済|대체됨|已升級|已升级
-4204|BIBLE_UI_UNLOCK|Unlock|解放|해금|解鎖|解锁
-4205|BIBLE_UI_COST|Souls|ソウル|필요 소울|所需靈魂|所需灵魂
-4206|BIBLE_25_L5|Clear breakable shots|破壊可能弾を消去|파괴 가능한 적탄 제거|消除可破壞敵彈|消除可破坏敌弹
-4207|BIBLE_25_L10|Beam width {0}|光柱の幅 {0}|광선 폭 {0}|光柱寬度 {0}|光柱宽度 {0}
-4208|BIBLE_26_L5|Instant heal {0} HP|HPを{0}即時回復|HP {0} 즉시 회복|立即回復{0}生命|立即恢复{0}生命
-4209|BIBLE_26_L10|Instant heal {0} HP|HPを{0}即時回復|HP {0} 즉시 회복|立即回復{0}生命|立即恢复{0}生命
-4210|BIBLE_27_L5|Power +{0} per pierce|貫通ごとに威力+{0}|관통마다 위력 +{0}|每次貫穿威力+{0}|每次贯穿威力+{0}
-4211|BIBLE_27_L10|Up to {0} stacks|最大{0}回まで|최대 {0}회 중첩|最多疊加{0}次|最多叠加{0}次
-4212|BIBLE_28_L5|Blocks per shield +{0}|各盾で敵弾を{0}回防ぐ|방패마다 적탄 {0}회 차단|每盾擋彈{0}次|每盾挡弹{0}次
-4213|BIBLE_28_L10|Fire shields on expiry|終了時に残る盾を発射|만료 시 잔여 방패 발사|結束時發射餘盾|结束时发射余盾
-4214|BIBLE_29_L5|Power +{0} per bounce|反射ごとに威力+{0}|반사마다 위력 +{0}|每次反射威力+{0}|每次反射威力+{0}
-4215|BIBLE_29_L10|Up to {0} stacks|最大{0}回まで|최대 {0}회 중첩|最多疊加{0}次|最多叠加{0}次
-4216|BIBLE_30_L5|Duration +{0}|持続時間+{0}|지속시간 +{0}|持續時間+{0}|持续时间+{0}
-4217|BIBLE_30_L10|DEF loss cap {0}|防御低下上限{0}|방어력 감소 상한 {0}|防禦降低上限{0}|防御降低上限{0}
-4218|BIBLE_UI_NEXT|Unlocks next|次で解放|다음 단계 해금|下級解鎖|下级解锁
-4219|LAB_NO_BIBLES|No Bibles owned|所持バイブルなし|보유한 바이블 없음|未持有聖經|未持有圣经
-4220|LAB_NO_ABILITIES|No special effects registered|特殊効果の登録なし|등록된 특수 효과 없음|尚無特殊效果|暂无特殊效果
-4221|LAB_INVALID_DATA|Upgrade data unavailable|強化データなし|강화 데이터 없음|無強化資料|无强化数据
-4222|LAB_ABILITIES|Special Effects|特殊効果|특수 효과|特殊效果|特殊效果
-4223|LAB_LEVEL_LIMIT|Enoch's level too low|エノクのレベル不足|에녹 레벨 부족|以諾等級不足|以诺等级不足
-4224|LAB_MP_RATIO|MP ratio|MP倍率|MP 배율|MP倍率|MP倍率
-4225|LAB_CHANGED|Upgrade conditions changed.|強化条件が変わりました。|강화 조건이 변경되었습니다.|強化條件已變更。|强化条件已变更。
-4226|LAB_REPLACED|Replaced|置換済|대체됨|已替代|已替代

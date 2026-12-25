@@ -242,7 +242,6 @@ public class MenuUIController : MonoBehaviour, IMenuController, IBibleTutorialMe
         SoundManager.Instance?.PlaySound2D("menu", 0f, false, SoundType.SFX);
 
         if (uiObject != null) uiObject.SetActive(true);
-        BibleAbilityTextFormatter.ApplyStyle(uiObject);
         if (unifiedContentPanel != null) unifiedContentPanel.Close();
         if (systemPanel != null) systemPanel.SetActive(false);
         if (statsBox != null) statsBox.SetActive(true);
@@ -303,7 +302,6 @@ public class MenuUIController : MonoBehaviour, IMenuController, IBibleTutorialMe
             {
                 unifiedContentPanel.gameObject.SetActive(true);
                 unifiedContentPanel.OpenTab(tabIndex);
-                BibleAbilityTextFormatter.ApplyStyle(unifiedContentPanel.gameObject);
             }
         }
 
@@ -407,7 +405,6 @@ public class MenuUIController : MonoBehaviour, IMenuController, IBibleTutorialMe
         RefreshStatsLabels();
         detailPanel?.RefreshLocalization();
         unifiedContentPanel?.RefreshLocalization();
-        BibleAbilityTextFormatter.ApplyStyle(uiObject);
     }
 
     public void ClearDetailPanel()
