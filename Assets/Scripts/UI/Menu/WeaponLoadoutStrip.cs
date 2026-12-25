@@ -136,27 +136,21 @@ public class WeaponLoadoutStrip : MonoBehaviour
         if (statSummaryText != null && db != null)
         {
             string lblAtk = MenuDetailPanel.GetLocalized("LABEL_ATK", "ATK");
-            string lblDef = MenuDetailPanel.GetLocalized("LABEL_DEF", "DEF");
 
             if (previewMainWeapon != null && previewMainWeapon.itemId != 0)
             {
                 var preview = db.PreviewWeaponEquipStats(previewMainWeapon);
                 int curAtk = preview.newAtk - preview.deltaAtk;
-                int curDef = preview.newDef - preview.deltaDef;
                 string atkColor = preview.deltaAtk > 0 ? ColorUp : (preview.deltaAtk < 0 ? ColorDown : ColorNeutral);
-                string defColor = preview.deltaDef > 0 ? ColorUp : (preview.deltaDef < 0 ? ColorDown : ColorNeutral);
 
                 statSummaryText.text =
-                    $"{lblAtk}  {curAtk} → <color={atkColor}>{preview.newAtk}</color>     " +
-                    $"{lblDef}  {curDef} → <color={defColor}>{preview.newDef}</color>";
+                    $"{lblAtk}  {curAtk} → <color={atkColor}>{preview.newAtk}</color>";
             }
             else
             {
                 int curAtk = db.playerStats.atk;
-                int curDef = db.playerStats.def;
                 statSummaryText.text =
-                    $"{lblAtk}  {curAtk} → <color={ColorNeutral}>{curAtk}</color>     " +
-                    $"{lblDef}  {curDef} → <color={ColorNeutral}>{curDef}</color>";
+                    $"{lblAtk}  {curAtk} → <color={ColorNeutral}>{curAtk}</color>";
             }
         }
     }

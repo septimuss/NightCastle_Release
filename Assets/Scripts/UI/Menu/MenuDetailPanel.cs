@@ -164,15 +164,12 @@ public class MenuDetailPanel : MonoBehaviour
 
         int level = db.GetWeaponLevel(weapon.itemId);
         int wAtk = 0;
-        int wDef = 0;
         if (parser.weaponDict != null && parser.weaponDict.TryGetValue((weapon.itemId, level), out Weapon weaponData))
         {
             wAtk = weaponData.atkValue;
-            wDef = weaponData.defValue;
         }
 
         int curWAtk = 0;
-        int curWDef = 0;
         bool isMain = db.equippedWeapon != null && db.equippedWeapon.itemId == weapon.itemId;
         bool isSub = db.subEquippedWeapon != null && db.subEquippedWeapon.itemId == weapon.itemId;
 
@@ -182,42 +179,30 @@ public class MenuDetailPanel : MonoBehaviour
             parser.weaponDict.TryGetValue((db.equippedWeapon.itemId, db.GetWeaponLevel(db.equippedWeapon.itemId)), out Weapon curWeaponData))
         {
             curWAtk = curWeaponData.atkValue;
-            curWDef = curWeaponData.defValue;
         }
 
         int wDeltaAtk = previewAsMain ? (wAtk - curWAtk) : 0;
-        int wDeltaDef = previewAsMain ? (wDef - curWDef) : 0;
 
         int curTotalAtk;
-        int curTotalDef;
         int newTotalAtk;
-        int newTotalDef;
         int totalDeltaAtk;
-        int totalDeltaDef;
 
         if (previewAsMain)
         {
             var preview = db.PreviewWeaponEquipStats(weapon);
             curTotalAtk = preview.newAtk - preview.deltaAtk;
-            curTotalDef = preview.newDef - preview.deltaDef;
             newTotalAtk = preview.newAtk;
-            newTotalDef = preview.newDef;
             totalDeltaAtk = preview.deltaAtk;
-            totalDeltaDef = preview.deltaDef;
         }
         else
         {
             curTotalAtk = db.playerStats.atk;
-            curTotalDef = db.playerStats.def;
             newTotalAtk = curTotalAtk;
-            newTotalDef = curTotalDef;
             totalDeltaAtk = 0;
-            totalDeltaDef = 0;
         }
 
         string lblLevel = GetLocalized("LABEL_LEVEL", "Level");
         string lblAtk = GetLocalized("LABEL_ATK", "ATK");
-        string lblDef = GetLocalized("LABEL_DEF", "DEF");
 
         sb.Clear();
         sb.Append(lblLevel).Append(": ").Append(level);
@@ -234,16 +219,11 @@ public class MenuDetailPanel : MonoBehaviour
 
         sb.Append('\n')
           .Append(lblAtk).Append(": ").Append(wAtk).Append("% ")
-          .Append(FormatSignedPercentDelta(wDeltaAtk))
-          .Append("   ")
-          .Append(lblDef).Append(": ").Append(wDef).Append(' ').Append(FormatSignedDelta(wDeltaDef));
+          .Append(FormatSignedPercentDelta(wDeltaAtk));
 
         sb.Append('\n')
           .Append(lblAtk).Append(' ').Append(curTotalAtk).Append(" → ")
-          .Append("<color=").Append(GetDeltaColor(totalDeltaAtk)).Append('>').Append(newTotalAtk).Append("</color>")
-          .Append("   ")
-          .Append(lblDef).Append(' ').Append(curTotalDef).Append(" → ")
-          .Append("<color=").Append(GetDeltaColor(totalDeltaDef)).Append('>').Append(newTotalDef).Append("</color>");
+          .Append("<color=").Append(GetDeltaColor(totalDeltaAtk)).Append('>').Append(newTotalAtk).Append("</color>");
 
         ShowStatBlock(sb.ToString());
     }
@@ -380,22 +360,6 @@ public class MenuDetailPanel : MonoBehaviour
         }
 
         return $"<color={color}>({delta}%)</color>";
-    }
-
-    private static string FormatSignedDelta(int delta)
-    {
-        string color = GetDeltaColor(delta);
-        if (delta > 0)
-        {
-            return $"<color={color}>(+{delta})</color>";
-        }
-
-        if (delta < 0)
-        {
-            return $"<color={color}>({delta})</color>";
-        }
-
-        return $"<color={color}>(0)</color>";
     }
 
     private static string GetDeltaColor(int delta)
