@@ -4,13 +4,14 @@ using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UI.Popups;
-using UnityEditor;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class SmithManager : MonoBehaviour
 {
     private const int MaxWeaponLevel = 30;
+    private const string ColorUp = "#4CFF4C";
 
     [Header("UI Components")]
     [SerializeField] private CanvasGroup canvas;
@@ -28,6 +29,15 @@ public class SmithManager : MonoBehaviour
     [SerializeField] private Transform weaponContainer;
     [SerializeField] private GameObject weaponButtonPrefab;
     [SerializeField] private TMP_Text currentSoulText;
+
+    [Header("Enhancement Info UI")]
+    [SerializeField] private GameObject weaponEnhanceInfo;
+    [SerializeField] private TMP_Text soulLabelText;
+    [SerializeField] private Image infoIconImage;
+    [SerializeField] private TMP_Text infoNameText;
+    [SerializeField] private TMP_Text levelLabelText;
+    [SerializeField] private TMP_Text levelValueText;
+    [SerializeField] private TMP_Text statLinesText;
 
     [Header("Dialog IDs")]
     [SerializeField] private float waitDuration;
@@ -47,24 +57,49 @@ public class SmithManager : MonoBehaviour
         activeInstance = null;
     }
 
-    private List<GameObject> weaponButtons = new List<GameObject>();
+    private readonly List<Item> weaponItems = new List<Item>();
+    private readonly List<GameObject> weaponButtons = new List<GameObject>();
     private Item selectedWeapon;
     private int selectedWeaponIndex = -1;
     private bool isPopupActive = false;
 
+    private sealed class WeaponButtonFocusHandler : MonoBehaviour, ISelectHandler
+    {
+        private Action onSelected;
+
+        public void Initialize(Action callback)
+        {
+            onSelected = callback;
+        }
+
+        public void OnSelect(BaseEventData eventData)
+        {
+            onSelected?.Invoke();
+        }
+    }
+
     private void Awake()
     {
         activeInstance = this;
+        SetEnhancePanelsActive(false);
         SetupButtonTexts();
     }
 
     private void OnEnable()
     {
         activeInstance = this;
+        Parser.OnLanguageChanged -= HandleLanguageChanged;
+        Parser.OnLanguageChanged += HandleLanguageChanged;
+    }
+
+    private void OnDisable()
+    {
+        Parser.OnLanguageChanged -= HandleLanguageChanged;
     }
 
     private void OnDestroy()
     {
+        Parser.OnLanguageChanged -= HandleLanguageChanged;
         if (activeInstance == this)
         {
             activeInstance = null;
@@ -76,6 +111,9 @@ public class SmithManager : MonoBehaviour
         DataBase.Instance.staminaManager.SwitchStaminaRegen(false);
         if (menuBox != null) menuBox.SetActive(false);
         if (topBar != null) topBar.SetActive(false);
+        SetEnhancePanelsActive(false);
+        UpdateSoulDisplay();
+
         var interaction = DataBase.Instance.interactions.Find(x => x.id == first);
         if (interaction != null)
         {
@@ -98,41 +136,92 @@ public class SmithManager : MonoBehaviour
         }
     }
 
-    // enhanceUI 상태 확인 메서드
     public bool IsEnhanceUIActive()
     {
         return enhanceUI != null && enhanceUI.activeInHierarchy;
     }
 
-    // 팝업 상태 확인 메서드
     public bool IsPopupActive()
     {
         return isPopupActive;
     }
 
-    // enhanceUI 닫기 메서드
     public void CloseEnhanceUI()
     {
         ShowMainMenu();
     }
 
+    private void SetEnhancePanelsActive(bool active)
+    {
+        if (enhanceUI != null)
+        {
+            enhanceUI.SetActive(active);
+        }
+
+        if (weaponEnhanceInfo != null)
+        {
+            weaponEnhanceInfo.SetActive(active);
+        }
+    }
+
+    private void HandleLanguageChanged(int _)
+    {
+        SetupButtonTexts();
+
+        if (IsEnhanceUIActive())
+        {
+            RefreshWeaponButtons();
+            if (selectedWeapon != null && selectedWeapon.itemId != 0)
+            {
+                UpdateWeaponEnhanceInfo(selectedWeapon);
+            }
+        }
+    }
+
     private void SetupButtonTexts()
     {
-        enhanceButton.GetComponentInChildren<TMP_Text>().text = Parser.Instance.FindStringByEnum("BTN_SMITH_ENHANCE");
-        talkButton.GetComponentInChildren<TMP_Text>().text = Parser.Instance.FindStringByEnum("BTN_TALK");
-        leaveButton.GetComponentInChildren<TMP_Text>().text = Parser.Instance.FindStringByEnum("BTN_LEAVE");
-        top.text = Parser.Instance.FindStringByEnum("TXT_SMITH_TOP");
+        if (enhanceButton != null)
+        {
+            TMP_Text txt = enhanceButton.GetComponentInChildren<TMP_Text>();
+            if (txt != null) txt.text = Parser.Instance.FindStringByEnum("BTN_SMITH_ENHANCE");
+        }
+
+        if (talkButton != null)
+        {
+            TMP_Text txt = talkButton.GetComponentInChildren<TMP_Text>();
+            if (txt != null) txt.text = Parser.Instance.FindStringByEnum("BTN_TALK");
+        }
+
+        if (leaveButton != null)
+        {
+            TMP_Text txt = leaveButton.GetComponentInChildren<TMP_Text>();
+            if (txt != null) txt.text = Parser.Instance.FindStringByEnum("BTN_LEAVE");
+        }
+
+        if (top != null)
+        {
+            top.text = Parser.Instance.FindStringByEnum("TXT_SMITH_TOP");
+        }
+
+        if (soulLabelText != null)
+        {
+            soulLabelText.text = MenuDetailPanel.GetLocalized("LABEL_SOUL", "Soul");
+        }
+
+        if (levelLabelText != null)
+        {
+            levelLabelText.text = MenuDetailPanel.GetLocalized("LABEL_LEVEL", "Level");
+        }
     }
 
     private void InitializeSmith()
     {
         if (topBar != null) topBar.SetActive(false);
         if (menuBox != null) menuBox.SetActive(false);
-        enhanceUI.SetActive(false);
+        SetEnhancePanelsActive(false);
         UpdateSoulDisplay();
         SoulPanelDisplay(true);
         ShowMainMenu();
-        //StartCoroutine(WaitForDialog(1f, helloDialogId, ShowMainMenu));
     }
 
     private IEnumerator WaitForDialog(float wait, int dialogId, Action action)
@@ -149,7 +238,7 @@ public class SmithManager : MonoBehaviour
         if (topBar != null) topBar.SetActive(true);
         if (menuBox != null) menuBox.SetActive(true);
         SoulPanelDisplay(true);
-        enhanceUI.SetActive(false);
+        SetEnhancePanelsActive(false);
         enhanceButton.Select();
         shopNpcController.ResetExpression();
     }
@@ -164,6 +253,7 @@ public class SmithManager : MonoBehaviour
         canvas.interactable = false;
         if (topBar != null) topBar.SetActive(false);
         if (menuBox != null) menuBox.SetActive(false);
+        SetEnhancePanelsActive(false);
         SoulPanelDisplay(false);
         StartCoroutine(WaitForDialog(1f, talkDialogId, ShowMainMenu));
     }
@@ -173,6 +263,7 @@ public class SmithManager : MonoBehaviour
         canvas.interactable = false;
         if (topBar != null) topBar.SetActive(false);
         if (menuBox != null) menuBox.SetActive(false);
+        SetEnhancePanelsActive(false);
         SoulPanelDisplay(false);
         shopNpcController.SetSmiling(true);
         StartCoroutine(WaitForDialog(1f, byeDialogId, LeaveToGame));
@@ -182,95 +273,135 @@ public class SmithManager : MonoBehaviour
     {
         if (topBar != null) topBar.SetActive(true);
         if (menuBox != null) menuBox.SetActive(false);
-        enhanceUI.SetActive(true);
+        SetEnhancePanelsActive(true);
+        SetupButtonTexts();
         CreateWeaponButtons();
         UpdateSoulDisplay();
 
-        // 첫 번째 무기 버튼 선택
-        if (weaponButtons.Count > 0)
+        if (weaponButtons.Count > 0 && weaponItems.Count > 0)
         {
-            weaponButtons[0].GetComponent<Button>().Select();
-            selectedWeaponIndex = 0;
+            OnWeaponFocused(weaponItems[0], 0);
+            FocusWeaponButton(0);
+        }
+        else
+        {
+            UpdateWeaponEnhanceInfo(null);
         }
     }
 
     private void CreateWeaponButtons()
     {
-        // 기존 버튼들 제거
         ClearWeaponButtons();
+        weaponItems.Clear();
 
-        // 인벤토리에서 무기 아이템만 필터링
-        var weaponItems = DataBase.Instance.inventoryItems.Values
-            .Where(item => item.itemType == EItemType.weapon)
-            .ToList();
+        if (DataBase.Instance != null && DataBase.Instance.inventoryItems != null)
+        {
+            foreach (Item item in DataBase.Instance.inventoryItems.Values)
+            {
+                if (item != null && item.itemType == EItemType.weapon)
+                {
+                    weaponItems.Add(item);
+                }
+            }
+        }
+
+        var createdButtons = new List<Button>(weaponItems.Count);
 
         for (int i = 0; i < weaponItems.Count; i++)
         {
-            CreateWeaponButton(weaponItems[i], i);
+            GameObject buttonObj = CreateWeaponButton(weaponItems[i], i);
+            Button btn = buttonObj.GetComponent<Button>();
+            if (btn != null)
+            {
+                createdButtons.Add(btn);
+            }
+        }
+
+        // 목록 내 상하 명시적 네비게이션 연결 (좌우 차단)
+        for (int i = 0; i < createdButtons.Count; i++)
+        {
+            Navigation nav = createdButtons[i].navigation;
+            nav.mode = Navigation.Mode.Explicit;
+            nav.selectOnUp = createdButtons.Count > 1
+                ? createdButtons[(i - 1 + createdButtons.Count) % createdButtons.Count]
+                : null;
+            nav.selectOnDown = createdButtons.Count > 1
+                ? createdButtons[(i + 1) % createdButtons.Count]
+                : null;
+            nav.selectOnLeft = null;
+            nav.selectOnRight = null;
+            createdButtons[i].navigation = nav;
         }
     }
 
-    private void CreateWeaponButton(Item weapon, int index)
+    private GameObject CreateWeaponButton(Item weapon, int index)
     {
         GameObject buttonObj = Instantiate(weaponButtonPrefab, weaponContainer);
         Button button = buttonObj.GetComponent<Button>();
 
-        // 내비게이션 설정
-        Navigation nav = button.navigation;
-        nav.mode = Navigation.Mode.Automatic; // 자동 내비게이션
-        button.navigation = nav;
-
-        // 무기 정보 설정
         SetupWeaponButton(buttonObj, weapon);
 
-        // 버튼 이벤트 설정
         int capturedIndex = index;
-        button.onClick.AddListener(() => SelectWeapon(weapon, capturedIndex));
+        Item capturedWeapon = weapon;
+
+        if (button != null)
+        {
+            button.onClick.AddListener(() => SelectWeapon(capturedWeapon, capturedIndex));
+        }
+
+        WeaponButtonFocusHandler focusHandler = buttonObj.GetComponent<WeaponButtonFocusHandler>();
+        if (focusHandler == null)
+        {
+            focusHandler = buttonObj.AddComponent<WeaponButtonFocusHandler>();
+        }
+        focusHandler.Initialize(() => OnWeaponFocused(capturedWeapon, capturedIndex));
 
         weaponButtons.Add(buttonObj);
+        return buttonObj;
     }
 
     private void SetupWeaponButton(GameObject buttonObj, Item weapon)
     {
-        // 무기 아이콘 설정
+        if (buttonObj == null || weapon == null) return;
+
         Image iconImage = buttonObj.transform.Find("Icon")?.GetComponent<Image>();
         if (iconImage != null)
         {
             iconImage.sprite = Parser.Instance.GetSprite(weapon.itemSprite, Parser.Instance.itemSprites);
+            iconImage.enabled = (iconImage.sprite != null);
         }
 
-        // 무기 이름 설정
         TMP_Text nameText = buttonObj.transform.Find("Name")?.GetComponent<TMP_Text>();
         if (nameText != null)
         {
             nameText.text = Parser.Instance.FindStringByEnum(weapon.itemName.ToString());
         }
 
-        // 현재 레벨 표시
-        TMP_Text levelText = buttonObj.transform.Find("Level")?.GetComponent<TMP_Text>();
-        if (levelText != null)
+        // 현재 활성화된 우측 텍스트(Level 오브젝트)에 레벨 대신 강화 비용을 표시한다. (Cost 오브젝트는 비활성 유지)
+        TMP_Text rightValueText = buttonObj.transform.Find("Level")?.GetComponent<TMP_Text>();
+        if (rightValueText != null)
         {
             int currentLevel = DataBase.Instance.GetWeaponLevel(weapon.itemId);
-            levelText.text = $"Lv:{currentLevel}";
-        }
-
-        // 강화 비용 표시
-        TMP_Text costText = buttonObj.transform.Find("Cost")?.GetComponent<TMP_Text>();
-        if (costText != null)
-        {
-            int enhanceCost = CalculateEnhanceCost(weapon);
-            costText.text = $"{enhanceCost}";
-
-            // 소울이 부족하면 빨간색으로 표시
-            if (DataBase.Instance.currentSoul < enhanceCost)
+            if (currentLevel >= MaxWeaponLevel)
             {
-                costText.color = Color.red;
+                rightValueText.text = "-";
+                rightValueText.color = Color.white;
             }
             else
             {
-                costText.color = Color.white;
+                int enhanceCost = CalculateEnhanceCost(weapon);
+                rightValueText.text = $"{enhanceCost}";
+                rightValueText.color = (DataBase.Instance.currentSoul < enhanceCost) ? Color.red : Color.white;
             }
         }
+    }
+
+    private void OnWeaponFocused(Item weapon, int index)
+    {
+        selectedWeapon = weapon;
+        selectedWeaponIndex = index;
+        ResetWeaponButtonColors();
+        UpdateWeaponEnhanceInfo(weapon);
     }
 
     private void SelectWeapon(Item weapon, int index)
@@ -278,16 +409,104 @@ public class SmithManager : MonoBehaviour
         selectedWeapon = weapon;
         selectedWeaponIndex = index;
 
-        // 선택된 무기 하이라이트 처리
+        UpdateWeaponEnhanceInfo(weapon);
         UpdateWeaponButtonSelection();
-
-        // 강화 확인 팝업 바로 호출
         ShowEnhanceConfirmPopup();
+    }
+
+    private void UpdateWeaponEnhanceInfo(Item weapon)
+    {
+        if (weapon == null || weapon.itemId == 0)
+        {
+            if (infoIconImage != null)
+            {
+                infoIconImage.sprite = null;
+                infoIconImage.enabled = false;
+            }
+
+            if (infoNameText != null) infoNameText.text = string.Empty;
+            if (levelValueText != null) levelValueText.text = string.Empty;
+            if (statLinesText != null) statLinesText.text = string.Empty;
+            return;
+        }
+
+        int currentLevel = DataBase.Instance.GetWeaponLevel(weapon.itemId);
+        bool isMax = currentLevel >= MaxWeaponLevel;
+        int nextLevel = Mathf.Min(currentLevel + 1, MaxWeaponLevel);
+
+        // 1. InfoTop (Icon, Name)
+        if (infoIconImage != null)
+        {
+            infoIconImage.sprite = Parser.Instance.GetSprite(weapon.itemSprite, Parser.Instance.itemSprites);
+            infoIconImage.enabled = (infoIconImage.sprite != null);
+        }
+
+        if (infoNameText != null)
+        {
+            infoNameText.text = Parser.Instance.FindStringByEnum(weapon.itemName.ToString());
+        }
+
+        // 2. LevelInfo
+        if (levelLabelText != null)
+        {
+            levelLabelText.text = MenuDetailPanel.GetLocalized("LABEL_LEVEL", "Level");
+        }
+
+        if (levelValueText != null)
+        {
+            levelValueText.text = isMax
+                ? "MAX"
+                : $"{currentLevel} → <color={ColorUp}>{nextLevel}</color>";
+        }
+
+        // 3. StatLines (공격력 1종류만 표시)
+        if (statLinesText != null)
+        {
+            Weapon curWeapon = LookupWeapon(weapon.itemId, currentLevel);
+            Weapon nextWeapon = isMax ? curWeapon : (LookupWeapon(weapon.itemId, nextLevel) ?? curWeapon);
+
+            if (curWeapon == null)
+            {
+                statLinesText.text = string.Empty;
+            }
+            else
+            {
+                string lblAtk = MenuDetailPanel.GetLocalized("LABEL_ATK", "ATK");
+                if (!isMax && nextWeapon != null && nextWeapon.atkValue != curWeapon.atkValue)
+                {
+                    statLinesText.text = $"{lblAtk}: {curWeapon.atkValue}% → <color={ColorUp}>{nextWeapon.atkValue}%</color>";
+                }
+                else
+                {
+                    statLinesText.text = $"{lblAtk}: {curWeapon.atkValue}%";
+                }
+            }
+        }
+    }
+
+    private Weapon LookupWeapon(int weaponId, int level)
+    {
+        if (Parser.Instance == null || Parser.Instance.weaponDict == null)
+        {
+            return null;
+        }
+
+        if (Parser.Instance.weaponDict.TryGetValue((weaponId, level), out Weapon weaponData))
+        {
+            return weaponData;
+        }
+
+        if (Parser.Instance.weaponDict.TryGetValue((weaponId, 1), out weaponData))
+        {
+            return weaponData;
+        }
+
+        return null;
     }
 
     private void ShowEnhanceConfirmPopup()
     {
-        if (selectedWeapon.itemId == 0) return;
+        if (selectedWeapon == null || selectedWeapon.itemId == 0) return;
 
         int currentWeaponLevel = DataBase.Instance.GetWeaponLevel(selectedWeapon.itemId);
         int playerLevel = DataBase.Instance.playerStats.level;
@@ -307,6 +526,7 @@ public class SmithManager : MonoBehaviour
                     isPopupActive = false;
                     canvas.interactable = true;
                     PopupUI.Instance.ResetPopup();
+                    ResetWeaponButtonColors();
                     FocusWeaponButton();
                 })
                 .Show();
@@ -314,11 +534,8 @@ public class SmithManager : MonoBehaviour
         }
 
         int enhanceCost = CalculateEnhanceCost(selectedWeapon);
-        string weaponNameText = Parser.Instance.FindStringByEnum(selectedWeapon.itemName.ToString());
         var template = Parser.Instance.FindStringByEnum("TXT_SMITH_LEVEL_QUESTION");
-        var message = string.Format(template, enhanceCost.ToString("N0"));
-
-        string confirmMessage = message;
+        string confirmMessage = string.Format(template, enhanceCost.ToString("N0"));
 
         canvas.interactable = false;
         isPopupActive = true;
@@ -331,44 +548,53 @@ public class SmithManager : MonoBehaviour
             .Show();
     }
 
-    private void UpdateWeaponButtonSelection()
+    private void ResetWeaponButtonColors()
     {
         for (int i = 0; i < weaponButtons.Count; i++)
         {
+            if (weaponButtons[i] == null) continue;
             Image background = weaponButtons[i].GetComponent<Image>();
-            if (i == selectedWeaponIndex)
-            {
-                background.color = Color.yellow; // 선택된 아이템 하이라이트
-            }
-            else
+            if (background != null)
             {
                 background.color = Color.white;
             }
         }
     }
 
+    private void UpdateWeaponButtonSelection()
+    {
+        for (int i = 0; i < weaponButtons.Count; i++)
+        {
+            if (weaponButtons[i] == null) continue;
+            Image background = weaponButtons[i].GetComponent<Image>();
+            if (background != null)
+            {
+                background.color = (i == selectedWeaponIndex) ? Color.yellow : Color.white;
+            }
+        }
+    }
+
     private void ConfirmEnhancement()
     {
-        isPopupActive = true; // 팝업 활성화
+        isPopupActive = true;
         int enhanceCost = CalculateEnhanceCost(selectedWeapon);
 
         if (DataBase.Instance.currentSoul >= enhanceCost)
         {
-            // 소울 차감
             DataBase.Instance.CalculateSoul(-enhanceCost);
-
-            // 무기 레벨 상승
             DataBase.Instance.IncreaseWeaponLevel(selectedWeapon.itemId);
 
             // 현재 장착중인 무기라면 다시 장착하여 스탯 갱신
-            if (DataBase.Instance.equippedWeapon.itemId == selectedWeapon.itemId)
+            if (DataBase.Instance.equippedWeapon != null &&
+                DataBase.Instance.equippedWeapon.itemId == selectedWeapon.itemId)
             {
                 DataBase.Instance.EquipWeapon(DataBase.Instance.equippedWeapon);
             }
 
-            // UI 업데이트
+            // UI 즉시 동기화
             UpdateSoulDisplay();
             RefreshWeaponButtons();
+            UpdateWeaponEnhanceInfo(selectedWeapon);
 
             string successMessage = Parser.Instance.FindStringByEnum("TXT_SMITH_RESULT_SUCCESS");
             PopupUI.Instance.SetCanvas(canvas)
@@ -390,23 +616,25 @@ public class SmithManager : MonoBehaviour
 
     private void ResetEnhanceUI()
     {
-        isPopupActive = false; // 팝업 비활성화
+        isPopupActive = false;
         canvas.interactable = true;
         PopupUI.Instance.ResetPopup();
+        ResetWeaponButtonColors();
         FocusWeaponButton();
-        UpdateWeaponButtonSelection();
+        if (selectedWeapon != null && selectedWeapon.itemId != 0)
+        {
+            UpdateWeaponEnhanceInfo(selectedWeapon);
+        }
     }
+
     private void SoulPanelDisplay(bool visible)
     {
-        if (visible)
+        if (soulpanel != null)
         {
-            soulpanel.alpha = 1f;
-        }
-        else
-        {
-            soulpanel.alpha = 0f;
+            soulpanel.alpha = visible ? 1f : 0f;
         }
     }
+
     private void UpdateSoulDisplay()
     {
         if (currentSoulText != null)
@@ -417,11 +645,6 @@ public class SmithManager : MonoBehaviour
 
     private void RefreshWeaponButtons()
     {
-        // 기존 버튼들의 정보만 업데이트
-        var weaponItems = DataBase.Instance.inventoryItems.Values
-            .Where(item => item.itemType == EItemType.weapon)
-            .ToList();
-
         for (int i = 0; i < weaponButtons.Count && i < weaponItems.Count; i++)
         {
             SetupWeaponButton(weaponButtons[i], weaponItems[i]);
@@ -436,14 +659,13 @@ public class SmithManager : MonoBehaviour
                 Destroy(button);
         }
         weaponButtons.Clear();
-        selectedWeapon = new Item();
+        selectedWeapon = null;
         selectedWeaponIndex = -1;
     }
 
     private int CalculateEnhanceCost(Item weapon)
     {
         int currentLevel = DataBase.Instance.GetWeaponLevel(weapon.itemId);
-        // 레벨별 강화 비용 계산 (예: 레벨 * 100)
         return currentLevel * DataBase.Instance.enhanceCostWeapon;
     }
 
@@ -455,7 +677,6 @@ public class SmithManager : MonoBehaviour
 
     private void OnLeaveComplete()
     {
-        // 대장간 위치로 플레이어 이동 (Parser에서 위치 설정 필요)
         Vector2 playerPos = Parser.Instance.smithPos;
         DataBase.Instance.CreatePlayerCharacter(playerPos);
         WorldTime.WorldTime.Instance.StartWorldTime();
@@ -463,6 +684,7 @@ public class SmithManager : MonoBehaviour
         DataBase.Instance.staminaManager.SwitchStaminaRegen(true);
         InputManager.Instance.LoadCurrentActionMap();
     }
+
     private void FocusWeaponButton(int index = -1)
     {
         if (weaponButtons == null || weaponButtons.Count == 0) return;
