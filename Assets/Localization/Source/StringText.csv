@@ -219,3 +219,7 @@ Index|Enum|EN|JP|KR|CHT|CHS
 4016|LABEL_TICK|Interval|発動間隔|발동 주기|觸發間隔|触发间隔
 4017|TXT_MENU_WEAPON_HELP|Select a slot to equip the weapon.|武器を装備するスロットを選択してください。|무기를 장착할 슬롯을 선택하세요.|請選擇要裝備武器的欄位。|请选择要装备武器的栏位。
 4018|LABEL_KEY_WEAPON_SWAP|Swap Weapon|武器切替|무기 교체|切換武器|切换武器
+4019|LABEL_SOUL|Soul|ソウル|소울|靈魂|灵魂
+4020|LABEL_PAGE|Page|ページ|페이지|頁|页
+4021|LABEL_ABILITY_SUPERSEDED|Upgraded|強化済|강화됨|已強化|已强化
+4022|TXT_LAB_ABILITY_UNLOCK_PREVIEW|Lv.{0} Ability Unlock: {1}|Lv.{0} 能力解放: {1}|Lv.{0} 능력 해금: {1}|Lv.{0} 能力解鎖：{1}|Lv.{0} 能力解锁：{1}
