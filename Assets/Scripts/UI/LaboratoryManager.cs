@@ -25,7 +25,7 @@ public class LaboratoryManager : MonoBehaviour
     [Header("UI Components")]
     [SerializeField] private CanvasGroup canvas;
     [SerializeField] private CanvasGroup soulpanel;
-    [SerializeField] private GameObject tobBar;
+    [SerializeField] private GameObject topBar;
     [SerializeField] private GameObject menuBox;
     [SerializeField] private GameObject enhanceUI;
     [SerializeField] private Button enhanceButton;
@@ -136,7 +136,7 @@ public class LaboratoryManager : MonoBehaviour
     {
         DataBase.Instance.staminaManager.SwitchStaminaRegen(false);
         if (menuBox != null) menuBox.SetActive(false);
-        if (tobBar != null) tobBar.SetActive(false);
+        if (topBar != null) topBar.SetActive(false);
         SetEnhancePanelsActive(false);
         UpdateSoulDisplay();
 
@@ -277,7 +277,7 @@ public class LaboratoryManager : MonoBehaviour
 
     private void InitializeLaboratory()
     {
-        if (tobBar != null) tobBar.SetActive(false);
+        if (topBar != null) topBar.SetActive(false);
         if (menuBox != null) menuBox.SetActive(false);
         SetEnhancePanelsActive(false);
         SoulPanelDisplay(true);
@@ -295,7 +295,7 @@ public class LaboratoryManager : MonoBehaviour
     private void ShowMainMenu()
     {
         canvas.interactable = true;
-        if (tobBar != null) tobBar.SetActive(true);
+        if (topBar != null) topBar.SetActive(true);
         if (menuBox != null) menuBox.SetActive(true);
         SoulPanelDisplay(true);
         SetEnhancePanelsActive(false);
@@ -311,7 +311,7 @@ public class LaboratoryManager : MonoBehaviour
     public void OnTalkButtonClicked()
     {
         canvas.interactable = false;
-        if (tobBar != null) tobBar.SetActive(false);
+        if (topBar != null) topBar.SetActive(false);
         if (menuBox != null) menuBox.SetActive(false);
         SetEnhancePanelsActive(false);
         SoulPanelDisplay(false);
@@ -321,7 +321,7 @@ public class LaboratoryManager : MonoBehaviour
     public void OnLeaveButtonClicked()
     {
         canvas.interactable = false;
-        if (tobBar != null) tobBar.SetActive(false);
+        if (topBar != null) topBar.SetActive(false);
         if (menuBox != null) menuBox.SetActive(false);
         SetEnhancePanelsActive(false);
         SoulPanelDisplay(false);
@@ -331,7 +331,7 @@ public class LaboratoryManager : MonoBehaviour
 
     private void ShowEnhanceUI()
     {
-        if (tobBar != null) tobBar.SetActive(true);
+        if (topBar != null) topBar.SetActive(true);
         if (menuBox != null) menuBox.SetActive(false);
         SetEnhancePanelsActive(true);
         SetupButtonTexts();

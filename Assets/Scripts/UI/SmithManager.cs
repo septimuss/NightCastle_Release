@@ -15,6 +15,7 @@ public class SmithManager : MonoBehaviour
     [Header("UI Components")]
     [SerializeField] private CanvasGroup canvas;
     [SerializeField] private CanvasGroup soulpanel;
+    [SerializeField] private GameObject topBar;
     [SerializeField] private GameObject menuBox;
     [SerializeField] private GameObject enhanceUI;
     [SerializeField] private Button enhanceButton;
@@ -73,7 +74,8 @@ public class SmithManager : MonoBehaviour
     private void Start()
     {
         DataBase.Instance.staminaManager.SwitchStaminaRegen(false);
-        menuBox.SetActive(false);
+        if (menuBox != null) menuBox.SetActive(false);
+        if (topBar != null) topBar.SetActive(false);
         var interaction = DataBase.Instance.interactions.Find(x => x.id == first);
         if (interaction != null)
         {
@@ -124,7 +126,8 @@ public class SmithManager : MonoBehaviour
 
     private void InitializeSmith()
     {
-        menuBox.SetActive(false);
+        if (topBar != null) topBar.SetActive(false);
+        if (menuBox != null) menuBox.SetActive(false);
         enhanceUI.SetActive(false);
         UpdateSoulDisplay();
         SoulPanelDisplay(true);
@@ -143,7 +146,8 @@ public class SmithManager : MonoBehaviour
     private void ShowMainMenu()
     {
         canvas.interactable = true;
-        menuBox.SetActive(true);
+        if (topBar != null) topBar.SetActive(true);
+        if (menuBox != null) menuBox.SetActive(true);
         SoulPanelDisplay(true);
         enhanceUI.SetActive(false);
         enhanceButton.Select();
@@ -158,7 +162,8 @@ public class SmithManager : MonoBehaviour
     public void OnTalkButtonClicked()
     {
         canvas.interactable = false;
-        menuBox.SetActive(false);
+        if (topBar != null) topBar.SetActive(false);
+        if (menuBox != null) menuBox.SetActive(false);
         SoulPanelDisplay(false);
         StartCoroutine(WaitForDialog(1f, talkDialogId, ShowMainMenu));
     }
@@ -166,7 +171,8 @@ public class SmithManager : MonoBehaviour
     public void OnLeaveButtonClicked()
     {
         canvas.interactable = false;
-        menuBox.SetActive(false);
+        if (topBar != null) topBar.SetActive(false);
+        if (menuBox != null) menuBox.SetActive(false);
         SoulPanelDisplay(false);
         shopNpcController.SetSmiling(true);
         StartCoroutine(WaitForDialog(1f, byeDialogId, LeaveToGame));
@@ -174,7 +180,8 @@ public class SmithManager : MonoBehaviour
 
     private void ShowEnhanceUI()
     {
-        menuBox.SetActive(false);
+        if (topBar != null) topBar.SetActive(true);
+        if (menuBox != null) menuBox.SetActive(false);
         enhanceUI.SetActive(true);
         CreateWeaponButtons();
         UpdateSoulDisplay();
