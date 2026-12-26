@@ -14,6 +14,7 @@ public class LaboratoryManager : MonoBehaviour
     [Header("UI Components")]
     [SerializeField] private CanvasGroup canvas;
     [SerializeField] private CanvasGroup soulpanel;
+    [SerializeField] private GameObject tobBar;
     [SerializeField] private GameObject menuBox;
     [SerializeField] private GameObject enhanceUI;
     [SerializeField] private Button enhanceButton;
@@ -74,6 +75,7 @@ public class LaboratoryManager : MonoBehaviour
     {
         DataBase.Instance.staminaManager.SwitchStaminaRegen(false);
         menuBox.SetActive(false);
+        tobBar.SetActive(false);
         UpdateSoulDisplay();
         var interaction = DataBase.Instance.interactions.Find(x => x.id == first);
         if (interaction != null)
@@ -124,6 +126,7 @@ public class LaboratoryManager : MonoBehaviour
 
     private void InitializeLaboratory()
     {
+        tobBar.SetActive(false);
         menuBox.SetActive(false);
         enhanceUI.SetActive(false);
         SoulPanelDisplay(true);
@@ -142,6 +145,7 @@ public class LaboratoryManager : MonoBehaviour
     private void ShowMainMenu()
     {
         canvas.interactable = true;
+        tobBar.SetActive(true);
         menuBox.SetActive(true);
         SoulPanelDisplay(true);
         enhanceUI.SetActive(false);
@@ -157,6 +161,7 @@ public class LaboratoryManager : MonoBehaviour
     public void OnTalkButtonClicked()
     {
         canvas.interactable = false;
+        tobBar.SetActive(false);
         menuBox.SetActive(false);
         SoulPanelDisplay(false);
         StartCoroutine(WaitForDialog(1f, talkDialogId, ShowMainMenu));
@@ -165,6 +170,7 @@ public class LaboratoryManager : MonoBehaviour
     public void OnLeaveButtonClicked()
     {
         canvas.interactable = false;
+        tobBar.SetActive(false);
         menuBox.SetActive(false);
         SoulPanelDisplay(false);
         shopNpcController.SetSmiling(true);
@@ -173,6 +179,7 @@ public class LaboratoryManager : MonoBehaviour
 
     private void ShowEnhanceUI()
     {
+        tobBar.SetActive(true);
         menuBox.SetActive(false);
         enhanceUI.SetActive(true);
         CreateBibleButtons();
