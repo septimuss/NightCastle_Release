@@ -154,7 +154,7 @@ Index|Enum|Text
 5026|ITEM_NAME_26|治愈祈祷
 5027|ITEM_NAME_27|黑暗球体
 5028|ITEM_NAME_28|光辉王冠
-5029|ITEM_NAME_29|四重圣道
+5029|ITEM_NAME_29|圣光之路
 5030|ITEM_NAME_30|献祭
 6001|ITEM_DESC_1|当<color=Yellow>体力槽</color>至少充满一次时，按下 {GLYPH:Player/Dash} 即可使用<color=Red>冲刺</color>。\n施展<color=Red>冲刺</color>期间不会受到伤害。
 6002|ITEM_DESC_2|<color=Red>SP</color> 的回复速度提升。
@@ -180,7 +180,7 @@ Index|Enum|Text
 6026|ITEM_DESC_26|在效果持续期间，会定期回复 HP。
 6027|ITEM_DESC_27|发射向前后贯穿敌人的黑色球体，造成伤害。
 6028|ITEM_DESC_28|在效果持续期间，于身边生成 4 枚防护盾。护盾接触敌人时会造成伤害，随后消失。
-6029|ITEM_DESC_29|向四个对角方向发射发光球体。球体会在墙壁上反弹，并对敌人造成伤害。
+6029|ITEM_DESC_29|发动后，短暂显示四道经墙壁反射的光路。随后，光束对路径上的每个敌人造成一次伤害。
 6030|ITEM_DESC_30|在效果持续期间提升攻击力，但防御力会降低。
 2069|BTN_DIFFICULTY_CHANGE|更改难度
 2070|DIFFICULTY_EASY|简单
@@ -223,3 +223,5 @@ Index|Enum|Text
 4020|LABEL_PAGE|页
 4021|LABEL_ABILITY_SUPERSEDED|已强化
 4022|TXT_LAB_ABILITY_UNLOCK_PREVIEW|Lv.{0} 能力解锁：{1}
+7291|BIBLE_29_L5|光束最多反射{0}次。
+7292|BIBLE_29_L10|光束变宽，最多反射{0}次。

@@ -20,6 +20,7 @@ public enum BibleAbilityEffectKey
     ReflectCap = 9,
     RiskDurationBonus = 10,
     RiskDefLossCap = 11,
+    HolyPathMastery = 12,
 }
 
 public enum BibleAbilityValueUnit
@@ -225,7 +226,12 @@ public sealed class BibleAbilityRuleCatalog
                 1f, 1f, requiresInteger: true,
                 EMagicType.barrier),
 
-            // 29: 네 갈래의 신성한 길 (bounce)
+            // 29: 성광의 길. Keep the old enum values for compatibility.
+            new BibleAbilityEffectRule(
+                BibleAbilityEffectKey.HolyPathMastery,
+                BibleAbilityValueUnit.Count,
+                2f, 3f, requiresInteger: true,
+                EMagicType.bounce),
             new BibleAbilityEffectRule(
                 BibleAbilityEffectKey.ReflectBonus,
                 BibleAbilityValueUnit.Ratio,
@@ -254,12 +260,12 @@ public sealed class BibleAbilityRuleCatalog
 
 /// <summary>
 /// 실제 배포 빌드에 구현된 C# 바이블 추가 능력 처리기 목록.
-/// 01 단계에서는 배포용 처리기가 비어 있으며, 02 이후 각 처리기 구현과 함께 등록한다.
+/// ID 29의 광선 강화 처리기를 등록한다.
 /// 테스트용 처리기는 배포 빌드에 포함하지 않는다.
 /// </summary>
 public static class BibleAbilityHandlerRegistry
 {
-    private static readonly HashSet<BibleAbilityEffectKey> registeredHandlers = new HashSet<BibleAbilityEffectKey>();
+    private static readonly HashSet<BibleAbilityEffectKey> registeredHandlers = new HashSet<BibleAbilityEffectKey> { BibleAbilityEffectKey.HolyPathMastery };
 
     public static IReadOnlyCollection<BibleAbilityEffectKey> RegisteredHandlers => registeredHandlers;
 

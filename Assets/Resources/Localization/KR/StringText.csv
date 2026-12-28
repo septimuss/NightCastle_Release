@@ -154,7 +154,7 @@ Index|Enum|Text
 5026|ITEM_NAME_26|치유의 기도
 5027|ITEM_NAME_27|어둠의 구체
 5028|ITEM_NAME_28|광채의 왕관
-5029|ITEM_NAME_29|네 갈래의 신성한 길
+5029|ITEM_NAME_29|성광의 길
 5030|ITEM_NAME_30|희생
 6001|ITEM_DESC_1|<color=Yellow>스테미너 게이지</color>가 1개이상 가득차 있을때 {GLYPH:Player/Dash}를 눌러서 <color=Red>대쉬</color>를 사용할 수 있습니다.\n<color=Red>대쉬</color> 중에는 피해를 받지 않습니다.
 6002|ITEM_DESC_2|<color=Red>SP</color> 회복 속도가 상승합니다.
@@ -180,7 +180,7 @@ Index|Enum|Text
 6026|ITEM_DESC_26|효과 시간동안 일정 주기로 HP를 회복.
 6027|ITEM_DESC_27|좌우 방향으로 적을 관통하며 피해를 입히는 검은 구체를 발사.
 6028|ITEM_DESC_28|효과 시간동안 주변에 4개의 방패가 생성된다. 방패는 적에게 닿으면 피해를 입히고 사라진다.
-6029|ITEM_DESC_29|대각선 4방향으로 빛나는 구체를 발사. 구체는 벽에 닿으면 반사되며 적에게 피해를 입힌다.
+6029|ITEM_DESC_29|발동 후 벽에 반사되는 네 갈래 빛의 길이 잠시 나타난다. 이어서 경로 위의 적을 한 번씩 타격한다.
 6030|ITEM_DESC_30|효과 시간동안 공격력이 증가하지만, 방어력이 감소한다.
 2069|BTN_DIFFICULTY_CHANGE|난이도 변경
 2070|DIFFICULTY_EASY|쉬움
@@ -223,3 +223,5 @@ Index|Enum|Text
 4020|LABEL_PAGE|페이지
 4021|LABEL_ABILITY_SUPERSEDED|강화됨
 4022|TXT_LAB_ABILITY_UNLOCK_PREVIEW|Lv.{0} 능력 해금: {1}
+7291|BIBLE_29_L5|광선이 최대 {0}회 반사된다.
+7292|BIBLE_29_L10|최대 {0}회 반사되고 광선이 굵어진다.

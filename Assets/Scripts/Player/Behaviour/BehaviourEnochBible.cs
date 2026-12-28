@@ -15,6 +15,9 @@ public class BehaviourEnochBible : StateMachineBehaviour
         }
         entry.controller.castFinished = false;
         entry.controller.NotifyBibleAnimationEntered(magicId);
+        // Only the selected Bible's wind-up owns the preview.
+        if (magicId == HolyPathBeam.Id)
+            entry.controller.BeginHolyPathPreview();
         entry.effect.PlayFX(fxName, entry.controller.castFXTransform);
     }
 
@@ -26,7 +29,10 @@ public class BehaviourEnochBible : StateMachineBehaviour
 
     override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        entry.controller.MagicCast(magicId);
+        if (magicId == HolyPathBeam.Id)
+            entry.controller.ReleaseHolyPath();
+        else
+            entry.controller.MagicCast(magicId);
         entry.controller.NotifyBibleAnimationExited(magicId);
     }
 

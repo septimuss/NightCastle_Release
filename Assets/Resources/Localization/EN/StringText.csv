@@ -154,7 +154,7 @@ Index|Enum|Text
 5026|ITEM_NAME_26|Healing Prayer
 5027|ITEM_NAME_27|Sphere of Darkness
 5028|ITEM_NAME_28|Crown of Radiance
-5029|ITEM_NAME_29|Fourfold Sacred Path
+5029|ITEM_NAME_29|Holy Path
 5030|ITEM_NAME_30|Immolation
 6001|ITEM_DESC_1| When the <color=Yellow>Stamina Gauge</color> is fully charged at least once, press {GLYPH:Player/Dash} to use the <color=Red>Dash</color>.\nYou take no damage while performing the <color=Red>Dash</color>.
 6002|ITEM_DESC_2|<color=Red>SP</color> recovery speed increases.
@@ -180,7 +180,7 @@ Index|Enum|Text
 6026|ITEM_DESC_26|Restores HP at regular intervals during the effect duration.
 6027|ITEM_DESC_27|Fires a black orb that pierces enemies in both directions, dealing damage.
 6028|ITEM_DESC_28|Creates 4 protective shields around the user during the effect duration. Shields deal damage to enemies upon contact and then disappear.
-6029|ITEM_DESC_29|Fires glowing orbs in 4 diagonal directions. Orbs reflect off walls and deal damage to enemies.
+6029|ITEM_DESC_29|Four paths of light briefly trace their reflections off walls. The beams then strike each enemy along these paths once.
 6030|ITEM_DESC_30|Attack power increases during the effect duration, but defense power decreases.
 2069|BTN_DIFFICULTY_CHANGE|DIFFICULTY
 2070|DIFFICULTY_EASY|EASY
@@ -223,3 +223,5 @@ Index|Enum|Text
 4020|LABEL_PAGE|Page
 4021|LABEL_ABILITY_SUPERSEDED|Upgraded
 4022|TXT_LAB_ABILITY_UNLOCK_PREVIEW|Lv.{0} Ability Unlock: {1}
+7291|BIBLE_29_L5|Rays reflect up to {0} times.
+7292|BIBLE_29_L10|Wider rays reflect up to {0} times.

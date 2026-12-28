@@ -751,6 +751,7 @@ public class PlayerController : MonoBehaviour
 
     public void Damaged()
     {
+        CancelHolyPathPreview();
         statsManager.IgnoreHitSwitch(true);
         if (isAiming || isBowDelay)
         {
@@ -944,6 +945,7 @@ public class PlayerController : MonoBehaviour
 
     private bool HasBlockingDuplicateBibleEffect(EMagicType magicType)
     {
+        if (magicType == EMagicType.bounce) return holyPath && holyPath.IsFlashing;
         EffectManager effectManager = GetActiveEffectManager();
         if (effectManager == null)
         {
@@ -967,8 +969,9 @@ public class PlayerController : MonoBehaviour
         {
             case EMagicType.holyray:
             case EMagicType.megido:
-            case EMagicType.bounce:
                 return combat != null && statsManager != null;
+            case EMagicType.bounce:
+                return statsManager != null;
             case EMagicType.barrier:
                 return orbit != null && statsManager != null;
             case EMagicType.heal:
@@ -1028,6 +1031,49 @@ public class PlayerController : MonoBehaviour
         }
 
         return HasRequiredBibleExecutionComponents(context.MagicType);
+    }
+
+    private HolyPathBeam holyPath;
+
+    private HolyPathBeam GetHolyPath()
+    {
+        if (!holyPath && !TryGetComponent(out holyPath))
+            holyPath = gameObject.AddComponent<HolyPathBeam>();
+        return holyPath;
+    }
+
+    private bool HasHolyPathEquipped()
+    {
+        DataBase db = GetActiveDataBase();
+        if (db == null || db.currentMagic == null) return false;
+        foreach (Magic slot in db.currentMagic)
+        {
+            if (slot != null && slot.magicId == HolyPathBeam.Id &&
+                !string.IsNullOrEmpty(slot.magicName)) return true;
+        }
+        return false;
+    }
+
+    // Called when the selected Holy Path animation starts.
+    public void BeginHolyPathPreview()
+    {
+        CancelHolyPathPreview();
+        if (dead || damaged || !isActiveAndEnabled || !HasHolyPathEquipped()) return;
+        if (!TryBuildBibleCastContext(HolyPathBeam.Id, out BibleCastContext context) ||
+            context.MagicType != EMagicType.bounce || !CanCastBible(context)) return;
+        GetHolyPath().BeginPreview(context);
+    }
+
+    public void CancelHolyPathPreview()
+    {
+        if (holyPath) holyPath.CancelPreview();
+    }
+
+    public void ReleaseHolyPath()
+    {
+        if (!holyPath || !holyPath.IsPreviewing) return;
+        if (dead || damaged || !HasHolyPathEquipped() || !TryMagicCast(HolyPathBeam.Id))
+            CancelHolyPathPreview();
     }
 
     public void CastingBarSwitch(bool _switch)
@@ -1281,24 +1327,10 @@ public class PlayerController : MonoBehaviour
 
             case EMagicType.bounce:
             {
-                if (combat == null || statsManager == null)
-                {
-                    return false;
-                }
-
+                if (context.MagicId != HolyPathBeam.Id || statsManager == null || dead) return false;
                 int baseDamage = Mathf.RoundToInt(context.DamageRatio * statsManager.stats.mp);
-                int boundDamage = ResolveEffectiveMagicPower(context, baseDamage);
-                float speed = 3f;
-                Action<ProjectileController> configureProjectile =
-                    projectile => ConfigureSpawnedBibleProjectile(projectile, context, boundDamage);
-
-                combat.RangeAttack(3, boundDamage, dir, speed, speed, configureProjectile);
-                combat.RangeAttack(3, boundDamage, dir * -1f, speed, speed, configureProjectile);
-                combat.RangeAttack(3, boundDamage, dir, speed, -speed, configureProjectile);
-                combat.RangeAttack(3, boundDamage, dir * -1f, speed, -speed, configureProjectile);
-                return true;
+                return holyPath && holyPath.Fire(context, ResolveEffectiveMagicPower(context, baseDamage));
             }
-
             case EMagicType.enhance:
             {
                 DataBase db = GetActiveDataBase();
