@@ -30,6 +30,7 @@ public class BehaviourNightGhostMagic : StateMachineBehaviour
     // OnStateUpdate is called on each Update frame between OnStateEnter and OnStateExit callbacks
     override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
+        if (!playerPos || !BibleRuntime.CanPerceive(entry.enemyController, playerPos)) return;
         if (timer <= 0)
         {
             combat.SinglePositionAttack(0, thunderPrefabName, 0, playerPos.position, "Fx_Pre_Thunder");

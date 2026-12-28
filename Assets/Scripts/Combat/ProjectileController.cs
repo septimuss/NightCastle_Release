@@ -113,8 +113,82 @@ public class ProjectileController : PoolAble
     private bool blocking;
     internal OrbitProjectile OrbitOwner { get; set; }
 
+    public BibleSource bibleSource;
+    public BibleAttack bibleAttack;
+    internal bool FromTrap, SeesGrace;
+    internal bool IsBlast;
+    private Vector2 lastCenter;
+    private SanctuaryZone pendingTouch;
+    internal void TouchZone(SanctuaryZone zone)
+    {
+        if (!init || !zone || Attack!=BibleAttack.Shot || Origin!=BibleSource.Enemy) return;
+        // Give a body collider earlier on this same segment its normal OnTriggerEnter callback.
+        if ((ShotCenter-lastCenter).sqrMagnitude > 1e-8f) pendingTouch = zone;
+        else CheckSanctuary(null,true);
+    }
+    private bool ResolveZoneTouch()
+    {
+        bool touching = pendingTouch && pendingTouch == SanctuaryZone.Active;
+        pendingTouch = null;
+        return CheckSanctuary(null,touching);
+    }
+    private void LateUpdate()
+    {
+        if (pendingTouch && Time.deltaTime > 0) ResolveZoneTouch();
+    }
+    private Collider2D projectileBody;
+    private BibleAttack inferred;
+    private bool classified;
+    private bool trapPrefab;
+    private Vector2 ShotCenter => projectileBody && projectileBody.enabled ?
+        (Vector2)projectileBody.bounds.center : (Vector2)transform.position;
+    private BibleSource Origin => FromTrap || isTrapProjectile || trapPrefab ? BibleSource.Trap :
+        fromPlayer || BibleState.IsConfigured ? BibleSource.Ally :
+        bibleSource == BibleSource.Auto ? BibleSource.Enemy : bibleSource;
+    private BibleAttack Attack => bibleAttack != BibleAttack.Auto ? bibleAttack :
+        inferred == BibleAttack.Laser ? inferred : IsBlast || areaDamage || spine || spineBomb ? BibleAttack.Area : inferred;
+
+    private void Classify()
+    {
+        classified = true;
+        projectileBody = GetComponent<Collider2D>();
+        if (!projectileBody) projectileBody = GetComponentInChildren<Collider2D>();
+        string key = name.Replace("(Clone)", "").Replace("Projectile_", "").ToLowerInvariant();
+        trapPrefab = key.EndsWith("_trap");
+        if (key.Contains("beam") || key.EndsWith("ray")) inferred = BibleAttack.Laser;
+        else if (key.Contains("explosion") || key.Contains("pillar") || key.Contains("thunder") ||
+            key.StartsWith("spine") || key.StartsWith("selfbomb") || key.StartsWith("firebreath") ||
+            key == "earthquake" || key == "powerbomb" || key == "angel_barrier" || key == "barrier")
+            inferred = BibleAttack.Area;
+        else
+        {
+            inferred = BibleAttack.Shot;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (!fromPlayer && !areaDamage && !trapPrefab && bibleAttack == BibleAttack.Auto &&
+                !KnownShots.Contains(key)) Debug.LogWarning("[Bible4] Check projectile classification: " + name,this);
+#endif
+        }
+    }
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+    private static readonly HashSet<string> KnownShots = new HashSet<string>(
+        ("acid angel_homing angel_straight arrow arrow_elfarcher arrow_enoch blackfeather bloodmagic bomb "+
+        "boomerang bounce bullet_blue bullet_green bullet_red bullet_yellow dagger dagger_enoch fireball firebomb "+
+        "javelin lb_firebomb megido saber_firewave saber_firewave_small saber_firebomb whitefeather zombie_bomb").Split(' '));
+#endif
+
+    internal bool CheckSanctuary(Collider2D victim, bool touching = false)
+    {
+        var zone = SanctuaryZone.Active;
+        if (!zone || !init || !isActiveAndEnabled || Origin != BibleSource.Enemy || Attack != BibleAttack.Shot) return false;
+        var ext = projectileBody ? projectileBody.bounds.extents : Vector3.zero;
+        if (!zone.Intercept(lastCenter,ShotCenter,Mathf.Min(ext.x,ext.y),victim,touching)) return false;
+        CleanUp();
+        return true;
+    }
+
     private void Awake()
     {
+        Classify();
         if(TryGetComponent(out Rigidbody2D _rigidBody))
         {
             rigidBody = _rigidBody;
@@ -310,6 +384,8 @@ public class ProjectileController : PoolAble
 
     private void OnEnable()
     {
+        if (!classified) Classify();
+        lastCenter = ShotCenter;
         CaptureInitialDefaults();
         init = true;
         areaDamageTimers.Clear();
@@ -326,12 +402,25 @@ public class ProjectileController : PoolAble
 
     private void OnDisable()
     {
+        IsBlast = FromTrap = SeesGrace = false;
+        pendingTouch = null;
         init = false;
         ResetBibleRuntimeState();
     }
 
     private void FixedUpdate()
     {
+        if (BibleState.IsConfigured && BibleState.MagicType == EMagicType.spirit) return;
+        if (ResolveZoneTouch()) return;
+        lastCenter = ShotCenter;
+        if (homing && !SeesGrace && Origin == BibleSource.Enemy && BibleRuntime.Hidden(target))
+        {
+            if (rigidBody && homingElapsedTime > 0 && moveDir.sqrMagnitude > 0)
+                rigidBody.linearVelocity = moveDir.normalized * speed * shootDir;
+            homing = false;
+            target = null;
+            accelActive = false;
+        }
         if (init)
         {
             count += Time.fixedDeltaTime;
@@ -419,6 +508,8 @@ public class ProjectileController : PoolAble
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        if (init && SanctuaryZone.Active && (ShouldHitTarget(collision) || collision.CompareTag("Ground")) &&
+            CheckSanctuary(collision)) return;
         if (!init || !isActiveAndEnabled) return;
         if (blocking && TryBlockShot(collision.GetComponentInParent<ProjectileController>())) return;
         if (collision.CompareTag("Ground"))
@@ -561,7 +652,7 @@ public class ProjectileController : PoolAble
 
     public void RotateProjectile()
     {
-        Vector2 v = rigidBody.linearVelocity; // 또는 rigidBody.velocity
+        Vector2 v = rigidBody.linearVelocity;
         if (v.sqrMagnitude < 0.000001f) return; // 정지 시 회전 생략(원하면 제거)
 
         float ang = Mathf.Atan2(v.y, v.x) * Mathf.Rad2Deg;
@@ -618,6 +709,8 @@ public class ProjectileController : PoolAble
             controller.power = power;
             controller.damageMultiplier = damageMultiplier;
             controller.fromPlayer = fromPlayer;
+            controller.FromTrap = Origin == BibleSource.Trap;
+            controller.SeesGrace = SeesGrace;
             controller.magic = magic;
             controller.moveDir = moveDir;
             controller.addForcePowerX = addForcePowerX;
@@ -713,6 +806,8 @@ public class ProjectileController : PoolAble
         {
             controller.power = power;
             controller.fromPlayer = fromPlayer;
+            controller.FromTrap = Origin == BibleSource.Trap;
+            controller.SeesGrace = SeesGrace;
             controller.magic = magic;
             controller.moveDir = moveDir;
         }
@@ -750,6 +845,8 @@ public class ProjectileController : PoolAble
 
     private void ProjectileHit(Collider2D collision)
     {
+        if (SanctuaryZone.Active && Origin == BibleSource.Enemy &&
+            (Attack == BibleAttack.Area || Attack == BibleAttack.Laser) && SanctuaryZone.Guard(collision)) return;
         if (collision.TryGetComponent(out StatsManager _statsManager))
         {
             int damage;

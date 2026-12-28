@@ -233,3 +233,17 @@ Index|Enum|EN|JP|KR|CHT|CHS
 7282|BIBLE_28_L10|Shield rotation speed ×{0}|盾の回転速度が{0}倍|방패 회전 속도 {0}배|護盾旋轉速度變為 {0} 倍|护盾旋转速度变为 {0} 倍
 7301|BIBLE_30_L5|MP +{0} while active|効果中はMP+{0}|지속 시간 동안 MP +{0}|效果期間 MP +{0}|效果期间 MP +{0}
 7302|BIBLE_30_L10|MP +{0} while active|効果中はMP+{0}|지속 시간 동안 MP +{0}|效果期間 MP +{0}|效果期间 MP +{0}
+5031|ITEM_NAME_31|Sanctuary|聖域|성역|聖域|圣域
+6031|ITEM_DESC_31|Creates a sanctuary that dispels enemy shots and protects allies within from area attacks and lasers.|聖域で敵弾を消し、内側の味方を範囲攻撃とレーザーから守る。|성역을 펼쳐 적의 투사체를 지우고 안에 있는 아군을 영역 공격과 레이저로부터 보호한다.|展開聖域，消除敵彈並保護範圍內的友軍免受範圍攻擊和雷射傷害。|展开圣域，消除敌弹并保护范围内的友军免受范围攻击和激光伤害。
+5033|ITEM_NAME_33|Grace|加護|가호|庇佑|庇佑
+6033|ITEM_DESC_33|Hides you from ordinary enemies and statues. Bosses, their summons and traps can still see you. Taking damage, attacking or chanting breaks the spell.|通常の敵と石像から姿を隠す。ボスとその召喚獣、罠には無効。被ダメージ、攻撃、詠唱で解除される。|일반 적과 석상의 눈을 피한다. 보스와 그 소환물, 함정은 속일 수 없다. 피해를 받거나 공격하거나 영창하면 풀린다.|避開普通敵人與石像的視線。對首領、其召喚物及陷阱無效。受傷、攻擊或詠唱時解除。|避开普通敌人与石像的视线。对首领、其召唤物及陷阱无效。受伤、攻击或咏唱时解除。
+5035|ITEM_NAME_35|Call of the Holy Spirit|聖霊の呼び声|성령의 부름|聖靈的呼喚|圣灵的呼唤
+6035|ITEM_DESC_35|Calls a spirit that follows Enoch and fires at nearby enemies. It vanishes after its last volley or when time runs out.|エノクに付き従い、近くの敵を撃つ聖霊を呼ぶ。規定の攻撃回数か制限時間に達すると消える。|에녹을 따라다니며 가까운 적을 쏘는 성령을 부른다. 정해진 공격 횟수를 채우거나 시간이 다 되면 사라진다.|召喚跟隨伊諾克並射擊附近敵人的聖靈。攻擊次數用盡或時間結束時消失。|召唤跟随伊诺克并射击附近敌人的圣灵。攻击次数用尽或时间结束时消失。
+5036|ITEM_NAME_36|Judgment Day|審判の日|심판의 날|審判之日|审判之日
+6036|ITEM_DESC_36|Places a seal at your feet. After a count of three, a cross of light erupts from the ground and strikes enemies.|足元に封印を刻む。三つ数えると地面から光の十字架が噴き上がり、敵を撃つ。|발밑에 봉인을 새긴다. 세 번의 초읽기가 끝나면 땅에서 빛의 십자가가 솟아 적을 공격한다.|在腳下刻下封印。倒數三聲後，光之十字架從地面升起，攻擊敵人。|在脚下刻下封印。倒数三声后，光之十字架从地面升起，攻击敌人。
+7311|BIBLE_31_L5|Sanctuary radius {0}|聖域の半径{0}|성역 반경 {0}|聖域半徑 {0}|圣域半径 {0}
+7312|BIBLE_31_L10|Sanctuary radius {0}|聖域の半径{0}|성역 반경 {0}|聖域半徑 {0}|圣域半径 {0}
+7351|BIBLE_35_L5|Spirit shots home in on enemies.|聖霊の弾が敵を追尾する。|성령의 탄이 적을 추적한다.|聖靈的子彈會追蹤敵人。|圣灵的子弹会追踪敌人。
+7352|BIBLE_35_L10|Fires two homing shots. Both seek the same foe if alone.|追尾弾を2発放つ。敵が1体なら両方で狙う。|유도탄을 두 발 쏜다. 적이 하나면 두 발 모두 같은 적을 노린다.|發射兩枚追蹤彈。只有一名敵人時會集中攻擊。|发射两枚追踪弹。只有一名敌人时会集中攻击。
+7361|BIBLE_36_L5|The ground deals damage for {0} after the blast.|爆発後、地面に{0}間ダメージ領域が残る。|폭발 후 {0} 동안 바닥에 피해 영역이 남는다.|爆炸後地面留下持續 {0} 的傷害區域。|爆炸后地面留下持续 {0} 的伤害区域。
+7362|BIBLE_36_L10|Ground damage lasts {0}.|地面のダメージ領域が{0}まで延長される。|바닥 피해 영역의 지속시간이 {0}로 늘어난다.|地面傷害持續時間延長至 {0}。|地面伤害持续时间延长至 {0}。

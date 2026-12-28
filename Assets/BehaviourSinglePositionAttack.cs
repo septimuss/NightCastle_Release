@@ -5,10 +5,10 @@ public class BehaviourSinglePositionAttack : StateMachineBehaviour
 {
     [Header("Settings")]
     [SerializeField] private bool useTarget_fix; 
-    [SerializeField] private bool useTarget; // ÇÃ·¹ÀÌ¾î¿¡°Ô ¹ß»çµÇ´Â Å¸ÀÔ. xÁÂÇ¥¸¸ ÇÃ·¹ÀÌ¾î ÂüÁ¶ÇÏ°í y´Â ºÎ¸ğ ÂüÁ¶
-    [SerializeField] private bool useQuaternion; // ¹ß»ç ½ÃÁ¡ÀÇ ºÎ¸ğ rotationÀ» ¹ß»çÃ¼¿¡ Àû¿ë
-    [SerializeField] private bool useMuzzle; // »ç¿ë ½Ã ¹ÂÁñ 0¹øÀ» ÂüÁ¶
-    [SerializeField] private bool useTracking = false; // ¹ß»ç Àü¿¡ ÇÃ·¹ÀÌ¾î ÃßÀû (eligos Àü¿ë)
+    [SerializeField] private bool useTarget; // í”Œë ˆì´ì–´ì—ê²Œ ë°œì‚¬ë˜ëŠ” íƒ€ì…. xì¢Œí‘œë§Œ í”Œë ˆì´ì–´ ì°¸ì¡°í•˜ê³  yëŠ” ë¶€ëª¨ ì°¸ì¡°
+    [SerializeField] private bool useQuaternion; // ë°œì‚¬ ì‹œì ì˜ ë¶€ëª¨ rotationì„ ë°œì‚¬ì²´ì— ì ìš©
+    [SerializeField] private bool useMuzzle; // ì‚¬ìš© ì‹œ ë®¤ì¦ 0ë²ˆì„ ì°¸ì¡°
+    [SerializeField] private bool useTracking = false; // ë°œì‚¬ ì „ì— í”Œë ˆì´ì–´ ì¶”ì  (eligos ì „ìš©)
     [SerializeField] private int projectileIndex = 0;
     [SerializeField] private float readyTime;
     [SerializeField] private float delayTime;
@@ -38,6 +38,7 @@ public class BehaviourSinglePositionAttack : StateMachineBehaviour
             if (DataBase.Instance.playerController != null)
             player = DataBase.Instance.playerController.transform;
         }
+        if (!player || !BibleRuntime.CanPerceive(enemyController,player)) { player = null; return; }
         if (useTarget)
         {
             targetPos = new Vector2(player.position.x, animator.transform.parent.position.y);
@@ -71,6 +72,7 @@ public class BehaviourSinglePositionAttack : StateMachineBehaviour
 
     override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
+        if (!player) return;
         if (readyTimer <= 0f)
         {
             readyTimer = 999f;

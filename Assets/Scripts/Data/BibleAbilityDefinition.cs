@@ -25,6 +25,10 @@ public enum BibleAbilityEffectKey
     OrbitBlock = 14,
     OrbitSpeedScale = 15,
     RiskMpRatio = 16,
+    SanctuaryRadiusScale = 17,
+    SpiritHoming = 18,
+    SpiritExtraShot = 19,
+    JudgmentFieldSeconds = 20,
 }
 
 public enum BibleAbilityValueUnit
@@ -278,6 +282,14 @@ public sealed class BibleAbilityRuleCatalog
                 BibleAbilityValueUnit.Ratio,
                 0.0f, 1.0f, requiresInteger: false,
                 EMagicType.enhance),
+            new BibleAbilityEffectRule(BibleAbilityEffectKey.SanctuaryRadiusScale, BibleAbilityValueUnit.Multiplier,
+                1f, 1.5f, requiresInteger: false, EMagicType.shield),
+            new BibleAbilityEffectRule(BibleAbilityEffectKey.SpiritHoming, BibleAbilityValueUnit.Switch,
+                1f, 1f, requiresInteger: true, EMagicType.spirit),
+            new BibleAbilityEffectRule(BibleAbilityEffectKey.SpiritExtraShot, BibleAbilityValueUnit.Count,
+                1f, 1f, requiresInteger: true, EMagicType.spirit),
+            new BibleAbilityEffectRule(BibleAbilityEffectKey.JudgmentFieldSeconds, BibleAbilityValueUnit.Seconds,
+                0.5f, 30f, requiresInteger: false, EMagicType.judgment),
         });
     }
 }
@@ -297,6 +309,10 @@ public static class BibleAbilityHandlerRegistry
         BibleAbilityEffectKey.OrbitBlock,
         BibleAbilityEffectKey.OrbitSpeedScale,
         BibleAbilityEffectKey.RiskMpRatio,
+        BibleAbilityEffectKey.SanctuaryRadiusScale,
+        BibleAbilityEffectKey.SpiritHoming,
+        BibleAbilityEffectKey.SpiritExtraShot,
+        BibleAbilityEffectKey.JudgmentFieldSeconds,
     };
 
     public static IReadOnlyCollection<BibleAbilityEffectKey> RegisteredHandlers => registeredHandlers;

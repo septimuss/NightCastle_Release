@@ -403,6 +403,11 @@ public class Parser : Singleton<Parser>, ILocalizationTarget
             {
                 itemSpritePath = configArray[i].value;
                 itemSprites = Resources.LoadAll<Sprite>(itemSpritePath.Trim());
+                // Some configurations specify the original sheet instead of the whole folder.
+                var mergedIcons = new System.Collections.Generic.List<Sprite>(itemSprites);
+                foreach (var icon in Resources.LoadAll<Sprite>("Images/Item/item_bible_extra"))
+                    if (!mergedIcons.Exists(existing => existing && existing.name == icon.name)) mergedIcons.Add(icon);
+                itemSprites = mergedIcons.ToArray();
             }
             if (configArray[i].key == Ekey.PATH_FACE_SPRITE)
             {

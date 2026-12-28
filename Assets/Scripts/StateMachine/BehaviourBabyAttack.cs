@@ -4,10 +4,10 @@ using UnityEngine;
 
 public class BehaviourBabyAttack : StateMachineBehaviour
 {
-    [SerializeField] private float maxSpeed ; // ÃÖ´ë ÀÌµ¿ ¼Óµµ (°¡¼ÓÇÒ °æ¿ì)
-    [SerializeField] private float acceleration;  // ÃÖ´ë °¡¼Ó¿¡ ÇÊ¿äÇÑ ½Ã°£
-    [SerializeField] private bool increase; // ¼Óµµ°¡ Á¡Â÷ Áõ°¡ÇÒ °ÍÀÎÁö, false¸é Á¡Á¡ °¨¼Ò.
-    [SerializeField] private float angle; // ÃßÀû °¢µµ. °ªÀÌ Å©¸é À¯µµ¼º´ÉÀÌ ³ô¾ÆÁø´Ù.
+    [SerializeField] private float maxSpeed ; // ìµœëŒ€ ì´ë™ ì†ë„ (ê°€ì†í•  ê²½ìš°)
+    [SerializeField] private float acceleration;  // ìµœëŒ€ ê°€ì†ì— í•„ìš”í•œ ì‹œê°„
+    [SerializeField] private bool increase; // ì†ë„ê°€ ì ì°¨ ì¦ê°€í•  ê²ƒì¸ì§€, falseë©´ ì ì  ê°ì†Œ.
+    [SerializeField] private float angle; // ì¶”ì  ê°ë„. ê°’ì´ í¬ë©´ ìœ ë„ì„±ëŠ¥ì´ ë†’ì•„ì§„ë‹¤.
     private BehaviourEnemyEntry entry;
     private Transform playerPos;
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
@@ -21,6 +21,7 @@ public class BehaviourBabyAttack : StateMachineBehaviour
     }
     override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
+        if (BibleRuntime.Lost(entry.enemyController)) return;
         entry.enemyController.ChangeCurrentSpeed(maxSpeed, acceleration, increase);
         entry.enemyController.HomingToTarget(playerPos, angle);
     }

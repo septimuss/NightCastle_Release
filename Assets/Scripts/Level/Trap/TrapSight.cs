@@ -5,7 +5,7 @@ public class TrapSight : MonoBehaviour
 {
     [HideInInspector] public bool triggered;
 
-    [Header("½Ã¾ß¸¦ »ç¿ëÇÑ Æ®·¦ ¹ß»çÃ¼")]
+    [Header("ì‹œì•¼ë¥¼ ì‚¬ìš©í•œ íŠ¸ëž© ë°œì‚¬ì²´")]
     [SerializeField] public string projectileName;
     [SerializeField] public Transform muzzle;
     [SerializeField] public int damage;
@@ -31,6 +31,7 @@ public class TrapSight : MonoBehaviour
     {
         var projectile = ObjectPoolManager.instance.GetGo(projectileName, muzzle.position);
         ProjectileController projectileController = projectile.GetComponent<ProjectileController>();
+        projectileController.FromTrap = true;
         projectileController.ShootProjectile(damage, 1f, speedX, speedY);
     }
 }

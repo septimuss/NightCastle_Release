@@ -41,6 +41,7 @@ public class BehaviourRotateAttack : StateMachineBehaviour
 
     override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
+        if (BibleRuntime.Lost(enemyController)) return;
         if (timer > 0f && !fired)
         {
             timer -= Time.deltaTime;
@@ -55,7 +56,7 @@ public class BehaviourRotateAttack : StateMachineBehaviour
             fired = true;
             timer = 999f;
             enemyController.effect.Clear();
-            // OnStateExit¿¡¼­ ÇÑ¹ø¿¡ ¿ø·¡ °¢µµ·Î ¸®¼ÂÇØ¾ßÇÏ±â¶§¹®¿¡ instantRotationÀ» ÄÑÁØ´Ù
+            // OnStateExitì—ì„œ í•œë²ˆì— ì›ë˜ ê°ë„ë¡œ ë¦¬ì…‹í•´ì•¼í•˜ê¸°ë•Œë¬¸ì— instantRotationì„ ì¼œì¤€ë‹¤
             enemyController.instantRotation = true;
             Quaternion rot = animator.transform.parent.rotation;
             if (singlePosAttack)

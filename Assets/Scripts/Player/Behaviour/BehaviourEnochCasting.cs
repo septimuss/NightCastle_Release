@@ -15,6 +15,11 @@ public class BehaviourEnochCasting : StateMachineBehaviour
         {
             entry = animator.GetBehaviour<BehaviourEnochEntry>();
         }
+        if (entry.controller.TryGetComponent(out BibleRuntime runtime))
+        {
+            runtime.Reveal("casting");
+            runtime.Cancel();
+        }
         entry.body.linearVelocity = Vector3.zero;
         entry.effect.PlayFX(fxName, animator.transform.parent);
         entry.controller.CastingBarSwitch(true);

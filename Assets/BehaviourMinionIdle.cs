@@ -4,7 +4,7 @@ using static UnityEngine.EventSystems.EventTrigger;
 public class BehaviourMinionIdle : StateMachineBehaviour
 {
     [SerializeField] private float idleTime;
-    [SerializeField] private int randMax; // ÀÌ °ªÀÌ Å©¸é °ø°İ ºóµµ°¡ ÁÙ¾îµç´Ù.
+    [SerializeField] private int randMax; // ì´ ê°’ì´ í¬ë©´ ê³µê²© ë¹ˆë„ê°€ ì¤„ì–´ë“ ë‹¤.
     private EnemyController enemyController;
     private Transform playerPos;
     private float timer;
@@ -26,6 +26,7 @@ public class BehaviourMinionIdle : StateMachineBehaviour
 
     override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
+        if (BibleRuntime.Lost(enemyController)) return;
         enemyController.TrackingTarget(playerPos);
         if (timer < 0f)
         {

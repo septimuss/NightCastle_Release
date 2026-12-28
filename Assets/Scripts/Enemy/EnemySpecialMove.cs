@@ -7,35 +7,35 @@ public class EnemySpecialMove : MonoBehaviour
     [System.Serializable]
     public enum MoveType
     {
-        Straight,    // Á÷¼± ÀÌµ¿
-        Parabolic,   // Æ÷¹°¼± ÀÌµ¿
-        Teleport     // ¼ø°£ÀÌµ¿
+        Straight,    // ì§ì„  ì´ë™
+        Parabolic,   // í¬ë¬¼ì„  ì´ë™
+        Teleport     // ìˆœê°„ì´ë™
     }
 
     [System.Serializable]
     public enum AccelerationType
     {
-        Constant,    // µî¼Ó ¿îµ¿
-        Accelerate,  // °¡¼Ó ¿îµ¿
-        Decelerate   // °¨¼Ó ¿îµ¿
+        Constant,    // ë“±ì† ìš´ë™
+        Accelerate,  // ê°€ì† ìš´ë™
+        Decelerate   // ê°ì† ìš´ë™
     }
 
     [Header("Move Settings")]
     [SerializeField] private MoveType moveType = MoveType.Straight;
     [SerializeField] private AccelerationType accelerationType = AccelerationType.Constant;
     [SerializeField] private float moveSpeed = 5f;
-    [SerializeField] private float accelerationRate = 2f; // °¡¼Ó/°¨¼Ó ºñÀ²
-    [SerializeField] private bool stopOnGround = false; // ±×¶ó¿îµå °ËÃâ½Ã Á¤Áö
+    [SerializeField] private float accelerationRate = 2f; // ê°€ì†/ê°ì† ë¹„ìœ¨
+    [SerializeField] private bool stopOnGround = false; // ê·¸ë¼ìš´ë“œ ê²€ì¶œì‹œ ì •ì§€
 
     [Header("Parabolic Settings")]
-    [SerializeField] private float arcHeight = 3f; // Æ÷¹°¼± ³ôÀÌ
+    [SerializeField] private float arcHeight = 3f; // í¬ë¬¼ì„  ë†’ì´
 
     [Header("Camera Shake Settings")]
-    [SerializeField] private bool shakeOnStart = false; // ÀÌµ¿ ½ÃÀÛ ½Ã ½¦ÀÌÅ·
-    [SerializeField] private bool shakeOnEnd = false;   // ÀÌµ¿ Á¾·á ½Ã ½¦ÀÌÅ·
+    [SerializeField] private bool shakeOnStart = false; // ì´ë™ ì‹œì‘ ì‹œ ì‰ì´í‚¹
+    [SerializeField] private bool shakeOnEnd = false;   // ì´ë™ ì¢…ë£Œ ì‹œ ì‰ì´í‚¹
 
     [Header("Target References")]
-    [SerializeField] private Transform targetTransform; // ÀÎ½ºÆåÅÍ¿¡¼­ ÁöÁ¤ÇÒ Å¸°Ù
+    [SerializeField] private Transform targetTransform; // ì¸ìŠ¤í™í„°ì—ì„œ ì§€ì •í•  íƒ€ê²Ÿ
 
     [HideInInspector] public EnemyController enemyController;
     private GroundCheck groundCheck;
@@ -43,7 +43,7 @@ public class EnemySpecialMove : MonoBehaviour
     private float originalGravity;
     private bool isMoving = false;
 
-    // ¿ÜºÎ¿¡¼­ ¼³Á¤ÇÒ µ¿Àû Å¸°Ù (EnemySightCheck¿¡¼­ ¹Ş¾Æ¿Ã ¼ö ÀÖÀ½)
+    // ì™¸ë¶€ì—ì„œ ì„¤ì •í•  ë™ì  íƒ€ê²Ÿ (EnemySightCheckì—ì„œ ë°›ì•„ì˜¬ ìˆ˜ ìˆìŒ)
     public Transform DynamicTarget { get; set; }
 
     private void Awake()
@@ -60,14 +60,15 @@ public class EnemySpecialMove : MonoBehaviour
     }
 
     // <summary>
-    // Æ¯¼ö ÀÌµ¿ ½ÃÀÛ (µ¿Àû Å¸°Ù »ç¿ë - ±âº» ¼³Á¤)
+    // íŠ¹ìˆ˜ ì´ë™ ì‹œì‘ (ë™ì  íƒ€ê²Ÿ ì‚¬ìš© - ê¸°ë³¸ ì„¤ì •)
     // </summary>
     public void StartMoveToTarget()
     {
         Transform target = DynamicTarget != null ? DynamicTarget : targetTransform;
+        if (target && !BibleRuntime.CanPerceive(enemyController,target)) return;
         if (target == null)
         {
-            Debug.LogWarning("ÀÌµ¿ÇÒ Å¸°ÙÀÌ ¼³Á¤µÇÁö ¾Ê¾Ò½À´Ï´Ù.");
+            Debug.LogWarning("ì´ë™í•  íƒ€ê²Ÿì´ ì„¤ì •ë˜ì§€ ì•Šì•˜ìŠµë‹ˆë‹¤.");
             return;
         }
 
@@ -75,16 +76,17 @@ public class EnemySpecialMove : MonoBehaviour
     }
 
     // <summary>
-    // Æ¯¼ö ÀÌµ¿ ½ÃÀÛ (µ¿Àû Å¸°Ù »ç¿ë - ¼³Á¤ ÁöÁ¤)
+    // íŠ¹ìˆ˜ ì´ë™ ì‹œì‘ (ë™ì  íƒ€ê²Ÿ ì‚¬ìš© - ì„¤ì • ì§€ì •)
     // </summary>
     public void StartMoveToTarget(MoveType moveType, AccelerationType accelerationType = AccelerationType.Constant,
                                  float speed = 0f, bool stopOnGround = false, float arcHeight = 0f,
                                  bool shakeOnStart = false, bool shakeOnEnd = false)
     {
         Transform target = DynamicTarget != null ? DynamicTarget : targetTransform;
+        if (target && !BibleRuntime.CanPerceive(enemyController,target)) return;
         if (target == null)
         {
-            Debug.LogWarning("ÀÌµ¿ÇÒ Å¸°ÙÀÌ ¼³Á¤µÇÁö ¾Ê¾Ò½À´Ï´Ù.");
+            Debug.LogWarning("ì´ë™í•  íƒ€ê²Ÿì´ ì„¤ì •ë˜ì§€ ì•Šì•˜ìŠµë‹ˆë‹¤.");
             return;
         }
 
@@ -92,7 +94,7 @@ public class EnemySpecialMove : MonoBehaviour
     }
 
     // <summary>
-    // Æ¯¼ö ÀÌµ¿ ½ÃÀÛ (ÁöÁ¤µÈ À§Ä¡·Î - ±âº» ¼³Á¤)
+    // íŠ¹ìˆ˜ ì´ë™ ì‹œì‘ (ì§€ì •ëœ ìœ„ì¹˜ë¡œ - ê¸°ë³¸ ì„¤ì •)
     // </summary>
     public void StartMoveToPosition(Vector2 targetPosition)
     {
@@ -100,7 +102,7 @@ public class EnemySpecialMove : MonoBehaviour
     }
 
     // <summary>
-    // Æ¯¼ö ÀÌµ¿ ½ÃÀÛ (ÁöÁ¤µÈ À§Ä¡·Î - ¼³Á¤ ÁöÁ¤)
+    // íŠ¹ìˆ˜ ì´ë™ ì‹œì‘ (ì§€ì •ëœ ìœ„ì¹˜ë¡œ - ì„¤ì • ì§€ì •)
     // </summary>
     public void StartMoveToPosition(Vector2 targetPosition, MoveType moveType, AccelerationType accelerationType = AccelerationType.Constant,
                                    float speed = 0f, bool stopOnGround = false, float arcHeight = 0f,
@@ -109,7 +111,7 @@ public class EnemySpecialMove : MonoBehaviour
         if (isMoving)
             StopMove();
 
-        // ¸Å°³º¯¼ö·Î ¹ŞÀº °ªµéÀ» »ç¿ë (0ÀÌ¸é ±âº»°ª »ç¿ë)
+        // ë§¤ê°œë³€ìˆ˜ë¡œ ë°›ì€ ê°’ë“¤ì„ ì‚¬ìš© (0ì´ë©´ ê¸°ë³¸ê°’ ì‚¬ìš©)
         MoveType currentMoveType = moveType;
         AccelerationType currentAccelType = accelerationType;
         float currentSpeed = speed > 0 ? speed : this.moveSpeed;
@@ -118,16 +120,16 @@ public class EnemySpecialMove : MonoBehaviour
         bool currentShakeOnStart = shakeOnStart;
         bool currentShakeOnEnd = shakeOnEnd;
 
-        // °Å¸® Ã¼Å© Ãß°¡
+        // ê±°ë¦¬ ì²´í¬ ì¶”ê°€
         float distance = Vector2.Distance(transform.position, targetPosition);
         if (distance < 0.1f)
         {
             return;
         }
 
-        isMoving = true; // ÄÚ·çÆ¾ ½ÃÀÛ Àü¿¡ ¹Ì¸® ¼³Á¤
+        isMoving = true; // ì½”ë£¨í‹´ ì‹œì‘ ì „ì— ë¯¸ë¦¬ ì„¤ì •
 
-        // ½ÃÀÛ ½Ã ½¦ÀÌÅ·
+        // ì‹œì‘ ì‹œ ì‰ì´í‚¹
         if (currentShakeOnStart)
         {
             TriggerCameraShake();
@@ -148,7 +150,7 @@ public class EnemySpecialMove : MonoBehaviour
     }
 
     // <summary>
-    // ÇöÀç À§Ä¡¿¡¼­ È¦µå (Á¤Áö) - ±âº» ¼³Á¤
+    // í˜„ì¬ ìœ„ì¹˜ì—ì„œ í™€ë“œ (ì •ì§€) - ê¸°ë³¸ ì„¤ì •
     // </summary>
     public void StartHold(float duration)
     {
@@ -156,7 +158,7 @@ public class EnemySpecialMove : MonoBehaviour
     }
 
     // <summary>
-    // ÇöÀç À§Ä¡¿¡¼­ È¦µå (Á¤Áö) - ½¦ÀÌÅ· ¼³Á¤ ÁöÁ¤
+    // í˜„ì¬ ìœ„ì¹˜ì—ì„œ í™€ë“œ (ì •ì§€) - ì‰ì´í‚¹ ì„¤ì • ì§€ì •
     // </summary>
     public void StartHold(float duration, bool shakeOnStart = false, bool shakeOnEnd = false)
     {
@@ -165,7 +167,7 @@ public class EnemySpecialMove : MonoBehaviour
 
         isMoving = true;
 
-        // ½ÃÀÛ ½Ã ½¦ÀÌÅ·
+        // ì‹œì‘ ì‹œ ì‰ì´í‚¹
         if (shakeOnStart)
         {
             TriggerCameraShake();
@@ -175,7 +177,7 @@ public class EnemySpecialMove : MonoBehaviour
     }
 
     // <summary>
-    // ÀÌµ¿ ÁßÁö
+    // ì´ë™ ì¤‘ì§€
     // </summary>
     public void StopMove()
     {
@@ -198,7 +200,7 @@ public class EnemySpecialMove : MonoBehaviour
 
 
     // <summary>
-    // Á÷¼± ÀÌµ¿
+    // ì§ì„  ì´ë™
     // </summary>
     private IEnumerator MoveStraight(Vector2 targetPosition, AccelerationType accelType, float speed, bool checkGround, bool shakeOnEnd)
     {
@@ -210,23 +212,23 @@ public class EnemySpecialMove : MonoBehaviour
 
         while (journeyLength < totalDistance)
         {
-            // ±×¶ó¿îµå °ËÃâ Ã¼Å©
+            // ê·¸ë¼ìš´ë“œ ê²€ì¶œ ì²´í¬
             if (checkGround && groundCheck != null && groundCheck.grounded)
             {
                 break;
             }
 
-            // ÇöÀç ¼Óµµ °è»ê (°¡¼Óµµ Å¸ÀÔ¿¡ µû¶ó)
+            // í˜„ì¬ ì†ë„ ê³„ì‚° (ê°€ì†ë„ íƒ€ì…ì— ë”°ë¼)
             float currentSpeed = CalculateSpeed(journeyLength / totalDistance, accelType, speed);
 
-            // ÀÌµ¿
+            // ì´ë™
             float step = currentSpeed * Time.fixedDeltaTime;
             journeyLength += step;
 
             Vector2 currentPosition = Vector2.MoveTowards(transform.position, targetPosition, step);
             enemyController.body.MovePosition(currentPosition);
 
-            // ¸ñÇ¥ µµ´Ş Ã¼Å©
+            // ëª©í‘œ ë„ë‹¬ ì²´í¬
             if (Vector2.Distance(transform.position, targetPosition) < 0.1f)
             {
                 break;
@@ -235,13 +237,13 @@ public class EnemySpecialMove : MonoBehaviour
             yield return new WaitForFixedUpdate();
         }
 
-        // ÃÖÁ¾ À§Ä¡ ¼³Á¤
+        // ìµœì¢… ìœ„ì¹˜ ì„¤ì •
         enemyController.body.MovePosition(targetPosition);
         EndMove(shakeOnEnd);
     }
 
     // <summary>
-    // Æ÷¹°¼± ÀÌµ¿
+    // í¬ë¬¼ì„  ì´ë™
     // </summary>
     private IEnumerator MoveParabolic(Vector2 targetPosition, AccelerationType accelType, float speed, bool checkGround, float height, bool shakeOnEnd)
     {
@@ -254,7 +256,7 @@ public class EnemySpecialMove : MonoBehaviour
 
         while (elapsedTime < duration)
         {
-            // ±×¶ó¿îµå °ËÃâ Ã¼Å©
+            // ê·¸ë¼ìš´ë“œ ê²€ì¶œ ì²´í¬
             if (checkGround && groundCheck != null && groundCheck.grounded)
             {
                 break;
@@ -262,17 +264,17 @@ public class EnemySpecialMove : MonoBehaviour
 
             float t = elapsedTime / duration;
 
-            // °¡¼Óµµ Å¸ÀÔ¿¡ µû¸¥ t °ª Á¶Á¤
+            // ê°€ì†ë„ íƒ€ì…ì— ë”°ë¥¸ t ê°’ ì¡°ì •
             float adjustedT = CalculateTimeProgress(t, accelType);
 
-            // Á÷¼± °æ·Î»óÀÇ À§Ä¡ °è»ê
+            // ì§ì„  ê²½ë¡œìƒì˜ ìœ„ì¹˜ ê³„ì‚°
             Vector2 linearPosition = Vector2.Lerp(startPosition, targetPosition, adjustedT);
 
-            // Æ÷¹°¼± ³ôÀÌ °è»ê (ÀÚ¿¬½º·¯¿î È£ ÇüÅÂ)
-            // sin ÇÔ¼ö¸¦ »ç¿ëÇØ¼­ 0%¿¡¼­ 0, 50%¿¡¼­ ÃÖ´ë°ª, 100%¿¡¼­ 0ÀÌ µÇµµ·Ï
+            // í¬ë¬¼ì„  ë†’ì´ ê³„ì‚° (ìì—°ìŠ¤ëŸ¬ìš´ í˜¸ í˜•íƒœ)
+            // sin í•¨ìˆ˜ë¥¼ ì‚¬ìš©í•´ì„œ 0%ì—ì„œ 0, 50%ì—ì„œ ìµœëŒ€ê°’, 100%ì—ì„œ 0ì´ ë˜ë„ë¡
             float arcOffset = Mathf.Sin(adjustedT * Mathf.PI) * height;
 
-            // ÃÖÁ¾ À§Ä¡ = Á÷¼± À§Ä¡ + ³ôÀÌ ¿ÀÇÁ¼Â
+            // ìµœì¢… ìœ„ì¹˜ = ì§ì„  ìœ„ì¹˜ + ë†’ì´ ì˜¤í”„ì…‹
             Vector2 currentPosition = new Vector2(linearPosition.x, linearPosition.y + arcOffset);
 
             enemyController.body.MovePosition(currentPosition);
@@ -281,19 +283,19 @@ public class EnemySpecialMove : MonoBehaviour
             yield return new WaitForFixedUpdate();
         }
 
-        // ÃÖÁ¾ À§Ä¡ ¼³Á¤
+        // ìµœì¢… ìœ„ì¹˜ ì„¤ì •
         enemyController.body.MovePosition(targetPosition);
         EndMove(shakeOnEnd);
     }
 
     // <summary>
-    // ¼ø°£ÀÌµ¿
+    // ìˆœê°„ì´ë™
     // </summary>
     private void TeleportToPosition(Vector2 targetPosition, bool shakeOnStart = false, bool shakeOnEnd = false)
     {
         isMoving = true;
 
-        // ½ÃÀÛ ½Ã ½¦ÀÌÅ· (ÀÎÀÚ·Î ¹ŞÀº °ª ¿ì¼±)
+        // ì‹œì‘ ì‹œ ì‰ì´í‚¹ (ì¸ìë¡œ ë°›ì€ ê°’ ìš°ì„ )
         if (shakeOnStart)
         {
             TriggerCameraShake();
@@ -303,7 +305,7 @@ public class EnemySpecialMove : MonoBehaviour
     }
 
     // <summary>
-    // À§Ä¡ È¦µå (Á¤Áö)
+    // ìœ„ì¹˜ í™€ë“œ (ì •ì§€)
     // </summary>
     private IEnumerator HoldPosition(float duration, bool shakeOnEnd = false)
     {
@@ -314,7 +316,7 @@ public class EnemySpecialMove : MonoBehaviour
 
         while (elapsedTime < duration)
         {
-            // À§Ä¡ °íÁ¤
+            // ìœ„ì¹˜ ê³ ì •
             enemyController.body.MovePosition(holdPosition);
             enemyController.body.linearVelocity = Vector2.zero;
 
@@ -326,7 +328,7 @@ public class EnemySpecialMove : MonoBehaviour
     }
 
     // <summary>
-    // °¡¼Óµµ Å¸ÀÔ¿¡ µû¸¥ ¼Óµµ °è»ê
+    // ê°€ì†ë„ íƒ€ì…ì— ë”°ë¥¸ ì†ë„ ê³„ì‚°
     // </summary>
     private float CalculateSpeed(float progress, AccelerationType accelType, float speed)
     {
@@ -344,7 +346,7 @@ public class EnemySpecialMove : MonoBehaviour
     }
 
     // <summary>
-    // °¡¼Óµµ Å¸ÀÔ¿¡ µû¸¥ ½Ã°£ ÁøÇà Á¶Á¤ (Æ÷¹°¼±¿ë)
+    // ê°€ì†ë„ íƒ€ì…ì— ë”°ë¥¸ ì‹œê°„ ì§„í–‰ ì¡°ì • (í¬ë¬¼ì„ ìš©)
     // </summary>
     private float CalculateTimeProgress(float t, AccelerationType accelType)
     {
@@ -353,16 +355,16 @@ public class EnemySpecialMove : MonoBehaviour
             case AccelerationType.Constant:
                 return t;
             case AccelerationType.Accelerate:
-                return t * t; // Á¦°öÀ¸·Î °¡¼Ó
+                return t * t; // ì œê³±ìœ¼ë¡œ ê°€ì†
             case AccelerationType.Decelerate:
-                return Mathf.Sqrt(t); // Á¦°ö±ÙÀ¸·Î °¨¼Ó
+                return Mathf.Sqrt(t); // ì œê³±ê·¼ìœ¼ë¡œ ê°ì†
             default:
                 return t;
         }
     }
 
     // <summary>
-    // Áß·Â ºñÈ°¼ºÈ­
+    // ì¤‘ë ¥ ë¹„í™œì„±í™”
     // </summary>
     private void DisableGravity()
     {
@@ -371,7 +373,7 @@ public class EnemySpecialMove : MonoBehaviour
     }
 
     // <summary>
-    // Áß·Â º¹¿ø
+    // ì¤‘ë ¥ ë³µì›
     // </summary>
     private void RestoreGravity()
     {
@@ -380,11 +382,11 @@ public class EnemySpecialMove : MonoBehaviour
     }
 
     // <summary>
-    // ÀÌµ¿ Á¾·á Ã³¸®
+    // ì´ë™ ì¢…ë£Œ ì²˜ë¦¬
     // </summary>
     private void EndMove(bool shakeOnEnd = false)
     {
-        // Á¾·á ½Ã ½¦ÀÌÅ·
+        // ì¢…ë£Œ ì‹œ ì‰ì´í‚¹
         if (shakeOnEnd)
         {
             TriggerCameraShake();
@@ -400,7 +402,7 @@ public class EnemySpecialMove : MonoBehaviour
     }
 
     // <summary>
-    // Ä«¸Ş¶ó ½¦ÀÌÅ· Æ®¸®°Å
+    // ì¹´ë©”ë¼ ì‰ì´í‚¹ íŠ¸ë¦¬ê±°
     // </summary>
     private void TriggerCameraShake()
     {
@@ -408,12 +410,12 @@ public class EnemySpecialMove : MonoBehaviour
     }
 
     // <summary>
-    // ÇöÀç ÀÌµ¿ ÁßÀÎÁö È®ÀÎ
+    // í˜„ì¬ ì´ë™ ì¤‘ì¸ì§€ í™•ì¸
     // </summary>
     public bool IsMoving => isMoving;
 
     // <summary>
-    // EnemyController CleanUp ½Ã È£ÃâÇÒ Á¤¸® ¸Ş¼­µå
+    // EnemyController CleanUp ì‹œ í˜¸ì¶œí•  ì •ë¦¬ ë©”ì„œë“œ
     // </summary>
     public void CleanUp()
     {
@@ -423,7 +425,7 @@ public class EnemySpecialMove : MonoBehaviour
 
     private void OnEnable()
     {
-        // ÄÄÆ÷³ÍÆ® È°¼ºÈ­ ½Ã ÃÊ±âÈ­
+        // ì»´í¬ë„ŒíŠ¸ í™œì„±í™” ì‹œ ì´ˆê¸°í™”
     }
 
     private void OnDisable()
@@ -439,7 +441,7 @@ public class EnemySpecialMove : MonoBehaviour
         StopMove();
     }
 
-    // µğ¹ö±×¿ë ±âÁî¸ğ
+    // ë””ë²„ê·¸ìš© ê¸°ì¦ˆëª¨
     private void OnDrawGizmosSelected()
     {
         if (targetTransform != null)

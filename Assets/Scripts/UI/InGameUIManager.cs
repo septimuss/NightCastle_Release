@@ -164,6 +164,25 @@ public class InGameUIManager : MonoBehaviour
             reviveIcon.gameObject.SetActive(show);
         }
     }
+    private Image graceIcon;
+    public void ShowGrace(bool show, Sprite sprite)
+    {
+        if (show && !graceIcon && exileIcon && sprite)
+        {
+            graceIcon = Instantiate(exileIcon, exileIcon.transform.parent);
+            graceIcon.name = "Grace";
+            graceIcon.raycastTarget = false;
+            graceIcon.sprite = sprite;
+            graceIcon.overrideSprite = sprite;
+            if (!graceIcon.transform.parent.GetComponent<UnityEngine.UI.LayoutGroup>())
+            {
+                Vector2 d = regeneIcon ? exileIcon.rectTransform.anchoredPosition - regeneIcon.rectTransform.anchoredPosition : Vector2.zero;
+                graceIcon.rectTransform.anchoredPosition += d.sqrMagnitude > .1f ? d : Vector2.right * (graceIcon.rectTransform.rect.width + 2);
+            }
+        }
+        if (graceIcon) graceIcon.gameObject.SetActive(show);
+    }
+
     public void ShowRegeneIcon(bool show)
     {
         if (regeneIcon != null)

@@ -27,4 +27,7 @@ public enum EMagicType
     enhance,
     shield,
     transform,
+    grace,
+    spirit,
+    judgment,
 }

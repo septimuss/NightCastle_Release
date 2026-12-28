@@ -361,6 +361,7 @@ public class PlayerController : MonoBehaviour
             finalSpeedX *= transform.localScale.x;
 
             // PlayerCombat의 메서드 호출
+            if (TryGetComponent(out BibleRuntime grace)) grace.Reveal("bow");
             combat.FireBowProjectile(dir, finalSpeedX, finalSpeedY);
             isBowDelay = true;
         }
@@ -751,6 +752,7 @@ public class PlayerController : MonoBehaviour
 
     public void Damaged()
     {
+        if (TryGetComponent(out BibleRuntime b)) b.Cancel();
         CancelHolyPathPreview();
         statsManager.IgnoreHitSwitch(true);
         if (isAiming || isBowDelay)
@@ -821,6 +823,7 @@ public class PlayerController : MonoBehaviour
             InputManager.Instance.SwitchActionMap("UI");
             damaged = false;
             dead = true;
+            if (TryGetComponent(out BibleRuntime bibleRuntime)) bibleRuntime.Clear();
             DataBase.Instance.ClearPrayerAndSacrifice();
             playerBoxCollider.enabled = false;
             statsManager.IgnoreHitSwitch(true);
@@ -926,6 +929,10 @@ public class PlayerController : MonoBehaviour
             case EMagicType.heal:
             case EMagicType.megido:
             case EMagicType.barrier:
+            case EMagicType.shield:
+            case EMagicType.grace:
+            case EMagicType.spirit:
+            case EMagicType.judgment:
             case EMagicType.bounce:
             case EMagicType.enhance:
                 return true;
@@ -947,6 +954,7 @@ public class PlayerController : MonoBehaviour
     private bool HasBlockingDuplicateBibleEffect(EMagicType magicType)
     {
         if (magicType == EMagicType.bounce) return holyPath && holyPath.IsFlashing;
+        if (magicType == EMagicType.judgment) return TryGetComponent(out BibleRuntime b) && b.Judging;
         EffectManager effectManager = GetActiveEffectManager();
         if (effectManager == null)
         {
@@ -971,6 +979,11 @@ public class PlayerController : MonoBehaviour
             case EMagicType.holyray:
             case EMagicType.megido:
                 return combat != null && statsManager != null;
+            case EMagicType.shield:
+            case EMagicType.grace:
+            case EMagicType.spirit:
+            case EMagicType.judgment:
+                return statsManager != null && BibleRuntime.Get(this);
             case EMagicType.bounce:
                 return statsManager != null;
             case EMagicType.barrier:
@@ -1019,6 +1032,10 @@ public class PlayerController : MonoBehaviour
             return false;
         }
 
+        if ((context.MagicType == EMagicType.shield || context.MagicType == EMagicType.grace ||
+            context.MagicType == EMagicType.spirit || context.MagicType == EMagicType.judgment) &&
+            !BibleRuntime.NewId(context.MagicId)) return false;
+        if (BibleRuntime.NewId(context.MagicId) && (!statsManager || !BibleRuntime.Get(this).Ready(context))) return false;
         return IsSupportedBibleMagicType(context.MagicType) &&
                HasEnoughSpForCast(context.Cost) &&
                !HasBlockingDuplicateBibleEffect(context.MagicType);
@@ -1148,6 +1165,15 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    public bool IsDirectionReady(int slot)
+    {
+        var db = GetActiveDataBase();
+        if (db == null || db.currentMagic == null || slot < 0 || slot >= db.currentMagic.Length) return false;
+        var m = db.currentMagic[slot];
+        if (m == null || !BibleRuntime.NewId(m.magicId)) return castable[slot];
+        return castable[slot] = TryBuildBibleCastContext(m.magicId, out var ctx) && CanCastBible(ctx);
+    }
+
     public void CheckCastableMagic()
     {
         castFinished = true;
@@ -1235,6 +1261,11 @@ public class PlayerController : MonoBehaviour
 
         switch (context.MagicType)
         {
+            case EMagicType.shield:
+            case EMagicType.grace:
+            case EMagicType.spirit:
+            case EMagicType.judgment:
+                return statsManager && BibleRuntime.Get(this).Apply(context, statsManager.stats.mp, ResolveEffectiveMagicPower);
             case EMagicType.holyray:
             {
                 if (combat == null || statsManager == null)

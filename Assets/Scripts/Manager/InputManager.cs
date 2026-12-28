@@ -453,7 +453,7 @@ public class InputManager : MonoBehaviour
             TutorialInputGate gate = GetTutorialInputGate();
             if (gate != null && gate.IsActive)
             {
-                if (gate.IsAllowed(TutorialAllowedInput.BibleDirectionUp) && pc != null && pc.castFinished && pc.castable[0])
+                if (gate.IsAllowed(TutorialAllowedInput.BibleDirectionUp) && pc != null && pc.castFinished && pc.IsDirectionReady(0))
                 {
                     upPressed = true;
                     animator.SetTrigger(DataBase.Instance.currentMagic[0].magicName);
@@ -463,7 +463,7 @@ public class InputManager : MonoBehaviour
 
             upPressed = true;
 
-            if (pc.castFinished && pc.castable[0])
+            if (pc.castFinished && pc.IsDirectionReady(0))
             {
                 animator.SetTrigger(DataBase.Instance.currentMagic[0].magicName);
             }
@@ -487,7 +487,7 @@ public class InputManager : MonoBehaviour
             TutorialInputGate gate = GetTutorialInputGate();
             if (gate != null && gate.IsActive)
             {
-                if (gate.IsAllowed(TutorialAllowedInput.BibleDirectionDown) && pc != null && pc.castFinished && pc.castable[2])
+                if (gate.IsAllowed(TutorialAllowedInput.BibleDirectionDown) && pc != null && pc.castFinished && pc.IsDirectionReady(2))
                 {
                     downPressed = true;
                     animator.SetTrigger(DataBase.Instance.currentMagic[2].magicName);
@@ -497,7 +497,7 @@ public class InputManager : MonoBehaviour
 
             downPressed = true;
 
-            if (pc.castFinished && pc.castable[2])
+            if (pc.castFinished && pc.IsDirectionReady(2))
             {
                 animator.SetTrigger(DataBase.Instance.currentMagic[2].magicName);
             }
@@ -524,7 +524,7 @@ public class InputManager : MonoBehaviour
                 return;
             }
 
-            if (pc.castFinished && pc.castable[1])
+            if (pc.castFinished && pc.IsDirectionReady(1))
             {
                 animator.SetTrigger(DataBase.Instance.currentMagic[1].magicName);
             }
@@ -542,7 +542,7 @@ public class InputManager : MonoBehaviour
                 return;
             }
 
-            if (pc.castFinished && pc.castable[3])
+            if (pc.castFinished && pc.IsDirectionReady(3))
             {
                 animator.SetTrigger(DataBase.Instance.currentMagic[3].magicName);
             }

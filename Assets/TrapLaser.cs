@@ -9,6 +9,7 @@ public class TrapLaser : StateMachineBehaviour
         {
             animator.transform.parent.TryGetComponent(out enemyController);
         }
+        if (enemyController) enemyController.isBibleTrap = true;
     }
 
     override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)

@@ -43,6 +43,7 @@ public class BehaviourWingSkullAttack : StateMachineBehaviour
     // OnStateUpdate is called on each Update frame between OnStateEnter and OnStateExit callbacks
     override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
+        if (BibleRuntime.Lost(entry.enemyController)) return;
         if (timer <= 0)
         {
             switch (entry.statsManager.currentLevel)

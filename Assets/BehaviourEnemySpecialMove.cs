@@ -3,22 +3,22 @@ using static EnemySpecialMove;
 
 public class BehaviourEnemySpecialMove : StateMachineBehaviour
 {
-    [Header("ÇÃ·¹ÀÌ¾î ÁÂÇ¥·Î ÀÌµ¿")]
+    [Header("í”Œë ˆì´ì–´ ì¢Œí‘œë¡œ ì´ë™")]
     [SerializeField] private bool usePlayerPos = false;
     [SerializeField] private float height;
-    [Header("targetPos + ·£´ı ÁÂÇ¥·Î ÀÌµ¿")]
+    [Header("targetPos + ëœë¤ ì¢Œí‘œë¡œ ì´ë™")]
     [SerializeField] private bool useRandomPos = false;
     [SerializeField] private int minXPos;
     [SerializeField] private int maxXPos;
     [SerializeField] private int minYPos;
     [SerializeField] private int maxYPos;
-    [Header("°íÁ¤ ÁÂÇ¥·Î ÀÌµ¿")]
+    [Header("ê³ ì • ì¢Œí‘œë¡œ ì´ë™")]
     [SerializeField] private Vector2 targetPos;
     [SerializeField] private MoveType moveType = MoveType.Straight;
     [SerializeField] private AccelerationType accelerationType = AccelerationType.Constant;
     [SerializeField] private float moveSpeed = 5f;
-    [SerializeField] private bool stopOnGround = false; // ±×¶ó¿îµå °ËÃâ½Ã Á¤Áö
-    [SerializeField] private float arcHeight = 3f; // Æ÷¹°¼± ³ôÀÌ
+    [SerializeField] private bool stopOnGround = false; // ê·¸ë¼ìš´ë“œ ê²€ì¶œì‹œ ì •ì§€
+    [SerializeField] private float arcHeight = 3f; // í¬ë¬¼ì„  ë†’ì´
     [Header("Hold Settings")]
     [SerializeField] private bool useHold = false;
     [SerializeField] private float holdDuration;
@@ -26,9 +26,9 @@ public class BehaviourEnemySpecialMove : StateMachineBehaviour
     [SerializeField] private float minDuration;
     [SerializeField] private float maxDuration;
     [Header("Camera Shake Settings")]
-    [SerializeField] private bool shakeOnStart = false; // ÀÌµ¿ ½ÃÀÛ ½Ã ½¦ÀÌÅ·
-    [SerializeField] private bool shakeOnEnd = false;   // ÀÌµ¿ Á¾·á ½Ã ½¦ÀÌÅ·
-    [Header("´ÙÀ½ ¾Ö´Ï¸ŞÀÌ¼Ç (°øÅë)")]
+    [SerializeField] private bool shakeOnStart = false; // ì´ë™ ì‹œì‘ ì‹œ ì‰ì´í‚¹
+    [SerializeField] private bool shakeOnEnd = false;   // ì´ë™ ì¢…ë£Œ ì‹œ ì‰ì´í‚¹
+    [Header("ë‹¤ìŒ ì• ë‹ˆë©”ì´ì…˜ (ê³µí†µ)")]
     [SerializeField] private string nextAnimation;
 
     private EnemySpecialMove specialMove;
@@ -40,7 +40,7 @@ public class BehaviourEnemySpecialMove : StateMachineBehaviour
     public override void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
         moveToPos = targetPos;
-        // ÄÄÆ÷³ÍÆ® ÂüÁ¶ (Animator´Â SpriteObject¿¡ ÀÖÀ¸¹Ç·Î ºÎ¸ğ¿¡¼­ °¡Á®¿Í¾ß ÇÔ)
+        // ì»´í¬ë„ŒíŠ¸ ì°¸ì¡° (AnimatorëŠ” SpriteObjectì— ìˆìœ¼ë¯€ë¡œ ë¶€ëª¨ì—ì„œ ê°€ì ¸ì™€ì•¼ í•¨)
         if (specialMove == null)
         {
             specialMove = animator.transform.parent.GetComponent<EnemySpecialMove>();
@@ -60,7 +60,7 @@ public class BehaviourEnemySpecialMove : StateMachineBehaviour
             }
             else
             {
-                if (usePlayerPos)
+                if (usePlayerPos && BibleRuntime.CanPerceive(enemyController,DataBase.Instance.playerController.transform))
                 {
                     moveToPos = new Vector2(DataBase.Instance.playerController.transform.position.x, targetPos.y + height);
                 }
@@ -68,7 +68,7 @@ public class BehaviourEnemySpecialMove : StateMachineBehaviour
                 {
                     int randomX = Random.Range(minXPos, maxXPos + 1);
                     int randomY = Random.Range(minYPos, maxYPos + 1);
-                    if (usePlayerPos)
+                    if (usePlayerPos && BibleRuntime.CanPerceive(enemyController,DataBase.Instance.playerController.transform))
                     {
                         moveToPos = new Vector2(moveToPos.x + randomX, moveToPos.y + randomY);
                     }
@@ -77,7 +77,7 @@ public class BehaviourEnemySpecialMove : StateMachineBehaviour
                         moveToPos = new Vector2(targetPos.x + randomX, targetPos.y + randomY);
                     }
                 }
-                // ÅÚ·¹Æ÷Æ® Å¸ÀÔÀº ¾Ö´Ï¸ŞÀÌ¼ÇÀÌ Á¾·áµÈ ÀÌÈÄ¿¡ specialMove ½ÇÇà
+                // í…”ë ˆí¬íŠ¸ íƒ€ì…ì€ ì• ë‹ˆë©”ì´ì…˜ì´ ì¢…ë£Œëœ ì´í›„ì— specialMove ì‹¤í–‰
                 if(moveType != MoveType.Teleport)
                 {
                     specialMove.StartMoveToPosition(moveToPos, moveType, accelerationType, moveSpeed, stopOnGround, arcHeight, shakeOnStart, shakeOnEnd);
@@ -95,23 +95,23 @@ public class BehaviourEnemySpecialMove : StateMachineBehaviour
     {
         if(moveType != MoveType.Teleport)
         {
-            // ÀÌµ¿ÀÌ ½ÃÀÛµÇ¾ú°í, ÀÌÁ¦ ³¡³µÀ» ¶§¸¸ Æ®¸®°Å
+            // ì´ë™ì´ ì‹œì‘ë˜ì—ˆê³ , ì´ì œ ëë‚¬ì„ ë•Œë§Œ íŠ¸ë¦¬ê±°
             if (specialMove.IsMoving)
             {
                 moveStarted = true;
             }
-            else if (moveStarted) // ÀÌµ¿ÀÌ ½ÃÀÛµÇ¾ú´Ù°¡ ³¡³­ °æ¿ì¿¡¸¸
+            else if (moveStarted) // ì´ë™ì´ ì‹œì‘ë˜ì—ˆë‹¤ê°€ ëë‚œ ê²½ìš°ì—ë§Œ
             {
                 if (nextAnimation != "")
                 {
                     animator.SetTrigger(nextAnimation);
                 }
-                moveStarted = false; // Áßº¹ ½ÇÇà ¹æÁö
+                moveStarted = false; // ì¤‘ë³µ ì‹¤í–‰ ë°©ì§€
             }
         }
         else
         {
-            // ÅÚ·¹Æ÷Æ® Å¸ÀÔÀº ¾Ö´Ï¸ŞÀÌ¼ÇÀÌ Á¾·áµÈ ÀÌÈÄ¿¡ specialMove ½ÇÇà
+            // í…”ë ˆí¬íŠ¸ íƒ€ì…ì€ ì• ë‹ˆë©”ì´ì…˜ì´ ì¢…ë£Œëœ ì´í›„ì— specialMove ì‹¤í–‰
             if (timer < 0)
             {
                 timer = 999f;

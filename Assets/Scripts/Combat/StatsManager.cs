@@ -280,6 +280,7 @@ public class StatsManager : MonoBehaviour
             knockbackDirection = _knockDir;
             knockbackPowerX = _forceX;
             knockbackPowerY = _forceY;
+            if (isPlayer && _damage > 0 && stats.currentHp > 0) BibleRuntime.Harm(this);
             int _curHp = stats.currentHp - _damage;
             if (_curHp <= 0)
             {

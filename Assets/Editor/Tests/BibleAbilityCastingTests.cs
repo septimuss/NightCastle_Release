@@ -794,17 +794,50 @@ namespace NightCastle.Editor.Tests
         #region 4. Failure Handling, Duplicate Prevention, SP Boundaries & Tutorial Exception
 
         [Test]
+        public void Grace_CancelInterruptedDuplicateAndCostBoundary()
+        {
+            var h=CreateCastHarness(maxSp:200,currentSp:200);
+            h.Controller.gameObject.AddComponent<BoxCollider2D>();
+            var runtime=h.Controller.gameObject.AddComponent<BibleRuntime>();
+            // EditMode does not run Awake automatically.
+            typeof(BibleRuntime).GetMethod("Awake",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(runtime,null);
+            int cost=projectMagics[(33,1)].cost;
+            Assert.IsFalse(h.Controller.TryMagicCast(33));
+            var first=runtime.Enter(33);
+            runtime.Cancel();
+            runtime.Exit(33,first,true);
+            var second=runtime.Enter(33);
+            runtime.Exit(33,second,false);
+            Assert.IsFalse(runtime.GraceActive);
+            Assert.AreEqual(200,h.StatsManager.stats.currentSp);
+            Assert.AreEqual(0,h.SucceededMagicIds.Count);
+            int third=runtime.Enter(33);
+            runtime.Exit(33,second,true);
+            runtime.Exit(33,third,true);
+            runtime.Exit(33,third,true);
+            Assert.IsTrue(runtime.GraceActive);
+            Assert.AreEqual(200-cost,h.StatsManager.stats.currentSp);
+            Assert.AreEqual(1,h.SucceededMagicIds.Count);
+            runtime.Reveal("casting");
+            h.StatsManager.stats.currentSp=h.DataBase.playerStats.currentSp=cost;
+            runtime.Exit(33,runtime.Enter(33),true);
+            Assert.IsFalse(runtime.GraceActive);
+            Assert.AreEqual(cost,h.DataBase.playerStats.currentSp);
+            Assert.AreEqual(1,h.SucceededMagicIds.Count);
+        }
+
+        [Test]
         public void MagicCast_InvalidIdsAndUnhandledMagicTypes_FailWithZeroSpFxOrSuccess()
         {
             Dictionary<(int, int), Magic> magics = CloneMagicDict(projectMagics);
-            // 미구현 타입(none, shield, transform)을 테스트 사전에 임시 주입
+            // 미지원 타입과 잘못된 ID의 shield를 테스트 사전에 임시 주입
             magics[(901, 1)] = new Magic { magicId = 901, magicName = "none_test", magicType = EMagicType.none, level = 1, cost = 10 };
             magics[(902, 1)] = new Magic { magicId = 902, magicName = "shield_test", magicType = EMagicType.shield, level = 1, cost = 50 };
             magics[(903, 1)] = new Magic { magicId = 903, magicName = "transform_test", magicType = EMagicType.transform, level = 1, cost = 50 };
 
             CastHarness harness = CreateCastHarness(maxSp: 200, currentSp: 200, customMagics: magics);
 
-            int[] invalidOrUnhandledIds = { -1, 0, 31, 32, 999, 901, 902, 903 };
+            int[] invalidOrUnhandledIds = { -1, 0, 34, 32, 999, 901, 902, 903 };
             foreach (int id in invalidOrUnhandledIds)
             {
                 Assert.IsFalse(harness.Controller.TryMagicCast(id), $"ID {id}는 실패해야 한다.");

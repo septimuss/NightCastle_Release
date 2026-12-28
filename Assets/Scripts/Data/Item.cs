@@ -62,5 +62,8 @@ public enum EItemSubType
     enhance,
     shield,
     transform,
+    grace,
+    spirit,
+    judgment,
 }
 

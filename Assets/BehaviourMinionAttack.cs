@@ -24,6 +24,7 @@ public class BehaviourMinionAttack : StateMachineBehaviour
 
     override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
+        if (BibleRuntime.Lost(enemyController)) return;
         if (timer > 0)
         {
             timer -= Time.deltaTime;

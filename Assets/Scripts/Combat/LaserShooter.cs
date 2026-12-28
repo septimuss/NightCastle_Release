@@ -3,32 +3,32 @@ using UnityEngine;
 
 public class LaserShooter : MonoBehaviour
 {
-    [Header("·¹ÀÌÀú ¼³Á¤")]
+    [Header("ë ˆì´ì € ì„¤ì •")]
     [SerializeField] public bool magic;
     [SerializeField] private int damage;
     [SerializeField] private Transform firePoint;
     [SerializeField] private float maxDistance = 20f;
-    [SerializeField] private bool liveUpdateDuringLaser = true; // ·¹ÀÌÀú ÄÑÁø µ¿¾È Ground/Å¸°Ù º¯È­¿¡ ½Ç½Ã°£ ¹İÀÀ
-    [SerializeField] public bool useTargetTransform = false; // true: Æ¯Á¤ Å¸°ÙÀ» ÇâÇØ, false: Á÷Áø
-    [SerializeField] private bool penetrateGround = false; // Ground °üÅë ¿É¼Ç Ãß°¡
-    [HideInInspector] public Transform targetTransform; // Å¸°Ù Transform (useTargetTransformÀÌ trueÀÏ ¶§¸¸ »ç¿ë)
+    [SerializeField] private bool liveUpdateDuringLaser = true; // ë ˆì´ì € ì¼œì§„ ë™ì•ˆ Ground/íƒ€ê²Ÿ ë³€í™”ì— ì‹¤ì‹œê°„ ë°˜ì‘
+    [SerializeField] public bool useTargetTransform = false; // true: íŠ¹ì • íƒ€ê²Ÿì„ í–¥í•´, false: ì§ì§„
+    [SerializeField] private bool penetrateGround = false; // Ground ê´€í†µ ì˜µì…˜ ì¶”ê°€
+    [HideInInspector] public Transform targetTransform; // íƒ€ê²Ÿ Transform (useTargetTransformì´ trueì¼ ë•Œë§Œ ì‚¬ìš©)
     [SerializeField] private Animator animator;
 
-    [Header("ÇÁ¸®ÆÕ ÀÌ¸§ (ObjectPool)")]
+    [Header("í”„ë¦¬íŒ¹ ì´ë¦„ (ObjectPool)")]
     [SerializeField] private LineRenderer warningLine;
     [SerializeField] private string laserPrefabName = "LaserBeam";
     [SerializeField] private string hitEffectName = "Fx_Hit";
 
-    [Header("½Ã°£ ¼³Á¤")]
-    [SerializeField] public float aimDuration = 1f;         // Á¶ÁØ ½Ã°£ (°æ°í Æ÷ÇÔ)
-    [SerializeField] public float freezeBeforeFire = 0.2f;  // Á¶ÁØ ¿Ï·á ÈÄ ¹ß»ç Àü ´ë±â
-    [SerializeField] public float laserDuration = 2f;       // ·¹ÀÌÀú Áö¼Ó ½Ã°£
-    [SerializeField] public float fadeOutDuration = 0.5f;   // ÆäÀÌµå ¾Æ¿ô ½Ã°£
+    [Header("ì‹œê°„ ì„¤ì •")]
+    [SerializeField] public float aimDuration = 1f;         // ì¡°ì¤€ ì‹œê°„ (ê²½ê³  í¬í•¨)
+    [SerializeField] public float freezeBeforeFire = 0.2f;  // ì¡°ì¤€ ì™„ë£Œ í›„ ë°œì‚¬ ì „ ëŒ€ê¸°
+    [SerializeField] public float laserDuration = 2f;       // ë ˆì´ì € ì§€ì† ì‹œê°„
+    [SerializeField] public float fadeOutDuration = 0.5f;   // í˜ì´ë“œ ì•„ì›ƒ ì‹œê°„
     [SerializeField] public float hitEffectInterval = 0.27f;
 
-    [Header("½Ã°¢Àû È¿°ú")]
+    [Header("ì‹œê°ì  íš¨ê³¼")]
     [SerializeField] private bool useWarning = true;
-    [SerializeField] private float maxLaserThickness = 1f;   // ·¹ÀÌÀú ÃÖ´ë ±½±â
+    [SerializeField] private float maxLaserThickness = 1f;   // ë ˆì´ì € ìµœëŒ€ êµµê¸°
 
     private Vector2 targetPosition;
     private Vector2 finalHitPoint;
@@ -36,40 +36,46 @@ public class LaserShooter : MonoBehaviour
     private bool isLaserActive = false;
     private Coroutine hitFxRoutine;
 
+    public bool fromTrap;
+    private Vector2 lockedDirection;
+    private bool CanAim => useTargetTransform && targetTransform != null &&
+        (fromTrap || BibleRuntime.CanPerceive(GetComponentInParent<EnemyController>(), targetTransform));
     public void StartLaser(int power)
     {
         if (isLaserActive) return;
+        if (useTargetTransform && targetTransform && !CanAim) return;
+        lockedDirection = Vector2.zero;
         damage = power;
-        // Å¸°Ù À§Ä¡ °è»ê
+        // íƒ€ê²Ÿ ìœ„ì¹˜ ê³„ì‚°
         CalculateTargetPosition();
 
         StartCoroutine(LaserSequence());
     }
-    // LaserShooter.cs¿¡ °­Á¦ Á¤Áö ¸Ş¼­µå Ãß°¡
-    // °­Á¦ Á¤Áö ½Ã¿¡µµ È÷Æ® FX ÄÚ·çÆ¾ ¾ÈÀü Á¤¸®
+    // LaserShooter.csì— ê°•ì œ ì •ì§€ ë©”ì„œë“œ ì¶”ê°€
+    // ê°•ì œ ì •ì§€ ì‹œì—ë„ íˆíŠ¸ FX ì½”ë£¨í‹´ ì•ˆì „ ì •ë¦¬
     public void ForceStopLaser()
     {
         if (!isLaserActive) return;
 
         isLaserActive = false;
 
-        // ÁøÇà ÁßÀÎ ¸ğµç ÄÚ·çÆ¾ Á¤Áö
+        // ì§„í–‰ ì¤‘ì¸ ëª¨ë“  ì½”ë£¨í‹´ ì •ì§€
         StopAllCoroutines();
 
-        // º°µµ·Î µ¹´ø È÷Æ® FX ÄÚ·çÆ¾ Á¤Áö
+        // ë³„ë„ë¡œ ëŒë˜ íˆíŠ¸ FX ì½”ë£¨í‹´ ì •ì§€
         if (hitFxRoutine != null)
         {
             StopCoroutine(hitFxRoutine);
             hitFxRoutine = null;
         }
 
-        // °æ°í¼± ºñÈ°¼ºÈ­
+        // ê²½ê³ ì„  ë¹„í™œì„±í™”
         if (warningLine != null)
         {
             warningLine.enabled = false;
         }
 
-        // ·¹ÀÌÀú ½ºÇÁ¶óÀÌÆ® Á¤¸®
+        // ë ˆì´ì € ìŠ¤í”„ë¼ì´íŠ¸ ì •ë¦¬
         if (laserSprite != null)
         {
             if (laserSprite.TryGetComponent(out FXController fxController))
@@ -85,10 +91,11 @@ public class LaserShooter : MonoBehaviour
         Vector2 startPos = firePoint.position;
         Vector2 direction;
 
-        if (useTargetTransform && targetTransform != null)
+        if (CanAim)
         {
             Vector2 targetPos = targetTransform.position;
             direction = (targetPos - startPos).normalized;
+            lockedDirection = direction;
             targetPosition = startPos + direction * maxDistance;
         }
         else
@@ -97,10 +104,10 @@ public class LaserShooter : MonoBehaviour
             targetPosition = startPos + direction * maxDistance;
         }
 
-        // Ground °üÅë ¼³Á¤¿¡ µû¶ó Ã³¸®
+        // Ground ê´€í†µ ì„¤ì •ì— ë”°ë¼ ì²˜ë¦¬
         if (penetrateGround)
         {
-            finalHitPoint = targetPosition; // Ground ¹«½ÃÇÏ°í ÃÖ´ë °Å¸®±îÁö
+            finalHitPoint = targetPosition; // Ground ë¬´ì‹œí•˜ê³  ìµœëŒ€ ê±°ë¦¬ê¹Œì§€
         }
         else
         {
@@ -113,21 +120,21 @@ public class LaserShooter : MonoBehaviour
     {
         isLaserActive = true;
 
-        // 1. °æ°í¼± Ç¥½Ã ¹× Á¶ÁØ
+        // 1. ê²½ê³ ì„  í‘œì‹œ ë° ì¡°ì¤€
         if (useWarning)
         {
             yield return StartCoroutine(ShowWarningAndAim());
         }
 
-        // 2. ¹ß»ç Àü Àá½Ã ´ë±â
+        // 2. ë°œì‚¬ ì „ ì ì‹œ ëŒ€ê¸°
         yield return new WaitForSeconds(freezeBeforeFire);
 
-        // 4. ·¹ÀÌÀú ¹ß»ç
+        // 4. ë ˆì´ì € ë°œì‚¬
         yield return StartCoroutine(FireLaser());
 
         isLaserActive = false;
 
-        // ·¹ÀÌÀú ¿Ï·á ÈÄ EnemyController¿¡¼­ Á¦°Å
+        // ë ˆì´ì € ì™„ë£Œ í›„ EnemyControllerì—ì„œ ì œê±°
         EnemyController enemyController = GetComponentInParent<EnemyController>();
         if (enemyController != null)
         {
@@ -144,13 +151,14 @@ public class LaserShooter : MonoBehaviour
 
         while (timer < warningDuration)
         {
-            if (useTargetTransform && targetTransform != null)
+            if (CanAim)
             {
                 Vector2 startPos = firePoint.position;
                 Vector2 targetPos = targetTransform.position;
                 Vector2 direction = (targetPos - startPos).normalized;
+                lockedDirection = direction;
 
-                // Ground °üÅë ¼³Á¤¿¡ µû¶ó Ã³¸®
+                // Ground ê´€í†µ ì„¤ì •ì— ë”°ë¼ ì²˜ë¦¬
                 if (penetrateGround)
                 {
                     finalHitPoint = startPos + direction * maxDistance;
@@ -173,7 +181,7 @@ public class LaserShooter : MonoBehaviour
     }
     private IEnumerator FireLaser()
     {
-        // ÃÊ±â ½ºÆù
+        // ì´ˆê¸° ìŠ¤í°
         Vector2 startPos, endPos;
         RaycastHit2D groundHit;
         RecalculateHit(out startPos, out endPos, out groundHit);
@@ -181,7 +189,7 @@ public class LaserShooter : MonoBehaviour
         laserSprite = ObjectPoolManager.instance.GetGo(laserPrefabName, startPos);
         if (laserSprite == null)
         {
-            Debug.LogError("·¹ÀÌÀú ½ºÇÁ¶óÀÌÆ®¸¦ »ı¼ºÇÒ ¼ö ¾ø½À´Ï´Ù: " + laserPrefabName);
+            Debug.LogError("ë ˆì´ì € ìŠ¤í”„ë¼ì´íŠ¸ë¥¼ ìƒì„±í•  ìˆ˜ ì—†ìŠµë‹ˆë‹¤: " + laserPrefabName);
             yield break;
         }
 
@@ -189,23 +197,23 @@ public class LaserShooter : MonoBehaviour
 
         if (laserSprite.TryGetComponent(out LaserHitbox laserHitbox))
         {
-            laserHitbox.SetHitBox(damage, magic);
+            laserHitbox.SetHitBox(damage, magic, fromTrap);
         }
 
-        // µîÀåÀÌÆåÆ®
+        // ë“±ì¥ì´í™íŠ¸
         yield return StartCoroutine(LaserAppearAnimation());
 
-        // liveUpdate ²¨Áø °æ¿ì: °íÁ¤µÈ ÂøÅºÁ¡ FX ÁÖ±â Ç¥½Ã ½ÃÀÛ
+        // liveUpdate êº¼ì§„ ê²½ìš°: ê³ ì •ëœ ì°©íƒ„ì  FX ì£¼ê¸° í‘œì‹œ ì‹œì‘
         if (!liveUpdateDuringLaser && !penetrateGround && groundHit.collider != null)
         {
-            // ·¹ÀÌÀú º» µ¿ÀÛ ½Ã°£(ÆäÀÌµå Á¦¿Ü)¸¸Å­¸¸ ¹İº¹
+            // ë ˆì´ì € ë³¸ ë™ì‘ ì‹œê°„(í˜ì´ë“œ ì œì™¸)ë§Œí¼ë§Œ ë°˜ë³µ
             float duration = Mathf.Max(0f, laserDuration - fadeOutDuration);
             hitFxRoutine = StartCoroutine(RepeatHitEffect(endPos, duration, hitEffectInterval));
         }
 
-        // º»°İ µ¿ÀÛ
+        // ë³¸ê²© ë™ì‘
         float t = 0f;
-        float hitFxTimer = 0f; // ½Ç½Ã°£ ¾÷µ¥ÀÌÆ® ¶§¸¸ »ç¿ë
+        float hitFxTimer = 0f; // ì‹¤ì‹œê°„ ì—…ë°ì´íŠ¸ ë•Œë§Œ ì‚¬ìš©
         while (t < laserDuration - fadeOutDuration)
         {
             if (!isLaserActive) break;
@@ -215,7 +223,7 @@ public class LaserShooter : MonoBehaviour
                 bool hitGroundNow = RecalculateHit(out startPos, out endPos, out groundHit);
                 SetupLaserSprite(laserSprite, startPos, endPos);
 
-                // ½Ç½Ã°£ È÷Æ® ÀÌÆåÆ®
+                // ì‹¤ì‹œê°„ íˆíŠ¸ ì´í™íŠ¸
                 if (!penetrateGround && hitGroundNow)
                 {
                     hitFxTimer += Time.deltaTime;
@@ -230,23 +238,23 @@ public class LaserShooter : MonoBehaviour
                     hitFxTimer = 0f;
                 }
             }
-            // else: ÄÚ·çÆ¾À¸·Î FX Ã³¸® Áß
+            // else: ì½”ë£¨í‹´ìœ¼ë¡œ FX ì²˜ë¦¬ ì¤‘
 
             t += Time.deltaTime;
             yield return null;
         }
 
-        // ÆäÀÌµå¾Æ¿ô
+        // í˜ì´ë“œì•„ì›ƒ
         yield return StartCoroutine(LaserFadeAnimation());
 
-        // È÷Æ® FX ÄÚ·çÆ¾ Á¤¸®
+        // íˆíŠ¸ FX ì½”ë£¨í‹´ ì •ë¦¬
         if (hitFxRoutine != null)
         {
             StopCoroutine(hitFxRoutine);
             hitFxRoutine = null;
         }
 
-        // Á¤¸®
+        // ì •ë¦¬
         if (laserSprite != null && laserSprite.TryGetComponent(out FXController fxController))
         {
             fxController.ForceReleaseFX();
@@ -260,11 +268,11 @@ public class LaserShooter : MonoBehaviour
         float length = Vector2.Distance(start, end);
         Vector2 center = (start + end) / 2f;
 
-        // À§Ä¡/È¸ÀüÀº °»½Å
+        // ìœ„ì¹˜/íšŒì „ì€ ê°±ì‹ 
         sprite.transform.position = center;
         sprite.transform.rotation = Quaternion.FromToRotation(Vector3.right, direction);
 
-        // µÎ²²(Y)´Â À¯ÁöÇÏ°í X(±æÀÌ)¸¸ °»½Å
+        // ë‘ê»˜(Y)ëŠ” ìœ ì§€í•˜ê³  X(ê¸¸ì´)ë§Œ ê°±ì‹ 
         Vector3 cur = sprite.transform.localScale;
         sprite.transform.localScale = new Vector3(length, cur.y, 1f);
     }
@@ -275,7 +283,7 @@ public class LaserShooter : MonoBehaviour
         if (laserSprite == null) yield break;
 
         float timer = 0f;
-        float duration = 0.1f; // ºü¸£°Ô ³ªÅ¸³²
+        float duration = 0.1f; // ë¹ ë¥´ê²Œ ë‚˜íƒ€ë‚¨
         Vector3 originalScale = laserSprite.transform.localScale;
 
         while (timer < duration)
@@ -330,21 +338,23 @@ public class LaserShooter : MonoBehaviour
         startPos = firePoint.position;
         Vector2 direction;
 
-        if (useTargetTransform && targetTransform != null)
+        if (CanAim)
         {
             Vector2 targetPos = targetTransform.position;
             direction = (targetPos - startPos).normalized;
+            lockedDirection = direction;
         }
         else
         {
-            direction = (Vector2)(firePoint.right * Mathf.Sign(firePoint.parent.localScale.x));
+            direction = useTargetTransform && lockedDirection.sqrMagnitude > 0 ? lockedDirection :
+                (Vector2)(firePoint.right * Mathf.Sign(firePoint.parent.localScale.x));
         }
 
         if (penetrateGround)
         {
             groundHit = default;
             endPos = startPos + direction * maxDistance;
-            return false; // Ground ¹«½Ã
+            return false; // Ground ë¬´ì‹œ
         }
         else
         {

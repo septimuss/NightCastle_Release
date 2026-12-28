@@ -97,6 +97,11 @@ public class Combat : MonoBehaviour
             (_lastSource != null && _lastSource.fromPlayer)
             || (_lastSource && _lastSource.ownerStats && _lastSource.ownerStats.CompareTag("PlayerBody"));
 
+        if (!attackFromPlayer && _lastSource && !_lastSource.isBodyCollider &&
+            (_lastSource.bibleSource == BibleSource.Enemy || _lastSource.bibleSource == BibleSource.Auto) &&
+            (_lastSource.bibleAttack == BibleAttack.Area || _lastSource.bibleAttack == BibleAttack.Laser) &&
+            SanctuaryZone.Guard(ColliderDetected)) return;
+
         if (attackFromPlayer)
         {
             if (ColliderDetected.TryGetComponent(out BreakableWall breakableWall))
@@ -183,6 +188,7 @@ public class Combat : MonoBehaviour
 
     public virtual void RangeAttackToTarget(int _id, int _damage, Transform _target, float _speed)
     {
+        if (!_target || !BibleRuntime.CanPerceive(GetComponentInParent<EnemyController>(), _target)) return;
         foreach (Projectile bullet in projectiles)
         {
             if (bullet.id == _id)
@@ -331,6 +337,7 @@ public class Combat : MonoBehaviour
     {
         var projectile = ObjectPoolManager.instance.GetGo(_name, _pos);
         ProjectileController rangeWeapon = projectile.GetComponent<ProjectileController>();
+        rangeWeapon.IsBlast = true;
         if (_damage == 0)
         {
             _damage = statsManager.stats.atk;
@@ -370,6 +377,7 @@ public class Combat : MonoBehaviour
 
     public virtual void HomingAttack(int _id, int _damage, Transform _target, float _dir, float _x, float _y, float _speed)
     {
+        if (!_target || !BibleRuntime.CanPerceive(GetComponentInParent<EnemyController>(), _target)) return;
         foreach (Projectile bullet in projectiles)
         {
             if (bullet.id == _id)
@@ -385,6 +393,9 @@ public class Combat : MonoBehaviour
                     {
                         _damage = statsManager.stats.atk;
                     }
+                    var observer = GetComponentInParent<EnemyController>();
+                    rangeWeapon.SeesGrace = observer && observer.SeesGrace;
+                    rangeWeapon.FromTrap = observer && observer.isBibleTrap;
                     rangeWeapon.HomingProjectile(_damage, _target, _dir, _x, _y, _speed);
                 }
             }
@@ -427,11 +438,13 @@ public class Combat : MonoBehaviour
         {
             laser.useTargetTransform = false;
         }
+        var shooter = GetComponentInParent<EnemyController>();
+        laser.fromTrap = shooter && shooter.isBibleTrap;
         laser.StartLaser(power);
     }
 
     public virtual void Summon(string _name, Transform _pos)
     {
-        ObjectPoolManager.instance.GetGo(_name, _pos.position);
+        EnemyController.SetLineage(ObjectPoolManager.instance.GetGo(_name, _pos.position), GetComponentInParent<EnemyController>());
     }
 }

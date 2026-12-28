@@ -8,16 +8,19 @@ public class LaserHitbox : PoolAble
     public float addForcePowerX;
     public float addForcePowerY;
 
-    private int power; // laserShooter¿¡¼­ ¹Ş¾Æ¿À´Â º¯¼ö
-    private bool magic; // laserShooter¿¡¼­ ¹Ş¾Æ¿À´Â º¯¼ö
+    private bool trap;
+    private int power; // laserShooterì—ì„œ ë°›ì•„ì˜¤ëŠ” ë³€ìˆ˜
+    private bool magic; // laserShooterì—ì„œ ë°›ì•„ì˜¤ëŠ” ë³€ìˆ˜
     private Dictionary<GameObject, float> lastHitTime = new Dictionary<GameObject, float>();
     private void OnEnable()
     {
         lastHitTime.Clear();
+        trap = false;
     }
 
-    public void SetHitBox(int _power, bool _magic)
+    public void SetHitBox(int _power, bool _magic, bool fromTrap = false)
     {
+        trap = fromTrap;
         power = _power;
         magic = _magic;
     }
@@ -34,6 +37,7 @@ public class LaserHitbox : PoolAble
         if (Time.time - lastHitTime[other.gameObject] >= tickCooldown)
         {
             lastHitTime[other.gameObject] = Time.time;
+            if (!trap && SanctuaryZone.Guard(other)) return;
             if (other.TryGetComponent(out StatsManager _statsManager))
             {
                 if (_statsManager.IgnoreHit)

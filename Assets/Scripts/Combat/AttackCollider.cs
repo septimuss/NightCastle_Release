@@ -2,6 +2,8 @@
 
 public class AttackCollider : MonoBehaviour
 {
+    public BibleSource bibleSource;
+    public BibleAttack bibleAttack = BibleAttack.Contact;
     [Header("Preset/Layer")]
     [Tooltip("이 콜라이더가 속한 Animator Layer Index (Base=0, Sub=1...)")]
     public int layerID = 0;

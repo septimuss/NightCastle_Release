@@ -251,6 +251,7 @@ public class DataBase : Singleton<DataBase>
 
     public void PlayerReset()
     {
+        if (BibleRuntime.Current) BibleRuntime.Current.Clear();
         ClearPrayerAndSacrifice();
         // 스탯 초기화
         playerStats = new Stats();
@@ -502,6 +503,7 @@ public class DataBase : Singleton<DataBase>
 
     private void ApplySaveData(SaveData savedata)
     {
+        if (BibleRuntime.Current) BibleRuntime.Current.Clear();
         ClearPrayerAndSacrifice();
         SetDifficulty((GameDifficulty)savedata.saveDifficulty);
         currentSoul = savedata.saveCurrentSoul;
@@ -1128,6 +1130,7 @@ public class DataBase : Singleton<DataBase>
     }
     public void CalculateCurrentHp(int _hp)
     {
+        if (_hp < 0 && playerStats.currentHp > 1 && BibleRuntime.Current) BibleRuntime.Current.Reveal("damage");
         playerStats.currentHp += _hp;
         if (playerStats.currentHp < 1)
         {

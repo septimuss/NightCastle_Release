@@ -37,6 +37,7 @@ public class EnemyCombat : Combat
             }
         }
 
+        laser.fromTrap = enemyController && enemyController.isBibleTrap;
         laser.StartLaser(power);
     }
 }

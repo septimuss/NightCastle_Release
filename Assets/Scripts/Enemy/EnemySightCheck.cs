@@ -1,118 +1,108 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class EnemySightCheck : MonoBehaviour
 {
     public Collider2D target;
-    private LayerMask layerMask;
-    private Collider2D observedEnemy;
-    [SerializeField] public bool npcPriority = false;
+    [SerializeField] public bool npcPriority;
     [SerializeField] private bool ignoreGround;
-
     public bool targetable;
+    public bool statue, trap;
+    private EnemyController observer;
+    private Collider2D observedEnemy;
+    private ContactFilter2D filter;
+    private readonly HashSet<Collider2D> candidates = new();
+    private readonly List<RaycastHit2D> hits = new(8);
+    private static readonly HashSet<EnemySightCheck> active = new();
 
     private void Awake()
     {
-        if (ignoreGround)
+        observer = GetComponentInParent<EnemyController>();
+        filter = new ContactFilter2D { useTriggers = true };
+        filter.SetLayerMask(ignoreGround ? LayerMask.GetMask("Player","Npc") :
+            LayerMask.GetMask("Ground","Player","Npc"));
+        if (GetComponentInParent<Laser>()) statue = true;
+    }
+    private void Start()
+    {
+        if (statue || !observer) return;
+        if (observer.animator && observer.animator.runtimeAnimatorController &&
+            observer.animator.GetBehaviour<TrapLaser>()) observer.isBibleTrap = true;
+        if (trap) observer.isBibleTrap = true;
+    }
+    private void OnEnable() => active.Add(this);
+    private void OnDisable()
+    {
+        active.Remove(this);
+        candidates.Clear();
+        observedEnemy = target = null;
+        targetable = false;
+    }
+    private void FixedUpdate() => Reevaluate();
+    public static void ReevaluateAll()
+    {
+        foreach (var sensor in active) if (sensor) sensor.Reevaluate();
+    }
+    private bool Visible(Collider2D c)
+    {
+        if (!c || !c.enabled || !c.gameObject.activeInHierarchy) return false;
+        if (npcPriority && c.CompareTag("Npc")) return true;
+        if (!c.CompareTag("PlayerBody")) return false;
+        if (statue) return !BibleRuntime.Hidden(c.transform);
+        return trap || BibleRuntime.CanPerceive(observer,c.transform);
+    }
+    private Collider2D SightCheck(Collider2D candidate)
+    {
+        hits.Clear();
+        Physics2D.Linecast(transform.position,candidate.bounds.center,filter,hits);
+        foreach (var hit in hits)
         {
-            layerMask = LayerMask.GetMask("Player", "Npc");
+            var c = hit.collider;
+            if (!c) continue;
+            if (!ignoreGround && (c.gameObject.layer == LayerMask.NameToLayer("Ground") || c.CompareTag("Ground"))) break;
+            if (Visible(c) && candidates.Contains(c)) return c;
         }
-        else
+        return null;
+    }
+    private static readonly System.Predicate<Collider2D> invalidCandidate = Invalid;
+    private static bool Invalid(Collider2D body) => !body || !body.enabled || !body.gameObject.activeInHierarchy;
+    public void Reevaluate()
+    {
+        if (candidates.Count > 0) candidates.RemoveWhere(invalidCandidate);
+        bool wasPlayer = target && target.CompareTag("PlayerBody");
+        float closest = float.PositiveInfinity;
+        bool npc = false;
+        observedEnemy = null;
+        foreach (var c in candidates)
         {
-            layerMask = LayerMask.GetMask("Ground", "Player", "Npc");
+            if (!Visible(c)) continue;
+            var seen = SightCheck(c);
+            if (!seen) continue;
+            bool preferred = npcPriority && seen.CompareTag("Npc");
+            float distance = (seen.bounds.center-transform.position).sqrMagnitude;
+            if (npc && !preferred || npc == preferred && distance >= closest) continue;
+            observedEnemy = seen;
+            npc = preferred;
+            closest = distance;
+        }
+        target = observedEnemy;
+        targetable = target != null;
+        if (wasPlayer && !targetable && BibleRuntime.Lost(observer) && observer.animator)
+        {
+            foreach (var param in observer.animator.parameters)
+                if (param.type == AnimatorControllerParameterType.Bool && param.name == "tracking")
+                    observer.animator.SetBool(param.nameHash,false);
         }
     }
-    private void FixedUpdate()
+    private void Track(Collider2D c)
     {
-        if (observedEnemy != null)
-        {
-            SightCheck(observedEnemy);
-        }
+        if (c.CompareTag("PlayerBody") || c.CompareTag("Npc"))
+            if (candidates.Add(c) && Visible(c)) Reevaluate();
     }
-
-
-    // trigger에 신규진입한 enock,npc를 DistanceCheck에서 더 가까운 애인지 검사해서 가까우면 observedEnemy로 등록한다.
-    // observedEnemy는 update루프를 돌면서 계속 SightCheck를 하고, ground가 검출되면 observedEnemy에서 제외시킨다.
-    // trigger를 벗어나는 순간 어느쪽이던 다 제외한다.
-    private void SightCheck(Collider2D target)
+    private void OnTriggerEnter2D(Collider2D c) => Track(c);
+    private void OnTriggerStay2D(Collider2D c) => Track(c);
+    private void OnTriggerExit2D(Collider2D c)
     {
-        Vector2 rayPoint = new Vector2(gameObject.transform.position.x * gameObject.transform.localScale.x, gameObject.transform.position.y);
-        Vector2 targetPoint = new Vector2(target.transform.position.x, target.transform.position.y + target.offset.y);
-        RaycastHit2D ray = Physics2D.Linecast(rayPoint, targetPoint, layerMask);
-        Debug.DrawLine(rayPoint, targetPoint, new Color(1, 1, 1));
-        if (ray.collider != null)
-        {
-            if (ray.collider.CompareTag("PlayerBody") | ray.collider.CompareTag("Npc"))
-            {
-                targetable = true;
-                this.target = ray.collider;
-            }
-            else if (ray.collider.CompareTag("Ground"))
-            {
-                targetable = false;
-                this.target = null;
-            }
-        }
-    }
-
-    private void DistanceCheck(Collider2D target)
-    {
-        if (observedEnemy != null)
-        {
-            Vector2 rayPoint = new Vector2(gameObject.transform.position.x * gameObject.transform.localScale.x, gameObject.transform.position.y);
-            Vector2 targetPoint = new Vector2(target.transform.position.x, target.transform.position.y + target.offset.y);
-            RaycastHit2D ray = Physics2D.Linecast(rayPoint, targetPoint, layerMask);
-            float distanceNew = Vector2.Distance(rayPoint, ray.point);
-            float distanceOld = Vector2.Distance(rayPoint, observedEnemy.transform.position);
-            if (distanceNew < distanceOld)
-            {
-                observedEnemy = target;
-            }
-        }
-        else
-        {
-            observedEnemy = target;
-        }
-    }
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (npcPriority)
-        {
-            if (collision.CompareTag("Npc"))
-            {
-                observedEnemy = collision;
-            }
-            else if (collision.CompareTag("PlayerBody"))
-            {
-                observedEnemy = collision;
-            }
-        }
-        else
-        {
-            if (collision.CompareTag("PlayerBody"))
-            {
-                observedEnemy = collision;
-            }
-        }
-
-    }
-    private void OnTriggerStay2D(Collider2D collision)
-    {
-        if (npcPriority)
-        {
-            if (collision.CompareTag("Npc"))
-            {
-                observedEnemy = collision;
-            }
-        }
-    }
-    private void OnTriggerExit2D(Collider2D collision)
-    {
-        if (collision.CompareTag("PlayerBody") | collision.CompareTag("Npc"))
-        {
-            observedEnemy = null;
-            target = null;
-        }
+        if (candidates.Remove(c)) Reevaluate();
     }
 }

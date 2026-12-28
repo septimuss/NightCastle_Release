@@ -18,6 +18,7 @@ public class BehaviourNightGhostTeleport : StateMachineBehaviour
         if (DataBase.Instance.playerController != null)
         {
             playerPos = DataBase.Instance.playerController.transform;
+            if (!BibleRuntime.CanPerceive(entry.enemyController, playerPos)) return;
             entry.rigidbody.MovePosition(new Vector2(playerPos.position.x, playerPos.position.y + 2f));
         }
     }

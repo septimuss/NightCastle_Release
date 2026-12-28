@@ -5,50 +5,50 @@ using UnityEngine;
 [System.Serializable]
 public class SummonData
 {
-    [Header("¼ÒÈ¯ ¼³Á¤")]
+    [Header("ì†Œí™˜ ì„¤ì •")]
     public string prefabName;
     public int summonCount = 1;
     public bool disableDrop = false;
     public bool rotation = false;
 
-    [Header("»ı¸í½Ã°£ ¼³Á¤")]
-    public float lifetime = 0f; // 0ÀÌ¸é ¹«Á¦ÇÑ, 0º¸´Ù Å©¸é ÁöÁ¤µÈ ½Ã°£ ÈÄ ÀÚµ¿ Á¦°Å
+    [Header("ìƒëª…ì‹œê°„ ì„¤ì •")]
+    public float lifetime = 0f; // 0ì´ë©´ ë¬´ì œí•œ, 0ë³´ë‹¤ í¬ë©´ ì§€ì •ëœ ì‹œê°„ í›„ ìë™ ì œê±°
 
-    [Header("¼ÒÈ¯ À§Ä¡ ¼³Á¤")]
-    public Transform[] fixedTransforms; // ÀÎ½ºÆåÅÍ¿¡¼­ µî·ÏÇÒ Transform ¹è¿­
-    public Vector2[] fixedPositions; // ±âÁ¸ Vector2 ¹è¿­ (ÇÏÀ§ È£È¯¼º)
+    [Header("ì†Œí™˜ ìœ„ì¹˜ ì„¤ì •")]
+    public Transform[] fixedTransforms; // ì¸ìŠ¤í™í„°ì—ì„œ ë“±ë¡í•  Transform ë°°ì—´
+    public Vector2[] fixedPositions; // ê¸°ì¡´ Vector2 ë°°ì—´ (í•˜ìœ„ í˜¸í™˜ì„±)
     public Vector2 randomRangeMin = new Vector2(-3f, 0f);
     public Vector2 randomRangeMax = new Vector2(3f, 0f);
 }
 
 public class EnemySummoner : MonoBehaviour
 {
-    [Header("¼ÒÈ¯ µ¥ÀÌÅÍ")]
+    [Header("ì†Œí™˜ ë°ì´í„°")]
     [SerializeField] private SummonData[] summonDataArray;
 
-    [Header("¼ÒÈ¯ È¿°ú")]
+    [Header("ì†Œí™˜ íš¨ê³¼")]
     [SerializeField] private string summonEffectName = "Fx_Summon";
     [SerializeField] private float summonDelay = 0.1f;
 
-    // ¼ÒÈ¯µÈ ÀûµéÀ» ÃßÀûÇÏ±â À§ÇÑ ¸®½ºÆ®
+    // ì†Œí™˜ëœ ì ë“¤ì„ ì¶”ì í•˜ê¸° ìœ„í•œ ë¦¬ìŠ¤íŠ¸
     private readonly Dictionary<GameObject, EnemyController.DeadDelegate> deathHandlers = new();
     private List<GameObject> summonedEnemies = new List<GameObject>();
 
     private void OnDisable()
     {
-        // ¼ÒÈ¯ÀÚ°¡ ºñÈ°¼ºÈ­µÉ ¶§ ¸ğµç ¼ÒÈ¯¼ö Á¤¸®
+        // ì†Œí™˜ìê°€ ë¹„í™œì„±í™”ë  ë•Œ ëª¨ë“  ì†Œí™˜ìˆ˜ ì •ë¦¬
         CleanupSummonedEnemies();
     }
 
     /// <summary>
-    /// ÀÎµ¦½º·Î ¼ÒÈ¯ µ¥ÀÌÅÍ¸¦ ¼±ÅÃÇÏ¿© ¼ÒÈ¯ ½ÇÇà
+    /// ì¸ë±ìŠ¤ë¡œ ì†Œí™˜ ë°ì´í„°ë¥¼ ì„ íƒí•˜ì—¬ ì†Œí™˜ ì‹¤í–‰
     /// </summary>
-    /// <param name="dataIndex">summonDataArrayÀÇ ÀÎµ¦½º</param>
+    /// <param name="dataIndex">summonDataArrayì˜ ì¸ë±ìŠ¤</param>
     public void SummonEnemiesByIndex(int dataIndex)
     {
         if (dataIndex < 0 || dataIndex >= summonDataArray.Length)
         {
-            Debug.LogWarning($"Àß¸øµÈ ¼ÒÈ¯ µ¥ÀÌÅÍ ÀÎµ¦½º: {dataIndex}");
+            Debug.LogWarning($"ì˜ëª»ëœ ì†Œí™˜ ë°ì´í„° ì¸ë±ìŠ¤: {dataIndex}");
             return;
         }
 
@@ -56,14 +56,14 @@ public class EnemySummoner : MonoBehaviour
     }
 
     /// <summary>
-    /// Á÷Á¢ ¼ÒÈ¯ µ¥ÀÌÅÍ¸¦ Àü´ŞÇÏ¿© ¼ÒÈ¯ ½ÇÇà
+    /// ì§ì ‘ ì†Œí™˜ ë°ì´í„°ë¥¼ ì „ë‹¬í•˜ì—¬ ì†Œí™˜ ì‹¤í–‰
     /// </summary>
-    /// <param name="summonData">¼ÒÈ¯ÇÒ µ¥ÀÌÅÍ</param>
+    /// <param name="summonData">ì†Œí™˜í•  ë°ì´í„°</param>
     public void SummonEnemies(SummonData summonData)
     {
         if (string.IsNullOrEmpty(summonData.prefabName))
         {
-            Debug.LogWarning("¼ÒÈ¯ÇÒ ÇÁ¸®ÆÕ ÀÌ¸§ÀÌ ¼³Á¤µÇÁö ¾Ê¾Ò½À´Ï´Ù.");
+            Debug.LogWarning("ì†Œí™˜í•  í”„ë¦¬íŒ¹ ì´ë¦„ì´ ì„¤ì •ë˜ì§€ ì•Šì•˜ìŠµë‹ˆë‹¤.");
             return;
         }
 
@@ -71,7 +71,7 @@ public class EnemySummoner : MonoBehaviour
     }
 
     /// <summary>
-    /// ¸Å°³º¯¼ö·Î Á÷Á¢ ¼ÒÈ¯ ¼³Á¤
+    /// ë§¤ê°œë³€ìˆ˜ë¡œ ì§ì ‘ ì†Œí™˜ ì„¤ì •
     /// </summary>
     public void SummonEnemies(string prefabName, int count, Transform[] transforms = null,
         Vector2[] positions = null, Vector2? rangeMin = null, Vector2? rangeMax = null,
@@ -93,7 +93,7 @@ public class EnemySummoner : MonoBehaviour
         SummonEnemies(customData);
     }
     /// <summary>
-    /// ±âÁ¸ È£È¯¼ºÀ» À§ÇÑ ¿À¹ö·Îµù (Vector2¸¸)
+    /// ê¸°ì¡´ í˜¸í™˜ì„±ì„ ìœ„í•œ ì˜¤ë²„ë¡œë”© (Vector2ë§Œ)
     /// </summary>
     public void SummonEnemies(string prefabName, int count, Vector2[] positions = null,
         Vector2? rangeMin = null, Vector2? rangeMax = null, bool disableDrop = false, bool rotation = false,
@@ -109,7 +109,7 @@ public class EnemySummoner : MonoBehaviour
         {
             Vector2 spawnPos = summonPositions[i];
 
-            // ¼ÒÈ¯ È¿°ú ¸ÕÀú Àç»ı
+            // ì†Œí™˜ íš¨ê³¼ ë¨¼ì € ì¬ìƒ
             if (!string.IsNullOrEmpty(summonEffectName))
             {
                 ObjectPoolManager.instance.GetGo(summonEffectName, spawnPos);
@@ -117,18 +117,19 @@ public class EnemySummoner : MonoBehaviour
 
             yield return new WaitForSeconds(summonDelay);
 
-            // Àû ¼ÒÈ¯
+            // ì  ì†Œí™˜
             GameObject summonedEnemy = ObjectPoolManager.instance.GetGo(data.prefabName, spawnPos);
+            EnemyController.SetLineage(summonedEnemy, GetComponentInParent<EnemyController>());
             if (summonedEnemy != null)
             {
 
                 ConfigureSummonedEnemy(summonedEnemy, data);
                 summonedEnemies.Add(summonedEnemy);
 
-                // ¼ÒÈ¯µÈ ÀûÀÌ Á×À» ¶§ ¸®½ºÆ®¿¡¼­ Á¦°ÅÇÏµµ·Ï ÀÌº¥Æ® µî·Ï
+                // ì†Œí™˜ëœ ì ì´ ì£½ì„ ë•Œ ë¦¬ìŠ¤íŠ¸ì—ì„œ ì œê±°í•˜ë„ë¡ ì´ë²¤íŠ¸ ë“±ë¡
                 if (summonedEnemy.TryGetComponent<EnemyController>(out var enemyController))
                 {
-                    // ·ÎÅ×ÀÌ¼Ç Àû¿ë
+                    // ë¡œí…Œì´ì…˜ ì ìš©
                     if (data.rotation)
                     {
                         enemyController.Rotation();
@@ -149,7 +150,7 @@ public class EnemySummoner : MonoBehaviour
         List<Vector2> positions = new List<Vector2>();
         List<Vector2> usedPositions = new List<Vector2>();
 
-        // Transform ¹è¿­¿¡¼­ À§Ä¡ Ãß°¡ (¿ì¼±¼øÀ§: Transform > Vector2)
+        // Transform ë°°ì—´ì—ì„œ ìœ„ì¹˜ ì¶”ê°€ (ìš°ì„ ìˆœìœ„: Transform > Vector2)
         if (data.fixedTransforms != null)
         {
             foreach (var transform in data.fixedTransforms)
@@ -162,7 +163,7 @@ public class EnemySummoner : MonoBehaviour
                 }
             }
         }
-        // ±âÁ¸ Vector2 ¹è¿­¿¡¼­ Ãß°¡ (TransformÀ¸·Î ºÎÁ·ÇÑ °æ¿ì)
+        // ê¸°ì¡´ Vector2 ë°°ì—´ì—ì„œ ì¶”ê°€ (Transformìœ¼ë¡œ ë¶€ì¡±í•œ ê²½ìš°)
         if (data.fixedPositions != null && positions.Count < data.summonCount)
         {
             foreach (var pos in data.fixedPositions)
@@ -174,7 +175,7 @@ public class EnemySummoner : MonoBehaviour
                 }
             }
         }
-        // ºÎÁ·ÇÑ ¸¸Å­ ·£´ı À§Ä¡·Î Ã¤¿ì±â
+        // ë¶€ì¡±í•œ ë§Œí¼ ëœë¤ ìœ„ì¹˜ë¡œ ì±„ìš°ê¸°
         while (positions.Count < data.summonCount)
         {
             Vector2 randomPos = GetRandomPosition(data, usedPositions);
@@ -191,7 +192,7 @@ public class EnemySummoner : MonoBehaviour
         Vector2 newPos;
         int attempts = 0;
         const int maxAttempts = 10;
-        const float minDistance = 1.5f; // ÃÖ¼Ò °Å¸®
+        const float minDistance = 1.5f; // ìµœì†Œ ê±°ë¦¬
 
         do
         {
@@ -220,10 +221,10 @@ public class EnemySummoner : MonoBehaviour
     {
         if (enemy.TryGetComponent<EnemyController>(out var controller))
         {
-            // µå·Ó ¼³Á¤ º¯°æ
+            // ë“œë¡­ ì„¤ì • ë³€ê²½
             controller.disableDropOnDeath = data.disableDrop;
 
-            // lifetime ¼³Á¤
+            // lifetime ì„¤ì •
             if (data.lifetime > 0f)
             {
                 StartCoroutine(LifetimeCoroutine(enemy, data.lifetime, controller.SpawnGeneration));
@@ -231,19 +232,19 @@ public class EnemySummoner : MonoBehaviour
         }
     }
     /// <summary>
-    /// ¼ÒÈ¯µÈ ÀûÀÇ »ı¸í½Ã°£ °ü¸® ÄÚ·çÆ¾
+    /// ì†Œí™˜ëœ ì ì˜ ìƒëª…ì‹œê°„ ê´€ë¦¬ ì½”ë£¨í‹´
     /// </summary>
     private IEnumerator LifetimeCoroutine(GameObject enemy, float lifetime, int generation)
     {
         yield return new WaitForSeconds(lifetime);
 
-        // ÀûÀÌ ¾ÆÁ÷ È°¼ºÈ­µÇ¾î ÀÖ°í ¸®½ºÆ®¿¡ ÀÖ´Ù¸é Á¦°Å
+        // ì ì´ ì•„ì§ í™œì„±í™”ë˜ì–´ ìˆê³  ë¦¬ìŠ¤íŠ¸ì— ìˆë‹¤ë©´ ì œê±°
         if (enemy != null && enemy.activeInHierarchy && summonedEnemies.Contains(enemy) &&
             enemy.GetComponent<EnemyController>().SpawnGeneration == generation)
         {
             if (enemy.TryGetComponent<EnemyController>(out var controller))
             {
-                // »ç¸Á ¿¬Ãâ ¾øÀÌ ¹Ù·Î Á¤¸®
+                // ì‚¬ë§ ì—°ì¶œ ì—†ì´ ë°”ë¡œ ì •ë¦¬
                 controller.CleanUp();
             }
             RemoveSummonedEnemy(enemy);
@@ -263,7 +264,7 @@ public class EnemySummoner : MonoBehaviour
     }
 
     /// <summary>
-    /// ¼ÒÈ¯µÈ ¸ğµç ÀûµéÀ» Á¤¸®
+    /// ì†Œí™˜ëœ ëª¨ë“  ì ë“¤ì„ ì •ë¦¬
     /// </summary>
     public void CleanupSummonedEnemies()
     {
@@ -282,11 +283,11 @@ public class EnemySummoner : MonoBehaviour
     }
 
     /// <summary>
-    /// ÇöÀç ¼ÒÈ¯µÈ ÀûÀÇ ¼ö ¹İÈ¯
+    /// í˜„ì¬ ì†Œí™˜ëœ ì ì˜ ìˆ˜ ë°˜í™˜
     /// </summary>
     public int GetSummonedEnemyCount()
     {
-        // nullÀÌ°Å³ª ºñÈ°¼ºÈ­µÈ °´Ã¼ Á¦°Å
+        // nullì´ê±°ë‚˜ ë¹„í™œì„±í™”ëœ ê°ì²´ ì œê±°
         for (int i = summonedEnemies.Count - 1; i >= 0; i--)
         {
             var enemy = summonedEnemies[i];
@@ -298,7 +299,7 @@ public class EnemySummoner : MonoBehaviour
     }
 
     /// <summary>
-    /// Æ¯Á¤ °³¼ö¸¸Å­¸¸ ¼ÒÈ¯µÇµµ·Ï Á¦ÇÑÇÏ´Â ¼ÒÈ¯ ¸Ş¼­µå
+    /// íŠ¹ì • ê°œìˆ˜ë§Œí¼ë§Œ ì†Œí™˜ë˜ë„ë¡ ì œí•œí•˜ëŠ” ì†Œí™˜ ë©”ì„œë“œ
     /// </summary>
     public void SummonEnemiesWithLimit(int dataIndex, int maxTotal)
     {

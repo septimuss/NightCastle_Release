@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfdb8535ac243796257ac757fb1d43b5, type: 3}
+  m_Name: Bible4Links
+  m_EditorClassIdentifier:
+  sanctuary: {fileID: 1003, guid: 82fd5a3a7b4652689c73a8f6bacf3245, type: 3}
+  spirit: {fileID: 1003, guid: 25e9e3fdec6e55408758a523792c1877, type: 3}
+  star: {fileID: 1003, guid: c80fabb7b53f5776b584a5c90a1054b4, type: 3}
+  judgment: {fileID: 1003, guid: 31bde1ca44115d7f9a1556f776457399, type: 3}
+  field: {fileID: 1003, guid: 2ced876eafa3521cae6e93c669452d4b, type: 3}
+  settings: {fileID: 11400000, guid: 106b7d50d8c72450e7bea969afba3f64, type: 2}
+  graceIcon: {fileID: 17824505, guid: 74095973f9015ae5a5a72c49f8bf441c, type: 3}

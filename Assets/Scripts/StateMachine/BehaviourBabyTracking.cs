@@ -5,9 +5,9 @@ using UnityEngine;
 public class BehaviourBabyTracking : StateMachineBehaviour
 {
     [SerializeField] private float random;
-    [SerializeField] private float maxSpeed; // ÃÖ´ë ÀÌµ¿ ¼Óµµ (°¡¼ÓÇÒ °æ¿ì)
-    [SerializeField] private float acceleration; // ÃÖ´ë °¡¼Ó¿¡ ÇÊ¿äÇÑ ½Ã°£
-    [SerializeField] private bool increase; // ¼Óµµ°¡ Á¡Â÷ Áõ°¡ÇÒ °ÍÀÎÁö, false¸é Á¡Á¡ °¨¼Ò.
+    [SerializeField] private float maxSpeed; // ìµœëŒ€ ì´ë™ ì†ë„ (ê°€ì†í•  ê²½ìš°)
+    [SerializeField] private float acceleration; // ìµœëŒ€ ê°€ì†ì— í•„ìš”í•œ ì‹œê°„
+    [SerializeField] private bool increase; // ì†ë„ê°€ ì ì°¨ ì¦ê°€í•  ê²ƒì¸ì§€, falseë©´ ì ì  ê°ì†Œ.
 
     private BehaviourEnemyEntry entry;
     private Transform playerPos;
@@ -23,6 +23,7 @@ public class BehaviourBabyTracking : StateMachineBehaviour
     }
     override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
+        if (BibleRuntime.Lost(entry.enemyController)) { animator.SetBool("tracking",false); return; }
         entry.enemyController.ChangeCurrentSpeed(maxSpeed, acceleration, increase);
         entry.enemyController.FlyToTarget(movePosition);
 

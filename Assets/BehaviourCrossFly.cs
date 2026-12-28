@@ -72,7 +72,7 @@ public class BehaviourCrossFly : StateMachineBehaviour
         if (flyTimer > 0f)
         {
             flyTimer -= Time.deltaTime;
-            if (homingToTarget)
+            if (homingToTarget && enemyController.sightCheck && enemyController.sightCheck.target)
             {
                 enemyController.HomingToTarget(enemyController.sightCheck.target.transform, homingRotate);
             }

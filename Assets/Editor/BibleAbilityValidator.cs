@@ -248,7 +248,7 @@ namespace NightCastle.Editor
                     continue;
                 }
 
-                if (reservedBibleIds != null && reservedBibleIds.Contains(item.itemId))
+                if (item.itemSubType == EItemSubType.grace || (reservedBibleIds != null && reservedBibleIds.Contains(item.itemId)))
                 {
                     continue;
                 }

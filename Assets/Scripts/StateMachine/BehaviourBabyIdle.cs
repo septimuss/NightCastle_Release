@@ -5,7 +5,7 @@ using UnityEngine;
 public class BehaviourBabyIdle : StateMachineBehaviour
 {
     [SerializeField] private float idleTime;
-    [SerializeField] private int randMax; // ÀÌ °ªÀÌ Å©¸é ÀÚÆø ºóµµ°¡ ÁÙ¾îµç´Ù.
+    [SerializeField] private int randMax; // ì´ ê°’ì´ í¬ë©´ ìí­ ë¹ˆë„ê°€ ì¤„ì–´ë“ ë‹¤.
     private BehaviourEnemyEntry entry;
     private float timer;
     private Transform playerPos;
@@ -19,6 +19,7 @@ public class BehaviourBabyIdle : StateMachineBehaviour
     }
     override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
+        if (BibleRuntime.Lost(entry.enemyController)) return;
         if (entry.sightCheck.target)
         {
             Transform target = entry.sightCheck.target.transform;

@@ -12,6 +12,7 @@ public class BehaviourEnochSwordAttack : StateMachineBehaviour
         {
             entry = animator.GetBehaviour<BehaviourEnochEntry>();
         }
+        if (entry.controller.TryGetComponent(out BibleRuntime runtime)) runtime.Reveal("weapon");
         entry.controller.inputattack = true;
         entry.body.linearVelocity = new Vector2(0f, 0f);
         if (animator.GetLayerWeight(1) > 0)

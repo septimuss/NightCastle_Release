@@ -26,5 +26,8 @@ Index,Type,SubType,Name,Desc,ATK,DEF,MP,MaxHP,MaxSP,HPRecovery,SPRecovery,Stamin
 28,bible,barrier,ITEM_NAME_28,ITEM_DESC_28,0,0,0,0,0,0,0,0,0,item_bible_icon_2,0
 29,bible,bounce,ITEM_NAME_29,ITEM_DESC_29,0,0,0,0,0,0,0,0,0,item_holypath,0
 30,bible,enhance,ITEM_NAME_30,ITEM_DESC_30,0,0,0,0,0,0,0,0,0,item_bible_icon_5,0
-31,bible,shield,ITEM_NAME_31,ITEM_DESC_31,0,0,0,0,0,0,0,0,0,item_bible,0
+31,bible,shield,ITEM_NAME_31,ITEM_DESC_31,0,0,0,0,0,0,0,0,0,item_bible_sanctuary,0
 32,bible,transform,ITEM_NAME_32,ITEM_DESC_32,0,0,0,0,0,0,0,0,0,item_bible,0
+33,bible,grace,ITEM_NAME_33,ITEM_DESC_33,0,0,0,0,0,0,0,0,0,item_bible_grace,0
+35,bible,spirit,ITEM_NAME_35,ITEM_DESC_35,0,0,0,0,0,0,0,0,0,item_bible_holy_spirit,0
+36,bible,judgment,ITEM_NAME_36,ITEM_DESC_36,0,0,0,0,0,0,0,0,0,item_bible_judgment,0

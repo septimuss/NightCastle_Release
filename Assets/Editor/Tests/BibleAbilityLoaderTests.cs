@@ -200,7 +200,7 @@ namespace NightCastle.Editor.Tests
             Assert.AreEqual(0, result.Abilities.Count);
             Assert.IsTrue(result.Diagnostics.Any(d => d.Code == BibleAbilityDiagnosticCode.UnknownMagicId && d.MagicId == 999));
             Assert.IsTrue(result.Diagnostics.Any(d => d.Code == BibleAbilityDiagnosticCode.NotBibleItem && d.MagicId == 13));
-            Assert.IsTrue(result.Diagnostics.Any(d => d.Code == BibleAbilityDiagnosticCode.MissingMagicLevel && d.MagicId == 31));
+            Assert.IsTrue(result.Diagnostics.Any(d => d.Code == BibleAbilityDiagnosticCode.IncompatibleMagicType && d.MagicId == 31));
             Assert.IsTrue(result.Diagnostics.Any(d => d.Code == BibleAbilityDiagnosticCode.MissingMagicLevel && d.MagicId == 32));
             Assert.IsTrue(result.Diagnostics.Count(d => d.Code == BibleAbilityDiagnosticCode.InvalidMagicId) >= 2);
         }
@@ -397,8 +397,8 @@ namespace NightCastle.Editor.Tests
                 requireCompleteReleasePairs: true);
 
             Assert.IsTrue(report.Passed, string.Join("\n", report.Errors.Select(e => e.FormatMessage())));
-            Assert.AreEqual(12, report.LoadedAbilityCount);
-            Assert.AreEqual(6, report.ReleaseTargetBibleCount);
+            Assert.AreEqual(18, report.LoadedAbilityCount);
+            Assert.AreEqual(9, report.ReleaseTargetBibleCount);
         }
 
         [Test]
@@ -467,7 +467,7 @@ namespace NightCastle.Editor.Tests
             Assert.IsFalse(missingLocReport.Passed);
             Assert.IsTrue(missingLocReport.Errors.Any(e => e.Code == BibleAbilityDiagnosticCode.MissingLocalizedDescription));
 
-            // 4. 02+ 출시 대상 완전성 검사: 25~30(6종 × 2행 = 12행) 중 26~30(10행) 누락 보고, 예약 ID 31·32는 제외
+            // 4. 해금이 있는 9종 중 8종의 두 단계가 누락된 경우
             BibleAbilityValidationReport releaseCheckReport = BibleAbilityValidator.Validate(
                 twoRowsCsv,
                 "Test/ReleaseCheck.csv",
@@ -479,31 +479,31 @@ namespace NightCastle.Editor.Tests
                 requireCompleteReleasePairs: true);
 
             Assert.IsFalse(releaseCheckReport.Passed);
-            Assert.AreEqual(6, releaseCheckReport.ReleaseTargetBibleCount);
+            Assert.AreEqual(9, releaseCheckReport.ReleaseTargetBibleCount);
             List<BibleAbilityDiagnostic> missingReleaseRows = releaseCheckReport.Errors
                 .Where(e => e.Code == BibleAbilityDiagnosticCode.MissingReleaseAbilityRow)
                 .ToList();
-            Assert.AreEqual(10, missingReleaseRows.Count);
-            Assert.IsFalse(missingReleaseRows.Any(e => e.MagicId == 31 || e.MagicId == 32));
+            Assert.AreEqual(16, missingReleaseRows.Count);
+            Assert.IsFalse(missingReleaseRows.Any(e => e.MagicId == 33 || e.MagicId == 32));
         }
 
         [Test]
-        public void DeploymentState_CompleteBibleAbilityCsv_Preserves60MagicRowsEquipSlotsAndHasNoTestHandlers()
+        public void DeploymentState_CompleteBibleAbilityCsv_Preserves100MagicRowsEquipSlotsAndHasNoTestHandlers()
         {
             // 1. 배포용 처리기 레지스트리에 테스트용 처리기가 포함되지 않음
             Assert.IsFalse(BibleAbilityHandlerRegistry.IsRegistered((BibleAbilityEffectKey)9001));
 
-            // 2. Resources/BibleAbility.csv 로드 시 12행, 0진단
+            // 2. Resources/BibleAbility.csv 로드 시 18행, 0진단
             BibleAbilityLoadResult resourceResult = BibleAbilityLoader.LoadFromResources(projectItems, projectMagics);
             Assert.IsFalse(resourceResult.HasFileOrHeaderError);
             Assert.IsFalse(resourceResult.HasErrors);
             Assert.IsFalse(resourceResult.HasWarnings);
-            Assert.AreEqual(12, resourceResult.Abilities.Count);
+            Assert.AreEqual(18, resourceResult.Abilities.Count);
             foreach (var ability in resourceResult.Abilities.Values)
                 Assert.IsTrue(BibleAbilityHandlerRegistry.IsRegistered(ability.EffectKey));
 
-            // 3. 기존 Magic.csv 60행과 대표 기준 수치 불변 확인
-            Assert.AreEqual(60, projectMagics.Count);
+            // 3. 기존 Magic.csv 100행과 대표 기준 수치 불변 확인
+            Assert.AreEqual(100, projectMagics.Count);
             for (int id = 25; id <= 30; id++)
             {
                 for (int level = 1; level <= 10; level++)

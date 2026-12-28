@@ -8,6 +8,16 @@ public class EnemyController : PoolAble
     [SerializeField] public GameObject[] sprites;
     [SerializeField] private int perDay;
     [SerializeField] public bool isBoss;
+    public bool isBibleTrap, excludeFromBible;
+    [System.NonSerialized] public bool spawnedByBoss;
+    public bool SeesGrace => isBoss || spawnedByBoss || isBibleTrap;
+    public int BibleRoom { get; private set; }
+    public static void SetLineage(GameObject child, EnemyController parent)
+    {
+        if (!child || !child.TryGetComponent(out EnemyController controller)) return;
+        controller.spawnedByBoss = parent && (parent.isBoss || parent.spawnedByBoss);
+        if (controller.sightCheck) controller.sightCheck.Reevaluate();
+    }
     [SerializeField] public EStringType bossName; // boss일 경우 이름표시용 enum. 임시 변수.
 
     [HideInInspector] public float attackRange;  //EnemyCombat에서 받아온다. 스프라이트 별로 설정이 다르기 때문.
@@ -28,6 +38,7 @@ public class EnemyController : PoolAble
 
     private float originDir;
     private bool isDead;
+    public bool CanReceiveBibleHit => !isDead && !excludeFromBible && !isBibleTrap;
     private float currentSpeed; // 가속도 변화를 위한 저장값
     private float elapsedTime; // 가속도 변화를 위한 저장값
     private float initGravity; // 중력도 초기값. 초기화 시 사용
@@ -48,6 +59,7 @@ public class EnemyController : PoolAble
 
     private void OnDisable()
     {
+        spawnedByBoss = false;
         UnityEngine.Rendering.RenderPipelineManager.beginCameraRendering -= CachePose;
     }
 
@@ -129,6 +141,8 @@ public class EnemyController : PoolAble
 
     private void OnEnable()
     {
+        BibleRoom = BibleRuntime.Room;
+        spawnedByBoss = false;
         // 현재 Day를 perDay로 나눠서 스프라이트 순서랑 대조한다. perDay마다 다음 스프라이트가 출력되는 방식.
         for (int i = 0; i < sprites.Length; i++)
         {
@@ -331,6 +345,7 @@ public class EnemyController : PoolAble
     // 공격거리보다 가까우면 true, 멀면 false / DistanceCheck랑 같은 함수인데 편의상 만듬
     public bool Attackable(Transform target)
     {
+        if (!target || !BibleRuntime.CanPerceive(this,target)) return false;
         float distanceX = Mathf.Abs(target.position.x - transform.position.x);
         float distanceY = Mathf.Abs(target.position.y - transform.position.y);
 
@@ -424,6 +439,7 @@ public class EnemyController : PoolAble
     }
     public bool MaxRotateOut()
     {
+        if (!sightCheck || !sightCheck.target) return false;
         Vector2 targetPos = sightCheck.target.transform.position;
         Vector2 direction = (targetPos - (Vector2)transform.position).normalized;
 
@@ -470,6 +486,7 @@ public class EnemyController : PoolAble
     // X나 Y축에서 _distance보다 가까우면 true, 멀면 false
     public bool DistanceCheck(Transform target, float _distance)
     {
+        if (!target || !BibleRuntime.CanPerceive(this,target)) return false;
         float distanceX = Mathf.Abs(target.position.x - transform.position.x);
         float distanceY = Mathf.Abs(target.position.y - transform.position.y);
 
@@ -484,6 +501,7 @@ public class EnemyController : PoolAble
     }
     public void TrackingTarget(Transform target)
     {
+        if (!target || !BibleRuntime.CanPerceive(this,target)) return;
         float dir = Mathf.Sign(target.position.x - transform.position.x);
 
         if (!Mathf.Approximately(dir, transform.localScale.x))
@@ -635,6 +653,7 @@ public class EnemyController : PoolAble
     }
     public void FlyToTartgetAddForce(Transform _target)
     {
+        if (!_target || !BibleRuntime.CanPerceive(this,_target)) return;
         StartCoroutine(CoFlyToTargerAddForce(_target));
 
     }
@@ -652,6 +671,7 @@ public class EnemyController : PoolAble
         float startTime = Time.time;
         while (distanceToTarget >= 2f)
         {
+            if (!_target || !BibleRuntime.CanPerceive(this,_target)) yield break;
             // 경과 시간 계산
             float elapsedTime = Time.time - startTime;
             // 지수적으로 증가하는 속도 계산 (minSpeed에서 maxSpeed까지)
@@ -670,6 +690,7 @@ public class EnemyController : PoolAble
 
     public void HomingToTarget(Transform _target, float _homingRotate)
     {
+        if (!_target || !BibleRuntime.CanPerceive(this,_target)) return;
         Vector2 dir = transform.right;
         Vector2 targetDir = _target.position - transform.position;
         // 바라보는 방향과 타겟 방향 외적

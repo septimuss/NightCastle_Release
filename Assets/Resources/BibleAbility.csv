@@ -11,3 +11,9 @@ MagicId,UnlockLevel,EffectKey,Value,DescriptionKey
 28,10,OrbitSpeedScale,2,BIBLE_28_L10
 30,5,RiskMpRatio,0.50,BIBLE_30_L5
 30,10,RiskMpRatio,1.00,BIBLE_30_L10
+31,5,SanctuaryRadiusScale,1.25,BIBLE_31_L5
+31,10,SanctuaryRadiusScale,1.50,BIBLE_31_L10
+35,5,SpiritHoming,1,BIBLE_35_L5
+35,10,SpiritExtraShot,1,BIBLE_35_L10
+36,5,JudgmentFieldSeconds,2,BIBLE_36_L5
+36,10,JudgmentFieldSeconds,4,BIBLE_36_L10

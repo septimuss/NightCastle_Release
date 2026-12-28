@@ -24,7 +24,7 @@ public class BehaviourNightGhostTracking : StateMachineBehaviour
     {
         if (entry.sightCheck.target != null)
         {
-            Vector3 offset = playerPos.position - animator.transform.position;
+            Vector3 offset = entry.sightCheck.target.transform.position - animator.transform.position;
             float sqrLen = offset.sqrMagnitude;
             Transform target = entry.sightCheck.target.transform;
             entry.enemyController.TrackingTarget(target);

@@ -10,6 +10,8 @@ public class BehavioutEnochDagger : StateMachineBehaviour
         {
             combat = _combat;
         }
+        var runtime = animator.GetComponentInParent<BibleRuntime>();
+        if (runtime) runtime.Reveal("dagger");
         combat.RangeAttack(projectileIndex, 0, animator.transform.parent.localScale.x, 10f, 0f);
     }
 

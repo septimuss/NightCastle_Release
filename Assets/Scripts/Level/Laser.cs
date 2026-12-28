@@ -9,10 +9,21 @@ public class Laser : MonoBehaviour
     [SerializeField] private EnemySightCheck sight;
 
     private float colora;
+    public static void ResetStatues()
+    {
+        foreach (var statue in FindObjectsByType<Laser>(FindObjectsSortMode.None))
+            if (statue && statue.laser) statue.OnEnable();
+    }
+    private static bool Hidden => BibleRuntime.Current && BibleRuntime.Current.GraceActive;
+
 
 
     private void OnEnable()
     {
+        if (sight) sight.statue = true;
+        if (!laser) return;
+        laser.enabled = false;
+        laser.startColor = laser.endColor = Color.white;
         laser.startWidth = 0f;
         laser.endWidth = 0f;
         colora = 1f;
@@ -20,7 +31,7 @@ public class Laser : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (sight.target && !DataBase.Instance.nightBossActive)
+        if (!Hidden && sight && sight.target && !DataBase.Instance.nightBossActive)
         {
             float value = 0f;
             laser.enabled = true;
@@ -39,7 +50,7 @@ public class Laser : MonoBehaviour
             else
             {
                 WorldTime.NightEnemySpawnManager manager = FindAnyObjectByType<WorldTime.NightEnemySpawnManager>();
-                if (!manager.nightBossActive)
+                if (!Hidden && manager && !manager.nightBossActive)
                 {
                     manager.CreateNightBoss();
                 }

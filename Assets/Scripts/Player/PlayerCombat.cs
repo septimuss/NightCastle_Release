@@ -16,6 +16,8 @@ public class PlayerCombat : Combat
     public void DaggerAttack()
     {
         int damage = daggerBaseDamage + statsManager.stats.atk;
+        var runtime = GetComponentInParent<BibleRuntime>();
+        if (runtime) runtime.Reveal("dagger");
         RangeAttack(daggerProjectileId, damage, DataBase.Instance.playerController.transform.localScale.x, speed, 0f);
     }
     public void FireBowProjectile(float dir, float speedX, float speedY)

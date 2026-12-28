@@ -877,6 +877,7 @@ public class LaboratoryManager : MonoBehaviour
 
     private void ApplyAbilitySlot(Image slotImage, TMP_Text slotText, BibleAbilityMilestone milestone)
     {
+        if (slotImage != null) slotImage.enabled = milestone != null;
         if (milestone == null)
         {
             if (slotImage != null && abilityLockedSprite != null)

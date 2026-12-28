@@ -32,7 +32,7 @@ public class BehaviourPigDash : StateMachineBehaviour
             entry.rigidbody.linearVelocity = new Vector2(animator.transform.parent.localScale.x * entry.enemyController.moveSpeed, 0f);
             Vector2 offset = playerPos.position - animator.transform.position;
             float sqrLen = offset.sqrMagnitude;
-            if (sqrLen < attackRange * attackRange)
+            if (BibleRuntime.CanPerceive(entry.enemyController,playerPos) && sqrLen < attackRange * attackRange)
             {
                 animator.SetTrigger("attack");
             }

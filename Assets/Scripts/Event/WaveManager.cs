@@ -19,7 +19,7 @@ public class WaveManager : MonoBehaviour
     [SerializeField] private Transform whiteOut;
     [SerializeField] private Light2D[] glassLights;
     [SerializeField] private GameObject[] toggleObjects;
-    [Header("¿şÀÌºê ¼¼ÆÃ")]
+    [Header("ì›¨ì´ë¸Œ ì„¸íŒ…")]
     [SerializeField] private WaveSummonManager wave;
     [SerializeField] public float waveEndTime;
     [SerializeField] private float growthRate = 0.5f;
@@ -56,6 +56,11 @@ public class WaveManager : MonoBehaviour
 
     private void OnDisable()
     {
+        if (rebecca && SanctuaryZone.Rebecca == rebecca.transform)
+        {
+            SanctuaryZone.Rebecca = null;
+            if (BibleRuntime.Current) BibleRuntime.Current.Clear();
+        }
         if (interaction != null)
         {
             interaction.OnInteractionTriggered -= HandleInteraction;
@@ -71,7 +76,7 @@ public class WaveManager : MonoBehaviour
 
     private void Update()
     {
-        // ¿şÀÌºê°¡ ½ÃÀÛÇÏ¸é Á¾·á ½Ã°£À» Ä«¿îÆÃ
+        // ì›¨ì´ë¸Œê°€ ì‹œì‘í•˜ë©´ ì¢…ë£Œ ì‹œê°„ì„ ì¹´ìš´íŒ…
         if (waveStart)
         {
             timer += Time.deltaTime;
@@ -101,6 +106,7 @@ public class WaveManager : MonoBehaviour
         }
         wave.WaveSummonStart();
         rebecca.SetActive(true);
+        SanctuaryZone.Rebecca = rebecca.transform;
         if(sceneMove != null)
         {
             sceneMove.SetActive(false);
@@ -110,6 +116,8 @@ public class WaveManager : MonoBehaviour
     }
     public void WaveEnd()
     {
+        SanctuaryZone.Rebecca = null;
+        if (BibleRuntime.Current) BibleRuntime.Current.Clear();
         foreach (var wall in toggleObjects)
         {
             bool active = wall.gameObject.activeSelf;
@@ -167,13 +175,13 @@ public class WaveManager : MonoBehaviour
     }
     private void LoadChapel()
     {
-        // ÇöÀç »şÆç ¾À ³×ÀÓÀ» ÇØ´ç ¿şÀÌºê ¾ÀÀ¸·Î º¯°æ.
+        // í˜„ì¬ ìƒ¤í  ì”¬ ë„¤ì„ì„ í•´ë‹¹ ì›¨ì´ë¸Œ ì”¬ìœ¼ë¡œ ë³€ê²½.
         Scene scene = SceneManager.GetActiveScene();
         DataBase.Instance.chapelSceneName = scene.name;
         if (scene.name == "EmptyChapel1001")
         {
             DataBase.Instance.PlayerReset();
-            // ¿şÀÌºê Á¾·á ½Ã »şÆç·Î º¸³½´Ù
+            // ì›¨ì´ë¸Œ ì¢…ë£Œ ì‹œ ìƒ¤í ë¡œ ë³´ë‚¸ë‹¤
             WorldTime.WorldTime.Instance.initWorldTIme();
             WorldTime.WorldTime.Instance.StartWorldTime();
             WorldTime.WorldTime.Instance.NextMorning();
