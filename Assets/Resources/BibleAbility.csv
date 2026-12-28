@@ -1,3 +1,13 @@
 MagicId,UnlockLevel,EffectKey,Value,DescriptionKey
 29,5,HolyPathMastery,2,BIBLE_29_L5
 29,10,HolyPathMastery,3,BIBLE_29_L10
+25,5,RayWidthScale,1.25,BIBLE_25_L5
+25,10,RayWidthScale,1.50,BIBLE_25_L10
+26,5,InstantHealRatio,0.05,BIBLE_26_L5
+26,10,InstantHealRatio,0.10,BIBLE_26_L10
+27,5,OrbStageCap,2,BIBLE_27_L5
+27,10,OrbStageCap,3,BIBLE_27_L10
+28,5,OrbitBlock,1,BIBLE_28_L5
+28,10,OrbitSpeedScale,2,BIBLE_28_L10
+30,5,RiskMpRatio,0.50,BIBLE_30_L5
+30,10,RiskMpRatio,1.00,BIBLE_30_L10

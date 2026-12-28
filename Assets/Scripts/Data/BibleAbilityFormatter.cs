@@ -15,6 +15,8 @@ public static class BibleAbilityFormatter
             {
                 case BibleAbilityValueUnit.Multiplier:
                 {
+                    if (effectKey == BibleAbilityEffectKey.OrbitSpeedScale)
+                        return value.ToString("0.##", CultureInfo.InvariantCulture);
                     float deltaPercent = (value - 1f) * 100f;
                     string sign = deltaPercent > 0f ? "+" : string.Empty;
                     return sign + deltaPercent.ToString("0.#", CultureInfo.InvariantCulture) + "%";

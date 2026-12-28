@@ -152,8 +152,8 @@ Index|Enum|Text
 5022|ITEM_NAME_22|黄金の霊薬
 5025|ITEM_NAME_25|神聖な光線
 5026|ITEM_NAME_26|癒しの祈り
-5027|ITEM_NAME_27|闇の球体
-5028|ITEM_NAME_28|輝きの冠
+5027|ITEM_NAME_27|黒き恩寵
+5028|ITEM_NAME_28|四天使の聖環
 5029|ITEM_NAME_29|聖光の道
 5030|ITEM_NAME_30|犠牲
 6001|ITEM_DESC_1| <color=Yellow>スタミナゲージ</color>が1つ以上満タンになっているとき、{GLYPH:Player/Dash}を押すと\n<color=Red>ダッシュ</color>を使用できます。\n<color=Red>ダッシュ</color>中はダメージを受けません。
@@ -225,3 +225,13 @@ Index|Enum|Text
 4022|TXT_LAB_ABILITY_UNLOCK_PREVIEW|Lv.{0} 能力解放: {1}
 7291|BIBLE_29_L5|光線が最大{0}回反射する。
 7292|BIBLE_29_L10|光線が太くなり、最大{0}回反射する。
+7251|BIBLE_25_L5|光線の幅{0}
+7252|BIBLE_25_L10|光線の幅{0}
+7261|BIBLE_26_L5|最大HPの{0}を即時回復
+7262|BIBLE_26_L10|最大HPの{0}を即時回復
+7271|BIBLE_27_L5|第{0}段階まで球体が拡大し威力上昇
+7272|BIBLE_27_L10|第{0}段階まで球体が拡大し威力上昇
+7281|BIBLE_28_L5|盾ごとに敵弾を{0}発防いで消滅
+7282|BIBLE_28_L10|盾の回転速度が{0}倍
+7301|BIBLE_30_L5|効果中はMP+{0}
+7302|BIBLE_30_L10|効果中はMP+{0}

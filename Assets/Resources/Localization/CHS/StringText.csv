@@ -152,8 +152,8 @@ Index|Enum|Text
 5022|ITEM_NAME_22|黄金灵药
 5025|ITEM_NAME_25|神圣光束
 5026|ITEM_NAME_26|治愈祈祷
-5027|ITEM_NAME_27|黑暗球体
-5028|ITEM_NAME_28|光辉王冠
+5027|ITEM_NAME_27|黑之恩宠
+5028|ITEM_NAME_28|四天使的圣环
 5029|ITEM_NAME_29|圣光之路
 5030|ITEM_NAME_30|献祭
 6001|ITEM_DESC_1|当<color=Yellow>体力槽</color>至少充满一次时，按下 {GLYPH:Player/Dash} 即可使用<color=Red>冲刺</color>。\n施展<color=Red>冲刺</color>期间不会受到伤害。
@@ -225,3 +225,13 @@ Index|Enum|Text
 4022|TXT_LAB_ABILITY_UNLOCK_PREVIEW|Lv.{0} 能力解锁：{1}
 7291|BIBLE_29_L5|光束最多反射{0}次。
 7292|BIBLE_29_L10|光束变宽，最多反射{0}次。
+7251|BIBLE_25_L5|光束宽度 {0}
+7252|BIBLE_25_L10|光束宽度 {0}
+7261|BIBLE_26_L5|立即恢复最大 HP 的 {0}
+7262|BIBLE_26_L10|立即恢复最大 HP 的 {0}
+7271|BIBLE_27_L5|黑球逐渐变大增强，最高第{0}阶
+7272|BIBLE_27_L10|黑球逐渐变大增强，最高第{0}阶
+7281|BIBLE_28_L5|每面盾挡下 {0} 发敌弹后消失
+7282|BIBLE_28_L10|护盾旋转速度变为 {0} 倍
+7301|BIBLE_30_L5|效果期间 MP +{0}
+7302|BIBLE_30_L10|效果期间 MP +{0}

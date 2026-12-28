@@ -152,8 +152,8 @@ Index|Enum|EN|JP|KR|CHT|CHS
 5022|ITEM_NAME_22|Golden Elixir|黄金の霊薬|황금의 영약|黃金靈藥|黄金灵药
 5025|ITEM_NAME_25|Divine Ray|神聖な光線|신성한 광선|神聖光束|神圣光束
 5026|ITEM_NAME_26|Healing Prayer|癒しの祈り|치유의 기도|治癒祈禱|治愈祈祷
-5027|ITEM_NAME_27|Sphere of Darkness|闇の球体|어둠의 구체|黑暗球體|黑暗球体
-5028|ITEM_NAME_28|Crown of Radiance|輝きの冠|광채의 왕관|光輝王冠|光辉王冠
+5027|ITEM_NAME_27|Black Grace|黒き恩寵|검은 은총|黑之恩寵|黑之恩宠
+5028|ITEM_NAME_28|Halo of the Four Angels|四天使の聖環|사천사의 성환|四天使的聖環|四天使的圣环
 5029|ITEM_NAME_29|Fourfold Sacred Path|四つの聖なる道|네 갈래의 신성한 길|四重聖道|四重圣道
 5030|ITEM_NAME_30|Immolation|犠牲|희생|獻祭|献祭
 6001|ITEM_DESC_1| When the <color=Yellow>Stamina Gauge</color> is fully charged at least once, press {GLYPH:Player/Dash} to use the <color=Red>Dash</color>.\nYou take no damage while performing the <color=Red>Dash</color>.| <color=Yellow>スタミナゲージ</color>が1つ以上満タンになっているとき、{GLYPH:Player/Dash}を押すと\n<color=Red>ダッシュ</color>を使用できます。\n<color=Red>ダッシュ</color>中はダメージを受けません。|<color=Yellow>스테미너 게이지</color>가 1개이상 가득차 있을때 {GLYPH:Player/Dash}를 눌러서 <color=Red>대쉬</color>를 사용할 수 있습니다.\n<color=Red>대쉬</color> 중에는 피해를 받지 않습니다.|當<color=Yellow>體力槽</color>至少充滿一次時，按下 {GLYPH:Player/Dash} 即可使用<color=Red>衝刺</color>。\n施展<color=Red>衝刺</color>期間不會受到傷害。|当<color=Yellow>体力槽</color>至少充满一次时，按下 {GLYPH:Player/Dash} 即可使用<color=Red>冲刺</color>。\n施展<color=Red>冲刺</color>期间不会受到伤害。
@@ -223,3 +223,13 @@ Index|Enum|EN|JP|KR|CHT|CHS
 4020|LABEL_PAGE|Page|ページ|페이지|頁|页
 4021|LABEL_ABILITY_SUPERSEDED|Upgraded|強化済|강화됨|已強化|已强化
 4022|TXT_LAB_ABILITY_UNLOCK_PREVIEW|Lv.{0} Ability Unlock: {1}|Lv.{0} 能力解放: {1}|Lv.{0} 능력 해금: {1}|Lv.{0} 能力解鎖：{1}|Lv.{0} 能力解锁：{1}
+7251|BIBLE_25_L5|Ray width {0}|光線の幅{0}|광선 폭 {0}|光束寬度 {0}|光束宽度 {0}
+7252|BIBLE_25_L10|Ray width {0}|光線の幅{0}|광선 폭 {0}|光束寬度 {0}|光束宽度 {0}
+7261|BIBLE_26_L5|Instantly heal {0} of max HP|最大HPの{0}を即時回復|최대 HP의 {0} 즉시 회복|立即恢復最大 HP 的 {0}|立即恢复最大 HP 的 {0}
+7262|BIBLE_26_L10|Instantly heal {0} of max HP|最大HPの{0}を即時回復|최대 HP의 {0} 즉시 회복|立即恢復最大 HP 的 {0}|立即恢复最大 HP 的 {0}
+7271|BIBLE_27_L5|Orbs grow in size and power up to stage {0}|第{0}段階まで球体が拡大し威力上昇|구체가 {0}단계까지 커지고 강해짐|黑球逐漸變大增強，最高第{0}階|黑球逐渐变大增强，最高第{0}阶
+7272|BIBLE_27_L10|Orbs grow in size and power up to stage {0}|第{0}段階まで球体が拡大し威力上昇|구체가 {0}단계까지 커지고 강해짐|黑球逐漸變大增強，最高第{0}階|黑球逐渐变大增强，最高第{0}阶
+7281|BIBLE_28_L5|Each shield vanishes after blocking {0} shot|盾ごとに敵弾を{0}発防いで消滅|방패마다 적탄 {0}발을 막고 소멸|每面盾擋下 {0} 發敵彈後消失|每面盾挡下 {0} 发敌弹后消失
+7282|BIBLE_28_L10|Shield rotation speed ×{0}|盾の回転速度が{0}倍|방패 회전 속도 {0}배|護盾旋轉速度變為 {0} 倍|护盾旋转速度变为 {0} 倍
+7301|BIBLE_30_L5|MP +{0} while active|効果中はMP+{0}|지속 시간 동안 MP +{0}|效果期間 MP +{0}|效果期间 MP +{0}
+7302|BIBLE_30_L10|MP +{0} while active|効果中はMP+{0}|지속 시간 동안 MP +{0}|效果期間 MP +{0}|效果期间 MP +{0}

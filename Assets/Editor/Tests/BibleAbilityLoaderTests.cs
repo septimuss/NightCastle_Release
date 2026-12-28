@@ -391,13 +391,13 @@ namespace NightCastle.Editor.Tests
         }
 
         [Test]
-        public void EditorValidator_Phase01EmptyDeploymentCsv_Passes()
+        public void EditorValidator_DeploymentHasCompletePairs()
         {
             BibleAbilityValidationReport report = BibleAbilityValidator.ValidateProjectAssets(
-                requireCompleteReleasePairs: false);
+                requireCompleteReleasePairs: true);
 
             Assert.IsTrue(report.Passed, string.Join("\n", report.Errors.Select(e => e.FormatMessage())));
-            Assert.AreEqual(0, report.LoadedAbilityCount);
+            Assert.AreEqual(12, report.LoadedAbilityCount);
             Assert.AreEqual(6, report.ReleaseTargetBibleCount);
         }
 
@@ -416,13 +416,13 @@ namespace NightCastle.Editor.Tests
                 { "KR", new HashSet<string>(StringComparer.Ordinal) { "BIBLE_25_L5", "BIBLE_25_L10" } },
             };
 
-            // 1. 미등록 처리기 실패 검증 (배포 처리기 레지스트리는 01에서 비어 있음)
+            // 1. 미등록 처리기 실패 검증 (빈 처리기 집합 주입)
             BibleAbilityValidationReport unregisteredReport = BibleAbilityValidator.Validate(
                 twoRowsCsv,
                 "Test/UnregisteredHandler.csv",
                 projectItems,
                 projectMagics,
-                BibleAbilityHandlerRegistry.RegisteredHandlers,
+                Array.Empty<BibleAbilityEffectKey>(),
                 validEnums,
                 locKeys,
                 requireCompleteReleasePairs: false);
@@ -488,17 +488,19 @@ namespace NightCastle.Editor.Tests
         }
 
         [Test]
-        public void DeploymentState_EmptyBibleAbilityCsv_Preserves60MagicRowsEquipSlotsAndHasNoTestHandlers()
+        public void DeploymentState_CompleteBibleAbilityCsv_Preserves60MagicRowsEquipSlotsAndHasNoTestHandlers()
         {
             // 1. 배포용 처리기 레지스트리에 테스트용 처리기가 포함되지 않음
-            Assert.AreEqual(0, BibleAbilityHandlerRegistry.RegisteredHandlers.Count);
+            Assert.IsFalse(BibleAbilityHandlerRegistry.IsRegistered((BibleAbilityEffectKey)9001));
 
-            // 2. Resources/BibleAbility.csv 로드 시 0행, 0진단
+            // 2. Resources/BibleAbility.csv 로드 시 12행, 0진단
             BibleAbilityLoadResult resourceResult = BibleAbilityLoader.LoadFromResources(projectItems, projectMagics);
             Assert.IsFalse(resourceResult.HasFileOrHeaderError);
             Assert.IsFalse(resourceResult.HasErrors);
             Assert.IsFalse(resourceResult.HasWarnings);
-            Assert.AreEqual(0, resourceResult.Abilities.Count);
+            Assert.AreEqual(12, resourceResult.Abilities.Count);
+            foreach (var ability in resourceResult.Abilities.Values)
+                Assert.IsTrue(BibleAbilityHandlerRegistry.IsRegistered(ability.EffectKey));
 
             // 3. 기존 Magic.csv 60행과 대표 기준 수치 불변 확인
             Assert.AreEqual(60, projectMagics.Count);
@@ -513,15 +515,15 @@ namespace NightCastle.Editor.Tests
             Assert.AreEqual(30, projectMagics[(25, 1)].cost);
             Assert.AreEqual(0.5f, projectMagics[(25, 1)].damageRatio, 1e-6f);
             Assert.AreEqual(1.0f, projectMagics[(25, 10)].damageRatio, 1e-6f);
-            Assert.AreEqual(40, projectMagics[(26, 5)].cost);
+            Assert.AreEqual(56, projectMagics[(26, 5)].cost);
             Assert.AreEqual(30, projectMagics[(26, 5)].hpRecovery);
             Assert.AreEqual(10f, projectMagics[(26, 5)].duration, 1e-6f);
             Assert.AreEqual(1.0f, projectMagics[(26, 5)].tick, 1e-6f);
-            Assert.AreEqual(20, projectMagics[(30, 10)].cost);
+            Assert.AreEqual(38, projectMagics[(30, 10)].cost);
             Assert.AreEqual(1.0f, projectMagics[(30, 10)].atkRatio, 1e-6f);
             Assert.AreEqual(1.0f, projectMagics[(30, 10)].defRatio, 1e-6f);
 
-            // 4. 빈 능력 표 상태에서 4방향 바이블 장착 슬롯과 currentMagic 매핑이 변경되지 않음
+            // 4. 능력 표 적용 후 4방향 바이블 장착 슬롯과 currentMagic 매핑이 변경되지 않음
             var dbGo = new GameObject("DataBaseSlotRegressionHost");
             try
             {

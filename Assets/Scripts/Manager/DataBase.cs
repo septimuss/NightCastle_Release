@@ -251,6 +251,7 @@ public class DataBase : Singleton<DataBase>
 
     public void PlayerReset()
     {
+        ClearPrayerAndSacrifice();
         // 스탯 초기화
         playerStats = new Stats();
         playerStats.id = Parser.Instance.startCharacterId;
@@ -501,6 +502,7 @@ public class DataBase : Singleton<DataBase>
 
     private void ApplySaveData(SaveData savedata)
     {
+        ClearPrayerAndSacrifice();
         SetDifficulty((GameDifficulty)savedata.saveDifficulty);
         currentSoul = savedata.saveCurrentSoul;
         playerStats.id = savedata.saveCharacterId;
@@ -843,6 +845,60 @@ public class DataBase : Singleton<DataBase>
         consumedBodyItemIds.Add(id);
     }
 
+    // Temporary modifiers are never serialized. Recompute them on fresh base/weapon stats.
+    private bool sacrificeActive;
+    private float sacrificeAtkRatio, sacrificeDefRatio, sacrificeMpRatio;
+    private int sacrificeAtk, sacrificeDef, sacrificeMp;
+
+    public void BeginSacrifice(float atkRatio, float defRatio, float mpRatio)
+    {
+        if (sacrificeActive) return;
+        sacrificeActive = true;
+        sacrificeAtkRatio = atkRatio;
+        sacrificeDefRatio = defRatio;
+        sacrificeMpRatio = mpRatio;
+        ApplySacrificeBonuses();
+    }
+
+    private void ApplySacrificeBonuses()
+    {
+        if (!sacrificeActive) return;
+        sacrificeAtk = Mathf.RoundToInt(playerStats.atk * sacrificeAtkRatio);
+        sacrificeDef = Mathf.Min(playerStats.def, Mathf.RoundToInt(playerStats.def * sacrificeDefRatio));
+        sacrificeMp = Mathf.RoundToInt(playerStats.mp * sacrificeMpRatio);
+        CalculateAtk(sacrificeAtk);
+        CalculateDef(-sacrificeDef);
+        CalculateMp(sacrificeMp);
+    }
+
+    private void RemoveSacrificeBonuses()
+    {
+        if (!sacrificeActive) return;
+        CalculateAtk(-sacrificeAtk);
+        CalculateDef(sacrificeDef);
+        CalculateMp(-sacrificeMp);
+        sacrificeAtk = sacrificeDef = sacrificeMp = 0;
+    }
+
+    public void EndSacrifice()
+    {
+        if (!sacrificeActive) return;
+        RemoveSacrificeBonuses();
+        sacrificeActive = false;
+        if (InGameUIManager.HasInstance && InGameUIManager.Instance != null)
+            InGameUIManager.Instance.ShowExileIcon(false);
+    }
+
+    public void ClearPrayerAndSacrifice()
+    {
+        if (effectManager != null)
+        {
+            effectManager.RemoveEffect(EffectType.Heal);
+            effectManager.RemoveEffect(EffectType.RiskBoost);
+        }
+        EndSacrifice();
+    }
+
     public void SetBaseStats()
     {
         // current값은 세팅하지않음.
@@ -853,6 +909,7 @@ public class DataBase : Singleton<DataBase>
             playerStats.mp = statData.mp;
             playerStats.maxHp = statData.maxHp;
             playerStats.maxSp = statData.maxSp;
+            ApplySacrificeBonuses();
         }
     }
     // playerStats를 생성된 캐릭터 인스턴스의 statsManager로 복사
@@ -1001,10 +1058,12 @@ public class DataBase : Singleton<DataBase>
 
     public void CalculateEquipStats(Item _item, int _symbol)
     {
-        // 무기에는 ATK DEF MP만 부여할 것 
+        RemoveSacrificeBonuses();
+        // 무기에는 ATK DEF MP만 부여할 것
         CalculateAtk(_item.itemAtk * _symbol);
         CalculateDef(_item.itemDef * _symbol);
         CalculateMp(_item.itemMp * _symbol);
+        ApplySacrificeBonuses();
     }
 
     public void CalculateSoul(int _soul)
@@ -1245,6 +1304,7 @@ public class DataBase : Singleton<DataBase>
         // 현재 스탯을 저장한 후 무기만 변경해서 재계산.
         else
         {
+            RemoveSacrificeBonuses();
             if (Parser.Instance.statsDict.TryGetValue((playerStats.id, playerStats.level), out Stats statData))
             {
                 playerStats.atk = statData.atk;
@@ -1261,6 +1321,7 @@ public class DataBase : Singleton<DataBase>
                 CalculateDef(weaponData.defValue);
             }
 
+            ApplySacrificeBonuses();
             ForwardToStats();
         }
         if (playerController != null)

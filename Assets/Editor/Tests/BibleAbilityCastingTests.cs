@@ -720,13 +720,8 @@ namespace NightCastle.Editor.Tests
         #region 3. Empty Deployment Table Regression & Existing 6 Bibles Parity
 
         [Test]
-        public void MagicCast_EmptyDeploymentAbilityTable_PreservesAllSixExistingBiblesAndSingleCostPerCast()
+        public void MagicCast_EmptyInjectedAbilityTable_PreservesBasePowerAndSingleCostPerSuccessfulCast()
         {
-            // 실제 Resources/BibleAbility.csv가 비어 있음을 먼저 확인
-            BibleAbilityLoadResult loaded = BibleAbilityLoader.LoadFromResources(projectItems, projectMagics);
-            Assert.AreEqual(0, loaded.Abilities.Count);
-            Assert.AreEqual(0, BibleAbilityHandlerRegistry.RegisteredHandlers.Count);
-
             CastHarness harness = CreateCastHarness(
                 maxHp: 200,
                 currentHp: 100,
@@ -749,53 +744,49 @@ namespace NightCastle.Editor.Tests
             Assert.AreEqual(spBefore - 30, harness.StatsManager.stats.currentSp);
             Assert.AreEqual(0, harness.Combat.ConfiguredProjectiles[0].BibleState.ActiveEffectCount);
 
-            // 26: heal Lv.5 (cost 40, hpRecovery 30%, tick 1.0s)
+            // 26: heal Lv.5 (cost 56, hpRecovery 30%, tick 1.0s)
             harness.DataBase.SetBibleLevel(26, 5);
             spBefore = harness.StatsManager.stats.currentSp;
             harness.Controller.MagicCast(26);
-            Assert.AreEqual(spBefore - 40, harness.StatsManager.stats.currentSp);
+            Assert.AreEqual(spBefore - projectMagics[(26, 5)].cost, harness.StatsManager.stats.currentSp);
             Assert.IsTrue(harness.EffectManager.HasEffect(EffectType.Heal));
 
-            // 27: megido Lv.10 (cost 50, damageRatio 1.5 -> 150, 2발 발사지만 SP는 1회만 차감)
+            // 27: megido Lv.10 (cost 95, damageRatio 1.5 -> 150, 2발 발사지만 SP는 1회만 차감)
             harness.DataBase.SetBibleLevel(27, 10);
             spBefore = harness.StatsManager.stats.currentSp;
             harness.Controller.MagicCast(27);
             Assert.AreEqual(2, harness.Combat.RangeAttacks.Count);
             Assert.AreEqual(150, harness.Combat.RangeAttacks[0].Damage);
             Assert.AreEqual(150, harness.Combat.RangeAttacks[1].Damage);
-            Assert.AreEqual(spBefore - 50, harness.StatsManager.stats.currentSp);
+            Assert.AreEqual(spBefore - projectMagics[(27, 10)].cost, harness.StatsManager.stats.currentSp);
 
-            // 28: barrier Lv.10 (cost 60, damageRatio 1.0 -> 100, 4개 방패 생성이지만 SP는 1회만 차감)
+            // 28: barrier Lv.10 (cost 114, damageRatio 1.0 -> 100, 4개 방패 생성이지만 SP는 1회만 차감)
             harness.DataBase.SetBibleLevel(28, 10);
             spBefore = harness.StatsManager.stats.currentSp;
             harness.Controller.MagicCast(28);
             Assert.AreEqual(1, harness.Orbit.ActivatedPowers.Count);
             Assert.AreEqual(100, harness.Orbit.ActivatedPowers[0]);
             Assert.AreEqual(4, harness.Orbit.ConfiguredProjectiles.Count);
-            Assert.AreEqual(spBefore - 60, harness.StatsManager.stats.currentSp);
+            Assert.AreEqual(spBefore - projectMagics[(28, 10)].cost, harness.StatsManager.stats.currentSp);
 
-            // 29: bounce Lv.5 (cost 35, damageRatio 0.7 -> 70, 4발 발사지만 SP는 1회만 차감)
+            // No preview in this fixture. A failed cast must not spend SP or spawn legacy bullets.
             harness.DataBase.SetBibleLevel(29, 5);
             spBefore = harness.StatsManager.stats.currentSp;
-            harness.Controller.MagicCast(29);
-            Assert.AreEqual(6, harness.Combat.RangeAttacks.Count); // megido 2 + bounce 4
-            for (int i = 2; i < 6; i++)
-            {
-                Assert.AreEqual(70, harness.Combat.RangeAttacks[i].Damage);
-            }
-            Assert.AreEqual(spBefore - 35, harness.StatsManager.stats.currentSp);
+            Assert.IsFalse(harness.Controller.TryMagicCast(29));
+            Assert.AreEqual(2, harness.Combat.RangeAttacks.Count);
+            Assert.AreEqual(spBefore, harness.StatsManager.stats.currentSp);
 
-            // 30: enhance Lv.10 (cost 20, atkRatio 1.0 -> +80, defRatio 1.0 -> -40)
+            // 30: enhance Lv.10 (cost 38, atkRatio 1.0 -> +80, defRatio 1.0 -> -40)
             harness.DataBase.SetBibleLevel(30, 10);
             spBefore = harness.StatsManager.stats.currentSp;
             harness.Controller.MagicCast(30);
-            Assert.AreEqual(spBefore - 20, harness.StatsManager.stats.currentSp);
+            Assert.AreEqual(spBefore - projectMagics[(30, 10)].cost, harness.StatsManager.stats.currentSp);
             Assert.IsTrue(harness.EffectManager.HasEffect(EffectType.RiskBoost));
             Assert.AreEqual(160, harness.DataBase.playerStats.atk);
             Assert.AreEqual(0, harness.DataBase.playerStats.def);
 
-            // 6종 각각 정확히 1회씩 성공 이벤트 발행
-            CollectionAssert.AreEqual(new[] { 25, 26, 27, 28, 29, 30 }, harness.SucceededMagicIds);
+            // 성공한 시전마다 정확히 1회씩 이벤트 발행
+            CollectionAssert.AreEqual(new[] { 25, 26, 27, 28, 30 }, harness.SucceededMagicIds);
         }
 
         #endregion
@@ -849,7 +840,7 @@ namespace NightCastle.Editor.Tests
             // 1차 치유·희생 시전 성공
             Assert.IsTrue(harness.Controller.TryMagicCast(26));
             Assert.IsTrue(harness.Controller.TryMagicCast(30));
-            Assert.AreEqual(240, harness.StatsManager.stats.currentSp); // 300 - 40 - 20
+            Assert.AreEqual(216, harness.StatsManager.stats.currentSp); // 300 - 56 - 28
             Assert.AreEqual(2, harness.SucceededMagicIds.Count);
             int fxAfterFirstCasts = harness.FxManager.PlayedFxNames.Count;
             int particlesAfterFirstCasts = harness.FxManager.CreatedParticles.Count;
@@ -867,8 +858,8 @@ namespace NightCastle.Editor.Tests
             // 활성 중 재시전 시도: 실패 처리 (SP·FX·성공 이벤트·스탯·효과 개수 모두 불변)
             Assert.IsFalse(harness.Controller.TryMagicCast(26), "치유 유지 중 중복 시전은 실패해야 한다.");
             Assert.IsFalse(harness.Controller.TryMagicCast(30), "희생 유지 중 중복 시전은 실패해야 한다.");
-            Assert.AreEqual(240, harness.StatsManager.stats.currentSp);
-            Assert.AreEqual(240, harness.DataBase.playerStats.currentSp);
+            Assert.AreEqual(216, harness.StatsManager.stats.currentSp);
+            Assert.AreEqual(216, harness.DataBase.playerStats.currentSp);
             Assert.AreEqual(fxAfterFirstCasts, harness.FxManager.PlayedFxNames.Count, "실패 시 성공 FX가 재생되면 안 된다.");
             Assert.AreEqual(particlesAfterFirstCasts, harness.FxManager.CreatedParticles.Count);
             Assert.AreEqual(2, harness.SucceededMagicIds.Count, "실패 시 OnMagicCastSucceeded가 발행되면 안 된다.");
@@ -926,6 +917,172 @@ namespace NightCastle.Editor.Tests
             Assert.IsTrue(harness.Controller.TryMagicCast(25));
             Assert.AreEqual(1, harness.StatsManager.stats.currentSp);
             Assert.AreEqual(2, harness.SucceededMagicIds.Count);
+        }
+
+        #endregion
+
+        #region Milestones using the deployed table
+
+        private CastHarness MilestoneHarness(int level)
+        {
+            var h = CreateCastHarness(maxHp: 110, currentHp: 10, maxSp: 1000, currentSp: 1000);
+            var data = h.Parser.LoadBibleAbilitiesFromResources();
+            Assert.IsFalse(data.HasErrors);
+            foreach (int id in new[] { 25, 26, 27, 28, 30 })
+                h.DataBase.SetBibleLevel(id, level);
+            h.Combat.ProjectileFactory = h.Orbit.ProjectileFactory = () =>
+            {
+                var p = CreateTestProjectile();
+                p.fromPlayer = true;
+                p.lifeTime = 3f;
+                return p;
+            };
+            return h;
+        }
+
+        [TestCase(4, 1f, 0, 100)]
+        [TestCase(5, 1.25f, 6, 150)]
+        [TestCase(9, 1.25f, 6, 150)]
+        [TestCase(10, 1.5f, 11, 200)]
+        public void Milestones_RayPrayerAndSacrifice(int level, float width, int instant, int mp)
+        {
+            var h = MilestoneHarness(level);
+            Assert.IsTrue(h.Controller.TryMagicCast(25));
+            var ray = h.Combat.ConfiguredProjectiles[0];
+            Assert.AreEqual(new Vector3(width, 1f, 1f), ray.transform.localScale);
+            Assert.AreEqual(Mathf.RoundToInt(projectMagics[(25, level)].damageRatio * 100f), ray.power);
+            ray.CleanUp();
+            Assert.AreEqual(Vector3.one, ray.transform.localScale);
+
+            Assert.IsTrue(h.Controller.TryMagicCast(26));
+            Assert.AreEqual(10 + instant, h.DataBase.playerStats.currentHp);
+            Assert.IsFalse(h.Controller.TryMagicCast(26));
+            h.EffectManager.AdvanceEffects(15f);
+            Assert.AreEqual(10 + instant + 33, h.DataBase.playerStats.currentHp);
+
+            Assert.IsTrue(h.Controller.TryMagicCast(30));
+            Assert.AreEqual(mp, h.DataBase.playerStats.mp);
+            Assert.AreEqual(mp, h.StatsManager.stats.mp);
+            Assert.IsFalse(h.Controller.TryMagicCast(30));
+            Assert.IsTrue(h.Controller.TryMagicCast(25));
+            Assert.AreEqual(Mathf.RoundToInt(projectMagics[(25, level)].damageRatio * mp),
+                h.Combat.ConfiguredProjectiles[1].power);
+            h.EffectManager.AdvanceEffects(11f);
+            Assert.AreEqual(100, h.StatsManager.stats.mp);
+            Assert.AreEqual(80, h.DataBase.playerStats.atk);
+            Assert.AreEqual(40, h.DataBase.playerStats.def);
+        }
+
+        [Test]
+        public void Milestones_ManualRemovalDoesNotGrantFutureTicksOrDoubleRevert()
+        {
+            var h = MilestoneHarness(10);
+            Assert.IsTrue(h.Controller.TryMagicCast(26));
+            Assert.IsTrue(h.Controller.TryMagicCast(30));
+            h.EffectManager.AdvanceEffects(0.51f);
+            Assert.AreEqual(25, h.DataBase.playerStats.currentHp);
+            h.DataBase.ClearPrayerAndSacrifice();
+            h.DataBase.ClearPrayerAndSacrifice();
+            h.EffectManager.AdvanceEffects(30f);
+            Assert.AreEqual(25, h.DataBase.playerStats.currentHp);
+            Assert.AreEqual(100, h.DataBase.playerStats.mp);
+            Assert.AreEqual(40, h.DataBase.playerStats.def);
+        }
+
+        private static object InvokeProjectile(ProjectileController p, string method, params object[] args)
+        {
+            var m = typeof(ProjectileController).GetMethod(method, BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.IsNotNull(m);
+            return m.Invoke(p, args);
+        }
+
+        [Test]
+        public void Milestones_ShortLivedOrbReachesThirdStageAndResets()
+        {
+            var h = MilestoneHarness(10);
+            Assert.IsTrue(h.Controller.TryBuildBibleCastContext(27, out BibleCastContext context));
+            var p = CreateTestProjectile();
+            p.lifeTime = 0.6f;
+            p.damageMultiplier = 2f;
+            p.CaptureInitialDefaults(true);
+            p.ShootProjectile(100, -1f, 0, 0);
+            p.ConfigureBibleCast(context, 100);
+            InvokeProjectile(p, "UpdateOrbGrowth", 0.21f);
+            Assert.AreEqual(-1.25f, p.transform.localScale.x);
+            Assert.AreEqual(2.5f, p.damageMultiplier);
+            InvokeProjectile(p, "UpdateOrbGrowth", 0.41f);
+            Assert.AreEqual(-1.5f, p.transform.localScale.x);
+            Assert.AreEqual(3f, p.damageMultiplier);
+            p.CleanUp();
+            Assert.AreEqual(2f, p.damageMultiplier);
+            Assert.AreEqual(Vector3.one, p.transform.localScale);
+        }
+
+        [Test]
+        public void Milestones_ShieldOverlapConsumesOnlyTheContactingPair()
+        {
+            var h = MilestoneHarness(5);
+            Assert.IsTrue(h.Controller.TryMagicCast(28));
+            var shield = h.Orbit.ConfiguredProjectiles[0];
+            var bullet = CreateTestProjectile("Contact test");
+            InvokeProjectile(bullet, "OnEnable");
+            shield.transform.position = bullet.transform.position = new Vector3(50f, 50f, 0f);
+            bullet.GetComponent<BoxCollider2D>().isTrigger = true;
+            Physics2D.SyncTransforms();
+            InvokeProjectile(shield, "CheckShieldContacts");
+            Assert.IsFalse(bullet.gameObject.activeSelf);
+            Assert.IsFalse(shield.gameObject.activeSelf);
+            for (int i = 1; i < 4; ++i)
+            {
+                Assert.IsTrue(h.Orbit.ConfiguredProjectiles[i].gameObject.activeSelf);
+                h.Orbit.ConfiguredProjectiles[i].CleanUp();
+            }
+        }
+
+        [TestCase(4, 1f, false, 1f)]
+        [TestCase(5, 1.25f, true, 1f)]
+        [TestCase(9, 1.25f, true, 1f)]
+        [TestCase(10, 1.5f, true, 2f)]
+        public void Milestones_OrbAndShield(int level, float finalScale, bool blocks, float speed)
+        {
+            var h = MilestoneHarness(level);
+            Assert.IsTrue(h.Controller.TryMagicCast(27));
+            var orb = h.Combat.ConfiguredProjectiles[0];
+            var other = h.Combat.ConfiguredProjectiles[1];
+            InvokeProjectile(orb, "UpdateOrbGrowth", 0.49f);
+            Assert.AreEqual(1f, orb.damageMultiplier);
+            InvokeProjectile(orb, "UpdateOrbGrowth", 0.51f);
+            Assert.AreEqual(level < 5 ? 1f : 1.25f, orb.damageMultiplier);
+            InvokeProjectile(orb, "UpdateOrbGrowth", 1.01f);
+            Assert.AreEqual(finalScale, orb.damageMultiplier);
+            Assert.AreEqual(finalScale, orb.transform.localScale.y);
+            Assert.AreEqual(1f, other.damageMultiplier);
+            orb.CleanUp();
+            Assert.AreEqual(1f, orb.damageMultiplier);
+            Assert.AreEqual(Vector3.one, orb.transform.localScale);
+
+            Assert.IsTrue(h.Controller.TryMagicCast(28));
+            var shields = h.Orbit.ConfiguredProjectiles;
+            Assert.AreEqual(4, shields.Count);
+            var first = shields[0];
+            float actualSpeed = first.BibleState.TryGetValue(BibleAbilityEffectKey.OrbitSpeedScale, out float multiplier)
+                ? multiplier : 1f;
+            Assert.AreEqual(speed, actualSpeed);
+            Assert.AreEqual(false, InvokeProjectile(first, "TryBlockShot", other));
+            var bullet = CreateTestProjectile("Enemy shot");
+            InvokeProjectile(bullet, "OnEnable");
+            bullet.isTrapProjectile = true;
+            Assert.AreEqual(false, InvokeProjectile(first, "TryBlockShot", bullet));
+            bullet.isTrapProjectile = false;
+            bullet.areaDamage = true;
+            Assert.AreEqual(false, InvokeProjectile(first, "TryBlockShot", bullet));
+            bullet.areaDamage = false;
+            Assert.AreEqual(blocks, InvokeProjectile(first, "TryBlockShot", bullet));
+            Assert.AreEqual(!blocks, first.gameObject.activeSelf);
+            Assert.AreEqual(!blocks, bullet.gameObject.activeSelf);
+            Assert.AreEqual(false, InvokeProjectile(shields[1], "TryBlockShot", bullet));
+            Assert.IsTrue(shields[1].gameObject.activeSelf);
+            foreach (var shield in shields) shield.CleanUp();
         }
 
         #endregion

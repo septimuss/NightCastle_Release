@@ -99,6 +99,20 @@ public class ProjectileController : PoolAble
 
     public BibleProjectileRuntimeState BibleState => bibleRuntimeState;
 
+    private const float OrbGrowthSeconds = 0.5f;
+    private const float OrbScalePerStage = 0.25f;
+    private const float OrbPowerPerStage = 0.25f;
+    private int orbStageCap;
+    private float orbInterval;
+    private Vector3 orbBaseScale;
+
+    // Keep player shields independent of the projectile-vs-projectile layer matrix.
+    private static readonly List<ProjectileController> activeShields = new List<ProjectileController>(4);
+    private Collider2D shieldCollider;
+    private List<Collider2D> shieldContacts;
+    private bool blocking;
+    internal OrbitProjectile OrbitOwner { get; set; }
+
     private void Awake()
     {
         if(TryGetComponent(out Rigidbody2D _rigidBody))
@@ -158,18 +172,115 @@ public class ProjectileController : PoolAble
     public void ConfigureBibleCast(BibleCastContext context, int basePower)
     {
         CaptureInitialDefaults();
+        // RangeAttack calls ShootProjectile before its configuration callback.
+        float facing = shootDir;
         ResetBibleRuntimeState();
+        count = 0f;
         bibleRuntimeState.CopyFrom(context, basePower);
+        if (context != null)
+        {
+            if (context.MagicType == EMagicType.holyray &&
+                context.TryGetValue(BibleAbilityEffectKey.RayWidthScale, out float width))
+            {
+                // Vertical ray: scale art and hitbox together, exactly once.
+                transform.localScale = Vector3.Scale(initLocalScale, new Vector3(width, 1f, 1f));
+            }
+            else if (context.MagicType == EMagicType.megido)
+            {
+                shootDir = facing;
+                orbBaseScale = initLocalScale;
+                if (facing != 0f) orbBaseScale.x = Mathf.Abs(orbBaseScale.x) * Mathf.Sign(facing);
+                transform.localScale = orbBaseScale;
+                if (lifeTime > 0f && context.TryGetValue(BibleAbilityEffectKey.OrbStageCap, out float cap))
+                {
+                    orbStageCap = Mathf.Clamp(Mathf.RoundToInt(cap), 2, 3);
+                    orbInterval = Mathf.Min(OrbGrowthSeconds, lifeTime / 3f);
+                }
+            }
+            else if (context.MagicType == EMagicType.barrier &&
+                     context.HasEffect(BibleAbilityEffectKey.OrbitBlock))
+            {
+                if (!shieldCollider) shieldCollider = GetComponentInChildren<Collider2D>(true);
+                if (shieldContacts == null) shieldContacts = new List<Collider2D>(8);
+                blocking = true;
+                activeShields.Add(this);
+            }
+        }
         if (gameObject.activeSelf)
         {
             init = true;
         }
     }
 
+    private void UpdateOrbGrowth(float age)
+    {
+        if (orbStageCap < 2) return;
+        int stage = age >= 2f * orbInterval && orbStageCap >= 3 ? 3 :
+                    age >= orbInterval ? 2 : 1;
+        int steps = stage - 1;
+        if (steps <= bibleRuntimeState.ActionCounter) return;
+        bibleRuntimeState.ActionCounter = steps;
+        bibleRuntimeState.PowerScale = 1f + steps * OrbPowerPerStage;
+        float scale = 1f + steps * OrbScalePerStage;
+        transform.localScale = Vector3.Scale(orbBaseScale, new Vector3(scale, scale, 1f));
+        damageMultiplier = initDamageMultiplier * bibleRuntimeState.PowerScale;
+    }
+
+    private bool IsEnemyShot => init && isActiveAndEnabled && !fromPlayer &&
+        !bibleRuntimeState.IsConfigured && !isTrapProjectile && !areaDamage && !spine && !spineBomb;
+
+    private bool TryBlockShot(ProjectileController shot)
+    {
+        if (!blocking || !init || !isActiveAndEnabled || !shot || !shot.IsEnemyShot) return false;
+        // Commit consumption before either pool callback. No hit damage or chain projectile.
+        blocking = false;
+        activeShields.Remove(this);
+        shot.CleanUp();
+        CleanUp();
+        return true;
+    }
+
+    private void CheckShieldContacts()
+    {
+        if (!shieldCollider || !shieldCollider.enabled || !shieldCollider.gameObject.activeInHierarchy) return;
+        int hits = shieldCollider.Overlap(new ContactFilter2D { useTriggers = true }, shieldContacts);
+        for (int i = 0; i < hits; i++)
+        {
+            Collider2D other = shieldContacts[i];
+            if (other && TryBlockShot(other.GetComponentInParent<ProjectileController>())) break;
+        }
+        shieldContacts.Clear();
+    }
+
+    private bool BlockBeforeBodyHit()
+    {
+        // The body trigger can arrive first when both contacts occur in one physics step.
+        if (activeShields.Count == 0 || !IsEnemyShot) return false;
+        Collider2D shotCollider = GetComponentInChildren<Collider2D>();
+        if (!shotCollider || !shotCollider.enabled) return false;
+        for (int i = activeShields.Count - 1; i >= 0; i--)
+        {
+            ProjectileController shield = activeShields[i];
+            if (!shield || !shield.shieldCollider || !shield.shieldCollider.enabled || !shield.shieldCollider.gameObject.activeInHierarchy) continue;
+            ColliderDistance2D d = shield.shieldCollider.Distance(shotCollider);
+            if (d.isValid && d.distance <= 0f && shield.TryBlockShot(this)) return true;
+        }
+        return false;
+    }
+
     public void ResetBibleRuntimeState()
     {
         CaptureInitialDefaults();
 
+        OrbitOwner = null;
+        orbStageCap = 0;
+        orbInterval = 0f;
+        if (blocking)
+        {
+            blocking = false;
+            activeShields.Remove(this);
+        }
+        shieldContacts?.Clear();
         damageMultiplier = initDamageMultiplier;
         transform.localScale = initLocalScale;
 
@@ -215,6 +326,7 @@ public class ProjectileController : PoolAble
 
     private void OnDisable()
     {
+        init = false;
         ResetBibleRuntimeState();
     }
 
@@ -231,6 +343,13 @@ public class ProjectileController : PoolAble
                 }
                 CleanUp();
                 return;
+            }
+
+            if (orbStageCap > 1) UpdateOrbGrowth(count);
+            if (blocking)
+            {
+                CheckShieldContacts();
+                if (!init) return;
             }
 
             // (A) 직선 비행 가속 처리: homing/boomerang/returning 아닐 때만
@@ -300,6 +419,8 @@ public class ProjectileController : PoolAble
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        if (!init || !isActiveAndEnabled) return;
+        if (blocking && TryBlockShot(collision.GetComponentInParent<ProjectileController>())) return;
         if (collision.CompareTag("Ground"))
         {
             HandleGroundHit(collision);
@@ -311,6 +432,7 @@ public class ProjectileController : PoolAble
             return;
         }
 
+        if (!fromPlayer && BlockBeforeBodyHit()) return;
         if (areaDamage && !areaDamageOnEnter)
         {
             RegisterAreaDamageCooldown(collision);

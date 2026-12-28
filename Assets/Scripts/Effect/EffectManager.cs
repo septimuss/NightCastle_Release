@@ -24,6 +24,9 @@ public class StatusEffect
 
     private float remainingTime;
     private float tickTimer;
+    private readonly int scheduledTicks;
+    private int deliveredTicks;
+    private double elapsed;
 
     public StatusEffect(
         EffectType type,
@@ -31,7 +34,8 @@ public class StatusEffect
         float tickInterval,
         Action onStart,
         Action onTick,
-        Action onEnd)
+        Action onEnd,
+        int scheduledTicks = 0)
     {
         this.effectType = type;
         this.duration = duration;
@@ -40,12 +44,28 @@ public class StatusEffect
         this.onTick = onTick;
         this.onEnd = onEnd;
 
+        this.scheduledTicks = scheduledTicks;
         this.remainingTime = duration;
         this.tickTimer = 0f;
     }
 
     public bool Update(float deltaTime)
     {
+        // Only fixed-count effects opt in. Manual removal calls onEnd without paying future ticks.
+        if (scheduledTicks > 0 && tickInterval > 0f)
+        {
+            elapsed += deltaTime;
+            bool expired = elapsed + 0.000001 >= duration;
+            while (deliveredTicks < scheduledTicks &&
+                   (expired || elapsed + 0.000001 >= (deliveredTicks + 1) * tickInterval))
+            {
+                deliveredTicks++;
+                onTick?.Invoke();
+            }
+            if (expired) onEnd?.Invoke();
+            return expired;
+        }
+
         remainingTime -= deltaTime;
         tickTimer += deltaTime;
 

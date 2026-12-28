@@ -821,6 +821,7 @@ public class PlayerController : MonoBehaviour
             InputManager.Instance.SwitchActionMap("UI");
             damaged = false;
             dead = true;
+            DataBase.Instance.ClearPrayerAndSacrifice();
             playerBoxCollider.enabled = false;
             statsManager.IgnoreHitSwitch(true);
             statsManager.SwitchResenSP(false);
@@ -1268,8 +1269,14 @@ public class PlayerController : MonoBehaviour
                     return false;
                 }
 
-                // 총 회복량은 최대 HP 대비 HPRecovery 비율로 계산하고, 시작 시 확정한 값을 10틱에 적용한다.
-                int healPerTick = db.HpRegene(context.HpRecovery, HealTickCount);
+                // Snapshot both amounts. Instant healing never consumes the 30% periodic budget.
+                int maxHp = db.playerStats.maxHp;
+                int totalHeal = Mathf.RoundToInt(maxHp * (context.HpRecovery / 100f));
+                int healPerTick = totalHeal / HealTickCount;
+                int extraTicks = totalHeal % HealTickCount;
+                int tickIndex = 0;
+                context.TryGetValue(BibleAbilityEffectKey.InstantHealRatio, out float instantRatio);
+                int instantHeal = Mathf.RoundToInt(maxHp * instantRatio);
                 float healTickInterval = Mathf.Max(0.01f, context.Tick);
                 float healDuration = healTickInterval * HealTickCount;
 
@@ -1284,13 +1291,19 @@ public class PlayerController : MonoBehaviour
                     healTickInterval,
                     () =>
                     {
+                        if (instantHeal > 0) db.CalculateCurrentHp(instantHeal);
                         if (fxManager != null)
                         {
                             fxManager.CreateParticle("Regene", fxManager.fxNode, attach: true);
                         }
                     },
-                    () => db.CalculateCurrentHp(healPerTick),
-                    () => RegeneClear()));
+                    () =>
+                    {
+                        int amount = healPerTick + (tickIndex++ < extraTicks ? 1 : 0);
+                        if (amount > 0 && db.playerStats.currentHp > 0) db.CalculateCurrentHp(amount);
+                    },
+                    RegeneClear,
+                    scheduledTicks: HealTickCount));
                 return true;
             }
 
@@ -1340,8 +1353,7 @@ public class PlayerController : MonoBehaviour
                     return false;
                 }
 
-                int atk = Mathf.RoundToInt(db.playerStats.atk * context.AtkRatio);
-                int def = Mathf.RoundToInt(db.playerStats.def * context.DefRatio);
+                context.TryGetValue(BibleAbilityEffectKey.RiskMpRatio, out float mpRatio);
                 float duration = context.Duration;
                 float tick = context.Tick;
 
@@ -1354,9 +1366,9 @@ public class PlayerController : MonoBehaviour
                     EffectType.RiskBoost,
                     duration,
                     tick,
-                    () => EnhanceCacurate(atk, -def),
+                    () => db.BeginSacrifice(context.AtkRatio, context.DefRatio, mpRatio),
                     null,
-                    () => EnhanceCacurate(-atk, def)));
+                    db.EndSacrifice));
                 return true;
             }
 
@@ -1375,24 +1387,6 @@ public class PlayerController : MonoBehaviour
         if (fxManager != null)
         {
             fxManager.Clear();
-        }
-    }
-
-    private void EnhanceCacurate(int _atk, int _def)
-    {
-        DataBase db = GetActiveDataBase();
-        if (db != null)
-        {
-            db.CalculateAtk(_atk);
-            db.CalculateDef(_def);
-        }
-
-        if (_atk < 0)
-        {
-            if (InGameUIManager.HasInstance && InGameUIManager.Instance != null)
-            {
-                InGameUIManager.Instance.ShowExileIcon(false);
-            }
         }
     }
 

@@ -21,6 +21,10 @@ public enum BibleAbilityEffectKey
     RiskDurationBonus = 10,
     RiskDefLossCap = 11,
     HolyPathMastery = 12,
+    OrbStageCap = 13,
+    OrbitBlock = 14,
+    OrbitSpeedScale = 15,
+    RiskMpRatio = 16,
 }
 
 public enum BibleAbilityValueUnit
@@ -202,7 +206,12 @@ public sealed class BibleAbilityRuleCatalog
                 0.01f, 1.0f, requiresInteger: false,
                 EMagicType.heal),
 
-            // 27: 어둠의 구체 (megido)
+            // 27: 검은 은총 (megido)
+            new BibleAbilityEffectRule(
+                BibleAbilityEffectKey.OrbStageCap,
+                BibleAbilityValueUnit.Count,
+                2f, 3f, requiresInteger: true,
+                EMagicType.megido),
             new BibleAbilityEffectRule(
                 BibleAbilityEffectKey.PierceBonus,
                 BibleAbilityValueUnit.Ratio,
@@ -214,7 +223,17 @@ public sealed class BibleAbilityRuleCatalog
                 1f, 20f, requiresInteger: true,
                 EMagicType.megido),
 
-            // 28: 광채의 왕관 (barrier)
+            // 28: 사천사의 성환 (barrier)
+            new BibleAbilityEffectRule(
+                BibleAbilityEffectKey.OrbitBlock,
+                BibleAbilityValueUnit.Count,
+                1f, 1f, requiresInteger: true,
+                EMagicType.barrier),
+            new BibleAbilityEffectRule(
+                BibleAbilityEffectKey.OrbitSpeedScale,
+                BibleAbilityValueUnit.Multiplier,
+                1f, 5f, requiresInteger: false,
+                EMagicType.barrier),
             new BibleAbilityEffectRule(
                 BibleAbilityEffectKey.OrbitCleanseCount,
                 BibleAbilityValueUnit.Count,
@@ -245,6 +264,11 @@ public sealed class BibleAbilityRuleCatalog
 
             // 30: 희생 (enhance)
             new BibleAbilityEffectRule(
+                BibleAbilityEffectKey.RiskMpRatio,
+                BibleAbilityValueUnit.Ratio,
+                0.01f, 1f, requiresInteger: false,
+                EMagicType.enhance),
+            new BibleAbilityEffectRule(
                 BibleAbilityEffectKey.RiskDurationBonus,
                 BibleAbilityValueUnit.Seconds,
                 0.1f, 60.0f, requiresInteger: false,
@@ -260,12 +284,20 @@ public sealed class BibleAbilityRuleCatalog
 
 /// <summary>
 /// 실제 배포 빌드에 구현된 C# 바이블 추가 능력 처리기 목록.
-/// ID 29의 광선 강화 처리기를 등록한다.
 /// 테스트용 처리기는 배포 빌드에 포함하지 않는다.
 /// </summary>
 public static class BibleAbilityHandlerRegistry
 {
-    private static readonly HashSet<BibleAbilityEffectKey> registeredHandlers = new HashSet<BibleAbilityEffectKey> { BibleAbilityEffectKey.HolyPathMastery };
+    private static readonly HashSet<BibleAbilityEffectKey> registeredHandlers = new HashSet<BibleAbilityEffectKey>
+    {
+        BibleAbilityEffectKey.HolyPathMastery,
+        BibleAbilityEffectKey.RayWidthScale,
+        BibleAbilityEffectKey.InstantHealRatio,
+        BibleAbilityEffectKey.OrbStageCap,
+        BibleAbilityEffectKey.OrbitBlock,
+        BibleAbilityEffectKey.OrbitSpeedScale,
+        BibleAbilityEffectKey.RiskMpRatio,
+    };
 
     public static IReadOnlyCollection<BibleAbilityEffectKey> RegisteredHandlers => registeredHandlers;
 

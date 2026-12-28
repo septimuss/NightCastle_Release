@@ -13,16 +13,14 @@ public class OrbitProjectile : MonoBehaviour
     [SerializeField] private float rotateSpeed = 90f; // degree per second
     [SerializeField] private bool clockwise = true; // 회전 방향 고정
 
-    private List<GameObject> orbitProjectiles = new List<GameObject>();
+    private readonly List<ProjectileController> orbitProjectiles = new List<ProjectileController>(8);
+    private float castSpeedScale = 1f;
     private float currentAngle = 0f;
     private bool isActive = false;
 
     // 캐싱용 변수들
     private Vector3 reusableOffset = Vector3.zero;
     private float[] preCalculatedAngles;
-    private int nullCheckCounter = 0;
-    private const int NULL_CHECK_INTERVAL = 10; // 10프레임마다 체크
-
     private void Start()
     {
         // 각도 미리 계산
@@ -62,6 +60,7 @@ public class OrbitProjectile : MonoBehaviour
         // 새로운 projectile들 생성
         CreateOrbitProjectiles(power, onProjectileSpawned);
         isActive = orbitProjectiles.Count > 0;
+        if (isActive && onProjectileSpawned != null) UpdateRotation(0f);
         return isActive;
     }
 
@@ -70,68 +69,56 @@ public class OrbitProjectile : MonoBehaviour
         // projectile들은 자체 lifeTime이나 hit으로 release되므로 
         // 여기서는 단순히 비활성화만 처리
         isActive = false;
+        foreach (var projectile in orbitProjectiles)
+            if (projectile && projectile.OrbitOwner == this) projectile.OrbitOwner = null;
         orbitProjectiles.Clear();
+        castSpeedScale = 1f;
     }
 
     private void FixedUpdate()
     {
         if (!isActive || target == null || orbitProjectiles.Count == 0) return;
 
-        // null 체크를 간헐적으로만 수행
-        nullCheckCounter++;
-        if (nullCheckCounter >= NULL_CHECK_INTERVAL)
-        {
-            nullCheckCounter = 0;
-            if (RemoveNullProjectiles() && orbitProjectiles.Count == 0)
-            {
-                isActive = false;
-                return;
-            }
-        }
-
-        UpdateRotation();
+        UpdateRotation(Time.fixedDeltaTime);
     }
-
 
     private void CreateOrbitProjectiles(int power, Action<ProjectileController> onProjectileSpawned)
     {
+        castSpeedScale = 1f;
+        currentAngle = 0f;
         for (int i = 0; i < projectileCount; i++)
         {
             GameObject projectile = ObjectPoolManager.instance.GetGo(projectilePrefabName, target.position);
-            if (projectile != null)
-            {
-                // ProjectileController 설정
-                if (projectile.TryGetComponent<ProjectileController>(out var controller))
-                {
-                    controller.power = power;
-                    onProjectileSpawned?.Invoke(controller);
-                }
-
-                orbitProjectiles.Add(projectile);
-            }
+            if (!projectile || !projectile.TryGetComponent(out ProjectileController controller)) continue;
+            controller.power = power;
+            onProjectileSpawned?.Invoke(controller);
+            controller.OrbitOwner = this;
+            if (controller.BibleState.TryGetValue(BibleAbilityEffectKey.OrbitSpeedScale, out float scale))
+                castSpeedScale = scale;
+            orbitProjectiles.Add(controller);
         }
-
-        // 초기 각도 설정
-        currentAngle = 0f;
-
-        // 초기 위치 설정
-        //UpdateRotation();
     }
 
-    private void UpdateRotation()
+    private void UpdateRotation(float deltaTime)
     {
-        // 회전 각도 업데이트
         float speedMultiplier = clockwise ? 1f : -1f;
-        currentAngle += rotateSpeed * speedMultiplier * Time.fixedDeltaTime;
+        currentAngle += rotateSpeed * castSpeedScale * speedMultiplier * deltaTime;
         if (currentAngle >= 360f) currentAngle -= 360f;
         if (currentAngle < 0f) currentAngle += 360f;
 
         Vector3 targetPos = target.position; // 한번만 참조
 
+        bool any = false;
         for (int i = 0; i < orbitProjectiles.Count; i++)
         {
-            GameObject projectile = orbitProjectiles[i];
-            if (projectile == null) continue;
+            ProjectileController projectile = orbitProjectiles[i];
+            // Leave gaps so a consumed shield never moves its neighbours to a new slot.
+            if (!projectile || projectile.OrbitOwner != this || !projectile.gameObject.activeInHierarchy)
+            {
+                orbitProjectiles[i] = null;
+                continue;
+            }
+            any = true;
 
             // 미리 계산된 각도 사용
             float totalAngle = (currentAngle + preCalculatedAngles[i]) * Mathf.Deg2Rad;
@@ -145,36 +132,18 @@ public class OrbitProjectile : MonoBehaviour
             projectileTransform.position = targetPos + reusableOffset;
             projectileTransform.rotation = Quaternion.AngleAxis(totalAngle * Mathf.Rad2Deg + 90f, Vector3.forward);
         }
-    }
-
-    private bool RemoveNullProjectiles()
-    {
-        bool hasRemoved = false;
-        for (int i = orbitProjectiles.Count - 1; i >= 0; i--)
-        {
-            if (orbitProjectiles[i] == null || !orbitProjectiles[i].activeInHierarchy)
-            {
-                orbitProjectiles.RemoveAt(i);
-                hasRemoved = true;
-            }
-        }
-        return hasRemoved;
+        if (!any) DisableBarrier();
     }
 
     private void ClearProjectiles()
     {
-        for (int i = orbitProjectiles.Count - 1; i >= 0; i--)
+        foreach (var projectile in orbitProjectiles)
         {
-            if (orbitProjectiles[i] != null && orbitProjectiles[i].activeInHierarchy)
-            {
-                if (orbitProjectiles[i].TryGetComponent<ProjectileController>(out var controller))
-                {
-                    controller.CleanUp();
-                    // ProjectileController의 CleanUp에서 ReleaseObject 호출됨
-                }
-            }
+            if (projectile && projectile.OrbitOwner == this && projectile.gameObject.activeInHierarchy)
+                projectile.CleanUp();
         }
         orbitProjectiles.Clear();
+        castSpeedScale = 1f;
     }
 
     private void OnDestroy()

@@ -152,8 +152,8 @@ Index|Enum|Text
 5022|ITEM_NAME_22|황금의 영약
 5025|ITEM_NAME_25|신성한 광선
 5026|ITEM_NAME_26|치유의 기도
-5027|ITEM_NAME_27|어둠의 구체
-5028|ITEM_NAME_28|광채의 왕관
+5027|ITEM_NAME_27|검은 은총
+5028|ITEM_NAME_28|사천사의 성환
 5029|ITEM_NAME_29|성광의 길
 5030|ITEM_NAME_30|희생
 6001|ITEM_DESC_1|<color=Yellow>스테미너 게이지</color>가 1개이상 가득차 있을때 {GLYPH:Player/Dash}를 눌러서 <color=Red>대쉬</color>를 사용할 수 있습니다.\n<color=Red>대쉬</color> 중에는 피해를 받지 않습니다.
@@ -225,3 +225,13 @@ Index|Enum|Text
 4022|TXT_LAB_ABILITY_UNLOCK_PREVIEW|Lv.{0} 능력 해금: {1}
 7291|BIBLE_29_L5|광선이 최대 {0}회 반사된다.
 7292|BIBLE_29_L10|최대 {0}회 반사되고 광선이 굵어진다.
+7251|BIBLE_25_L5|광선 폭 {0}
+7252|BIBLE_25_L10|광선 폭 {0}
+7261|BIBLE_26_L5|최대 HP의 {0} 즉시 회복
+7262|BIBLE_26_L10|최대 HP의 {0} 즉시 회복
+7271|BIBLE_27_L5|구체가 {0}단계까지 커지고 강해짐
+7272|BIBLE_27_L10|구체가 {0}단계까지 커지고 강해짐
+7281|BIBLE_28_L5|방패마다 적탄 {0}발을 막고 소멸
+7282|BIBLE_28_L10|방패 회전 속도 {0}배
+7301|BIBLE_30_L5|지속 시간 동안 MP +{0}
+7302|BIBLE_30_L10|지속 시간 동안 MP +{0}
