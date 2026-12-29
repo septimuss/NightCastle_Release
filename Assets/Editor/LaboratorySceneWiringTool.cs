@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using NightCastle.Editor.Localization;
 using TMPro;
 using UnityEditor;
+using NightCastle.Tooling;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -17,7 +18,8 @@ namespace NightCastle.Editor
         private const string UnlockedSpritePath = "Assets/Resources/Images/UI/ui_box_blue.png";
         private const string LockedSpritePath = "Assets/Resources/Images/UI/ui_box_blue_disable.png";
 
-        [MenuItem("Tools/Night Castle/Wire Laboratory Scene References")]
+        [NCCommand("scene.lab", "Scene", "Laboratory 참조 연결", NCTab.Maintenance, NCAction.Change,
+            "열린 씬을 닫고 Laboratory 씬을 단독으로 열어 매니저 참조 16개를 연결하고 씬을 저장합니다.", 20, Legacy = "Tools/Night Castle/Wire Laboratory Scene References")]
         public static void WireLaboratorySceneMenu()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)

@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Collections.Generic;
 using UnityEditor;
+using NightCastle.Tooling;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
@@ -26,18 +27,13 @@ namespace NightCastle.Bible4.Editor
             RenderPipelineManager.beginContextRendering+=Begin;
             RenderPipelineManager.endContextRendering+=End;
         }
-        [MenuItem(Menu,true)]
-        static bool CanArm()
-        {
-            UnityEditor.Menu.SetChecked(Menu,SessionState.GetBool(Key,false));
-            return !EditorApplication.isPlayingOrWillChangePlaymode;
-        }
-        [MenuItem(Menu)]
+        static bool IsArmed() => SessionState.GetBool(Key,false);
+        [NCCommand("fx.post.once", "FX · Render", "다음 플레이에서 후처리 끄기", NCTab.Test, NCAction.Toggle,
+            "다음 Play 한 번만 게임 카메라의 후처리를 건너뜁니다. 다시 누르면 예약을 취소합니다.", 10, Legacy = Menu, State = nameof(IsArmed))]
         static void Arm()
         {
             bool enabled=!SessionState.GetBool(Key,false);
             SessionState.SetBool(Key,enabled);
-            UnityEditor.Menu.SetChecked(Menu,enabled);
             ReportSource();
             Debug.Log(enabled ? "[Bible4] Next Play only: temporarily skip Game camera post-processing. Stop to restore." :
                                 "[Bible4] Post-processing test cancelled.");
@@ -66,7 +62,6 @@ namespace NightCastle.Bible4.Editor
             Restore();
             if (!SessionState.GetBool(Key,false)) return;
             SessionState.EraseBool(Key);
-            UnityEditor.Menu.SetChecked(Menu,false);
             Debug.Log($"[Bible4] Post-processing test ended. Game cameras bypassed: {seen.Count}. Normal settings restored.");
             seen.Clear();
         }

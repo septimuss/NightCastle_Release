@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using TMPro;
 using UnityEditor;
+using NightCastle.Tooling;
 using UnityEditor.U2D.Sprites;
 using UnityEngine;
 using UnityEngine.TextCore;
@@ -16,7 +17,6 @@ namespace NightCastle.EditorTools
     {
         const string AssetPath = "Assets/TextMesh Pro/Resources/Sprite Assets/font_image.asset";
         const string Menu = "Tools/Night Castle/Input Glyphs/";
-        const string AuditMenu = "Tools/Night Castle/Audit Input Glyphs";
         const string Prefix = "[NC Glyphs] ";
         const int LegacyCount = 29;
 
@@ -36,10 +36,12 @@ namespace NightCastle.EditorTools
             }
         }
 
-        [MenuItem(Menu+"1. Check 256 Sheet")]
+        [NCCommand("input.sheet", "Input", "256 시트 사전 검사", NCTab.Routine, NCAction.Check,
+            "선택한 256×256 PNG 또는 현재 시트에서 135개 글리프 영역을 검사합니다.", 10, Legacy = Menu+"1. Check 256 Sheet")]
         static void Check() => Run(false);
 
-        [MenuItem(Menu+"2. Apply 135 Glyphs")]
+        [NCCommand("input.apply", "Input", "글리프 135개 적용", NCTab.Routine, NCAction.Change,
+            "PNG 임포트 설정과 font_image를 백업 후 갱신하고 입력 글리프 감사를 실행합니다.", 20, Legacy = Menu+"2. Apply 135 Glyphs")]
         static void ApplySheet() => Run(true);
 
         static void Require(bool ok,string message)
@@ -172,9 +174,9 @@ namespace NightCastle.EditorTools
                 EditorUtility.DisplayDialog("Night Castle • 중단",ex.Message+"\n"+status+"\n"+backup,"닫기");
                 return;
             }
-            // The audit is independent. A missing menu never reverts an otherwise valid import.
-            if(!EditorApplication.ExecuteMenuItem(AuditMenu))
-                Debug.LogWarning(Prefix+"감사 메뉴를 찾을 수 없습니다. 수동으로 Input Glyph Audit을 실행하세요.");
+            // Run after commit. A failed audit must not roll back a valid import.
+            try { global::InputGlyphAuditTool.RunAudit(); }
+            catch (Exception auditError) { Debug.LogException(auditError); }
         }
 
         static string Backup(string path)

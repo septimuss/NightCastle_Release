@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using UnityEditor;
+using NightCastle.Tooling;
 using UnityEngine;
 
 namespace NightCastle.Editor.Localization
@@ -10,7 +11,6 @@ namespace NightCastle.Editor.Localization
     public static class LocalizationExporter
     {
         private const string MenuPath = "Tools/Localization/1. Export Per-Language CSVs";
-        private const int MenuPriority = 10;
 
         public sealed class ExportResult
         {
@@ -31,7 +31,8 @@ namespace NightCastle.Editor.Localization
             public string Content;
         }
 
-        [MenuItem(MenuPath, false, MenuPriority)]
+        [NCCommand("loc.export", "Localization", "언어별 CSV 내보내기", NCTab.Routine, NCAction.Generate,
+            "통합 StringText와 DialogText에서 언어별 파일을 생성합니다. 기존 분리본은 갱신됩니다.", 10, Legacy = MenuPath)]
         public static void ExportPerLanguageCsvsMenu()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)

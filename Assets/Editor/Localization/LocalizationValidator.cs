@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using TMPro;
 using UnityEditor;
+using NightCastle.Tooling;
 using UnityEngine;
 
 namespace NightCastle.Editor.Localization
@@ -14,7 +15,6 @@ namespace NightCastle.Editor.Localization
     public static class LocalizationValidator
     {
         private const string MenuPath = "Tools/Localization/2. Validate Localization Data";
-        private const int MenuPriority = 20;
 
         public enum IssueSeverity
         {
@@ -102,7 +102,8 @@ namespace NightCastle.Editor.Localization
             public bool Passed => ErrorCount == 0;
         }
 
-        [MenuItem(MenuPath, false, MenuPriority)]
+        [NCCommand("loc.validate", "Localization", "로컬라이징 데이터 검증", NCTab.Routine, NCAction.Report,
+            "언어별 데이터의 오류와 경고를 검사하고 보고서를 갱신합니다.", 20, Legacy = MenuPath)]
         public static void ValidateLocalizationDataMenu()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)

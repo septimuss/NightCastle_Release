@@ -1,12 +1,14 @@
 using System.Linq;
 using UnityEditor;
+using NightCastle.Tooling;
 using UnityEngine;
 
 namespace NightCastle.Bible4.Editor
 {
     public static class Bible4Check
     {
-        [MenuItem("Tools/Night Castle/Verify Bible 4 Resources")]
+        [NCCommand("bible4.verify", "Bible", "바이블 4종 리소스 검사", NCTab.Routine, NCAction.Check,
+            "프리팹 5개, 시트, 사운드, 링크, 피벗과 정렬 레이어를 검사합니다.", 20, Legacy = "Tools/Night Castle/Verify Bible 4 Resources")]
         public static void Verify() => Check();
         public static bool Check()
         {

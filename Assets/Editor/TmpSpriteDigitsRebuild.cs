@@ -1,11 +1,13 @@
 #if UNITY_EDITOR
 using TMPro;
 using UnityEditor;
+using NightCastle.Tooling;
 using UnityEngine;
 
 public static class TmpSpriteDigitsRebuild
 {
-    [MenuItem("Tools/TMP/Rebuild Digit Sprite Characters (0-9)")]
+    [NCCommand("tmp.digits", "UI · TMP", "숫자 문자 테이블 재구성", NCTab.Maintenance, NCAction.Change,
+        "선택한 TMP Sprite Asset의 기존 문자 목록 전체를 지우고 처음 10개 글리프를 숫자 0~9로 저장합니다.", 10, Legacy = "Tools/TMP/Rebuild Digit Sprite Characters (0-9)")]
     public static void Rebuild()
     {
         var sa = Selection.activeObject as TMP_SpriteAsset;

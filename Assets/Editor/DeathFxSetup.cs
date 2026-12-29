@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using UnityEditor;
+using NightCastle.Tooling;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -16,13 +17,18 @@ public static class DeathFxSetup
     internal const string Prefab = "Assets/Resources/Prefabs/DeathFX/DeathEffect.prefab";
     static DeathPixelDatabase DB => AssetDatabase.LoadAssetAtPath<DeathPixelDatabase>(Folder+"Pixels.asset");
 
-    [MenuItem(Menu+"Audit")]
+    [NCCommand("death.audit", "FX · Death", "대상 스프라이트 조사", NCTab.Routine, NCAction.Check,
+        "프리팹과 씬의 적에서 사망 픽셀 생성에 사용할 스프라이트를 수집합니다.", 10, Legacy = Menu+"Audit")]
     public static void Audit() => DeathPixelBaker.Collect();
-    [MenuItem(Menu+"Bake Changed")]
+    [NCCommand("death.bake", "FX · Death", "변경분 베이크", NCTab.Routine, NCAction.Generate,
+        "변경된 스프라이트를 반영해 DeathFX 픽셀 데이터베이스를 갱신합니다.", 20, Legacy = Menu+"Bake Changed")]
     public static void BakeChanged() => DeathPixelBaker.Run(DB,false,false);
-    [MenuItem(Menu+"Rebuild All")]
+    [NCCommand("death.rebuild", "FX · Death", "전체 픽셀 다시 베이크", NCTab.Routine, NCAction.Change,
+        "모든 대상 스프라이트에서 사망 픽셀 데이터를 다시 생성합니다.", 40, Legacy = Menu+"Rebuild All")]
     public static void RebuildAll() => DeathPixelBaker.Run(DB,true,false);
-    [MenuItem(Menu+"Trace")]
+    static bool IsTracing() => DeathCompletion.Trace;
+    [NCCommand("death.trace", "FX · Death", "사망 처리 추적", NCTab.Test, NCAction.Toggle,
+        "사망 완료 흐름에 대한 Console 로그를 켜거나 끕니다. 도메인 재로드 시 상태가 바뀔 수 있습니다.", 10, Legacy = Menu+"Trace", State = nameof(IsTracing), Mode = NCMode.Both)]
     public static void Trace() => DeathCompletion.Trace = !DeathCompletion.Trace;
 
     static T Ensure<T>(string file, Func<T> make) where T:Object
@@ -152,7 +158,8 @@ public static class DeathFxSetup
         finally { if (opened) EditorSceneManager.CloseScene(scene,true); }
     }
 
-    [MenuItem(Menu+"Build or Update")]
+    [NCCommand("death.setup", "FX · Death", "사망 FX 초기 설정 · 복구", NCTab.Maintenance, NCAction.Change,
+        "사망 프리팹과 리소스를 구성하고 ObjectPool 프리팹과 Start 씬의 등록을 갱신합니다.", 10, Legacy = Menu+"Build or Update")]
     public static void Build()
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode || SceneManager.GetSceneByPath(Start).isDirty)
@@ -163,7 +170,8 @@ public static class DeathFxSetup
         Validate();
     }
 
-    [MenuItem(Menu+"Validate")]
+    [NCCommand("death.verify", "FX · Death", "사망 FX 검증", NCTab.Routine, NCAction.Check,
+        "프리팹, 셰이더, 오브젝트 풀과 픽셀 데이터의 일치 여부를 검사합니다.", 30, Legacy = Menu+"Validate")]
     public static void Validate()
     {
         var fx=AssetDatabase.LoadAssetAtPath<GameObject>(Prefab).GetComponent<DeathEffectController>();

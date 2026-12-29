@@ -3,6 +3,7 @@ using System.IO;
 using System.Text;
 using System.Linq;
 using UnityEditor;
+using NightCastle.Tooling;
 using UnityEngine;
 
 // Explicit commands only. Importing the folder never edits a controller.
@@ -13,13 +14,16 @@ internal static class NCVfxInstaller
     private const string Title = "Night Castle · Bible VFX 5";
     private static readonly UTF8Encoding Utf8 = new UTF8Encoding(false, true);
 
-    [MenuItem(Menu + "1. Install", false, 100)]
+    [NCCommand("vfx5.install", "FX · Bible", "Bible VFX 5 연결", NCTab.Maintenance, NCAction.Change,
+        "기존 설치기의 일치 검사를 통과하면 컨트롤러 C# 소스 2개를 수정합니다. 재컴파일이 발생할 수 있습니다.", 10, Legacy = Menu + "1. Install")]
     private static void Install() => Run(1);
 
-    [MenuItem(Menu + "2. Validate", false, 101)]
+    [NCCommand("vfx5.verify", "FX · Bible", "Bible VFX 5 검증", NCTab.Routine, NCAction.Check,
+        "두 컨트롤러의 연결 상태와 28개 시트, 정렬 레이어를 검사합니다.", 10, Legacy = Menu + "2. Validate")]
     private static void Verify() => Run(0);
 
-    [MenuItem(Menu + "3. Uninstall", false, 102)]
+    [NCCommand("vfx5.remove", "FX · Bible", "Bible VFX 5 연결 제거", NCTab.Maintenance, NCAction.Remove,
+        "컨트롤러 C# 소스 2개의 연결 코드를 원래 상태로 되돌립니다. 리소스와 도구 파일은 유지합니다.", 20, Legacy = Menu + "3. Uninstall")]
     private static void Remove() => Run(-1);
 
     private static int Matches(string text, string part)

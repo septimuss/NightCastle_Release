@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEditor;
+using NightCastle.Tooling;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -14,7 +15,8 @@ namespace NightCastle.Editor
     {
         private const string ScenePath = "Assets/Scenes/Smith.unity";
 
-        [MenuItem("Tools/Night Castle/Wire Smith Scene References")]
+        [NCCommand("scene.smith", "Scene", "Smith 참조 연결", NCTab.Maintenance, NCAction.Change,
+            "열린 씬을 닫고 Smith 씬을 단독으로 열어 매니저 참조 7개를 연결하고 씬을 저장합니다.", 10, Legacy = "Tools/Night Castle/Wire Smith Scene References")]
         public static void WireSmithSceneMenu()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)

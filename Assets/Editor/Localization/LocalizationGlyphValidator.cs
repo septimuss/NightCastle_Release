@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using TMPro;
 using UnityEditor;
+using NightCastle.Tooling;
 using UnityEngine;
 
 namespace NightCastle.Editor.Localization
@@ -14,7 +15,6 @@ namespace NightCastle.Editor.Localization
     public static class LocalizationGlyphValidator
     {
         private const string MenuPath = "Tools/Localization/7. Validate Font Glyph Coverage";
-        private const int MenuPriority = 70;
         private const string ReportFileName = "Glyph_Coverage_Report.md";
         private const string FontsResourcesAssetRoot = "Assets/Resources/Localization/Fonts";
 
@@ -88,7 +88,8 @@ namespace NightCastle.Editor.Localization
             public bool Passed => Errors.Count == 0 && AllFontsLoaded && TotalMissingCharacters == 0 && AllCreditsCovered;
         }
 
-        [MenuItem(MenuPath, false, MenuPriority)]
+        [NCCommand("loc.coverage", "Localization", "누락 글리프 검사", NCTab.Routine, NCAction.Report,
+            "추출한 문자 집합과 실제 폰트를 대조해 누락 보고서를 갱신합니다.", 40, Legacy = MenuPath)]
         public static void ValidateFontGlyphCoverageMenu()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)

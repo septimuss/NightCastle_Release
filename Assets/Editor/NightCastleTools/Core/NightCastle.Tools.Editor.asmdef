@@ -1,0 +1,6 @@
+{
+    "name": "NightCastle.Tools.Editor",
+    "rootNamespace": "NightCastle.Tooling",
+    "includePlatforms": ["Editor"],
+    "autoReferenced": true
+}

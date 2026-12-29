@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using UnityEditor;
+using NightCastle.Tooling;
 using UnityEditor.Animations;
 using UnityEngine;
 
@@ -129,7 +130,8 @@ namespace NightCastle.CastVisuals.Editor
                     clip.name + " key " + i);
         }
 
-        [MenuItem(Menu + "Apply")]
+        [NCCommand("cast.apply", "FX · Cast", "캐스팅 애니메이션 재생성", NCTab.Routine, NCAction.Change,
+            "두 시트에서 클립과 컨트롤러를 생성하고 FX_Cast 및 FX_CastEnd 프리팹을 갱신합니다.", 10, Legacy = Menu + "Apply")]
         public static void Apply()
         {
             Require(!EditorApplication.isPlayingOrWillChangePlaymode, "Exit Play Mode first.");
@@ -192,7 +194,8 @@ namespace NightCastle.CastVisuals.Editor
             }
         }
 
-        [MenuItem(Menu + "Verify")]
+        [NCCommand("cast.verify", "FX · Cast", "캐스팅 FX 검증", NCTab.Routine, NCAction.Check,
+            "60프레임 시트와 클립, 반복 설정, 컨트롤러, 프리팹 수명을 검사합니다.", 20, Legacy = Menu + "Verify")]
         public static void Verify()
         {
             for (int i = 0; i < Names.Length; i++)

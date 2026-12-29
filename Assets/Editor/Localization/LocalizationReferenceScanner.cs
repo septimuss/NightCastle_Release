@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using TMPro;
 using UnityEditor;
+using NightCastle.Tooling;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -98,7 +99,8 @@ namespace NightCastle.Editor.Localization
             public readonly List<string> FallbackFonts = new List<string>();
         }
 
-        [MenuItem(MenuPath)]
+        [NCCommand("loc.scan", "Localization", "Silver 참조 스캔", NCTab.Routine, NCAction.Report,
+            "프리팹과 씬 등에서 기존 폰트 참조를 찾고 CSV와 요약 문서를 작성합니다.", 50, Legacy = MenuPath, CleanScenes = true)]
         public static void ScanSilverFontReferences()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)
@@ -1137,7 +1139,7 @@ namespace NightCastle.Editor.Localization
             sb.AppendLine("# Phase 0/4: Silver Font & Materials Summary");
             sb.AppendLine();
             sb.AppendLine($"> 생성 시각: `{DateTime.Now:yyyy-MM-dd HH:mm:ss}`  ");
-            sb.AppendLine($"> 스캔 도구: `{MenuPath}` (Read-Only)");
+            sb.AppendLine($"> 스캔 도구: `Tools/Night Castle/Tool Hub → Localization → Silver 참조 스캔` (Read-Only)");
             sb.AppendLine();
 
             sb.AppendLine("## 0. Phase 4 레거시 `Silver.asset` 참조 0건 게이트 점검");

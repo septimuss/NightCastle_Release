@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using TMPro;
 using UnityEditor;
+using NightCastle.Tooling;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -19,9 +20,6 @@ namespace NightCastle.Editor.Localization
         private const string PilotApplyMenuPath = "Tools/Localization/5. Apply Silver Font Migration (Pilot Only)";
         private const string AllApplyMenuPath = "Tools/Localization/6. Apply Silver Font Migration (All Project Assets)";
 
-        private const int DryRunMenuPriority = 40;
-        private const int PilotApplyMenuPriority = 50;
-        private const int AllApplyMenuPriority = 60;
 
         private const string SilverFontGuid = "468fb1cb60ac98247808a58cf5b1ee0d";
         private const string TmpSettingsAssetPath = "Assets/TextMesh Pro/Resources/TMP Settings.asset";
@@ -98,13 +96,15 @@ namespace NightCastle.Editor.Localization
             public readonly List<string> Warnings = new List<string>();
         }
 
-        [MenuItem(DryRunMenuPath, false, DryRunMenuPriority)]
+        [NCCommand("loc.dry", "Localization", "Silver 교체 사전 검사", NCTab.Routine, NCAction.Report,
+            "씬과 프리팹을 저장하지 않고 전체 교체 대상 보고서를 작성합니다.", 60, Legacy = DryRunMenuPath, CleanScenes = true)]
         public static void DryRunSilverFontMigration()
         {
             ExecuteMigration(MigrationMode.DryRunAll);
         }
 
-        [MenuItem(PilotApplyMenuPath, false, PilotApplyMenuPriority)]
+        [NCCommand("loc.pilot", "Localization", "Silver 시범 교체", NCTab.Maintenance, NCAction.Change,
+            "시범 대상 프리팹과 씬에 폰트 교체를 적용합니다. 사전 검사 결과를 먼저 확인하세요.", 10, Legacy = PilotApplyMenuPath)]
         public static void ApplyPilotSilverFontMigration()
         {
             string message =
@@ -125,7 +125,8 @@ namespace NightCastle.Editor.Localization
             ExecuteMigration(MigrationMode.ApplyPilotOnly);
         }
 
-        [MenuItem(AllApplyMenuPath, false, AllApplyMenuPriority)]
+        [NCCommand("loc.all", "Localization", "Silver 전체 교체", NCTab.Maintenance, NCAction.Change,
+            "프로젝트 대상 프리팹과 씬의 폰트 참조를 일괄 변경하고 저장합니다.", 20, Legacy = AllApplyMenuPath)]
         public static void ApplyAllSilverFontMigration()
         {
             string message =

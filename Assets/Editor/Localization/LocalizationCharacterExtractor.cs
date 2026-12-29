@@ -5,6 +5,7 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 using UnityEditor;
+using NightCastle.Tooling;
 using UnityEngine;
 
 namespace NightCastle.Editor.Localization
@@ -12,7 +13,6 @@ namespace NightCastle.Editor.Localization
     public static class LocalizationCharacterExtractor
     {
         private const string MenuPath = "Tools/Localization/3. Extract Character Sets";
-        private const int MenuPriority = 30;
 
         private struct MandatoryStringSource
         {
@@ -124,7 +124,8 @@ namespace NightCastle.Editor.Localization
             new MandatoryStringSource("Credits", "Phase0Audit_3.5:TXT_ENDING_5", "THANK YOU FOR PLAYING!")
         };
 
-        [MenuItem(MenuPath, false, MenuPriority)]
+        [NCCommand("loc.charset", "Localization", "폰트용 문자 집합 추출", NCTab.Routine, NCAction.Generate,
+            "언어별 CSV와 필수 문자를 바탕으로 폰트 제작에 쓸 문자 집합을 갱신합니다.", 30, Legacy = MenuPath)]
         public static void ExtractCharacterSetsMenu()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)
@@ -217,7 +218,7 @@ namespace NightCastle.Editor.Localization
                 string strFullPath = LocalizationPipelinePaths.ToFullPath(projectRoot, strAssetPath);
                 if (!File.Exists(strFullPath))
                 {
-                    result.Errors.Add($"[{strAssetPath}] 파일이 존재하지 않습니다. 먼저 'Tools/Localization/1. Export Per-Language CSVs'를 실행하세요.");
+                    result.Errors.Add($"[{strAssetPath}] 파일이 존재하지 않습니다. 먼저 'Tools/Night Castle/Tool Hub → 반복 작업 → Localization → 언어별 CSV 내보내기'를 실행하세요.");
                 }
                 else if (PipeTableParser.TryParseFile(strFullPath, strAssetPath, out PipeTable strTable, result.Errors))
                 {
@@ -235,7 +236,7 @@ namespace NightCastle.Editor.Localization
                 string dlgFullPath = LocalizationPipelinePaths.ToFullPath(projectRoot, dlgAssetPath);
                 if (!File.Exists(dlgFullPath))
                 {
-                    result.Errors.Add($"[{dlgAssetPath}] 파일이 존재하지 않습니다. 먼저 'Tools/Localization/1. Export Per-Language CSVs'를 실행하세요.");
+                    result.Errors.Add($"[{dlgAssetPath}] 파일이 존재하지 않습니다. 먼저 'Tools/Night Castle/Tool Hub → 반복 작업 → Localization → 언어별 CSV 내보내기'를 실행하세요.");
                 }
                 else if (PipeTableParser.TryParseFile(dlgFullPath, dlgAssetPath, out PipeTable dlgTable, result.Errors))
                 {

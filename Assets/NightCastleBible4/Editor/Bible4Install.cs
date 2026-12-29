@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
+using NightCastle.Tooling;
 using UnityEditor.Animations;
 using UnityEngine;
 
@@ -23,7 +24,8 @@ namespace NightCastle.Bible4.Editor
             if (!ok) throw new InvalidOperationException("[Bible4] " + message);
         }
 
-        [MenuItem("Tools/Night Castle/Install Bible 4")]
+        [NCCommand("bible4.install", "Bible", "바이블 4종 설치", NCTab.Maintenance, NCAction.Change,
+            "에녹과 석상 프리팹, 애니메이터, 필드 획득 프리팹을 설정합니다.", 10, Legacy = "Tools/Night Castle/Install Bible 4")]
         public static void Install()
         {
             Require(!EditorApplication.isPlayingOrWillChangePlaymode,"Exit Play mode first.");
@@ -182,7 +184,8 @@ namespace NightCastle.Bible4.Editor
             return mat;
         }
 
-        [MenuItem("Tools/Night Castle/Repair Bible 4 Pickups")]
+        [NCCommand("bible4.repair", "Bible", "바이블 획득 오브젝트 복구", NCTab.Maintenance, NCAction.Change,
+            "획득 프리팹을 저장하고 현재 활성 씬에서 해당 오브젝트를 수정합니다. 씬 저장은 직접 확인하세요.", 20, Legacy = "Tools/Night Castle/Repair Bible 4 Pickups")]
         public static void RepairPickups()
         {
             Require(!EditorApplication.isPlayingOrWillChangePlaymode,"Stop Play mode first.");
@@ -342,7 +345,8 @@ namespace NightCastle.Bible4.Editor
             EditorUtility.SetDirty(dst);
         }
 
-        [MenuItem("Tools/Night Castle/Equip Bible 4 (Play Mode)")]
+        [NCCommand("bible4.equip", "Bible", "바이블 4종 테스트 장착", NCTab.Test, NCAction.Play,
+            "게임 로드 후 아이템 31, 33, 35, 36을 인벤토리에 추가하고 장착합니다. 테스트 중 저장에 주의하세요.", 10, Legacy = "Tools/Night Castle/Equip Bible 4 (Play Mode)", Mode = NCMode.Play)]
         public static void Equip()
         {
             Require(Application.isPlaying,"Start the game first.");

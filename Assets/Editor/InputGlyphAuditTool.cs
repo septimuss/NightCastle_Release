@@ -6,6 +6,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using TMPro;
 using UnityEditor;
+using NightCastle.Tooling;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -69,7 +70,8 @@ public static class InputGlyphAuditTool
         public readonly List<string> ResidualSpriteMessages = new List<string>();
     }
 
-    [MenuItem("Tools/Night Castle/Audit Input Glyphs")]
+    [NCCommand("input.audit", "Input", "입력 글리프 감사", NCTab.Routine, NCAction.Check,
+        "ActionMaps와 TMP 스프라이트, 원본 CSV에 쓰인 입력 기호를 대조합니다.", 30, Legacy = "Tools/Night Castle/Audit Input Glyphs")]
     public static void RunAudit()
     {
         InputActionAsset actionAsset = AssetDatabase.LoadAssetAtPath<InputActionAsset>(ActionMapsAssetPath);

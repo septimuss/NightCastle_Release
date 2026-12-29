@@ -5,6 +5,7 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 using UnityEditor;
+using NightCastle.Tooling;
 using UnityEngine;
 
 namespace NightCastle.Editor
@@ -22,7 +23,6 @@ namespace NightCastle.Editor
     public static class BibleAbilityValidator
     {
         private const string MenuPath = "Tools/Bible/Validate Bible Ability Data";
-        private const int MenuPriority = 30;
 
         /// <summary>
         /// 01 단계에서는 빈 표가 정상이며, 02부터 출시 대상 바이블마다 Lv.5/Lv.10 2행 존재를 강제한다.
@@ -35,7 +35,8 @@ namespace NightCastle.Editor
         private const string LanguageConfigAssetPath = "Assets/Resources/Localization/LanguageConfig.csv";
         private const string LocalizationRootAssetPath = "Assets/Resources/Localization";
 
-        [MenuItem(MenuPath, false, MenuPriority)]
+        [NCCommand("bible.abilities", "Bible", "바이블 능력 데이터 검사", NCTab.Routine, NCAction.Check,
+            "아이템, 마법, 능력 데이터와 언어별 문자열을 기존 검증 기준으로 대조합니다.", 10, Legacy = MenuPath)]
         public static void ValidateBibleAbilityDataMenu()
         {
             BibleAbilityValidationReport report = ValidateProjectAssets(RequireCompleteReleasePairsForCurrentPhase);
