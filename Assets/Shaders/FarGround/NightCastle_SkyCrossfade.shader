@@ -13,6 +13,8 @@ Shader "NightCastle/URP2D/FarGroundSkyCrossfade"
         _DawnTint ("Dawn Tint Color", Color) = (0.86, 0.61, 0.72, 1)
         _DawnTintStrength ("Dawn Tint Strength", Range(0, 1)) = 0
         _GlobalAlpha ("Global Alpha", Range(0, 1)) = 1
+        _FlashColor ("Lightning Flash Color", Color) = (0.55, 0.70, 0.88, 1)
+        _FlashStrength ("Lightning Flash Strength", Range(0, 1)) = 0
     }
 
     SubShader
@@ -60,6 +62,8 @@ Shader "NightCastle/URP2D/FarGroundSkyCrossfade"
                 float4 _DawnTint;
                 float _DawnTintStrength;
                 float _GlobalAlpha;
+                float4 _FlashColor;
+                float _FlashStrength;
             CBUFFER_END
 
             Varyings vert(Attributes IN)
@@ -80,6 +84,7 @@ Shader "NightCastle/URP2D/FarGroundSkyCrossfade"
                 half4 col = (cDay * _DayWeight + cEve * _EveWeight + cNgt * _NightWeight) / wSum;
 
                 col.rgb = lerp(col.rgb, _DawnTint.rgb, _DawnTintStrength);
+                col.rgb = lerp(col.rgb, _FlashColor.rgb, _FlashStrength);
                 col.a *= _GlobalAlpha;
                 return col;
             }

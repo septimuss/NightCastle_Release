@@ -1,0 +1,119 @@
+{
+  "project": "NightCastle_Release",
+  "variant": "Stage4_Spire_Storm",
+  "base_resolution": [
+    320,
+    180
+  ],
+  "unity_import_settings": {
+    "pixels_per_unit": 16,
+    "filter_mode": "Point (no filter)",
+    "compression": "None",
+    "generate_mip_maps": false,
+    "wrap_mode_clouds_and_rain": "Repeat",
+    "wrap_mode_bg_and_lightning": "Clamp",
+    "srgb_cloud_luminance_index": false,
+    "local_scale": [
+      1,
+      1,
+      1
+    ]
+  },
+  "recommended_layer_stack": [
+    {
+      "order": -50,
+      "layer": "L0_Sky (sky_gradient_* + lightning flash tint)",
+      "parallax": 0.0,
+      "drift_px_per_sec": 0.0
+    },
+    {
+      "order": -45,
+      "layer": "L1_Stars_A/B (reused from FarGround_HighSky/Celestial, occluded by storm)",
+      "parallax": 0.02,
+      "drift_px_per_sec": 0.0
+    },
+    {
+      "order": -40,
+      "layer": "L2_Sun / L2_Moon (reused from FarGround_HighSky/Celestial, occluded by storm)",
+      "parallax": 0.02,
+      "drift_px_per_sec": 0.0
+    },
+    {
+      "order": -38,
+      "layer": "L2_5_LightningBolt (lightning_bolt_a/b, behind storm clouds)",
+      "parallax": 0.04,
+      "drift_px_per_sec": 0.0
+    },
+    {
+      "order": -35,
+      "layer": "L3_Cloud_Upper (tier1_upper_windswept_index)",
+      "parallax": 0.06,
+      "drift_px_per_sec": -4.5,
+      "storm_speed_mult": 2.8
+    },
+    {
+      "order": -30,
+      "layer": "L4_Cloud_Mid (tier2_mid_thunderhead_index, rises +26px with stormFactor)",
+      "parallax": 0.12,
+      "drift_px_per_sec": -8.5,
+      "storm_speed_mult": 2.8
+    },
+    {
+      "order": -25,
+      "layer": "L5_Cloud_Low (tier3_low_gust_index)",
+      "parallax": 0.18,
+      "drift_px_per_sec": -13.5,
+      "storm_speed_mult": 2.8
+    },
+    {
+      "order": -20,
+      "layer": "L6_CloudSea_Peaks (cloudsea_peaks_* cutout)",
+      "parallax": 0.2,
+      "drift_px_per_sec": 0.0
+    },
+    {
+      "order": -15,
+      "layer": "L7_Rain_Far (rain_far_diagonal_320x180, diagonal UV scroll)",
+      "parallax": 0.24,
+      "uv_px_per_sec": [
+        -40.0,
+        70.0
+      ]
+    },
+    {
+      "order": -10,
+      "layer": "L8_Rain_Near (rain_near_heavy_320x180, fast diagonal UV scroll)",
+      "parallax": 0.3,
+      "uv_px_per_sec": [
+        -80.0,
+        140.0
+      ]
+    }
+  ],
+  "cloud_4tone_ramps_hex": {
+    "day": [
+      "#7C92AE",
+      "#AEC0D6",
+      "#DEE8F0",
+      "#FAFAF6"
+    ],
+    "evening": [
+      "#382244",
+      "#70364E",
+      "#BC6052",
+      "#F6AA68"
+    ],
+    "night_storm": [
+      "#101624",
+      "#1C2638",
+      "#2E3C52",
+      "#485A72"
+    ],
+    "lightning": [
+      "#2A3852",
+      "#567092",
+      "#9CC2E0",
+      "#E8F8FF"
+    ]
+  }
+}
