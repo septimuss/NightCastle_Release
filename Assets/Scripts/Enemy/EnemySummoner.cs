@@ -110,9 +110,10 @@ public class EnemySummoner : MonoBehaviour
             Vector2 spawnPos = summonPositions[i];
 
             // 소환 효과 먼저 재생
+            global::NightCastle.CommonVFX.NCGate.Ticket ncGate = default;
             if (!string.IsNullOrEmpty(summonEffectName))
             {
-                ObjectPoolManager.instance.GetGo(summonEffectName, spawnPos);
+                ncGate = global::NightCastle.CommonVFX.NCGate.BeforeSpawn(summonEffectName, spawnPos);
             }
 
             yield return new WaitForSeconds(summonDelay);
@@ -134,6 +135,7 @@ public class EnemySummoner : MonoBehaviour
                     {
                         enemyController.Rotation();
                     }
+                    ncGate.Bind(enemyController);
                     Unsubscribe(summonedEnemy);
                     EnemyController.DeadDelegate handler = () => RemoveSummonedEnemy(summonedEnemy);
                     deathHandlers.Add(summonedEnemy, handler);
@@ -245,6 +247,7 @@ public class EnemySummoner : MonoBehaviour
             if (enemy.TryGetComponent<EnemyController>(out var controller))
             {
                 // 사망 연출 없이 바로 정리
+                global::NightCastle.CommonVFX.NCGate.Exit(controller);
                 controller.CleanUp();
             }
             RemoveSummonedEnemy(enemy);

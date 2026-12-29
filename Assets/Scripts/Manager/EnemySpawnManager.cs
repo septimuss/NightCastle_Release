@@ -152,7 +152,7 @@ namespace WorldTime
                     if (enemy.activeInHierarchy)
                     {
 
-                        controller.SummonFX();
+                        global::NightCastle.CommonVFX.NCGate.Exit(controller);
                         controller.OnDeadEvent -= deadDelegate;
                         controller.CleanUp();
                     }

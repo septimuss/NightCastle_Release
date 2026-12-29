@@ -15,6 +15,8 @@ Shader "NightCastle/URP2D/FarGroundSkyCrossfade"
         _GlobalAlpha ("Global Alpha", Range(0, 1)) = 1
         _FlashColor ("Lightning Flash Color", Color) = (0.55, 0.70, 0.88, 1)
         _FlashStrength ("Lightning Flash Strength", Range(0, 1)) = 0
+        _OffsetU ("Horizontal UV Offset", Float) = 0
+        _TexWidthPx ("Texture Width (px)", Float) = 320
     }
 
     SubShader
@@ -64,6 +66,8 @@ Shader "NightCastle/URP2D/FarGroundSkyCrossfade"
                 float _GlobalAlpha;
                 float4 _FlashColor;
                 float _FlashStrength;
+                float _OffsetU;
+                float _TexWidthPx;
             CBUFFER_END
 
             Varyings vert(Attributes IN)
@@ -76,9 +80,16 @@ Shader "NightCastle/URP2D/FarGroundSkyCrossfade"
 
             half4 frag(Varyings IN) : SV_Target
             {
-                half4 cDay = SAMPLE_TEXTURE2D(_DayTex, sampler_DayTex, IN.uv);
-                half4 cEve = SAMPLE_TEXTURE2D(_EveTex, sampler_EveTex, IN.uv);
-                half4 cNgt = SAMPLE_TEXTURE2D(_NightTex, sampler_NightTex, IN.uv);
+                float2 uv = IN.uv;
+                if (abs(_OffsetU) > 0.00001)
+                {
+                    float snapU = round(_OffsetU * _TexWidthPx) / _TexWidthPx;
+                    uv.x = frac(IN.uv.x + snapU);
+                }
+
+                half4 cDay = SAMPLE_TEXTURE2D(_DayTex, sampler_DayTex, uv);
+                half4 cEve = SAMPLE_TEXTURE2D(_EveTex, sampler_EveTex, uv);
+                half4 cNgt = SAMPLE_TEXTURE2D(_NightTex, sampler_NightTex, uv);
 
                 float wSum = max(0.0001, _DayWeight + _EveWeight + _NightWeight);
                 half4 col = (cDay * _DayWeight + cEve * _EveWeight + cNgt * _NightWeight) / wSum;

@@ -22,9 +22,17 @@ public static class DynamicFarGroundSetupEditor
     private const string Stage4MatPath = "Assets/Materials/FarGround_Stage4_Spire";
     private const string Stage4PrefabPath = "Assets/Resources/Prefabs/Farground/DynamicFarGround_Stage4Spire.prefab";
 
+    // Start / Intro Bridge FarGround + Pixel River Reflection
+    private const string IntroRootPath = "Assets/Resources/Images/FarGround_IntroBridge";
+    private const string IntroMatPath = "Assets/Materials/FarGround_IntroBridge";
+    private const string IntroQuadMeshPath = IntroMatPath + "/FarGroundQuad_20x14.asset";
+    private const string IntroPrefabPath = "Assets/Resources/Prefabs/Farground/IntroBridgeFarGround.prefab";
+
     private const string SkyShaderName = "NightCastle/URP2D/FarGroundSkyCrossfade";
     private const string CloudShaderName = "NightCastle/URP2D/FarGroundCloudPaletteParallax";
     private const string RainShaderName = "NightCastle/URP2D/FarGroundRainParallax";
+    private const string IntroTintShaderName = "NightCastle/URP2D/IntroLayerTint";
+    private const string PixelRiverShaderName = "NightCastle/URP2D/PixelRiverReflection";
     private const string SpriteUnlitMatPath = "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat";
 
     // =========================================================================
@@ -245,6 +253,215 @@ public static class DynamicFarGroundSetupEditor
     }
 
     // =========================================================================
+    // Start / Intro Bridge FarGround & Pixel River Reflection
+    // =========================================================================
+
+    [MenuItem("Tools/NightCastle/Setup IntroBridge FarGround (Textures + Materials + Prefab)", false, 40)]
+    public static void SetupIntroBridgeAll()
+    {
+        ApplyIntroBridgeTextureSettings();
+        AssetDatabase.Refresh();
+        CreateIntroBridgeMaterialsAndPrefab();
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
+        Debug.Log("[NightCastle] IntroBridge FarGround full setup complete (Textures, Materials, Prefab).");
+    }
+
+    [MenuItem("Tools/NightCastle/Setup IntroBridge FarGround Textures", false, 41)]
+    public static void ApplyIntroBridgeTextureSettings()
+    {
+        string[] guids = AssetDatabase.FindAssets("t:Texture2D", new[] { IntroRootPath });
+        int count = 0;
+
+        foreach (string guid in guids)
+        {
+            string path = AssetDatabase.GUIDToAssetPath(guid);
+            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (importer == null) continue;
+
+            bool isSky = path.Contains("layer6_sky_");
+            bool isIndex = path.Contains("/LuminanceIndex/") || path.Contains("/IndividualSprites_Index/");
+
+            importer.textureType = TextureImporterType.Default;
+            importer.spritePixelsPerUnit = 16f;
+            importer.filterMode = FilterMode.Point;
+            importer.textureCompression = TextureImporterCompression.Uncompressed;
+            importer.mipmapEnabled = false;
+            importer.wrapMode = isSky ? TextureWrapMode.Clamp : TextureWrapMode.Repeat;
+            importer.sRGBTexture = !isIndex;
+            importer.alphaIsTransparency = !isSky;
+
+            importer.SaveAndReimport();
+            count++;
+        }
+
+        Debug.Log($"[NightCastle] IntroBridge texture import settings applied to {count} textures.");
+    }
+
+    [MenuItem("Tools/NightCastle/Apply IntroBridge & River Water To Active Scene (Safe Rollback)", false, 42)]
+    public static void ApplyIntroBridgeToActiveScene()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode)
+        {
+            Debug.LogError("[NightCastle] Cannot apply IntroBridge in Play Mode.");
+            return;
+        }
+
+        GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(IntroPrefabPath);
+        Material riverMat = AssetDatabase.LoadAssetAtPath<Material>(IntroMatPath + "/Mat_Intro_PixelRiver.mat");
+        Shader riverShader = Shader.Find(PixelRiverShaderName);
+        if (prefab == null || riverMat == null || riverShader == null)
+        {
+            Debug.LogError("[NightCastle] Run 'Setup IntroBridge FarGround (Textures + Materials + Prefab)' first.");
+            return;
+        }
+
+        Scene scene = SceneManager.GetActiveScene();
+        if (!scene.IsValid()) return;
+
+        // 1. 기존 Background 및 이전 IntroBridgeFarGround 비활성화 (롤백 안전장치)
+        GameObject legacyBg = GameObject.Find("Background");
+        if (legacyBg != null && legacyBg.activeSelf)
+        {
+            Undo.RecordObject(legacyBg, "Disable Legacy Background");
+            legacyBg.SetActive(false);
+        }
+
+        foreach (var prev in UnityEngine.Object.FindObjectsByType<IntroBridgeFarGroundController>(FindObjectsSortMode.None))
+        {
+            Undo.RecordObject(prev.gameObject, "Disable Previous IntroBridgeFarGround");
+            prev.gameObject.SetActive(false);
+        }
+
+        // 2. 씬 이름 자동 판별 (Intro 씬이면 playIntroSequence = true + 기존 비 파티클 비활성화)
+        bool isIntro = scene.name.IndexOf("Intro", StringComparison.OrdinalIgnoreCase) >= 0;
+
+        if (isIntro)
+        {
+            foreach (var ps in UnityEngine.Object.FindObjectsByType<ParticleSystem>(FindObjectsSortMode.None))
+            {
+                if (ps.gameObject.name.IndexOf("Rain", StringComparison.OrdinalIgnoreCase) >= 0 && ps.gameObject.activeSelf)
+                {
+                    Undo.RecordObject(ps.gameObject, "Disable Legacy Particle Rain");
+                    ps.gameObject.SetActive(false);
+                }
+            }
+        }
+
+        // 3. WaterReflection 컴포넌트 및 SpriteRenderer를 PixelRiverReflection으로 업그레이드
+        var waterRenderers = new System.Collections.Generic.List<Renderer>();
+        var seen = new System.Collections.Generic.HashSet<Renderer>();
+
+        foreach (var wrComp in UnityEngine.Object.FindObjectsByType<WaterReflection>(FindObjectsSortMode.None))
+        {
+            Undo.RecordObject(wrComp, "Upgrade WaterReflection Shader");
+            wrComp.waterShader = riverShader;
+            EditorUtility.SetDirty(wrComp);
+
+            if (wrComp.spriteRenderer != null)
+            {
+                Undo.RecordObject(wrComp.spriteRenderer, "Upgrade Water Reflection Material");
+                wrComp.spriteRenderer.sharedMaterial = riverMat;
+                if (seen.Add(wrComp.spriteRenderer))
+                    waterRenderers.Add(wrComp.spriteRenderer);
+            }
+        }
+
+        foreach (var sr in UnityEngine.Object.FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None))
+        {
+            if (sr.gameObject.name.IndexOf("Water", StringComparison.OrdinalIgnoreCase) >= 0 &&
+                sr.transform.parent != null &&
+                sr.transform.parent.name.StartsWith("Water Reflection", StringComparison.OrdinalIgnoreCase))
+            {
+                Undo.RecordObject(sr, "Upgrade Water Reflection Material");
+                sr.sharedMaterial = riverMat;
+                if (seen.Add(sr))
+                    waterRenderers.Add(sr);
+            }
+        }
+
+        // 4. IntroBridgeFarGround 프리팹 배치 및 Water Reflection 배열 자동 연결
+        GameObject instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
+        instance.transform.position = Vector3.zero;
+        Undo.RegisterCreatedObjectUndo(instance, "Instantiate IntroBridgeFarGround");
+
+        var ctrl = instance.GetComponent<IntroBridgeFarGroundController>();
+        var so = new SerializedObject(ctrl);
+        so.FindProperty("playIntroSequence").boolValue = isIntro;
+
+        SerializedProperty wProp = so.FindProperty("waterReflectionRenderers");
+        wProp.arraySize = waterRenderers.Count;
+        for (int i = 0; i < waterRenderers.Count; i++)
+            wProp.GetArrayElementAtIndex(i).objectReferenceValue = waterRenderers[i];
+        so.ApplyModifiedProperties();
+
+        Selection.activeGameObject = instance;
+        EditorSceneManager.MarkSceneDirty(scene);
+        Debug.Log($"[NightCastle] Applied IntroBridgeFarGround (isIntro={isIntro}) and upgraded {waterRenderers.Count} Water Reflection renderers.");
+    }
+
+    [MenuItem("Tools/NightCastle/Cleanup Intro Scene Legacy Rain & WorldLight", false, 43)]
+    public static void CleanupIntroSceneConflicts()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode)
+        {
+            Debug.LogError("[NightCastle] Cannot cleanup Intro scene in Play Mode.");
+            return;
+        }
+
+        Scene scene = SceneManager.GetActiveScene();
+        if (!scene.IsValid()) return;
+
+        int cleaned = 0;
+
+        // 1. 기존 Rain 프리팹 인스턴스 비활성화
+        GameObject legacyRain = GameObject.Find("Rain");
+        if (legacyRain != null && legacyRain.activeSelf)
+        {
+            Undo.RecordObject(legacyRain, "Disable Legacy Rain In Intro");
+            legacyRain.SetActive(false);
+            cleaned++;
+        }
+
+        // 2. WorldLight의 WorldTime.WorldLight 스크립트만 비활성화 (Global Light 2D 자체는 다리/캐릭터용으로 유지)
+        foreach (var wl in UnityEngine.Object.FindObjectsByType<WorldTime.WorldLight>(FindObjectsSortMode.None))
+        {
+            if (wl.enabled)
+            {
+                Undo.RecordObject(wl, "Disable WorldLight Script In Intro");
+                wl.enabled = false;
+                cleaned++;
+            }
+
+            var light2D = wl.GetComponentInChildren<UnityEngine.Rendering.Universal.Light2D>();
+            if (light2D != null)
+            {
+                Undo.RecordObject(light2D, "Reset Intro Global Light2D To Neutral");
+                light2D.color = Color.white;
+                light2D.intensity = 1f;
+            }
+        }
+
+        // 3. IntroBridgeFarGroundController 재생 시간을 NarrationController 총 시간(24초)에 동기화
+        var introCtrl = UnityEngine.Object.FindFirstObjectByType<IntroBridgeFarGroundController>();
+        var narration = UnityEngine.Object.FindFirstObjectByType<NarrationController>();
+        if (introCtrl != null && narration != null)
+        {
+            float totalSec = narration.maxValue * (narration.fadeTime * 2f) + narration.endDelay;
+            var so = new SerializedObject(introCtrl);
+            so.FindProperty("playIntroSequence").boolValue = true;
+            so.FindProperty("introDurationSec").floatValue = Mathf.Max(1f, totalSec);
+            so.ApplyModifiedProperties();
+            cleaned++;
+        }
+
+        if (cleaned > 0)
+            EditorSceneManager.MarkSceneDirty(scene);
+
+        Debug.Log($"[NightCastle] Intro scene cleanup completed ({cleaned} items updated). Save Intro.unity.");
+    }
+
+    // =========================================================================
     // Batchmode Entry Points
     // =========================================================================
 
@@ -276,9 +493,122 @@ public static class DynamicFarGroundSetupEditor
         }
     }
 
+    public static void ExecuteBatchIntroBridgeSetup()
+    {
+        try
+        {
+            SetupIntroBridgeAll();
+            EditorApplication.Exit(0);
+        }
+        catch (Exception ex)
+        {
+            Debug.LogException(ex);
+            EditorApplication.Exit(1);
+        }
+    }
+
     // =========================================================================
     // Builders & Helpers
     // =========================================================================
+
+    private static void CreateIntroBridgeMaterialsAndPrefab()
+    {
+        EnsureFolder("Assets/Materials", "FarGround");
+        EnsureFolder("Assets/Materials", "FarGround_IntroBridge");
+        EnsureFolder("Assets/Resources/Prefabs", "Farground");
+
+        Mesh quad20x14 = CreateOrUpdateQuadMeshAt(IntroQuadMeshPath, "FarGroundQuad_20x14", 20f, 14f);
+        Mesh quad20x11_25 = CreateOrUpdateQuadMesh(20f, 11.25f);
+
+        Material matSky = CreateOrUpdateSkyMaterial(
+            IntroMatPath + "/Mat_Intro_Sky.mat",
+            IntroRootPath + "/Backgrounds/layer6_sky_day_320x224.png",
+            IntroRootPath + "/Backgrounds/layer6_sky_dusk_320x224.png",
+            IntroRootPath + "/Backgrounds/layer6_sky_night_320x224.png");
+
+        Material matMtn = CreateOrUpdateSkyMaterial(
+            IntroMatPath + "/Mat_Intro_Mountains.mat",
+            IntroRootPath + "/Backgrounds/layer3_mountains_day_320x224.png",
+            IntroRootPath + "/Backgrounds/layer3_mountains_dusk_320x224.png",
+            IntroRootPath + "/Backgrounds/layer3_mountains_night_320x224.png");
+
+        Material matHorCld = CreateOrUpdateCloudMaterial(
+            IntroMatPath + "/Mat_Intro_HorizonClouds.mat",
+            IntroRootPath + "/Clouds/LuminanceIndex/layer5_horizon_clouds_index_320x224.png",
+            0.30f);
+
+        Material matUpCld = CreateOrUpdateCloudMaterial(
+            IntroMatPath + "/Mat_Intro_UpperClouds.mat",
+            IntroRootPath + "/Clouds/LuminanceIndex/layer4_upper_clouds_index_320x224.png",
+            0.14f);
+
+        Shader tintShader = Shader.Find(IntroTintShaderName);
+        if (tintShader == null)
+            throw new InvalidOperationException($"Shader not found: {IntroTintShaderName}");
+
+        Material matTrees = LoadOrCreateMaterial(IntroMatPath + "/Mat_Intro_Trees.mat", tintShader);
+        matTrees.SetTexture("_MainTex", LoadRequired<Texture2D>(IntroRootPath + "/Backgrounds/layer2_trees_320x224.png"));
+        matTrees.SetFloat("_TexWidthPx", 320f);
+        matTrees.SetFloat("_GlobalAlpha", 1f);
+        EditorUtility.SetDirty(matTrees);
+
+        Material matWalls = LoadOrCreateMaterial(IntroMatPath + "/Mat_Intro_RuinedWalls.mat", tintShader);
+        matWalls.SetTexture("_MainTex", LoadRequired<Texture2D>(IntroRootPath + "/Backgrounds/layer1_ruined_walls_320x224.png"));
+        matWalls.SetFloat("_TexWidthPx", 320f);
+        matWalls.SetFloat("_GlobalAlpha", 1f);
+        EditorUtility.SetDirty(matWalls);
+
+        Material matRFar = CreateOrUpdateRainMaterial(
+            IntroMatPath + "/Mat_Intro_RainFar.mat",
+            IntroRootPath + "/Weather/intro_rain_far_diagonal_320x180.png");
+
+        Material matRNear = CreateOrUpdateRainMaterial(
+            IntroMatPath + "/Mat_Intro_RainNear.mat",
+            IntroRootPath + "/Weather/intro_rain_near_heavy_320x180.png");
+
+        Shader riverShader = Shader.Find(PixelRiverShaderName);
+        if (riverShader == null)
+            throw new InvalidOperationException($"Shader not found: {PixelRiverShaderName}");
+        Material matRiver = LoadOrCreateMaterial(IntroMatPath + "/Mat_Intro_PixelRiver.mat", riverShader);
+        EditorUtility.SetDirty(matRiver);
+
+        GameObject root = new GameObject("IntroBridgeFarGround");
+        try
+        {
+            root.transform.localPosition = Vector3.zero;
+            root.transform.localRotation = Quaternion.identity;
+            root.transform.localScale = Vector3.one;
+
+            var ctrl = root.AddComponent<IntroBridgeFarGroundController>();
+
+            MeshRenderer rSky = CreateQuadChild(root.transform, "L0_Sky", quad20x14, matSky, -50, "Default");
+            MeshRenderer rHorCld = CreateQuadChild(root.transform, "L1_HorizonClouds", quad20x14, matHorCld, -45, "Default");
+            MeshRenderer rUpCld = CreateQuadChild(root.transform, "L2_UpperClouds", quad20x14, matUpCld, -40, "Default");
+            MeshRenderer rMtn = CreateQuadChild(root.transform, "L3_Mountains", quad20x14, matMtn, -35, "Default");
+            MeshRenderer rTrees = CreateQuadChild(root.transform, "L4_Trees", quad20x14, matTrees, -30, "Default");
+            MeshRenderer rWalls = CreateQuadChild(root.transform, "L5_RuinedWalls", quad20x14, matWalls, -25, "Default");
+            MeshRenderer rRFar = CreateQuadChild(root.transform, "L6_Rain_Far", quad20x11_25, matRFar, -15, "Default");
+            MeshRenderer rRNear = CreateQuadChild(root.transform, "L7_Rain_Near", quad20x11_25, matRNear, 25, "Platform");
+
+            SerializedObject so = new SerializedObject(ctrl);
+            so.FindProperty("skyRenderer").objectReferenceValue = rSky;
+            so.FindProperty("horizonCloudsRenderer").objectReferenceValue = rHorCld;
+            so.FindProperty("upperCloudsRenderer").objectReferenceValue = rUpCld;
+            so.FindProperty("mountainsRenderer").objectReferenceValue = rMtn;
+            so.FindProperty("treesRenderer").objectReferenceValue = rTrees;
+            so.FindProperty("ruinedWallsRenderer").objectReferenceValue = rWalls;
+            so.FindProperty("rainFarRenderer").objectReferenceValue = rRFar;
+            so.FindProperty("rainNearRenderer").objectReferenceValue = rRNear;
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            PrefabUtility.SaveAsPrefabAsset(root, IntroPrefabPath);
+            Debug.Log($"[NightCastle] IntroBridgeFarGround prefab created -> {IntroPrefabPath}");
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(root);
+        }
+    }
 
     private static void CreateStage4SpireMaterialsAndPrefab()
     {
@@ -425,11 +755,16 @@ public static class DynamicFarGroundSetupEditor
 
     private static Mesh CreateOrUpdateQuadMesh(float width, float height)
     {
-        Mesh mesh = AssetDatabase.LoadAssetAtPath<Mesh>(QuadMeshPath);
+        return CreateOrUpdateQuadMeshAt(QuadMeshPath, "FarGroundQuad_20x11_25", width, height);
+    }
+
+    private static Mesh CreateOrUpdateQuadMeshAt(string assetPath, string meshName, float width, float height)
+    {
+        Mesh mesh = AssetDatabase.LoadAssetAtPath<Mesh>(assetPath);
         bool isNew = mesh == null;
         if (isNew)
         {
-            mesh = new Mesh { name = "FarGroundQuad_20x11_25" };
+            mesh = new Mesh { name = meshName };
         }
         else
         {
@@ -464,7 +799,7 @@ public static class DynamicFarGroundSetupEditor
 
         if (isNew)
         {
-            AssetDatabase.CreateAsset(mesh, QuadMeshPath);
+            AssetDatabase.CreateAsset(mesh, assetPath);
         }
         else
         {
@@ -682,7 +1017,7 @@ public static class DynamicFarGroundSetupEditor
         return go.transform;
     }
 
-    private static MeshRenderer CreateQuadChild(Transform parent, string name, Mesh mesh, Material mat, int sortingOrder)
+    private static MeshRenderer CreateQuadChild(Transform parent, string name, Mesh mesh, Material mat, int sortingOrder, string sortingLayerName = "Default")
     {
         var go = new GameObject(name);
         go.transform.SetParent(parent, false);
@@ -699,7 +1034,7 @@ public static class DynamicFarGroundSetupEditor
         mr.receiveShadows = false;
         mr.lightProbeUsage = LightProbeUsage.Off;
         mr.reflectionProbeUsage = ReflectionProbeUsage.Off;
-        mr.sortingLayerName = "Default";
+        mr.sortingLayerName = sortingLayerName;
         mr.sortingOrder = sortingOrder;
         return mr;
     }

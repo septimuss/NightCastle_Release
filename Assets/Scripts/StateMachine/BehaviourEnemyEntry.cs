@@ -64,12 +64,13 @@ public class BehaviourEnemyEntry : StateMachineBehaviour
         }
         if (summonFX)
         {
-            enemyController.SummonFX();
+            global::NightCastle.CommonVFX.NCGate.Entry(enemyController, animator, hideEnemy);
         }
         statsManager.IgnoreDamageSwitch(true);
     }
     override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
+        global::NightCastle.CommonVFX.NCGate.EndEntry(animator);
         if (!hideEnemy)
         {
             statsManager.IgnoreDamageSwitch(false);

@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
@@ -10,14 +9,7 @@ public class NarrationController : MonoBehaviour
     public int maxValue;
     public float fadeTime;
     public float endDelay;
-    public float lightColor = 0.5f;
-    public float lightChangeSpeed;
     public string moveSceneName;
-
-    [SerializeField] private GameObject rainBack;
-    [SerializeField] private GameObject rainGround;
-    [SerializeField] private GameObject rainFront;
-    [SerializeField] private WorldTime.WorldLight introLight;
 
     private string[] narrations;
     private CanvasGroup canvas;
@@ -25,7 +17,7 @@ public class NarrationController : MonoBehaviour
 
     private void Awake()
     {
-        if(TryGetComponent(out CanvasGroup _canvas))
+        if (TryGetComponent(out CanvasGroup _canvas))
         {
             canvas = _canvas;
             canvas.alpha = 0f;
@@ -34,16 +26,13 @@ public class NarrationController : MonoBehaviour
 
     private void Start()
     {
-        //LoadingSceneController.Instance.LoadScene(moveSceneName);        // 테스트 단축용
         narrations = new string[maxValue];
         GenerateNarrationID();
         StartNarration();
-        StartCoroutine(CoLightColorChange());
     }
 
     private void GenerateNarrationID()
     {
-        // 0부터 max까지 포함해서 돌아야함 
         for (int i = 0; i < maxValue; i++)
         {
             GetNarrationText(i);
@@ -60,61 +49,55 @@ public class NarrationController : MonoBehaviour
             }
         }
     }
+
     private void StartNarration()
     {
+        if (narrations == null || narrations.Length == 0)
+        {
+            StartCoroutine(CoMoveSceneAfterDelay());
+            return;
+        }
+
         narrationText.text = narrations[count];
         StartCoroutine(CoFadeIn(fadeTime));
     }
 
-    IEnumerator CoFadeIn(float fadeOutTime)
+    private IEnumerator CoFadeIn(float duration)
     {
         while (canvas.alpha < 1f)
         {
-            canvas.alpha += Time.deltaTime / fadeOutTime;
+            canvas.alpha += Time.deltaTime / duration;
             if (canvas.alpha >= 1f) canvas.alpha = 1f;
             yield return null;
         }
-        StartCoroutine(CoFadeOut(fadeOutTime));
+
+        StartCoroutine(CoFadeOut(duration));
     }
-    IEnumerator CoFadeOut(float fadeOutTime)
+
+    private IEnumerator CoFadeOut(float duration)
     {
         while (canvas.alpha > 0f)
         {
-            canvas.alpha -= Time.deltaTime / fadeOutTime;
+            canvas.alpha -= Time.deltaTime / duration;
             if (canvas.alpha <= 0f) canvas.alpha = 0f;
             yield return null;
         }
+
         count++;
-        if(count == 2)
-        {
-            rainBack.SetActive(true);
-        }
-        if(count == 3)
-        {
-            rainGround.SetActive(true);
-        }
-        if(count == 4)
-        {
-            rainFront.SetActive(true);
-        }
         if (count < maxValue)
         {
             narrationText.text = narrations[count];
-            StartCoroutine(CoFadeIn(fadeOutTime));
+            StartCoroutine(CoFadeIn(duration));
         }
         else
         {
-            yield return new WaitForSeconds(endDelay);
-            LoadingSceneController.Instance.LoadScene(moveSceneName);
+            yield return StartCoroutine(CoMoveSceneAfterDelay());
         }
     }
-    IEnumerator CoLightColorChange()
+
+    private IEnumerator CoMoveSceneAfterDelay()
     {
-        while(lightColor > 0)
-        {
-            lightColor -= Time.deltaTime / lightChangeSpeed;
-            introLight.LightColorChange(lightColor);
-            yield return null;
-        }
+        yield return new WaitForSeconds(endDelay);
+        LoadingSceneController.Instance.LoadScene(moveSceneName);
     }
 }

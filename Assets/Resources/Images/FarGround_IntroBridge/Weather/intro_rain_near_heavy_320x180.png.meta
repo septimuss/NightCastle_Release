@@ -1,0 +1,3068 @@
+fileFormatVersion: 2
+guid: a20a15bf5e5bae34580638717ed1903f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 822845588296307930
+    second: intro_rain_near_heavy_320x180_0
+  - first:
+      213: 5247532192125387105
+    second: intro_rain_near_heavy_320x180_1
+  - first:
+      213: 9141475646308410248
+    second: intro_rain_near_heavy_320x180_2
+  - first:
+      213: 5879210953730011284
+    second: intro_rain_near_heavy_320x180_3
+  - first:
+      213: 6681645235996763477
+    second: intro_rain_near_heavy_320x180_4
+  - first:
+      213: 5782396052107599338
+    second: intro_rain_near_heavy_320x180_5
+  - first:
+      213: 5397433930319662957
+    second: intro_rain_near_heavy_320x180_6
+  - first:
+      213: 4713404879310544882
+    second: intro_rain_near_heavy_320x180_7
+  - first:
+      213: 7003763524045140587
+    second: intro_rain_near_heavy_320x180_8
+  - first:
+      213: -8250933830921302028
+    second: intro_rain_near_heavy_320x180_9
+  - first:
+      213: -1977054772419618509
+    second: intro_rain_near_heavy_320x180_10
+  - first:
+      213: -4563320265254010487
+    second: intro_rain_near_heavy_320x180_11
+  - first:
+      213: 5147735977610392922
+    second: intro_rain_near_heavy_320x180_12
+  - first:
+      213: 4687072743669586902
+    second: intro_rain_near_heavy_320x180_13
+  - first:
+      213: -9062010928526011266
+    second: intro_rain_near_heavy_320x180_14
+  - first:
+      213: 609088817441742456
+    second: intro_rain_near_heavy_320x180_15
+  - first:
+      213: -7144903238713269769
+    second: intro_rain_near_heavy_320x180_16
+  - first:
+      213: -5436955172130951147
+    second: intro_rain_near_heavy_320x180_17
+  - first:
+      213: 3690178252392944196
+    second: intro_rain_near_heavy_320x180_18
+  - first:
+      213: 1273348790668543412
+    second: intro_rain_near_heavy_320x180_19
+  - first:
+      213: -4571507889363474456
+    second: intro_rain_near_heavy_320x180_20
+  - first:
+      213: 5806907748981516384
+    second: intro_rain_near_heavy_320x180_21
+  - first:
+      213: -1550654023046590594
+    second: intro_rain_near_heavy_320x180_22
+  - first:
+      213: 2587316224009499093
+    second: intro_rain_near_heavy_320x180_23
+  - first:
+      213: 5566747101001379056
+    second: intro_rain_near_heavy_320x180_24
+  - first:
+      213: -7680532717146859552
+    second: intro_rain_near_heavy_320x180_25
+  - first:
+      213: 7273383069309106897
+    second: intro_rain_near_heavy_320x180_26
+  - first:
+      213: 7668899285591979871
+    second: intro_rain_near_heavy_320x180_27
+  - first:
+      213: -1593193715668314530
+    second: intro_rain_near_heavy_320x180_28
+  - first:
+      213: 5342988706483427142
+    second: intro_rain_near_heavy_320x180_29
+  - first:
+      213: -5112809667533116435
+    second: intro_rain_near_heavy_320x180_30
+  - first:
+      213: 6985314264566273127
+    second: intro_rain_near_heavy_320x180_31
+  - first:
+      213: -1710861641066732383
+    second: intro_rain_near_heavy_320x180_32
+  - first:
+      213: -8008019979119797577
+    second: intro_rain_near_heavy_320x180_33
+  - first:
+      213: 1126754857486991285
+    second: intro_rain_near_heavy_320x180_34
+  - first:
+      213: 2963617805336960239
+    second: intro_rain_near_heavy_320x180_35
+  - first:
+      213: -7383950016065884553
+    second: intro_rain_near_heavy_320x180_36
+  - first:
+      213: 722469022011514524
+    second: intro_rain_near_heavy_320x180_37
+  - first:
+      213: -5901331612851652601
+    second: intro_rain_near_heavy_320x180_38
+  - first:
+      213: -7839844724382752070
+    second: intro_rain_near_heavy_320x180_39
+  - first:
+      213: 948427209377083966
+    second: intro_rain_near_heavy_320x180_40
+  - first:
+      213: -6041529624785575388
+    second: intro_rain_near_heavy_320x180_41
+  - first:
+      213: 7071123275180162000
+    second: intro_rain_near_heavy_320x180_42
+  - first:
+      213: -9153928788123411746
+    second: intro_rain_near_heavy_320x180_43
+  - first:
+      213: 3183344146881619094
+    second: intro_rain_near_heavy_320x180_44
+  - first:
+      213: -1960726933907995853
+    second: intro_rain_near_heavy_320x180_45
+  - first:
+      213: -15515527179324119
+    second: intro_rain_near_heavy_320x180_46
+  - first:
+      213: 8205118274886781861
+    second: intro_rain_near_heavy_320x180_47
+  - first:
+      213: 8219117606912713512
+    second: intro_rain_near_heavy_320x180_48
+  - first:
+      213: 7535048365297430636
+    second: intro_rain_near_heavy_320x180_49
+  - first:
+      213: -8256407859150682714
+    second: intro_rain_near_heavy_320x180_50
+  - first:
+      213: 3615358872443946335
+    second: intro_rain_near_heavy_320x180_51
+  - first:
+      213: -2454203144175551861
+    second: intro_rain_near_heavy_320x180_52
+  - first:
+      213: -671218427233266089
+    second: intro_rain_near_heavy_320x180_53
+  - first:
+      213: -7457273249502211499
+    second: intro_rain_near_heavy_320x180_54
+  - first:
+      213: 3113945424047148822
+    second: intro_rain_near_heavy_320x180_55
+  - first:
+      213: 7526724471381394991
+    second: intro_rain_near_heavy_320x180_56
+  - first:
+      213: -2814783832680252161
+    second: intro_rain_near_heavy_320x180_57
+  - first:
+      213: -5274828014271619413
+    second: intro_rain_near_heavy_320x180_58
+  - first:
+      213: 2266498089243692895
+    second: intro_rain_near_heavy_320x180_59
+  - first:
+      213: 8355415851057378330
+    second: intro_rain_near_heavy_320x180_60
+  - first:
+      213: 2533367707883192287
+    second: intro_rain_near_heavy_320x180_61
+  - first:
+      213: -1467017515703461299
+    second: intro_rain_near_heavy_320x180_62
+  - first:
+      213: 7367818488020631720
+    second: intro_rain_near_heavy_320x180_63
+  - first:
+      213: -515655714126563240
+    second: intro_rain_near_heavy_320x180_64
+  - first:
+      213: 4699733568502859842
+    second: intro_rain_near_heavy_320x180_65
+  - first:
+      213: -4983740203465010734
+    second: intro_rain_near_heavy_320x180_66
+  - first:
+      213: -1359517244782626716
+    second: intro_rain_near_heavy_320x180_67
+  - first:
+      213: 7539292625806313233
+    second: intro_rain_near_heavy_320x180_68
+  - first:
+      213: 7543537966592421242
+    second: intro_rain_near_heavy_320x180_69
+  - first:
+      213: -6445208878639502826
+    second: intro_rain_near_heavy_320x180_70
+  - first:
+      213: -7666342551891500332
+    second: intro_rain_near_heavy_320x180_71
+  - first:
+      213: -2504205491117549816
+    second: intro_rain_near_heavy_320x180_72
+  - first:
+      213: -8944180267609852068
+    second: intro_rain_near_heavy_320x180_73
+  - first:
+      213: 4850901944840476129
+    second: intro_rain_near_heavy_320x180_74
+  - first:
+      213: -1580615232108132605
+    second: intro_rain_near_heavy_320x180_75
+  - first:
+      213: -2933741605256804423
+    second: intro_rain_near_heavy_320x180_76
+  - first:
+      213: 6504111665750212982
+    second: intro_rain_near_heavy_320x180_77
+  - first:
+      213: 8928985515538626892
+    second: intro_rain_near_heavy_320x180_78
+  - first:
+      213: -6042312081875689882
+    second: intro_rain_near_heavy_320x180_79
+  - first:
+      213: 2297203801521281389
+    second: intro_rain_near_heavy_320x180_80
+  - first:
+      213: -1552015257362913954
+    second: intro_rain_near_heavy_320x180_81
+  - first:
+      213: 2876689118344075479
+    second: intro_rain_near_heavy_320x180_82
+  - first:
+      213: -692772612554217449
+    second: intro_rain_near_heavy_320x180_83
+  - first:
+      213: 7126155826556992849
+    second: intro_rain_near_heavy_320x180_84
+  - first:
+      213: 8484020105825984141
+    second: intro_rain_near_heavy_320x180_85
+  - first:
+      213: -9176997212969515596
+    second: intro_rain_near_heavy_320x180_86
+  - first:
+      213: 733891457582419203
+    second: intro_rain_near_heavy_320x180_87
+  - first:
+      213: 9124825744874488906
+    second: intro_rain_near_heavy_320x180_88
+  - first:
+      213: -2894088360839747614
+    second: intro_rain_near_heavy_320x180_89
+  - first:
+      213: 7944017155863765963
+    second: intro_rain_near_heavy_320x180_90
+  - first:
+      213: 7593429839188343334
+    second: intro_rain_near_heavy_320x180_91
+  - first:
+      213: -5034342743230911604
+    second: intro_rain_near_heavy_320x180_92
+  - first:
+      213: -6786408985705945963
+    second: intro_rain_near_heavy_320x180_93
+  - first:
+      213: -6337721107955019843
+    second: intro_rain_near_heavy_320x180_94
+  - first:
+      213: 5757372934168837660
+    second: intro_rain_near_heavy_320x180_95
+  - first:
+      213: -3213947060606705347
+    second: intro_rain_near_heavy_320x180_96
+  - first:
+      213: -6910352329652416756
+    second: intro_rain_near_heavy_320x180_97
+  - first:
+      213: 3005631966918558098
+    second: intro_rain_near_heavy_320x180_98
+  - first:
+      213: -5835353458734328163
+    second: intro_rain_near_heavy_320x180_99
+  - first:
+      213: 62397286035325423
+    second: intro_rain_near_heavy_320x180_100
+  - first:
+      213: -7572951897026078240
+    second: intro_rain_near_heavy_320x180_101
+  - first:
+      213: 3230831582246489740
+    second: intro_rain_near_heavy_320x180_102
+  - first:
+      213: 361976207081956723
+    second: intro_rain_near_heavy_320x180_103
+  - first:
+      213: 6941034340425587761
+    second: intro_rain_near_heavy_320x180_104
+  - first:
+      213: -3953990039364228363
+    second: intro_rain_near_heavy_320x180_105
+  - first:
+      213: -1872643488397741050
+    second: intro_rain_near_heavy_320x180_106
+  - first:
+      213: -8200321095541383704
+    second: intro_rain_near_heavy_320x180_107
+  - first:
+      213: -7811886806277800510
+    second: intro_rain_near_heavy_320x180_108
+  - first:
+      213: 465461339198713209
+    second: intro_rain_near_heavy_320x180_109
+  - first:
+      213: -5113923884122900561
+    second: intro_rain_near_heavy_320x180_110
+  - first:
+      213: -5754168815149231155
+    second: intro_rain_near_heavy_320x180_111
+  - first:
+      213: 7899724799812820411
+    second: intro_rain_near_heavy_320x180_112
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 162
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad41663f3b55b6b00800000000000000
+      internalID: 822845588296307930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_1
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 162
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1618f03e9baf2d840800000000000000
+      internalID: 5247532192125387105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_2
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 168
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 883e81daaab0dde70800000000000000
+      internalID: 9141475646308410248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_3
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 150
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 490b9a88637279150800000000000000
+      internalID: 5879210953730011284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_4
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 169
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 555a4c6f0f8f9bc50800000000000000
+      internalID: 6681645235996763477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_5
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 166
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aed9e7ca2923f3050800000000000000
+      internalID: 5782396052107599338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_6
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 168
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6f0853109987ea40800000000000000
+      internalID: 5397433930319662957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_7
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 166
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ffd5e9d3c0696140800000000000000
+      internalID: 4713404879310544882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_8
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 166
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b627c8d41dd523160800000000000000
+      internalID: 7003763524045140587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_9
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 165
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ffcea6656bce7d80800000000000000
+      internalID: -8250933830921302028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_10
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 165
+        width: 23
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 339107cc8271094e0800000000000000
+      internalID: -1977054772419618509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_11
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 167
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98181317564dba0c0800000000000000
+      internalID: -4563320265254010487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_12
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 165
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5537f6099e607740800000000000000
+      internalID: 5147735977610392922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_13
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 163
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6db57d2c3d3db0140800000000000000
+      internalID: 4687072743669586902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_14
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 156
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e74df76b2154d3280800000000000000
+      internalID: -9062010928526011266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_15
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 157
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87e17486d0be37800800000000000000
+      internalID: 609088817441742456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_16
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 155
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f125f51c5438dc90800000000000000
+      internalID: -7144903238713269769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_17
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 149
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5107961c31e0c84b0800000000000000
+      internalID: -5436955172130951147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_18
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 157
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 442d0c3b195263330800000000000000
+      internalID: 3690178252392944196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_19
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 151
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b5c8f68af7dba110800000000000000
+      internalID: 1273348790668543412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_20
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 144
+        width: 11
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e72896abcdbe80c0800000000000000
+      internalID: -4571507889363474456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_21
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 146
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 068a185d4d7469050800000000000000
+      internalID: 5806907748981516384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_22
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 153
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7f07cab168fa7ae0800000000000000
+      internalID: -1550654023046590594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_23
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 156
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d1f0b5c56ef7e320800000000000000
+      internalID: 2587316224009499093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_24
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 136
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fc6f959efe014d40800000000000000
+      internalID: 5566747101001379056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_25
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 133
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e712bcdf24496590800000000000000
+      internalID: -7680532717146859552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_26
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 138
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1da72819d5f30f460800000000000000
+      internalID: 7273383069309106897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_27
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 143
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f57f4f7c4476d6a60800000000000000
+      internalID: 7668899285591979871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_28
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 138
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e569437b1c6d3e9e0800000000000000
+      internalID: -1593193715668314530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_29
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 137
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6475ed09beb162a40800000000000000
+      internalID: 5342988706483427142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_30
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 142
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deb618a32b6ab09b0800000000000000
+      internalID: -5112809667533116435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_31
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 138
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76411f75052d0f060800000000000000
+      internalID: 6985314264566273127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_32
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 131
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a42068e66cc148e0800000000000000
+      internalID: -1710861641066732383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_33
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 131
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ba555ed14ccdd090800000000000000
+      internalID: -8008019979119797577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_34
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 136
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bf3575b29903af00800000000000000
+      internalID: 1126754857486991285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_35
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 134
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fecd12921b2e02920800000000000000
+      internalID: 2963617805336960239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_36
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 116
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77e272d0590f68990800000000000000
+      internalID: -7383950016065884553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_37
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 125
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9e583a6fb9b60a00800000000000000
+      internalID: 722469022011514524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_38
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 126
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 708b13a2a224a1ea0800000000000000
+      internalID: -5901331612851652601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_39
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 126
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab222fca2c6433390800000000000000
+      internalID: -7839844724382752070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_40
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 124
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e327c3e958d792d00800000000000000
+      internalID: 948427209377083966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_41
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 112
+        width: 12
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42228aec0dc282ca0800000000000000
+      internalID: -6041529624785575388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_42
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 122
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0db3c14872da12260800000000000000
+      internalID: 7071123275180162000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_43
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 105
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eda9eac4446b6f080800000000000000
+      internalID: -9153928788123411746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_44
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 106
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 694a2b0b2a28d2c20800000000000000
+      internalID: 3183344146881619094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_45
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 103
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3338fd2fd391ac4e0800000000000000
+      internalID: -1960726933907995853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_46
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 97
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92539f1d5b0e8cff0800000000000000
+      internalID: -15515527179324119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_47
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 101
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ab41b2399f6ed170800000000000000
+      internalID: 8205118274886781861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_48
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 108
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 823e03faaeb201270800000000000000
+      internalID: 8219117606912713512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_49
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 96
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c60f0fad09ed19860800000000000000
+      internalID: 7535048365297430636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_50
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 106
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a58492ebc85b6d80800000000000000
+      internalID: -8256407859150682714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_51
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 110
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f55049f4db55c2230800000000000000
+      internalID: 3615358872443946335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_52
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 78
+        width: 11
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8af4c84e3be0fdd0800000000000000
+      internalID: -2454203144175551861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_53
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 91
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 756901e856a5fa6f0800000000000000
+      internalID: -671218427233266089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_54
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 98
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 552d56a6d71728890800000000000000
+      internalID: -7457273249502211499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_55
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 85
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61f88426dd4f63b20800000000000000
+      internalID: 3113945424047148822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_56
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 74
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f268de6470c447860800000000000000
+      internalID: 7526724471381394991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_57
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 81
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffcb49d7401efe8d0800000000000000
+      internalID: -2814783832680252161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_58
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 82
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bae9f064edb0cc6b0800000000000000
+      internalID: -5274828014271619413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_59
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 72
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5fc875f008347f10800000000000000
+      internalID: 2266498089243692895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_60
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 70
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1471f8927664f370800000000000000
+      internalID: 8355415851057378330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_61
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 77
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdfb2d90284582320800000000000000
+      internalID: 2533367707883192287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_62
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 84
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4a1831975b14abe0800000000000000
+      internalID: -1467017515703461299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_63
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 79
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a08604e0efbf3660800000000000000
+      internalID: 7367818488020631720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_64
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 61
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 858f51d2cd508d8f0800000000000000
+      internalID: -515655714126563240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_65
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 66
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2488791c7cec83140800000000000000
+      internalID: 4699733568502859842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_66
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 65
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d192af90b236dab0800000000000000
+      internalID: -4983740203465010734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_67
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 65
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 468b6b6d446022de0800000000000000
+      internalID: -1359517244782626716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_68
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 69
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11748e2c2b2f0a860800000000000000
+      internalID: 7539292625806313233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_69
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 62
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7de96030d700b860800000000000000
+      internalID: 7543537966592421242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_70
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 68
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61aaf7d4ca40e86a0800000000000000
+      internalID: -6445208878639502826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_71
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 49
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d2ab0c211eab9590800000000000000
+      internalID: -7666342551891500332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_72
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 47
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8071b59af564f3dd0800000000000000
+      internalID: -2504205491117549816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_73
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 48
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c577e065f63efd380800000000000000
+      internalID: -8944180267609852068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_74
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 54
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e5d77e1e9dd15340800000000000000
+      internalID: 4850901944840476129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_75
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 43
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3078f9322d6801ae0800000000000000
+      internalID: -1580615232108132605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_76
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 50
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b742ebbd814947d0800000000000000
+      internalID: -2933741605256804423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_77
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 47
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6710488891f334a50800000000000000
+      internalID: 6504111665750212982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_78
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 39
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c49b942c4012aeb70800000000000000
+      internalID: 8928985515538626892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_79
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 46
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66e9fb1dc25652ca0800000000000000
+      internalID: -6042312081875689882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_80
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 29
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d695a56bfae41ef10800000000000000
+      internalID: 2297203801521281389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_81
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 35
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e55a5eaa852267ae0800000000000000
+      internalID: -1552015257362913954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_82
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 31
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d85124038d0ce720800000000000000
+      internalID: 2876689118344075479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_83
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 35
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7182696baf6c266f0800000000000000
+      internalID: -692772612554217449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_84
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 28
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15d7200e7f035e260800000000000000
+      internalID: 7126155826556992849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_85
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 33
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8e9703065b4db570800000000000000
+      internalID: 8484020105825984141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_86
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 32
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b5c33818a1c4a080800000000000000
+      internalID: -9176997212969515596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_87
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 25
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30dc4e0746e4f2a00800000000000000
+      internalID: 733891457582419203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_88
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 40
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4445986ba4e1ae70800000000000000
+      internalID: 9124825744874488906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_89
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 26
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e7ed8728f126d7d0800000000000000
+      internalID: -2894088360839747614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_90
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 20
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc36ed89381de3e60800000000000000
+      internalID: 7944017155863765963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_91
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 24
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62a3caff438416960800000000000000
+      internalID: 7593429839188343334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_92
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 17
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8be728b2fb622ab0800000000000000
+      internalID: -5034342743230911604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_93
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 19
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5946a72cbf4d1d1a0800000000000000
+      internalID: -6786408985705945963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_94
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 17
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbf88d22b34eb08a0800000000000000
+      internalID: -6337721107955019843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_95
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 15
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1ef4940e2c46ef40800000000000000
+      internalID: 5757372934168837660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_96
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 21
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3160a53d24c563d0800000000000000
+      internalID: -3213947060606705347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_97
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 13
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0f46463b2f7910a0800000000000000
+      internalID: -6910352329652416756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_98
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 0
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2914db1795626b920800000000000000
+      internalID: 3005631966918558098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_99
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 9
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d961b4142f8a40fa0800000000000000
+      internalID: -5835353458734328163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_100
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 11
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe18515400eadd000800000000000000
+      internalID: 62397286035325423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_101
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 38
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e9d3a47f5877e690800000000000000
+      internalID: -7572951897026078240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_102
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 7
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8e4ae4d43836dc20800000000000000
+      internalID: 3230831582246489740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_103
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 3
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3756348417ff50500800000000000000
+      internalID: 361976207081956723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_104
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 4
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13cdada15f1835060800000000000000
+      internalID: 6941034340425587761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_105
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 0
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fa2342220b9029c0800000000000000
+      internalID: -3953990039364228363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_106
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 5
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 604ba134ba80306e0800000000000000
+      internalID: -1872643488397741050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_107
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 0
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ed1d18296b923e80800000000000000
+      internalID: -8200321095541383704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_108
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 0
+        width: 10
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cd304eb65a969390800000000000000
+      internalID: -7811886806277800510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_109
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 2
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97ded933f96a57600800000000000000
+      internalID: 465461339198713209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_110
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 2
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa7f7767251b709b0800000000000000
+      internalID: -5113923884122900561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_111
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 8
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc3566313f51520b0800000000000000
+      internalID: -5754168815149231155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: intro_rain_near_heavy_320x180_112
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbddf24d9d571ad60800000000000000
+      internalID: 7899724799812820411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      intro_rain_near_heavy_320x180_0: 822845588296307930
+      intro_rain_near_heavy_320x180_1: 5247532192125387105
+      intro_rain_near_heavy_320x180_10: -1977054772419618509
+      intro_rain_near_heavy_320x180_100: 62397286035325423
+      intro_rain_near_heavy_320x180_101: -7572951897026078240
+      intro_rain_near_heavy_320x180_102: 3230831582246489740
+      intro_rain_near_heavy_320x180_103: 361976207081956723
+      intro_rain_near_heavy_320x180_104: 6941034340425587761
+      intro_rain_near_heavy_320x180_105: -3953990039364228363
+      intro_rain_near_heavy_320x180_106: -1872643488397741050
+      intro_rain_near_heavy_320x180_107: -8200321095541383704
+      intro_rain_near_heavy_320x180_108: -7811886806277800510
+      intro_rain_near_heavy_320x180_109: 465461339198713209
+      intro_rain_near_heavy_320x180_11: -4563320265254010487
+      intro_rain_near_heavy_320x180_110: -5113923884122900561
+      intro_rain_near_heavy_320x180_111: -5754168815149231155
+      intro_rain_near_heavy_320x180_112: 7899724799812820411
+      intro_rain_near_heavy_320x180_12: 5147735977610392922
+      intro_rain_near_heavy_320x180_13: 4687072743669586902
+      intro_rain_near_heavy_320x180_14: -9062010928526011266
+      intro_rain_near_heavy_320x180_15: 609088817441742456
+      intro_rain_near_heavy_320x180_16: -7144903238713269769
+      intro_rain_near_heavy_320x180_17: -5436955172130951147
+      intro_rain_near_heavy_320x180_18: 3690178252392944196
+      intro_rain_near_heavy_320x180_19: 1273348790668543412
+      intro_rain_near_heavy_320x180_2: 9141475646308410248
+      intro_rain_near_heavy_320x180_20: -4571507889363474456
+      intro_rain_near_heavy_320x180_21: 5806907748981516384
+      intro_rain_near_heavy_320x180_22: -1550654023046590594
+      intro_rain_near_heavy_320x180_23: 2587316224009499093
+      intro_rain_near_heavy_320x180_24: 5566747101001379056
+      intro_rain_near_heavy_320x180_25: -7680532717146859552
+      intro_rain_near_heavy_320x180_26: 7273383069309106897
+      intro_rain_near_heavy_320x180_27: 7668899285591979871
+      intro_rain_near_heavy_320x180_28: -1593193715668314530
+      intro_rain_near_heavy_320x180_29: 5342988706483427142
+      intro_rain_near_heavy_320x180_3: 5879210953730011284
+      intro_rain_near_heavy_320x180_30: -5112809667533116435
+      intro_rain_near_heavy_320x180_31: 6985314264566273127
+      intro_rain_near_heavy_320x180_32: -1710861641066732383
+      intro_rain_near_heavy_320x180_33: -8008019979119797577
+      intro_rain_near_heavy_320x180_34: 1126754857486991285
+      intro_rain_near_heavy_320x180_35: 2963617805336960239
+      intro_rain_near_heavy_320x180_36: -7383950016065884553
+      intro_rain_near_heavy_320x180_37: 722469022011514524
+      intro_rain_near_heavy_320x180_38: -5901331612851652601
+      intro_rain_near_heavy_320x180_39: -7839844724382752070
+      intro_rain_near_heavy_320x180_4: 6681645235996763477
+      intro_rain_near_heavy_320x180_40: 948427209377083966
+      intro_rain_near_heavy_320x180_41: -6041529624785575388
+      intro_rain_near_heavy_320x180_42: 7071123275180162000
+      intro_rain_near_heavy_320x180_43: -9153928788123411746
+      intro_rain_near_heavy_320x180_44: 3183344146881619094
+      intro_rain_near_heavy_320x180_45: -1960726933907995853
+      intro_rain_near_heavy_320x180_46: -15515527179324119
+      intro_rain_near_heavy_320x180_47: 8205118274886781861
+      intro_rain_near_heavy_320x180_48: 8219117606912713512
+      intro_rain_near_heavy_320x180_49: 7535048365297430636
+      intro_rain_near_heavy_320x180_5: 5782396052107599338
+      intro_rain_near_heavy_320x180_50: -8256407859150682714
+      intro_rain_near_heavy_320x180_51: 3615358872443946335
+      intro_rain_near_heavy_320x180_52: -2454203144175551861
+      intro_rain_near_heavy_320x180_53: -671218427233266089
+      intro_rain_near_heavy_320x180_54: -7457273249502211499
+      intro_rain_near_heavy_320x180_55: 3113945424047148822
+      intro_rain_near_heavy_320x180_56: 7526724471381394991
+      intro_rain_near_heavy_320x180_57: -2814783832680252161
+      intro_rain_near_heavy_320x180_58: -5274828014271619413
+      intro_rain_near_heavy_320x180_59: 2266498089243692895
+      intro_rain_near_heavy_320x180_6: 5397433930319662957
+      intro_rain_near_heavy_320x180_60: 8355415851057378330
+      intro_rain_near_heavy_320x180_61: 2533367707883192287
+      intro_rain_near_heavy_320x180_62: -1467017515703461299
+      intro_rain_near_heavy_320x180_63: 7367818488020631720
+      intro_rain_near_heavy_320x180_64: -515655714126563240
+      intro_rain_near_heavy_320x180_65: 4699733568502859842
+      intro_rain_near_heavy_320x180_66: -4983740203465010734
+      intro_rain_near_heavy_320x180_67: -1359517244782626716
+      intro_rain_near_heavy_320x180_68: 7539292625806313233
+      intro_rain_near_heavy_320x180_69: 7543537966592421242
+      intro_rain_near_heavy_320x180_7: 4713404879310544882
+      intro_rain_near_heavy_320x180_70: -6445208878639502826
+      intro_rain_near_heavy_320x180_71: -7666342551891500332
+      intro_rain_near_heavy_320x180_72: -2504205491117549816
+      intro_rain_near_heavy_320x180_73: -8944180267609852068
+      intro_rain_near_heavy_320x180_74: 4850901944840476129
+      intro_rain_near_heavy_320x180_75: -1580615232108132605
+      intro_rain_near_heavy_320x180_76: -2933741605256804423
+      intro_rain_near_heavy_320x180_77: 6504111665750212982
+      intro_rain_near_heavy_320x180_78: 8928985515538626892
+      intro_rain_near_heavy_320x180_79: -6042312081875689882
+      intro_rain_near_heavy_320x180_8: 7003763524045140587
+      intro_rain_near_heavy_320x180_80: 2297203801521281389
+      intro_rain_near_heavy_320x180_81: -1552015257362913954
+      intro_rain_near_heavy_320x180_82: 2876689118344075479
+      intro_rain_near_heavy_320x180_83: -692772612554217449
+      intro_rain_near_heavy_320x180_84: 7126155826556992849
+      intro_rain_near_heavy_320x180_85: 8484020105825984141
+      intro_rain_near_heavy_320x180_86: -9176997212969515596
+      intro_rain_near_heavy_320x180_87: 733891457582419203
+      intro_rain_near_heavy_320x180_88: 9124825744874488906
+      intro_rain_near_heavy_320x180_89: -2894088360839747614
+      intro_rain_near_heavy_320x180_9: -8250933830921302028
+      intro_rain_near_heavy_320x180_90: 7944017155863765963
+      intro_rain_near_heavy_320x180_91: 7593429839188343334
+      intro_rain_near_heavy_320x180_92: -5034342743230911604
+      intro_rain_near_heavy_320x180_93: -6786408985705945963
+      intro_rain_near_heavy_320x180_94: -6337721107955019843
+      intro_rain_near_heavy_320x180_95: 5757372934168837660
+      intro_rain_near_heavy_320x180_96: -3213947060606705347
+      intro_rain_near_heavy_320x180_97: -6910352329652416756
+      intro_rain_near_heavy_320x180_98: 3005631966918558098
+      intro_rain_near_heavy_320x180_99: -5835353458734328163
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

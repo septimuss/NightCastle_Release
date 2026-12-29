@@ -51,7 +51,8 @@ public class SoulInfo : PoolAble
             trail.Clear();           // 즉시 모든 세그먼트 삭제
         }
         // 한 번의 물리 프레임 이후 다시 켠다(스폰 텔레포트 잔상 방지)
-        trailCo = StartCoroutine(ReenableTrailNextFixedUpdate());
+        if (!global::NightCastle.CommonVFX.NCSoulLight.Begin(this, soulValue))
+            trailCo = StartCoroutine(ReenableTrailNextFixedUpdate());
 
         // 드롭 애니메이션 시작
         dropCo = StartCoroutine(IDropAnimation());
@@ -100,10 +101,13 @@ public class SoulInfo : PoolAble
     {
         if (!canPickup) return;
         if (!other.CompareTag("PlayerBody")) return;
+        canPickup = false; // NC Common VFX · one reward per lease
 
         // 획득 처리
         SoundManager.Instance.PlaySound2D("getSoul", 0f, false, SoundType.SFX);
         DataBase.Instance.CalculateSoul(Mathf.Max(1, soulValue));
+        try { global::NightCastle.CommonVFX.NCSoulLight.Collected(this); }
+        catch (System.Exception ex) { Debug.LogException(ex, this); }
 
         ReleaseObject(); // 풀 복귀
     }

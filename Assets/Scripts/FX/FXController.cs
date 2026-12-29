@@ -13,6 +13,11 @@ public class FXController : PoolAble
     private void OnEnable()
     {
         timer = 0f;
+        if (global::NightCastle.CommonVFX.NCCommonBurst.Begin(this))
+        {
+            lifeTimeCheck = false;
+            return;
+        }
         if (lifeTime <= 0f)
         {
             lifeTimeCheck = false;
