@@ -27,6 +27,8 @@ public sealed class HolyPathBeam : MonoBehaviour
     private readonly List<Collider2D> overlaps = new List<Collider2D>(32);
     private readonly HashSet<StatsManager> struck = new HashSet<StatsManager>();
     private readonly List<SpriteRenderer> pool = new List<SpriteRenderer>(70);
+    private Material beamMaterial;
+    private bool warnedMissingMaterial;
     private int used;
     private readonly List<Sprite> created = new List<Sprite>();
     private Sprite[] origin, reflect, terminal, marker;
@@ -60,6 +62,32 @@ public sealed class HolyPathBeam : MonoBehaviour
         ready = core && glow && AllLoaded(marker) && AllLoaded(origin)
             && AllLoaded(reflect) && AllLoaded(terminal) && groundMask != 0;
         if (!ready) Debug.LogError("Holy Path needs its six textures and the Ground layer.", this);
+    }
+
+    // Use Sanctuary's serialized unlit material for all parts, including the preview.
+    // It belongs to the prefab. Never edit its tint or destroy it with the beam.
+    private void EnsureBeamMaterial()
+    {
+        if (beamMaterial) return;
+        var runtime = BibleRuntime.Current;
+        var links = runtime ? runtime.links : null;
+        if (!links || !links.sanctuary) links = Bible4Links.Load();
+        var sanctuary = links ? links.sanctuary : null;
+        if (sanctuary)
+        {
+            Material source = sanctuary.main ? sanctuary.main.sharedMaterial : null;
+            if (!source && sanctuary.flash) source = sanctuary.flash.sharedMaterial;
+            if (source && source.shader && source.shader.isSupported)
+            {
+                beamMaterial = source;
+                return;
+            }
+        }
+
+        // Keep the original rendering and combat behavior if the prefab is missing.
+        if (warnedMissingMaterial) return;
+        warnedMissingMaterial = true;
+        Debug.LogWarning("[Holy Path] Check Bible4Links > Sanctuary > Main material. Using the default sprite material.", this);
     }
 
     private static bool AllLoaded(Sprite[] frames)
@@ -124,6 +152,7 @@ public sealed class HolyPathBeam : MonoBehaviour
         reflectionLimit = Limit(context);
         Build(reflectionLimit);
         if (count == 0) { Clear(); return; }
+        EnsureBeamMaterial();
         phase = Phase.Preview;
         phaseStart = Time.timeAsDouble;
         timer = 0f;
@@ -212,10 +241,13 @@ public sealed class HolyPathBeam : MonoBehaviour
             GameObject obj = new GameObject("HolyPath part");
             obj.layer = gameObject.layer;
             obj.transform.SetParent(root.transform, false);
-            pool.Add(obj.AddComponent<SpriteRenderer>());
+            var part = obj.AddComponent<SpriteRenderer>();
+            part.enabled = false;
+            pool.Add(part);
         }
         var r = pool[used++];
-        r.enabled = true;
+        // Bind on first use and reactivation. Preserve each reflection's RGB and fade.
+        if (!r.enabled && beamMaterial) r.sharedMaterial = beamMaterial;
         r.sprite = sprite;
         r.color = tint;
         r.sortingLayerID = layerId;
@@ -223,6 +255,7 @@ public sealed class HolyPathBeam : MonoBehaviour
         r.drawMode = SpriteDrawMode.Simple;
         r.transform.SetPositionAndRotation(new Vector3(pos.x, pos.y, transform.position.z), Quaternion.identity);
         r.transform.localScale = Vector3.one;
+        r.enabled = true;
         return r;
     }
 

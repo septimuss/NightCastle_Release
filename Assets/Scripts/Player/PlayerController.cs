@@ -1311,7 +1311,9 @@ public class PlayerController : MonoBehaviour
                 float healTickInterval = Mathf.Max(0.01f, context.Tick);
                 float healDuration = healTickInterval * HealTickCount;
 
-                if (fxManager != null)
+                var prayerView = NCVfxStatus.Begin(this, effectManager, 26, instantRatio);
+                GameObject legacyRegen = null;
+                if (!prayerView && fxManager != null)
                 {
                     fxManager.PlayFX("Fx_Heal", transform.position, attach: true);
                 }
@@ -1323,17 +1325,24 @@ public class PlayerController : MonoBehaviour
                     () =>
                     {
                         if (instantHeal > 0) db.CalculateCurrentHp(instantHeal);
-                        if (fxManager != null)
+                        if (!prayerView && fxManager != null)
                         {
-                            fxManager.CreateParticle("Regene", fxManager.fxNode, attach: true);
+                            legacyRegen = fxManager.CreateParticle("Regene", fxManager.fxNode, attach: true);
                         }
                     },
                     () =>
                     {
                         int amount = healPerTick + (tickIndex++ < extraTicks ? 1 : 0);
+                        int priorHp = db.playerStats.currentHp;
                         if (amount > 0 && db.playerStats.currentHp > 0) db.CalculateCurrentHp(amount);
+                        if (prayerView && db.playerStats.currentHp > priorHp)
+                            prayerView.HealTick(tickIndex == HealTickCount);
                     },
-                    RegeneClear,
+                    () =>
+                    {
+                        if (prayerView) prayerView.EndHeal(tickIndex >= HealTickCount);
+                        RegeneClear(legacyRegen);
+                    },
                     scheduledTicks: HealTickCount));
                 return true;
             }
@@ -1388,7 +1397,9 @@ public class PlayerController : MonoBehaviour
                 float duration = context.Duration;
                 float tick = context.Tick;
 
-                if (fxManager != null)
+                var riskView = NCVfxStatus.Begin(this, effectManager, 30, mpRatio);
+                double riskStart = Time.timeAsDouble;
+                if (!riskView && fxManager != null)
                 {
                     fxManager.PlayFX("Fx_Exile", transform.position, attach: true);
                 }
@@ -1399,7 +1410,11 @@ public class PlayerController : MonoBehaviour
                     tick,
                     () => db.BeginSacrifice(context.AtkRatio, context.DefRatio, mpRatio),
                     null,
-                    db.EndSacrifice));
+                    () =>
+                    {
+                        db.EndSacrifice();
+                        if (riskView) riskView.EndRisk(Time.timeAsDouble - riskStart + .04 >= duration);
+                    }));
                 return true;
             }
 
@@ -1408,16 +1423,20 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    private void RegeneClear()
+    private void RegeneClear(GameObject legacyRegen)
     {
         if (InGameUIManager.HasInstance && InGameUIManager.Instance != null)
         {
             InGameUIManager.Instance.ShowRegeneIcon(false);
         }
 
-        if (fxManager != null)
+        if (legacyRegen && legacyRegen.activeSelf && fxManager && fxManager.fxNode &&
+            legacyRegen.transform.parent == fxManager.fxNode)
         {
-            fxManager.Clear();
+            // Release only the legacy prayer. Preserve unrelated FX and dash trails.
+            if (legacyRegen.TryGetComponent(out PoolAble pool) && pool.Pool != null)
+                pool.ReleaseObject();
+            else legacyRegen.SetActive(false);
         }
     }
 

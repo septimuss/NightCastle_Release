@@ -98,6 +98,7 @@ public class ProjectileController : PoolAble
     private readonly BibleProjectileRuntimeState bibleRuntimeState = new BibleProjectileRuntimeState();
 
     public BibleProjectileRuntimeState BibleState => bibleRuntimeState;
+    private NCVfxProjectile bibleVfxView;
 
     private const float OrbGrowthSeconds = 0.5f;
     private const float OrbScalePerStage = 0.25f;
@@ -280,6 +281,7 @@ public class ProjectileController : PoolAble
                 activeShields.Add(this);
             }
         }
+        bibleVfxView = NCVfxProjectile.Bind(this, context);
         if (gameObject.activeSelf)
         {
             init = true;
@@ -309,6 +311,7 @@ public class ProjectileController : PoolAble
         // Commit consumption before either pool callback. No hit damage or chain projectile.
         blocking = false;
         activeShields.Remove(this);
+        if (bibleVfxView) bibleVfxView.ShieldFlash(true);
         shot.CleanUp();
         CleanUp();
         return true;
@@ -344,6 +347,8 @@ public class ProjectileController : PoolAble
 
     public void ResetBibleRuntimeState()
     {
+        if (bibleVfxView) bibleVfxView.StopVisual();
+        bibleVfxView = null;
         CaptureInitialDefaults();
 
         OrbitOwner = null;
@@ -428,7 +433,10 @@ public class ProjectileController : PoolAble
             {
                 if (!spineBomb && !areaDamage && !string.IsNullOrEmpty(chainProjectile))
                 {
-                    ChainProjectile();
+                    // Suppress only the stock visual burst for a timed-out Bible shield.
+                    bool customExpiry = bibleVfxView && chainProjectile == "Fx_Explosion" &&
+                        BibleState.MagicId == 28 && bibleVfxView.ShieldFlash(false);
+                    if (!customExpiry) ChainProjectile();
                 }
                 CleanUp();
                 return;
