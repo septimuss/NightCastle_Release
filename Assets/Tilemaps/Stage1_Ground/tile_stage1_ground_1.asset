@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
+  m_Script: {fileID: 11500000, guid: 52f942ca9511f354a8efbf325740f4ab, type: 3}
   m_Name: tile_stage1_ground_1
   m_EditorClassIdentifier: 
   m_Sprite: {fileID: -1184731861, guid: 178063bc092be674388d6a142bf05b5f, type: 3}
@@ -34,3 +34,36 @@ MonoBehaviour:
   m_InstancedGameObject: {fileID: 0}
   m_Flags: 1
   m_ColliderType: 1
+  Sprites:
+  - Sprite: {fileID: 1820300009, guid: e1cffd3a8c5e57cf81e4a87ac22f5623, type: 3}
+    Weight: 1
+  - Sprite: {fileID: 1820300010, guid: e1cffd3a8c5e57cf81e4a87ac22f5623, type: 3}
+    Weight: 1
+  - Sprite: {fileID: 1820300011, guid: e1cffd3a8c5e57cf81e4a87ac22f5623, type: 3}
+    Weight: 1
+  - Sprite: {fileID: 1820300012, guid: e1cffd3a8c5e57cf81e4a87ac22f5623, type: 3}
+    Weight: 1
+  - Sprite: {fileID: 1820300013, guid: e1cffd3a8c5e57cf81e4a87ac22f5623, type: 3}
+    Weight: 1
+  - Sprite: {fileID: 1820300014, guid: e1cffd3a8c5e57cf81e4a87ac22f5623, type: 3}
+    Weight: 1
+  - Sprite: {fileID: 1820300015, guid: e1cffd3a8c5e57cf81e4a87ac22f5623, type: 3}
+    Weight: 1
+  - Sprite: {fileID: 1820300016, guid: e1cffd3a8c5e57cf81e4a87ac22f5623, type: 3}
+    Weight: 1
+  - Sprite: {fileID: 1820300017, guid: e1cffd3a8c5e57cf81e4a87ac22f5623, type: 3}
+    Weight: 1
+  - Sprite: {fileID: 1820300018, guid: e1cffd3a8c5e57cf81e4a87ac22f5623, type: 3}
+    Weight: 1
+  - Sprite: {fileID: 1820300019, guid: e1cffd3a8c5e57cf81e4a87ac22f5623, type: 3}
+    Weight: 1
+  - Sprite: {fileID: 1820300020, guid: e1cffd3a8c5e57cf81e4a87ac22f5623, type: 3}
+    Weight: 1
+  - Sprite: {fileID: 1820300021, guid: e1cffd3a8c5e57cf81e4a87ac22f5623, type: 3}
+    Weight: 1
+  - Sprite: {fileID: 1820300022, guid: e1cffd3a8c5e57cf81e4a87ac22f5623, type: 3}
+    Weight: 1
+  - Sprite: {fileID: 1820300023, guid: e1cffd3a8c5e57cf81e4a87ac22f5623, type: 3}
+    Weight: 1
+  - Sprite: {fileID: 1820300024, guid: e1cffd3a8c5e57cf81e4a87ac22f5623, type: 3}
+    Weight: 1
