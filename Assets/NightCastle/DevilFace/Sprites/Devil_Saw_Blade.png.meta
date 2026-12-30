@@ -1,0 +1,1989 @@
+fileFormatVersion: 2
+guid: b7fa51b2e7d15042a61f09def4310aca
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 495215709006747915
+    second: Devil_Saw_Blade_Out_00
+  - first:
+      213: 683829857456444190
+    second: Devil_Saw_Blade_Out_01
+  - first:
+      213: 7155278562726533117
+    second: Devil_Saw_Blade_Out_02
+  - first:
+      213: 4575988022420984183
+    second: Devil_Saw_Blade_Out_03
+  - first:
+      213: 7117743594960082769
+    second: Devil_Saw_Blade_Out_04
+  - first:
+      213: 6713754635338079557
+    second: Devil_Saw_Blade_Out_05
+  - first:
+      213: 1477420110137155236
+    second: Devil_Saw_Blade_Out_06
+  - first:
+      213: 447790612559319254
+    second: Devil_Saw_Blade_Out_07
+  - first:
+      213: 2889799114194050600
+    second: Devil_Saw_Blade_Out_08
+  - first:
+      213: 2618302794912783150
+    second: Devil_Saw_Blade_Out_09
+  - first:
+      213: 1037777794679132752
+    second: Devil_Saw_Blade_Out_10
+  - first:
+      213: 7164042441185188276
+    second: Devil_Saw_Blade_Out_11
+  - first:
+      213: 1989779700980473076
+    second: Devil_Saw_Blade_Out_12
+  - first:
+      213: 3201837870571543893
+    second: Devil_Saw_Blade_Out_13
+  - first:
+      213: 4108131775977314468
+    second: Devil_Saw_Blade_Out_14
+  - first:
+      213: 846139543383727983
+    second: Devil_Saw_Blade_Out_15
+  - first:
+      213: 4246200399384564722
+    second: Devil_Saw_Blade_Out_16
+  - first:
+      213: 5439095226971675464
+    second: Devil_Saw_Blade_Out_17
+  - first:
+      213: 805848328244845984
+    second: Devil_Saw_Blade_Out_18
+  - first:
+      213: 5971835803489817232
+    second: Devil_Saw_Blade_Out_19
+  - first:
+      213: 8921026932331401458
+    second: Devil_Saw_Blade_Out_20
+  - first:
+      213: 5763713868561142932
+    second: Devil_Saw_Blade_Out_21
+  - first:
+      213: 7354912321419958432
+    second: Devil_Saw_Blade_Out_22
+  - first:
+      213: 4416434152976833064
+    second: Devil_Saw_Blade_Out_23
+  - first:
+      213: 348547240507625999
+    second: Devil_Saw_Blade_Turn_00
+  - first:
+      213: 2442436015106840530
+    second: Devil_Saw_Blade_Turn_01
+  - first:
+      213: 7362685308865895696
+    second: Devil_Saw_Blade_Turn_02
+  - first:
+      213: 6484116926155479666
+    second: Devil_Saw_Blade_Turn_03
+  - first:
+      213: 7964835910001975162
+    second: Devil_Saw_Blade_Turn_04
+  - first:
+      213: 3222916906245641399
+    second: Devil_Saw_Blade_Turn_05
+  - first:
+      213: 8074580336536739177
+    second: Devil_Saw_Blade_Turn_06
+  - first:
+      213: 6040363040907025547
+    second: Devil_Saw_Blade_Turn_07
+  - first:
+      213: 3592711088397964921
+    second: Devil_Saw_Blade_Turn_08
+  - first:
+      213: 9029843005196885965
+    second: Devil_Saw_Blade_Turn_09
+  - first:
+      213: 2863451572364204119
+    second: Devil_Saw_Blade_Turn_10
+  - first:
+      213: 453892307619633269
+    second: Devil_Saw_Blade_Turn_11
+  - first:
+      213: 253537355341060757
+    second: Devil_Saw_Blade_Turn_12
+  - first:
+      213: 8063259453827079606
+    second: Devil_Saw_Blade_Turn_13
+  - first:
+      213: 3655488844217016083
+    second: Devil_Saw_Blade_Turn_14
+  - first:
+      213: 4874852613540895827
+    second: Devil_Saw_Blade_Turn_15
+  - first:
+      213: 694598887441913029
+    second: Devil_Saw_Blade_Turn_16
+  - first:
+      213: 3116774645022741177
+    second: Devil_Saw_Blade_Turn_17
+  - first:
+      213: 4285174731806757422
+    second: Devil_Saw_Blade_Turn_18
+  - first:
+      213: 5562582580952651704
+    second: Devil_Saw_Blade_Turn_19
+  - first:
+      213: 8690281643155938314
+    second: Devil_Saw_Blade_Turn_20
+  - first:
+      213: 6447137340544340937
+    second: Devil_Saw_Blade_Turn_21
+  - first:
+      213: 8766337282279759498
+    second: Devil_Saw_Blade_Turn_22
+  - first:
+      213: 7698183042979223557
+    second: Devil_Saw_Blade_Turn_23
+  - first:
+      213: 9210405927566138897
+    second: Devil_Saw_Blade_Back_00
+  - first:
+      213: 3341267041248763700
+    second: Devil_Saw_Blade_Back_01
+  - first:
+      213: 1955467998397488431
+    second: Devil_Saw_Blade_Back_02
+  - first:
+      213: 6427247457410767172
+    second: Devil_Saw_Blade_Back_03
+  - first:
+      213: 6890660449078302413
+    second: Devil_Saw_Blade_Back_04
+  - first:
+      213: 2867887988893177163
+    second: Devil_Saw_Blade_Back_05
+  - first:
+      213: 2194175091155034071
+    second: Devil_Saw_Blade_Back_06
+  - first:
+      213: 5778430272911200759
+    second: Devil_Saw_Blade_Back_07
+  - first:
+      213: 8853929386197278248
+    second: Devil_Saw_Blade_Back_08
+  - first:
+      213: 7096834349639029642
+    second: Devil_Saw_Blade_Back_09
+  - first:
+      213: 8842090898332868190
+    second: Devil_Saw_Blade_Back_10
+  - first:
+      213: 4925231391237495609
+    second: Devil_Saw_Blade_Back_11
+  - first:
+      213: 8231019442066969727
+    second: Devil_Saw_Blade_Back_12
+  - first:
+      213: 8241876673531760800
+    second: Devil_Saw_Blade_Back_13
+  - first:
+      213: 1508800823014809512
+    second: Devil_Saw_Blade_Back_14
+  - first:
+      213: 4046638719334699857
+    second: Devil_Saw_Blade_Back_15
+  - first:
+      213: 7038365737849806479
+    second: Devil_Saw_Blade_Back_16
+  - first:
+      213: 393779952938799233
+    second: Devil_Saw_Blade_Back_17
+  - first:
+      213: 5084615195471207162
+    second: Devil_Saw_Blade_Back_18
+  - first:
+      213: 6146935546986388315
+    second: Devil_Saw_Blade_Back_19
+  - first:
+      213: 2650386103403110374
+    second: Devil_Saw_Blade_Back_20
+  - first:
+      213: 8387312388635973599
+    second: Devil_Saw_Blade_Back_21
+  - first:
+      213: 6176888533385369363
+    second: Devil_Saw_Blade_Back_22
+  - first:
+      213: 1209782355652137895
+    second: Devil_Saw_Blade_Back_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 256
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Out_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b095a86401c5fd600800000000000000
+      internalID: 495215709006747915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Out_01
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e135f7cd1a37d7900800000000000000
+      internalID: 683829857456444190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Out_02
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df7584841f7ac4360800000000000000
+      internalID: 7155278562726533117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Out_03
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77158dc9cdc218f30800000000000000
+      internalID: 4575988022420984183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Out_04
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15758e3961e47c260800000000000000
+      internalID: 7117743594960082769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Out_05
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54d5574154c0c2d50800000000000000
+      internalID: 6713754635338079557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Out_06
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ae5eb033c9d08410800000000000000
+      internalID: 1477420110137155236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Out_07
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d05a5b803fd63600800000000000000
+      internalID: 447790612559319254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Out_08
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82e56c9cbf0aa1820800000000000000
+      internalID: 2889799114194050600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Out_09
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2b50350584165420800000000000000
+      internalID: 2618302794912783150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Out_10
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05253a7e76de66e00800000000000000
+      internalID: 1037777794679132752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Out_11
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b95aaeb4aacb6360800000000000000
+      internalID: 7164042441185188276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Out_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fc5932881e1d9b10800000000000000
+      internalID: 1989779700980473076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Out_13
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55d5fc744963f6c20800000000000000
+      internalID: 3201837870571543893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Out_14
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a85f9d9514030930800000000000000
+      internalID: 4108131775977314468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Out_15
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6f5cc18e671ebb00800000000000000
+      internalID: 846139543383727983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Out_16
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f3507214c88dea30800000000000000
+      internalID: 4246200399384564722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Out_17
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84b5b279a4c8b7b40800000000000000
+      internalID: 5439095226971675464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Out_18
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ad50e3f8c2fe2b00800000000000000
+      internalID: 805848328244845984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Out_19
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09258fbe50930e250800000000000000
+      internalID: 5971835803489817232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Out_20
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f05e45babaddcb70800000000000000
+      internalID: 8921026932331401458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Out_21
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 494549ad933dcff40800000000000000
+      internalID: 5763713868561142932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Out_22
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a85160d9c5e11660800000000000000
+      internalID: 7354912321419958432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Out_23
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82a561e76735a4d30800000000000000
+      internalID: 4416434152976833064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Turn_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0256e95ed946d400800000000000000
+      internalID: 348547240507625999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Turn_01
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d7501b7d9645e120800000000000000
+      internalID: 2442436015106840530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Turn_02
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01d50fb77438d2660800000000000000
+      internalID: 7362685308865895696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Turn_03
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27a58917df53cf950800000000000000
+      internalID: 6484116926155479666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Turn_04
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7f51f58f08c88e60800000000000000
+      internalID: 7964835910001975162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Turn_05
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b45f59b9d91abc20800000000000000
+      internalID: 3222916906245641399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Turn_06
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96d50adf80cae0070800000000000000
+      internalID: 8074580336536739177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Turn_07
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8c59a7be2ea3d350800000000000000
+      internalID: 6040363040907025547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Turn_08
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 976519c23bfdbd130800000000000000
+      internalID: 3592711088397964921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Turn_09
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcf5e4efe52705d70800000000000000
+      internalID: 9029843005196885965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Turn_10
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7585d4aa8060db720800000000000000
+      internalID: 2863451572364204119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Turn_11
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57853f126ac8c4600800000000000000
+      internalID: 453892307619633269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Turn_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59a5562a1eeb48300800000000000000
+      internalID: 253537355341060757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Turn_13
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bd5c2590c376ef60800000000000000
+      internalID: 8063259453827079606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Turn_14
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31f55f77cb7eab230800000000000000
+      internalID: 3655488844217016083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Turn_15
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35c5d7abf94f6a340800000000000000
+      internalID: 4874852613540895827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Turn_16
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c45b5b0206b3a900800000000000000
+      internalID: 694598887441913029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Turn_17
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b25689b602014b20800000000000000
+      internalID: 3116774645022741177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Turn_18
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2252d9f6bff77b30800000000000000
+      internalID: 4285174731806757422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Turn_19
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b75573b263423d40800000000000000
+      internalID: 5562582580952651704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Turn_20
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0c58628c151a9870800000000000000
+      internalID: 8690281643155938314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Turn_21
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c35d49b045d87950800000000000000
+      internalID: 6447137340544340937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Turn_22
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8e5c8bef4948a970800000000000000
+      internalID: 8766337282279759498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Turn_23
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50856bcd0b075da60800000000000000
+      internalID: 7698183042979223557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Back_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11e5bbd646fe1df70800000000000000
+      internalID: 9210405927566138897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Back_01
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43f5a55dba09e5e20800000000000000
+      internalID: 3341267041248763700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Back_02
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2d5026b8c7332b10800000000000000
+      internalID: 1955467998397488431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Back_03
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 449508e628b223950800000000000000
+      internalID: 6427247457410767172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Back_04
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc6552f8b2b80af50800000000000000
+      internalID: 6890660449078302413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Back_05
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4556916ee8ccc720800000000000000
+      internalID: 2867887988893177163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Back_06
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7df5e43ce96437e10800000000000000
+      internalID: 2194175091155034071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Back_07
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f15c30c7bb113050800000000000000
+      internalID: 5778430272911200759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Back_08
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82e5eaaddd97fda70800000000000000
+      internalID: 8853929386197278248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Back_09
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8356088d350d7260800000000000000
+      internalID: 7096834349639029642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Back_10
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5e58da13da65ba70800000000000000
+      internalID: 8842090898332868190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Back_11
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93b5057fadfe95440800000000000000
+      internalID: 4925231391237495609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Back_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f745cbf92947a3270800000000000000
+      internalID: 8231019442066969727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Back_13
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a05070da27016270800000000000000
+      internalID: 8241876673531760800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Back_14
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8af5d94ca5650f410800000000000000
+      internalID: 1508800823014809512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Back_15
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1535948a97c882830800000000000000
+      internalID: 4046638719334699857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Back_16
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8e51d3095c4da160800000000000000
+      internalID: 7038365737849806479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Back_17
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1805696e7ccf67500800000000000000
+      internalID: 393779952938799233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Back_18
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afa5d91b49e209640800000000000000
+      internalID: 5084615195471207162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Back_19
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5b5857ef4d4e4550800000000000000
+      internalID: 6146935546986388315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Back_20
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ef59f26e1018c420800000000000000
+      internalID: 2650386103403110374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Back_21
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd751e8fd28b56470800000000000000
+      internalID: 8387312388635973599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Back_22
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3175e910567b8b550800000000000000
+      internalID: 6176888533385369363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Saw_Blade_Back_23
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a35e2c84a20ac010800000000000000
+      internalID: 1209782355652137895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2ac98d4d2f3758098ebc0062746a9e03
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Devil_Saw_Blade_Out_00: 495215709006747915
+      Devil_Saw_Blade_Out_01: 683829857456444190
+      Devil_Saw_Blade_Out_02: 7155278562726533117
+      Devil_Saw_Blade_Out_03: 4575988022420984183
+      Devil_Saw_Blade_Out_04: 7117743594960082769
+      Devil_Saw_Blade_Out_05: 6713754635338079557
+      Devil_Saw_Blade_Out_06: 1477420110137155236
+      Devil_Saw_Blade_Out_07: 447790612559319254
+      Devil_Saw_Blade_Out_08: 2889799114194050600
+      Devil_Saw_Blade_Out_09: 2618302794912783150
+      Devil_Saw_Blade_Out_10: 1037777794679132752
+      Devil_Saw_Blade_Out_11: 7164042441185188276
+      Devil_Saw_Blade_Out_12: 1989779700980473076
+      Devil_Saw_Blade_Out_13: 3201837870571543893
+      Devil_Saw_Blade_Out_14: 4108131775977314468
+      Devil_Saw_Blade_Out_15: 846139543383727983
+      Devil_Saw_Blade_Out_16: 4246200399384564722
+      Devil_Saw_Blade_Out_17: 5439095226971675464
+      Devil_Saw_Blade_Out_18: 805848328244845984
+      Devil_Saw_Blade_Out_19: 5971835803489817232
+      Devil_Saw_Blade_Out_20: 8921026932331401458
+      Devil_Saw_Blade_Out_21: 5763713868561142932
+      Devil_Saw_Blade_Out_22: 7354912321419958432
+      Devil_Saw_Blade_Out_23: 4416434152976833064
+      Devil_Saw_Blade_Turn_00: 348547240507625999
+      Devil_Saw_Blade_Turn_01: 2442436015106840530
+      Devil_Saw_Blade_Turn_02: 7362685308865895696
+      Devil_Saw_Blade_Turn_03: 6484116926155479666
+      Devil_Saw_Blade_Turn_04: 7964835910001975162
+      Devil_Saw_Blade_Turn_05: 3222916906245641399
+      Devil_Saw_Blade_Turn_06: 8074580336536739177
+      Devil_Saw_Blade_Turn_07: 6040363040907025547
+      Devil_Saw_Blade_Turn_08: 3592711088397964921
+      Devil_Saw_Blade_Turn_09: 9029843005196885965
+      Devil_Saw_Blade_Turn_10: 2863451572364204119
+      Devil_Saw_Blade_Turn_11: 453892307619633269
+      Devil_Saw_Blade_Turn_12: 253537355341060757
+      Devil_Saw_Blade_Turn_13: 8063259453827079606
+      Devil_Saw_Blade_Turn_14: 3655488844217016083
+      Devil_Saw_Blade_Turn_15: 4874852613540895827
+      Devil_Saw_Blade_Turn_16: 694598887441913029
+      Devil_Saw_Blade_Turn_17: 3116774645022741177
+      Devil_Saw_Blade_Turn_18: 4285174731806757422
+      Devil_Saw_Blade_Turn_19: 5562582580952651704
+      Devil_Saw_Blade_Turn_20: 8690281643155938314
+      Devil_Saw_Blade_Turn_21: 6447137340544340937
+      Devil_Saw_Blade_Turn_22: 8766337282279759498
+      Devil_Saw_Blade_Turn_23: 7698183042979223557
+      Devil_Saw_Blade_Back_00: 9210405927566138897
+      Devil_Saw_Blade_Back_01: 3341267041248763700
+      Devil_Saw_Blade_Back_02: 1955467998397488431
+      Devil_Saw_Blade_Back_03: 6427247457410767172
+      Devil_Saw_Blade_Back_04: 6890660449078302413
+      Devil_Saw_Blade_Back_05: 2867887988893177163
+      Devil_Saw_Blade_Back_06: 2194175091155034071
+      Devil_Saw_Blade_Back_07: 5778430272911200759
+      Devil_Saw_Blade_Back_08: 8853929386197278248
+      Devil_Saw_Blade_Back_09: 7096834349639029642
+      Devil_Saw_Blade_Back_10: 8842090898332868190
+      Devil_Saw_Blade_Back_11: 4925231391237495609
+      Devil_Saw_Blade_Back_12: 8231019442066969727
+      Devil_Saw_Blade_Back_13: 8241876673531760800
+      Devil_Saw_Blade_Back_14: 1508800823014809512
+      Devil_Saw_Blade_Back_15: 4046638719334699857
+      Devil_Saw_Blade_Back_16: 7038365737849806479
+      Devil_Saw_Blade_Back_17: 393779952938799233
+      Devil_Saw_Blade_Back_18: 5084615195471207162
+      Devil_Saw_Blade_Back_19: 6146935546986388315
+      Devil_Saw_Blade_Back_20: 2650386103403110374
+      Devil_Saw_Blade_Back_21: 8387312388635973599
+      Devil_Saw_Blade_Back_22: 6176888533385369363
+      Devil_Saw_Blade_Back_23: 1209782355652137895
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant:

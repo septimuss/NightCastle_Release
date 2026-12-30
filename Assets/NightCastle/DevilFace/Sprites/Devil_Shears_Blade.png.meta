@@ -1,0 +1,1989 @@
+fileFormatVersion: 2
+guid: c6644a8abc9156389e208e6db80d877e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8540778770626730273
+    second: Devil_Shears_Blade_Out_00
+  - first:
+      213: 2967945935387712863
+    second: Devil_Shears_Blade_Out_01
+  - first:
+      213: 8929388817280095340
+    second: Devil_Shears_Blade_Out_02
+  - first:
+      213: 8870680763920310044
+    second: Devil_Shears_Blade_Out_03
+  - first:
+      213: 4673342911966436957
+    second: Devil_Shears_Blade_Out_04
+  - first:
+      213: 8722503027758882300
+    second: Devil_Shears_Blade_Out_05
+  - first:
+      213: 5280941338400348732
+    second: Devil_Shears_Blade_Out_06
+  - first:
+      213: 2714975266012224132
+    second: Devil_Shears_Blade_Out_07
+  - first:
+      213: 8440399045464315126
+    second: Devil_Shears_Blade_Out_08
+  - first:
+      213: 9162423553871208174
+    second: Devil_Shears_Blade_Out_09
+  - first:
+      213: 6602262466852181494
+    second: Devil_Shears_Blade_Out_10
+  - first:
+      213: 7674800373731579255
+    second: Devil_Shears_Blade_Out_11
+  - first:
+      213: 35185117754119638
+    second: Devil_Shears_Blade_Out_12
+  - first:
+      213: 3503746604194812469
+    second: Devil_Shears_Blade_Out_13
+  - first:
+      213: 6897744600677570362
+    second: Devil_Shears_Blade_Out_14
+  - first:
+      213: 8184728496454914209
+    second: Devil_Shears_Blade_Out_15
+  - first:
+      213: 3322414962956590671
+    second: Devil_Shears_Blade_Out_16
+  - first:
+      213: 623815418022220788
+    second: Devil_Shears_Blade_Out_17
+  - first:
+      213: 70901077343557833
+    second: Devil_Shears_Blade_Out_18
+  - first:
+      213: 2515311127256717821
+    second: Devil_Shears_Blade_Out_19
+  - first:
+      213: 7320649318149741702
+    second: Devil_Shears_Blade_Out_20
+  - first:
+      213: 5753936351591421875
+    second: Devil_Shears_Blade_Out_21
+  - first:
+      213: 8403122516782308101
+    second: Devil_Shears_Blade_Out_22
+  - first:
+      213: 7454371439950190689
+    second: Devil_Shears_Blade_Out_23
+  - first:
+      213: 6363987093388680358
+    second: Devil_Shears_Blade_Turn_00
+  - first:
+      213: 2392379275126657285
+    second: Devil_Shears_Blade_Turn_01
+  - first:
+      213: 4071335593625673218
+    second: Devil_Shears_Blade_Turn_02
+  - first:
+      213: 4850974058733458080
+    second: Devil_Shears_Blade_Turn_03
+  - first:
+      213: 3410831844475164418
+    second: Devil_Shears_Blade_Turn_04
+  - first:
+      213: 6989938513781741277
+    second: Devil_Shears_Blade_Turn_05
+  - first:
+      213: 4204373812296897842
+    second: Devil_Shears_Blade_Turn_06
+  - first:
+      213: 3016216936072302992
+    second: Devil_Shears_Blade_Turn_07
+  - first:
+      213: 8890117571258569066
+    second: Devil_Shears_Blade_Turn_08
+  - first:
+      213: 8553179977345684705
+    second: Devil_Shears_Blade_Turn_09
+  - first:
+      213: 1652278485299322604
+    second: Devil_Shears_Blade_Turn_10
+  - first:
+      213: 2491916320705895712
+    second: Devil_Shears_Blade_Turn_11
+  - first:
+      213: 6752122523314773256
+    second: Devil_Shears_Blade_Turn_12
+  - first:
+      213: 6139680240167444054
+    second: Devil_Shears_Blade_Turn_13
+  - first:
+      213: 4614931006031485002
+    second: Devil_Shears_Blade_Turn_14
+  - first:
+      213: 8490515905835259371
+    second: Devil_Shears_Blade_Turn_15
+  - first:
+      213: 964519063772484210
+    second: Devil_Shears_Blade_Turn_16
+  - first:
+      213: 6234373914654626995
+    second: Devil_Shears_Blade_Turn_17
+  - first:
+      213: 3243166792147817669
+    second: Devil_Shears_Blade_Turn_18
+  - first:
+      213: 7718755407740034813
+    second: Devil_Shears_Blade_Turn_19
+  - first:
+      213: 3834231610304451046
+    second: Devil_Shears_Blade_Turn_20
+  - first:
+      213: 8129416338328933791
+    second: Devil_Shears_Blade_Turn_21
+  - first:
+      213: 7316766584552707435
+    second: Devil_Shears_Blade_Turn_22
+  - first:
+      213: 1629743134532458942
+    second: Devil_Shears_Blade_Turn_23
+  - first:
+      213: 2621804356185775590
+    second: Devil_Shears_Blade_Back_00
+  - first:
+      213: 6553038853216227805
+    second: Devil_Shears_Blade_Back_01
+  - first:
+      213: 1277741741026857526
+    second: Devil_Shears_Blade_Back_02
+  - first:
+      213: 4016253177234808161
+    second: Devil_Shears_Blade_Back_03
+  - first:
+      213: 5937526188628333682
+    second: Devil_Shears_Blade_Back_04
+  - first:
+      213: 3478503775480140985
+    second: Devil_Shears_Blade_Back_05
+  - first:
+      213: 262424004404992618
+    second: Devil_Shears_Blade_Back_06
+  - first:
+      213: 7802469208613346886
+    second: Devil_Shears_Blade_Back_07
+  - first:
+      213: 4818554946551765994
+    second: Devil_Shears_Blade_Back_08
+  - first:
+      213: 1428068129783437806
+    second: Devil_Shears_Blade_Back_09
+  - first:
+      213: 2974003126457095061
+    second: Devil_Shears_Blade_Back_10
+  - first:
+      213: 1287741447735694579
+    second: Devil_Shears_Blade_Back_11
+  - first:
+      213: 2169275889922759584
+    second: Devil_Shears_Blade_Back_12
+  - first:
+      213: 8373761658392829166
+    second: Devil_Shears_Blade_Back_13
+  - first:
+      213: 8784603755947381917
+    second: Devil_Shears_Blade_Back_14
+  - first:
+      213: 6229455887960660096
+    second: Devil_Shears_Blade_Back_15
+  - first:
+      213: 8881496151173845701
+    second: Devil_Shears_Blade_Back_16
+  - first:
+      213: 7630216108104112694
+    second: Devil_Shears_Blade_Back_17
+  - first:
+      213: 5706943838336668453
+    second: Devil_Shears_Blade_Back_18
+  - first:
+      213: 9036501359552517365
+    second: Devil_Shears_Blade_Back_19
+  - first:
+      213: 3167287656843269655
+    second: Devil_Shears_Blade_Back_20
+  - first:
+      213: 875519808050583872
+    second: Devil_Shears_Blade_Back_21
+  - first:
+      213: 8378862577963061631
+    second: Devil_Shears_Blade_Back_22
+  - first:
+      213: 2225240387803172991
+    second: Devil_Shears_Blade_Back_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 256
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Out_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12957687a01f68670800000000000000
+      internalID: 8540778770626730273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Out_01
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5d59577a13403920800000000000000
+      internalID: 2967945935387712863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Out_02
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c645353c1df8beb70800000000000000
+      internalID: 8929388817280095340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Out_03
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1f5c59e72dfa1b70800000000000000
+      internalID: 8870680763920310044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Out_04
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5e59553e9c0bd040800000000000000
+      internalID: 4673342911966436957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Out_05
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfd56d93a4e8c0970800000000000000
+      internalID: 8722503027758882300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Out_06
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3a570bea2ca94940800000000000000
+      internalID: 5280941338400348732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Out_07
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48a51a0be978da520800000000000000
+      internalID: 2714975266012224132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Out_08
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f452737632522570800000000000000
+      internalID: 8440399045464315126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Out_09
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eee5a2a7da7772f70800000000000000
+      internalID: 9162423553871208174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Out_10
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f55e9abbb2ff9b50800000000000000
+      internalID: 6602262466852181494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Out_11
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7755e4ee64e528a60800000000000000
+      internalID: 7674800373731579255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Out_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d55d1d9da00d7000800000000000000
+      internalID: 35185117754119638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Out_13
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 532530e09fecf9030800000000000000
+      internalID: 3503746604194812469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Out_14
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3751c22b26b9bf50800000000000000
+      internalID: 6897744600677570362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Out_15
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a05636f33ff59170800000000000000
+      internalID: 8184728496454914209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Out_16
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4e587f4ec69b1e20800000000000000
+      internalID: 3322414962956590671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Out_17
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f350ac41dc38a800800000000000000
+      internalID: 623815418022220788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Out_18
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c851497724ebf000800000000000000
+      internalID: 70901077343557833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Out_19
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df959bfb42e28e220800000000000000
+      internalID: 2515311127256717821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Out_20
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68c5585b4cb289560800000000000000
+      internalID: 7320649318149741702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Out_21
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b750d840a61adf40800000000000000
+      internalID: 5753936351591421875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Out_22
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50b55e84863ed9470800000000000000
+      internalID: 8403122516782308101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Out_23
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1685c06645f337760800000000000000
+      internalID: 7454371439950190689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Turn_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ac5a982b8c615850800000000000000
+      internalID: 6363987093388680358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Turn_01
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5015eed7640733120800000000000000
+      internalID: 2392379275126657285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Turn_02
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20e567bc62a408830800000000000000
+      internalID: 4071335593625673218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Turn_03
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a25171743f125340800000000000000
+      internalID: 4850974058733458080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Turn_04
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 207588ebd75b55f20800000000000000
+      internalID: 3410831844475164418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Turn_05
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd658c34b00410160800000000000000
+      internalID: 6989938513781741277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Turn_06
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23559e0e4bfe85a30800000000000000
+      internalID: 4204373812296897842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Turn_07
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0915b10a251cbd920800000000000000
+      internalID: 3016216936072302992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Turn_08
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a61535644da006b70800000000000000
+      internalID: 8890117571258569066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Turn_09
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e45ca96fdff2b670800000000000000
+      internalID: 8553179977345684705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Turn_10
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cee594a37821ee610800000000000000
+      internalID: 1652278485299322604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Turn_11
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02d5ca1e0b0159220800000000000000
+      internalID: 2491916320705895712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Turn_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80d571229ab54bd50800000000000000
+      internalID: 6752122523314773256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Turn_13
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65e5aa526a6843550800000000000000
+      internalID: 6139680240167444054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Turn_14
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a48517d8c478b0040800000000000000
+      internalID: 4614931006031485002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Turn_15
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be55d1f4b3f54d570800000000000000
+      internalID: 8490515905835259371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Turn_16
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 272504f6af8a26d00800000000000000
+      internalID: 964519063772484210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Turn_17
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b453f35b02f48650800000000000000
+      internalID: 6234373914654626995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Turn_18
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c45051b30b020d20800000000000000
+      internalID: 3243166792147817669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Turn_19
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfe587ac5278e1b60800000000000000
+      internalID: 7718755407740034813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Turn_20
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e155ceb55de53530800000000000000
+      internalID: 3834231610304451046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Turn_21
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f955a55961d71d070800000000000000
+      internalID: 8129416338328933791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Turn_22
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6556b851706a8560800000000000000
+      internalID: 7316766584552707435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Turn_23
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb950f00fb20e9610800000000000000
+      internalID: 1629743134532458942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Back_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ed5609cb25826420800000000000000
+      internalID: 2621804356185775590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Back_01
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd159451e1211fa50800000000000000
+      internalID: 6553038853216227805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Back_02
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 632589cf7537bb110800000000000000
+      internalID: 1277741741026857526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Back_03
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16d5d155cf89cb730800000000000000
+      internalID: 4016253177234808161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Back_04
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27455c53c94566250800000000000000
+      internalID: 5937526188628333682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Back_05
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b4595ff0c0264030800000000000000
+      internalID: 3478503775480140985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Back_06
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6a581bdd3154a300800000000000000
+      internalID: 262424004404992618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Back_07
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64e525ee760f74c60800000000000000
+      internalID: 7802469208613346886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Back_08
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeb5befa132fed240800000000000000
+      internalID: 4818554946551765994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Back_09
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee95cc6d56481d310800000000000000
+      internalID: 1428068129783437806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Back_10
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59350692618c54920800000000000000
+      internalID: 2974003126457095061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Back_11
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f455d2260afed110800000000000000
+      internalID: 1287741447735694579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Back_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ab5aa6bde0da1e10800000000000000
+      internalID: 2169275889922759584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Back_13
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eec5a4abcd3953470800000000000000
+      internalID: 8373761658392829166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Back_14
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d945ecdb29e29e970800000000000000
+      internalID: 8784603755947381917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Back_15
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0885cd10029737650800000000000000
+      internalID: 6229455887960660096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Back_16
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c257bc71b9614b70800000000000000
+      internalID: 8881496151173845701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Back_17
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63a520baf19f3e960800000000000000
+      internalID: 7630216108104112694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Back_18
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 523592d2f23233f40800000000000000
+      internalID: 5706943838336668453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Back_19
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f4567ceb1a186d70800000000000000
+      internalID: 9036501359552517365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Back_20
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7165f97c75774fb20800000000000000
+      internalID: 3167287656843269655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Back_21
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0495ca070a8762c00800000000000000
+      internalID: 875519808050583872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Back_22
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f715d4d1f13b74470800000000000000
+      internalID: 8378862577963061631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Shears_Blade_Back_23
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f705cd6c754a1ee10800000000000000
+      internalID: 2225240387803172991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0f28890dddb35d59b688f0eee4b24e63
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Devil_Shears_Blade_Out_00: 8540778770626730273
+      Devil_Shears_Blade_Out_01: 2967945935387712863
+      Devil_Shears_Blade_Out_02: 8929388817280095340
+      Devil_Shears_Blade_Out_03: 8870680763920310044
+      Devil_Shears_Blade_Out_04: 4673342911966436957
+      Devil_Shears_Blade_Out_05: 8722503027758882300
+      Devil_Shears_Blade_Out_06: 5280941338400348732
+      Devil_Shears_Blade_Out_07: 2714975266012224132
+      Devil_Shears_Blade_Out_08: 8440399045464315126
+      Devil_Shears_Blade_Out_09: 9162423553871208174
+      Devil_Shears_Blade_Out_10: 6602262466852181494
+      Devil_Shears_Blade_Out_11: 7674800373731579255
+      Devil_Shears_Blade_Out_12: 35185117754119638
+      Devil_Shears_Blade_Out_13: 3503746604194812469
+      Devil_Shears_Blade_Out_14: 6897744600677570362
+      Devil_Shears_Blade_Out_15: 8184728496454914209
+      Devil_Shears_Blade_Out_16: 3322414962956590671
+      Devil_Shears_Blade_Out_17: 623815418022220788
+      Devil_Shears_Blade_Out_18: 70901077343557833
+      Devil_Shears_Blade_Out_19: 2515311127256717821
+      Devil_Shears_Blade_Out_20: 7320649318149741702
+      Devil_Shears_Blade_Out_21: 5753936351591421875
+      Devil_Shears_Blade_Out_22: 8403122516782308101
+      Devil_Shears_Blade_Out_23: 7454371439950190689
+      Devil_Shears_Blade_Turn_00: 6363987093388680358
+      Devil_Shears_Blade_Turn_01: 2392379275126657285
+      Devil_Shears_Blade_Turn_02: 4071335593625673218
+      Devil_Shears_Blade_Turn_03: 4850974058733458080
+      Devil_Shears_Blade_Turn_04: 3410831844475164418
+      Devil_Shears_Blade_Turn_05: 6989938513781741277
+      Devil_Shears_Blade_Turn_06: 4204373812296897842
+      Devil_Shears_Blade_Turn_07: 3016216936072302992
+      Devil_Shears_Blade_Turn_08: 8890117571258569066
+      Devil_Shears_Blade_Turn_09: 8553179977345684705
+      Devil_Shears_Blade_Turn_10: 1652278485299322604
+      Devil_Shears_Blade_Turn_11: 2491916320705895712
+      Devil_Shears_Blade_Turn_12: 6752122523314773256
+      Devil_Shears_Blade_Turn_13: 6139680240167444054
+      Devil_Shears_Blade_Turn_14: 4614931006031485002
+      Devil_Shears_Blade_Turn_15: 8490515905835259371
+      Devil_Shears_Blade_Turn_16: 964519063772484210
+      Devil_Shears_Blade_Turn_17: 6234373914654626995
+      Devil_Shears_Blade_Turn_18: 3243166792147817669
+      Devil_Shears_Blade_Turn_19: 7718755407740034813
+      Devil_Shears_Blade_Turn_20: 3834231610304451046
+      Devil_Shears_Blade_Turn_21: 8129416338328933791
+      Devil_Shears_Blade_Turn_22: 7316766584552707435
+      Devil_Shears_Blade_Turn_23: 1629743134532458942
+      Devil_Shears_Blade_Back_00: 2621804356185775590
+      Devil_Shears_Blade_Back_01: 6553038853216227805
+      Devil_Shears_Blade_Back_02: 1277741741026857526
+      Devil_Shears_Blade_Back_03: 4016253177234808161
+      Devil_Shears_Blade_Back_04: 5937526188628333682
+      Devil_Shears_Blade_Back_05: 3478503775480140985
+      Devil_Shears_Blade_Back_06: 262424004404992618
+      Devil_Shears_Blade_Back_07: 7802469208613346886
+      Devil_Shears_Blade_Back_08: 4818554946551765994
+      Devil_Shears_Blade_Back_09: 1428068129783437806
+      Devil_Shears_Blade_Back_10: 2974003126457095061
+      Devil_Shears_Blade_Back_11: 1287741447735694579
+      Devil_Shears_Blade_Back_12: 2169275889922759584
+      Devil_Shears_Blade_Back_13: 8373761658392829166
+      Devil_Shears_Blade_Back_14: 8784603755947381917
+      Devil_Shears_Blade_Back_15: 6229455887960660096
+      Devil_Shears_Blade_Back_16: 8881496151173845701
+      Devil_Shears_Blade_Back_17: 7630216108104112694
+      Devil_Shears_Blade_Back_18: 5706943838336668453
+      Devil_Shears_Blade_Back_19: 9036501359552517365
+      Devil_Shears_Blade_Back_20: 3167287656843269655
+      Devil_Shears_Blade_Back_21: 875519808050583872
+      Devil_Shears_Blade_Back_22: 8378862577963061631
+      Devil_Shears_Blade_Back_23: 2225240387803172991
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant:

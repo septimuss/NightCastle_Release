@@ -17,6 +17,7 @@ Shader "NightCastle/URP2D/FarGroundSkyCrossfade"
         _FlashStrength ("Lightning Flash Strength", Range(0, 1)) = 0
         _OffsetU ("Horizontal UV Offset", Float) = 0
         _TexWidthPx ("Texture Width (px)", Float) = 320
+        _SnapPixels ("Snap UV To Pixel Grid (0=Smooth, 1=Snap)", Float) = 0
     }
 
     SubShader
@@ -68,6 +69,7 @@ Shader "NightCastle/URP2D/FarGroundSkyCrossfade"
                 float _FlashStrength;
                 float _OffsetU;
                 float _TexWidthPx;
+                float _SnapPixels;
             CBUFFER_END
 
             Varyings vert(Attributes IN)
@@ -83,8 +85,10 @@ Shader "NightCastle/URP2D/FarGroundSkyCrossfade"
                 float2 uv = IN.uv;
                 if (abs(_OffsetU) > 0.00001)
                 {
-                    float snapU = round(_OffsetU * _TexWidthPx) / _TexWidthPx;
-                    uv.x = frac(IN.uv.x + snapU);
+                    float uOffset = (_SnapPixels > 0.5)
+                        ? (round(_OffsetU * _TexWidthPx) / _TexWidthPx)
+                        : _OffsetU;
+                    uv.x = frac(IN.uv.x + uOffset);
                 }
 
                 half4 cDay = SAMPLE_TEXTURE2D(_DayTex, sampler_DayTex, uv);

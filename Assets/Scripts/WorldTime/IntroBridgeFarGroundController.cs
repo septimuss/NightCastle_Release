@@ -4,6 +4,7 @@ using UnityEngine;
 namespace WorldTime
 {
     [DisallowMultipleComponent]
+    [DefaultExecutionOrder(200)]
     public sealed class IntroBridgeFarGroundController : MonoBehaviour
     {
         [Header("Scene Mode")]
@@ -19,6 +20,7 @@ namespace WorldTime
         [SerializeField] private float viewHeightPx = 180f;
         [Tooltip("다리 타일맵 높이에 맞춰 원경 Y 기준점을 미세 조정 (월드 유닛)")]
         [SerializeField] private float farGroundYOffset = 0f;
+        [SerializeField] private bool snapRootToPixelGrid = false;
 
         [Header("6-Layer FarGround Renderers")]
         [SerializeField] private Renderer skyRenderer;
@@ -104,9 +106,13 @@ namespace WorldTime
 
             float dt = Time.deltaTime;
             Vector3 camPos = targetCamera.transform.position;
-            float snappedX = Mathf.Round(camPos.x * pixelsPerUnit) / pixelsPerUnit;
-            float snappedY = Mathf.Round((camPos.y + farGroundYOffset) * pixelsPerUnit) / pixelsPerUnit;
-            transform.position = new Vector3(snappedX, snappedY, 0f);
+            float rootX = snapRootToPixelGrid
+                ? Mathf.Round(camPos.x * pixelsPerUnit) / pixelsPerUnit
+                : camPos.x;
+            float rootY = snapRootToPixelGrid
+                ? Mathf.Round((camPos.y + farGroundYOffset) * pixelsPerUnit) / pixelsPerUnit
+                : (camPos.y + farGroundYOffset);
+            transform.position = new Vector3(rootX, rootY, 0f);
 
             // 1. 진행도 평가 (Start=0 고정 / Intro=시간 경과 0->1)
             float u = previewProgress;

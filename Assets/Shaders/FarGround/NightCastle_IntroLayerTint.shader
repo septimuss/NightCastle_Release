@@ -6,6 +6,7 @@ Shader "NightCastle/URP2D/IntroLayerTint"
         _TintColor ("Time Of Day Tint", Color) = (1, 1, 1, 1)
         _OffsetU ("Horizontal UV Offset", Float) = 0
         _TexWidthPx ("Texture Width (px)", Float) = 320
+        _SnapPixels ("Snap UV To Pixel Grid (0=Smooth, 1=Snap)", Float) = 0
         _GlobalAlpha ("Global Alpha", Range(0, 1)) = 1
     }
 
@@ -34,6 +35,7 @@ Shader "NightCastle/URP2D/IntroLayerTint"
                 float4 _TintColor;
                 float _OffsetU;
                 float _TexWidthPx;
+                float _SnapPixels;
                 float _GlobalAlpha;
             CBUFFER_END
 
@@ -47,8 +49,10 @@ Shader "NightCastle/URP2D/IntroLayerTint"
 
             half4 frag(Varyings IN) : SV_Target
             {
-                float snapU = round(_OffsetU * _TexWidthPx) / _TexWidthPx;
-                float2 uv = float2(frac(IN.uv.x + snapU), IN.uv.y);
+                float uOffset = (_SnapPixels > 0.5)
+                    ? (round(_OffsetU * _TexWidthPx) / _TexWidthPx)
+                    : _OffsetU;
+                float2 uv = float2(frac(IN.uv.x + uOffset), IN.uv.y);
                 half4 col = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv);
                 if (col.a < 0.5) discard;
                 col.rgb *= _TintColor.rgb;

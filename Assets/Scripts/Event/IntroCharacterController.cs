@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class IntroCharacterController : MonoBehaviour
@@ -7,16 +5,27 @@ public class IntroCharacterController : MonoBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] private float runSpeed;
 
+    private const float LegacyFixedStep = 0.02f;
 
-    private Vector3 speed;
-
-    void Start()
+    private void Awake()
     {
-        animator.SetBool("run", true);
-        speed = new Vector3(runSpeed, 0f, 0f);
+        if (TryGetComponent<Rigidbody2D>(out var rb))
+        {
+            rb.interpolation = RigidbodyInterpolation2D.Interpolate;
+        }
     }
-    private void FixedUpdate()
+
+    private void Start()
     {
-        transform.Translate(speed);
+        if (animator != null)
+        {
+            animator.SetBool("run", true);
+        }
+    }
+
+    private void Update()
+    {
+        float unitsPerSec = runSpeed / LegacyFixedStep;
+        transform.Translate(new Vector3(unitsPerSec * Time.deltaTime, 0f, 0f));
     }
 }

@@ -1,8 +1,8 @@
 using UnityEngine;
-using static UnityEngine.EventSystems.EventTrigger;
 
 public class BehaviourDevilFaceAttack : StateMachineBehaviour
 {
+    // Keep the original serialized controller fields, including the legacy wind-up FX.
     [Header("level1")]
     [SerializeField] public float cooltime1;
     [SerializeField] public string preFxName1;
@@ -16,61 +16,98 @@ public class BehaviourDevilFaceAttack : StateMachineBehaviour
     [SerializeField] public float cooltime4;
     [SerializeField] public string preFxName4;
 
-    private float cooltime;
-    private float timer;
-    private float dir;
-    private EnemyController enemyController;
+    private EnemyController owner;
+    private EnemyCombat combat;
+    private DevilFaceAttackView view;
+    private Transform muzzle;
+    private System.Action<ProjectileController> onShot;
+    private float delay, timer, direction;
+    private bool fired, custom, legacyFX;
 
-    override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
+    public override void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        if (enemyController == null)
+        owner = animator.GetComponentInParent<EnemyController>();
+        combat = animator.GetComponent<EnemyCombat>();
+        view = animator.GetComponent<DevilFaceAttackView>();
+        fired = custom = legacyFX = false;
+        muzzle = null;
+        if (!owner || !owner.statsManager || !combat)
+            return;
+
+        // Cooldown follows the stats. Art follows the active Sprite object, even in waves.
+        direction = owner.transform.localScale.x;
+        string before;
+        switch (owner.statsManager.currentLevel)
         {
-            animator.transform.parent.TryGetComponent(out  enemyController);
+            case 1: delay = cooltime1; before = preFxName1; break;
+            case 2: delay = cooltime2; before = preFxName2; break;
+            case 3: delay = cooltime3; before = preFxName3; break;
+            default: delay = cooltime4; before = preFxName4; break;
         }
-        dir = enemyController.transform.localScale.x;
-        switch (enemyController.statsManager.currentLevel)
+        timer = delay;
+        var slots = combat.projectiles;
+        if (slots == null || slots.Length == 0 || slots[0].muzzle == null ||
+            slots[0].muzzle.Length == 0 || !slots[0].muzzle[0] || !slots[0].prefab)
+            return;
+        muzzle = slots[0].muzzle[0];
+
+        custom = slots.Length == 1 && slots[0].id == 0 && slots[0].muzzle.Length == 1 &&
+                 slots[0].prefab.name == "Projectile_Boomerang" && view && view.isActiveAndEnabled &&
+                 view.BeginCharge();
+        if (custom)
+            onShot ??= Launch;
+        else if (owner.effect && !string.IsNullOrEmpty(before))
         {
-            case 1:
-                cooltime = cooltime1;
-                enemyController.effect.PlayFX(preFxName1, enemyController.enemyCombat.projectiles[0].muzzle[0].transform);
-                break;
-            case 2:
-                cooltime = cooltime2;
-                enemyController.effect.PlayFX(preFxName2, enemyController.enemyCombat.projectiles[0].muzzle[0].transform);
-                break;
-            case 3:
-                cooltime = cooltime3;
-                enemyController.effect.PlayFX(preFxName3, enemyController.enemyCombat.projectiles[0].muzzle[0].transform);
-                break;
-            case 4:
-                cooltime = cooltime4;
-                enemyController.effect.PlayFX(preFxName4, enemyController.enemyCombat.projectiles[0].muzzle[0].transform);
-                break;
-            default:
-                cooltime = cooltime4;
-                enemyController.effect.PlayFX(preFxName4, enemyController.enemyCombat.projectiles[0].muzzle[0].transform);
-                break;
+            owner.effect.PlayFX(before, muzzle);
+            legacyFX = true;
         }
-        timer = cooltime;
     }
 
-    // OnStateUpdate is called on each Update frame between OnStateEnter and OnStateExit callbacks
-    override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
+    public override void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        if (timer <= 0)
-        {
-            enemyController.effect.Clear();
-            enemyController.enemyCombat.BoomerangAttack(0, 0, dir);
-            timer = 5000f;
-        }
-        else
+        if (fired || !muzzle || !combat || !owner || !owner.statsManager)
+            return;
+        // Retain the old check-before-subtraction and the exact level delay.
+        if (timer > 0f)
         {
             timer -= Time.deltaTime;
+            if (custom && view)
+                view.SetCharge(1f - Mathf.Clamp01(timer / delay));
+            return;
         }
+
+        fired = true;
+        if (!custom || !view)
+        {
+            ClearLegacy();
+            combat.BoomerangAttack(0, 0, direction);
+            return;
+        }
+
+        // Null pre-FX invokes the callback synchronously. Zero direction preserves
+        // the pooled transform, as in Combat.BoomerangAttack.
+        combat.SinglePositionAttack(owner.statsManager.stats.atk, combat.projectiles[0].prefab.name,
+                                    0f, muzzle.position, null, null, onShot);
+        // No shot was borrowed if the pool failed. Do not leave the charge visible.
+        view.CancelCharge();
     }
 
-    override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
+    private void Launch(ProjectileController shot)
     {
-        enemyController.effect.Clear();
+        shot.BoomerangProjectile(shot.power, direction);
+        view.Release(shot, direction);
+    }
+
+    public override void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
+    {
+        if (custom && view) view.CancelCharge();
+        ClearLegacy();
+        muzzle = null;
+    }
+
+    private void ClearLegacy()
+    {
+        if (legacyFX && owner && owner.effect) owner.effect.Clear();
+        legacyFX = false;
     }
 }

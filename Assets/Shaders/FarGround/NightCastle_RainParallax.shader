@@ -7,6 +7,7 @@ Shader "NightCastle/URP2D/FarGroundRainParallax"
         _OffsetU ("Horizontal UV Offset", Float) = 0
         _OffsetV ("Vertical UV Offset", Float) = 0
         _TexSizePx ("Texture Size (px)", Vector) = (320, 180, 0, 0)
+        _SnapPixels ("Snap UV To Pixel Grid (0=Smooth, 1=Snap)", Float) = 0
         _RainAlpha ("Rain Alpha", Range(0, 1)) = 0
         _FlashBoost ("Lightning Brightness Boost", Range(0, 1)) = 0
         _GlobalAlpha ("Global Alpha", Range(0, 1)) = 1
@@ -53,6 +54,7 @@ Shader "NightCastle/URP2D/FarGroundRainParallax"
                 float _OffsetU;
                 float _OffsetV;
                 float4 _TexSizePx;
+                float _SnapPixels;
                 float _RainAlpha;
                 float _FlashBoost;
                 float _GlobalAlpha;
@@ -71,9 +73,13 @@ Shader "NightCastle/URP2D/FarGroundRainParallax"
                 float alphaOut = _RainAlpha * _GlobalAlpha;
                 if (alphaOut <= 0.005) discard;
 
-                float snapU = round(_OffsetU * _TexSizePx.x) / _TexSizePx.x;
-                float snapV = round(_OffsetV * _TexSizePx.y) / _TexSizePx.y;
-                float2 uv = float2(frac(IN.uv.x + snapU), frac(IN.uv.y + snapV));
+                float uOffset = (_SnapPixels > 0.5)
+                    ? (round(_OffsetU * _TexSizePx.x) / _TexSizePx.x)
+                    : _OffsetU;
+                float vOffset = (_SnapPixels > 0.5)
+                    ? (round(_OffsetV * _TexSizePx.y) / _TexSizePx.y)
+                    : _OffsetV;
+                float2 uv = float2(frac(IN.uv.x + uOffset), frac(IN.uv.y + vOffset));
 
                 half4 sampleCol = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv);
                 if (sampleCol.a < 0.05) discard;

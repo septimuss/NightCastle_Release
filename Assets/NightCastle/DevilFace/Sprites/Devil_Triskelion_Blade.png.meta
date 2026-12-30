@@ -1,0 +1,1989 @@
+fileFormatVersion: 2
+guid: 417ba352df9b5a9a82a40d8116241004
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1928511052360211336
+    second: Devil_Triskelion_Blade_Out_00
+  - first:
+      213: 5472959633090433782
+    second: Devil_Triskelion_Blade_Out_01
+  - first:
+      213: 7111301373305508473
+    second: Devil_Triskelion_Blade_Out_02
+  - first:
+      213: 2956992967086070633
+    second: Devil_Triskelion_Blade_Out_03
+  - first:
+      213: 8980384558638913695
+    second: Devil_Triskelion_Blade_Out_04
+  - first:
+      213: 8563210669930534217
+    second: Devil_Triskelion_Blade_Out_05
+  - first:
+      213: 1251429402988205529
+    second: Devil_Triskelion_Blade_Out_06
+  - first:
+      213: 3237531156727422222
+    second: Devil_Triskelion_Blade_Out_07
+  - first:
+      213: 6395300444732412057
+    second: Devil_Triskelion_Blade_Out_08
+  - first:
+      213: 8897199379293362168
+    second: Devil_Triskelion_Blade_Out_09
+  - first:
+      213: 54236664664250918
+    second: Devil_Triskelion_Blade_Out_10
+  - first:
+      213: 1136401239414232021
+    second: Devil_Triskelion_Blade_Out_11
+  - first:
+      213: 4369203464012125963
+    second: Devil_Triskelion_Blade_Out_12
+  - first:
+      213: 6867746784671191964
+    second: Devil_Triskelion_Blade_Out_13
+  - first:
+      213: 764649568311203524
+    second: Devil_Triskelion_Blade_Out_14
+  - first:
+      213: 8546869856874419402
+    second: Devil_Triskelion_Blade_Out_15
+  - first:
+      213: 4939005917457766984
+    second: Devil_Triskelion_Blade_Out_16
+  - first:
+      213: 6386878617364617697
+    second: Devil_Triskelion_Blade_Out_17
+  - first:
+      213: 625002563171472652
+    second: Devil_Triskelion_Blade_Out_18
+  - first:
+      213: 9054002871206367617
+    second: Devil_Triskelion_Blade_Out_19
+  - first:
+      213: 5291327077576102783
+    second: Devil_Triskelion_Blade_Out_20
+  - first:
+      213: 5846265424325399132
+    second: Devil_Triskelion_Blade_Out_21
+  - first:
+      213: 6296100797345914755
+    second: Devil_Triskelion_Blade_Out_22
+  - first:
+      213: 2347716771863485046
+    second: Devil_Triskelion_Blade_Out_23
+  - first:
+      213: 2253634195484332566
+    second: Devil_Triskelion_Blade_Turn_00
+  - first:
+      213: 4988044703419946371
+    second: Devil_Triskelion_Blade_Turn_01
+  - first:
+      213: 5621559641461775069
+    second: Devil_Triskelion_Blade_Turn_02
+  - first:
+      213: 1235627603597546614
+    second: Devil_Triskelion_Blade_Turn_03
+  - first:
+      213: 849554249740669808
+    second: Devil_Triskelion_Blade_Turn_04
+  - first:
+      213: 2556940519411506236
+    second: Devil_Triskelion_Blade_Turn_05
+  - first:
+      213: 1541228346964139994
+    second: Devil_Triskelion_Blade_Turn_06
+  - first:
+      213: 6607483459867268547
+    second: Devil_Triskelion_Blade_Turn_07
+  - first:
+      213: 6350508685517216862
+    second: Devil_Triskelion_Blade_Turn_08
+  - first:
+      213: 6808153398153073590
+    second: Devil_Triskelion_Blade_Turn_09
+  - first:
+      213: 2909628921655613739
+    second: Devil_Triskelion_Blade_Turn_10
+  - first:
+      213: 8893713655089027977
+    second: Devil_Triskelion_Blade_Turn_11
+  - first:
+      213: 6574174907799788212
+    second: Devil_Triskelion_Blade_Turn_12
+  - first:
+      213: 617211357194244475
+    second: Devil_Triskelion_Blade_Turn_13
+  - first:
+      213: 6786878515214375466
+    second: Devil_Triskelion_Blade_Turn_14
+  - first:
+      213: 5839489853191114770
+    second: Devil_Triskelion_Blade_Turn_15
+  - first:
+      213: 1211210038859486284
+    second: Devil_Triskelion_Blade_Turn_16
+  - first:
+      213: 3980043597468948804
+    second: Devil_Triskelion_Blade_Turn_17
+  - first:
+      213: 3420843433712375185
+    second: Devil_Triskelion_Blade_Turn_18
+  - first:
+      213: 2343396543721527881
+    second: Devil_Triskelion_Blade_Turn_19
+  - first:
+      213: 2825659545442868225
+    second: Devil_Triskelion_Blade_Turn_20
+  - first:
+      213: 2444700857120805772
+    second: Devil_Triskelion_Blade_Turn_21
+  - first:
+      213: 8303521602139215833
+    second: Devil_Triskelion_Blade_Turn_22
+  - first:
+      213: 4223209289185058560
+    second: Devil_Triskelion_Blade_Turn_23
+  - first:
+      213: 8499326635704210235
+    second: Devil_Triskelion_Blade_Back_00
+  - first:
+      213: 2725201352826312414
+    second: Devil_Triskelion_Blade_Back_01
+  - first:
+      213: 7931240139471344788
+    second: Devil_Triskelion_Blade_Back_02
+  - first:
+      213: 3164079806013657151
+    second: Devil_Triskelion_Blade_Back_03
+  - first:
+      213: 7687516201322043530
+    second: Devil_Triskelion_Blade_Back_04
+  - first:
+      213: 4616130201535798312
+    second: Devil_Triskelion_Blade_Back_05
+  - first:
+      213: 6973139900692583141
+    second: Devil_Triskelion_Blade_Back_06
+  - first:
+      213: 656722469680731390
+    second: Devil_Triskelion_Blade_Back_07
+  - first:
+      213: 8568959233602968179
+    second: Devil_Triskelion_Blade_Back_08
+  - first:
+      213: 6419187175209784461
+    second: Devil_Triskelion_Blade_Back_09
+  - first:
+      213: 8888360699334710226
+    second: Devil_Triskelion_Blade_Back_10
+  - first:
+      213: 7203059795269606227
+    second: Devil_Triskelion_Blade_Back_11
+  - first:
+      213: 2849292968161140631
+    second: Devil_Triskelion_Blade_Back_12
+  - first:
+      213: 1994365599322168436
+    second: Devil_Triskelion_Blade_Back_13
+  - first:
+      213: 7010549701456057875
+    second: Devil_Triskelion_Blade_Back_14
+  - first:
+      213: 6094594233122969010
+    second: Devil_Triskelion_Blade_Back_15
+  - first:
+      213: 5356435042119602507
+    second: Devil_Triskelion_Blade_Back_16
+  - first:
+      213: 3600810711512864858
+    second: Devil_Triskelion_Blade_Back_17
+  - first:
+      213: 6338201991134731955
+    second: Devil_Triskelion_Blade_Back_18
+  - first:
+      213: 947416363053110800
+    second: Devil_Triskelion_Blade_Back_19
+  - first:
+      213: 7449519316310973148
+    second: Devil_Triskelion_Blade_Back_20
+  - first:
+      213: 6412111694096848177
+    second: Devil_Triskelion_Blade_Back_21
+  - first:
+      213: 2829255555261093542
+    second: Devil_Triskelion_Blade_Back_22
+  - first:
+      213: 5357517328946060021
+    second: Devil_Triskelion_Blade_Back_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 256
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Out_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88b585d959273ca10800000000000000
+      internalID: 1928511052360211336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Out_01
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f258601acbd3fb40800000000000000
+      internalID: 5472959633090433782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Out_02
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9725f96fbea60b260800000000000000
+      internalID: 7111301373305508473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Out_03
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96b5e7ecf69590920800000000000000
+      internalID: 2956992967086070633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Out_04
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f98531c0d2cb0ac70800000000000000
+      internalID: 8980384558638913695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Out_05
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9455b060cb2a6d670800000000000000
+      internalID: 8563210669930534217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Out_06
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d557926968fd5110800000000000000
+      internalID: 1251429402988205529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Out_07
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0d5ff11f650eec20800000000000000
+      internalID: 3237531156727422222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Out_08
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9905c28eedba0c850800000000000000
+      internalID: 6395300444732412057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Out_09
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f75b9232b3397b70800000000000000
+      internalID: 8897199379293362168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Out_10
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62a5d1b85ffa0c000800000000000000
+      internalID: 54236664664250918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Out_11
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d3599508ee45cf00800000000000000
+      internalID: 1136401239414232021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Out_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0759d7c66782ac30800000000000000
+      internalID: 4369203464012125963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Out_13
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9358a350532f4f50800000000000000
+      internalID: 6867746784671191964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Out_14
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c658d82bb49c9a00800000000000000
+      internalID: 764649568311203524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Out_15
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac45e700ad49c9670800000000000000
+      internalID: 8546869856874419402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Out_16
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84a5f95c6bfda8440800000000000000
+      internalID: 4939005917457766984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Out_17
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e95e8b6340c2a850800000000000000
+      internalID: 6386878617364617697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Out_18
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c055b8115847ca800800000000000000
+      internalID: 625002563171472652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Out_19
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1815f9524a746ad70800000000000000
+      internalID: 9054002871206367617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Out_20
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f73545141f19e6940800000000000000
+      internalID: 5291327077576102783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Out_21
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c525097bd6b122150800000000000000
+      internalID: 5846265424325399132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Out_22
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38f5bd7215e306750800000000000000
+      internalID: 6296100797345914755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Out_23
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67a562c17f3c49020800000000000000
+      internalID: 2347716771863485046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Turn_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 612548b4c54864f10800000000000000
+      internalID: 2253634195484332566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Turn_01
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3855d1fda38193540800000000000000
+      internalID: 4988044703419946371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Turn_02
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dda5009a5bac30e40800000000000000
+      internalID: 5621559641461775069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Turn_03
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 674591342c4d52110800000000000000
+      internalID: 1235627603597546614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Turn_04
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0735739c6193acb00800000000000000
+      internalID: 849554249740669808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Turn_05
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3c535bead31c7320800000000000000
+      internalID: 2556940519411506236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Turn_06
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adf5f8a040b836510800000000000000
+      internalID: 1541228346964139994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Turn_07
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c558a4e23f72bb50800000000000000
+      internalID: 6607483459867268547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Turn_08
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5c5947c00a812850800000000000000
+      internalID: 6350508685517216862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Turn_09
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b35849c17b6b7e50800000000000000
+      internalID: 6808153398153073590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Turn_10
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b295c7f9614116820800000000000000
+      internalID: 2909628921655613739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Turn_11
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98b5f99c271dc6b70800000000000000
+      internalID: 8893713655089027977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Turn_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ba51b64f392c3b50800000000000000
+      internalID: 6574174907799788212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Turn_13
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7156e09576c09800800000000000000
+      internalID: 617211357194244475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Turn_14
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2a55191d06df2e50800000000000000
+      internalID: 6786878515214375466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Turn_15
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21054f025190a0150800000000000000
+      internalID: 5839489853191114770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Turn_16
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c445b92fc151fc010800000000000000
+      internalID: 1211210038859486284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Turn_17
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44954b19094fb3730800000000000000
+      internalID: 3980043597468948804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Turn_18
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19557a28af6497f20800000000000000
+      internalID: 3420843433712375185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Turn_19
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94a566c9dba658020800000000000000
+      internalID: 2343396543721527881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Turn_20
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10c5056b262c63720800000000000000
+      internalID: 2825659545442868225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Turn_21
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8357ca1a725de120800000000000000
+      internalID: 2444700857120805772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Turn_22
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d75a4837e80c3370800000000000000
+      internalID: 8303521602139215833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Turn_23
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00f5106197adb9a30800000000000000
+      internalID: 4223209289185058560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Back_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b335a273b8ca3f570800000000000000
+      internalID: 8499326635704210235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Back_01
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed650a0113cd1d520800000000000000
+      internalID: 2725201352826312414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Back_02
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4945285a2ec611e60800000000000000
+      internalID: 7931240139471344788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Back_03
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f305e6ec1d119eb20800000000000000
+      internalID: 3164079806013657151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Back_04
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a885cd0414b8faa60800000000000000
+      internalID: 7687516201322043530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Back_05
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82c5e7306f9cf0040800000000000000
+      internalID: 4616130201535798312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Back_06
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e252ed5bc195c060800000000000000
+      internalID: 6973139900692583141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Back_07
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef456515b952d1900800000000000000
+      internalID: 656722469680731390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Back_08
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37a55bdc50f0be670800000000000000
+      internalID: 8568959233602968179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Back_09
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d845f1db9b8851950800000000000000
+      internalID: 6419187175209784461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Back_10
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d35367a6fcc95b70800000000000000
+      internalID: 8888360699334710226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Back_11
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35b51f868b866f360800000000000000
+      internalID: 7203059795269606227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Back_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79f534cbbd8ba8720800000000000000
+      internalID: 2849292968161140631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Back_13
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47c5bdb22f86dab10800000000000000
+      internalID: 1994365599322168436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Back_14
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 316528b5fc97a4160800000000000000
+      internalID: 7010549701456057875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Back_15
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b5507b1a29549450800000000000000
+      internalID: 6094594233122969010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Back_16
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b415efb8a41e55a40800000000000000
+      internalID: 5356435042119602507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Back_17
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a585523a346a8f130800000000000000
+      internalID: 3600810711512864858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Back_18
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3be52443121d5f750800000000000000
+      internalID: 6338201991134731955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Back_19
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0165c2e9926e52d00800000000000000
+      internalID: 947416363053110800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Back_20
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cda50245952026760800000000000000
+      internalID: 7449519316310973148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Back_21
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13555caec956cf850800000000000000
+      internalID: 6412111694096848177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Back_22
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a6532effe8834720800000000000000
+      internalID: 2829255555261093542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Triskelion_Blade_Back_23
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fa54d510a9b95a40800000000000000
+      internalID: 5357517328946060021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 25a2d2ca50835efeaefd4262ddf832f0
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Devil_Triskelion_Blade_Out_00: 1928511052360211336
+      Devil_Triskelion_Blade_Out_01: 5472959633090433782
+      Devil_Triskelion_Blade_Out_02: 7111301373305508473
+      Devil_Triskelion_Blade_Out_03: 2956992967086070633
+      Devil_Triskelion_Blade_Out_04: 8980384558638913695
+      Devil_Triskelion_Blade_Out_05: 8563210669930534217
+      Devil_Triskelion_Blade_Out_06: 1251429402988205529
+      Devil_Triskelion_Blade_Out_07: 3237531156727422222
+      Devil_Triskelion_Blade_Out_08: 6395300444732412057
+      Devil_Triskelion_Blade_Out_09: 8897199379293362168
+      Devil_Triskelion_Blade_Out_10: 54236664664250918
+      Devil_Triskelion_Blade_Out_11: 1136401239414232021
+      Devil_Triskelion_Blade_Out_12: 4369203464012125963
+      Devil_Triskelion_Blade_Out_13: 6867746784671191964
+      Devil_Triskelion_Blade_Out_14: 764649568311203524
+      Devil_Triskelion_Blade_Out_15: 8546869856874419402
+      Devil_Triskelion_Blade_Out_16: 4939005917457766984
+      Devil_Triskelion_Blade_Out_17: 6386878617364617697
+      Devil_Triskelion_Blade_Out_18: 625002563171472652
+      Devil_Triskelion_Blade_Out_19: 9054002871206367617
+      Devil_Triskelion_Blade_Out_20: 5291327077576102783
+      Devil_Triskelion_Blade_Out_21: 5846265424325399132
+      Devil_Triskelion_Blade_Out_22: 6296100797345914755
+      Devil_Triskelion_Blade_Out_23: 2347716771863485046
+      Devil_Triskelion_Blade_Turn_00: 2253634195484332566
+      Devil_Triskelion_Blade_Turn_01: 4988044703419946371
+      Devil_Triskelion_Blade_Turn_02: 5621559641461775069
+      Devil_Triskelion_Blade_Turn_03: 1235627603597546614
+      Devil_Triskelion_Blade_Turn_04: 849554249740669808
+      Devil_Triskelion_Blade_Turn_05: 2556940519411506236
+      Devil_Triskelion_Blade_Turn_06: 1541228346964139994
+      Devil_Triskelion_Blade_Turn_07: 6607483459867268547
+      Devil_Triskelion_Blade_Turn_08: 6350508685517216862
+      Devil_Triskelion_Blade_Turn_09: 6808153398153073590
+      Devil_Triskelion_Blade_Turn_10: 2909628921655613739
+      Devil_Triskelion_Blade_Turn_11: 8893713655089027977
+      Devil_Triskelion_Blade_Turn_12: 6574174907799788212
+      Devil_Triskelion_Blade_Turn_13: 617211357194244475
+      Devil_Triskelion_Blade_Turn_14: 6786878515214375466
+      Devil_Triskelion_Blade_Turn_15: 5839489853191114770
+      Devil_Triskelion_Blade_Turn_16: 1211210038859486284
+      Devil_Triskelion_Blade_Turn_17: 3980043597468948804
+      Devil_Triskelion_Blade_Turn_18: 3420843433712375185
+      Devil_Triskelion_Blade_Turn_19: 2343396543721527881
+      Devil_Triskelion_Blade_Turn_20: 2825659545442868225
+      Devil_Triskelion_Blade_Turn_21: 2444700857120805772
+      Devil_Triskelion_Blade_Turn_22: 8303521602139215833
+      Devil_Triskelion_Blade_Turn_23: 4223209289185058560
+      Devil_Triskelion_Blade_Back_00: 8499326635704210235
+      Devil_Triskelion_Blade_Back_01: 2725201352826312414
+      Devil_Triskelion_Blade_Back_02: 7931240139471344788
+      Devil_Triskelion_Blade_Back_03: 3164079806013657151
+      Devil_Triskelion_Blade_Back_04: 7687516201322043530
+      Devil_Triskelion_Blade_Back_05: 4616130201535798312
+      Devil_Triskelion_Blade_Back_06: 6973139900692583141
+      Devil_Triskelion_Blade_Back_07: 656722469680731390
+      Devil_Triskelion_Blade_Back_08: 8568959233602968179
+      Devil_Triskelion_Blade_Back_09: 6419187175209784461
+      Devil_Triskelion_Blade_Back_10: 8888360699334710226
+      Devil_Triskelion_Blade_Back_11: 7203059795269606227
+      Devil_Triskelion_Blade_Back_12: 2849292968161140631
+      Devil_Triskelion_Blade_Back_13: 1994365599322168436
+      Devil_Triskelion_Blade_Back_14: 7010549701456057875
+      Devil_Triskelion_Blade_Back_15: 6094594233122969010
+      Devil_Triskelion_Blade_Back_16: 5356435042119602507
+      Devil_Triskelion_Blade_Back_17: 3600810711512864858
+      Devil_Triskelion_Blade_Back_18: 6338201991134731955
+      Devil_Triskelion_Blade_Back_19: 947416363053110800
+      Devil_Triskelion_Blade_Back_20: 7449519316310973148
+      Devil_Triskelion_Blade_Back_21: 6412111694096848177
+      Devil_Triskelion_Blade_Back_22: 2829255555261093542
+      Devil_Triskelion_Blade_Back_23: 5357517328946060021
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant:

@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[DefaultExecutionOrder(220)]
 public class WaterReflection : MonoBehaviour
 {
     public Texture waterTexture;
@@ -31,6 +32,11 @@ public class WaterReflection : MonoBehaviour
     // Wave patterns inversed scale.
     public Vector2 waveInversedScale = Vector2.one;
 
+    [Header("Performance Culling")]
+    public bool enableOffscreenCulling = true;
+    public float cullingMarginUnits = 2.5f;
+
+    private Camera mainCamera;
     private RenderTexture renderTexture;
     private Material waterMaterial;
 
@@ -44,8 +50,27 @@ public class WaterReflection : MonoBehaviour
     {
         if (spriteRenderer != null && camera != null && waterShader != null)
         {
-            renderTexture = new RenderTexture((int)spriteRenderer.bounds.size.x * pixelsPerUnit, (int)spriteRenderer.bounds.size.y * pixelsPerUnit, 1);
+            if (camera.targetTexture == renderTexture)
+                camera.targetTexture = null;
+
+            if (renderTexture != null)
+            {
+                renderTexture.Release();
+                DestroyImmediate(renderTexture);
+                renderTexture = null;
+            }
+
+            if (waterMaterial != null)
+            {
+                DestroyImmediate(waterMaterial);
+                waterMaterial = null;
+            }
+
+            int rtWidth = Mathf.Max(1, Mathf.RoundToInt(spriteRenderer.bounds.size.x * pixelsPerUnit));
+            int rtHeight = Mathf.Max(1, Mathf.RoundToInt(spriteRenderer.bounds.size.y * pixelsPerUnit));
+            renderTexture = new RenderTexture(rtWidth, rtHeight, 1);
             renderTexture.name = "Render Texture";
+            renderTexture.filterMode = FilterMode.Point;
 
             float cameraHeight = spriteRenderer.bounds.size.y * verticalSqueezeRatio;
             camera.aspect = spriteRenderer.bounds.size.x / cameraHeight;
@@ -68,6 +93,48 @@ public class WaterReflection : MonoBehaviour
             waterMaterial.SetVector("_PatternSizeReduction", waveInversedScale);
 
             spriteRenderer.material = waterMaterial;
+        }
+    }
+
+    private void LateUpdate()
+    {
+        if (!enableOffscreenCulling || camera == null || spriteRenderer == null)
+            return;
+
+        if (mainCamera == null)
+            mainCamera = Camera.main;
+        if (mainCamera == null)
+            return;
+
+        float halfH = mainCamera.orthographicSize + cullingMarginUnits;
+        float halfW = mainCamera.orthographicSize * mainCamera.aspect + cullingMarginUnits;
+        Vector3 camPos = mainCamera.transform.position;
+        Bounds b = spriteRenderer.bounds;
+
+        bool visible =
+            b.max.x >= camPos.x - halfW &&
+            b.min.x <= camPos.x + halfW &&
+            b.max.y >= camPos.y - halfH &&
+            b.min.y <= camPos.y + halfH;
+
+        if (camera.enabled != visible)
+            camera.enabled = visible;
+    }
+
+    private void OnDestroy()
+    {
+        if (camera != null && camera.targetTexture == renderTexture)
+            camera.targetTexture = null;
+        if (renderTexture != null)
+        {
+            renderTexture.Release();
+            Destroy(renderTexture);
+            renderTexture = null;
+        }
+        if (waterMaterial != null)
+        {
+            Destroy(waterMaterial);
+            waterMaterial = null;
         }
     }
 }

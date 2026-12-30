@@ -1,0 +1,1989 @@
+fileFormatVersion: 2
+guid: 2a0010036a495c0d8b9740672cce8f68
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 413582219441099648
+    second: Devil_Crescent_Blade_Out_00
+  - first:
+      213: 3556535427586939970
+    second: Devil_Crescent_Blade_Out_01
+  - first:
+      213: 7696816502736967079
+    second: Devil_Crescent_Blade_Out_02
+  - first:
+      213: 6339649873509439383
+    second: Devil_Crescent_Blade_Out_03
+  - first:
+      213: 5768678466655573972
+    second: Devil_Crescent_Blade_Out_04
+  - first:
+      213: 6058620175722827827
+    second: Devil_Crescent_Blade_Out_05
+  - first:
+      213: 6701970035246259882
+    second: Devil_Crescent_Blade_Out_06
+  - first:
+      213: 1551167203918043100
+    second: Devil_Crescent_Blade_Out_07
+  - first:
+      213: 3798210695038193776
+    second: Devil_Crescent_Blade_Out_08
+  - first:
+      213: 7694683149189272777
+    second: Devil_Crescent_Blade_Out_09
+  - first:
+      213: 5956162900284888301
+    second: Devil_Crescent_Blade_Out_10
+  - first:
+      213: 6419172145922724768
+    second: Devil_Crescent_Blade_Out_11
+  - first:
+      213: 402207431967791901
+    second: Devil_Crescent_Blade_Out_12
+  - first:
+      213: 2667530770463086298
+    second: Devil_Crescent_Blade_Out_13
+  - first:
+      213: 3347618567307616147
+    second: Devil_Crescent_Blade_Out_14
+  - first:
+      213: 8891440821294946887
+    second: Devil_Crescent_Blade_Out_15
+  - first:
+      213: 6266810387685990270
+    second: Devil_Crescent_Blade_Out_16
+  - first:
+      213: 4626187038658615469
+    second: Devil_Crescent_Blade_Out_17
+  - first:
+      213: 3114742425003055345
+    second: Devil_Crescent_Blade_Out_18
+  - first:
+      213: 7704673165555621773
+    second: Devil_Crescent_Blade_Out_19
+  - first:
+      213: 2756486419452156594
+    second: Devil_Crescent_Blade_Out_20
+  - first:
+      213: 2231101713439675425
+    second: Devil_Crescent_Blade_Out_21
+  - first:
+      213: 1127763411175428198
+    second: Devil_Crescent_Blade_Out_22
+  - first:
+      213: 4904371596667869597
+    second: Devil_Crescent_Blade_Out_23
+  - first:
+      213: 7406755816637160196
+    second: Devil_Crescent_Blade_Turn_00
+  - first:
+      213: 5430390278733913495
+    second: Devil_Crescent_Blade_Turn_01
+  - first:
+      213: 4217287912860635878
+    second: Devil_Crescent_Blade_Turn_02
+  - first:
+      213: 8352921099948937711
+    second: Devil_Crescent_Blade_Turn_03
+  - first:
+      213: 7608280294976935705
+    second: Devil_Crescent_Blade_Turn_04
+  - first:
+      213: 6216401539622916715
+    second: Devil_Crescent_Blade_Turn_05
+  - first:
+      213: 1558246644726061501
+    second: Devil_Crescent_Blade_Turn_06
+  - first:
+      213: 1150298414500241128
+    second: Devil_Crescent_Blade_Turn_07
+  - first:
+      213: 1578512672994513339
+    second: Devil_Crescent_Blade_Turn_08
+  - first:
+      213: 5567842249525188253
+    second: Devil_Crescent_Blade_Turn_09
+  - first:
+      213: 1367098165489195874
+    second: Devil_Crescent_Blade_Turn_10
+  - first:
+      213: 7776477480902352051
+    second: Devil_Crescent_Blade_Turn_11
+  - first:
+      213: 645610251577807763
+    second: Devil_Crescent_Blade_Turn_12
+  - first:
+      213: 6481337156605794209
+    second: Devil_Crescent_Blade_Turn_13
+  - first:
+      213: 2745199994177214954
+    second: Devil_Crescent_Blade_Turn_14
+  - first:
+      213: 3538014438551605270
+    second: Devil_Crescent_Blade_Turn_15
+  - first:
+      213: 4383486592681463933
+    second: Devil_Crescent_Blade_Turn_16
+  - first:
+      213: 264728369787524983
+    second: Devil_Crescent_Blade_Turn_17
+  - first:
+      213: 1994780485947642522
+    second: Devil_Crescent_Blade_Turn_18
+  - first:
+      213: 2157173874478045968
+    second: Devil_Crescent_Blade_Turn_19
+  - first:
+      213: 8021925573918151483
+    second: Devil_Crescent_Blade_Turn_20
+  - first:
+      213: 4619899804555172799
+    second: Devil_Crescent_Blade_Turn_21
+  - first:
+      213: 5170848898868075627
+    second: Devil_Crescent_Blade_Turn_22
+  - first:
+      213: 1780796110902482479
+    second: Devil_Crescent_Blade_Turn_23
+  - first:
+      213: 2316019744823203837
+    second: Devil_Crescent_Blade_Back_00
+  - first:
+      213: 468402539414773384
+    second: Devil_Crescent_Blade_Back_01
+  - first:
+      213: 3440229647470449923
+    second: Devil_Crescent_Blade_Back_02
+  - first:
+      213: 2655283285663440153
+    second: Devil_Crescent_Blade_Back_03
+  - first:
+      213: 5881830667921479236
+    second: Devil_Crescent_Blade_Back_04
+  - first:
+      213: 4333460446084879828
+    second: Devil_Crescent_Blade_Back_05
+  - first:
+      213: 8876043880596528182
+    second: Devil_Crescent_Blade_Back_06
+  - first:
+      213: 2311221748255773055
+    second: Devil_Crescent_Blade_Back_07
+  - first:
+      213: 2146878405749464278
+    second: Devil_Crescent_Blade_Back_08
+  - first:
+      213: 8534889865906380744
+    second: Devil_Crescent_Blade_Back_09
+  - first:
+      213: 5847432990751153570
+    second: Devil_Crescent_Blade_Back_10
+  - first:
+      213: 3483710686951333508
+    second: Devil_Crescent_Blade_Back_11
+  - first:
+      213: 5066407152757526788
+    second: Devil_Crescent_Blade_Back_12
+  - first:
+      213: 5951618052328284030
+    second: Devil_Crescent_Blade_Back_13
+  - first:
+      213: 7171756981674333248
+    second: Devil_Crescent_Blade_Back_14
+  - first:
+      213: 1836164535462026006
+    second: Devil_Crescent_Blade_Back_15
+  - first:
+      213: 9119488619889776364
+    second: Devil_Crescent_Blade_Back_16
+  - first:
+      213: 7649002908066864808
+    second: Devil_Crescent_Blade_Back_17
+  - first:
+      213: 8045395224376334987
+    second: Devil_Crescent_Blade_Back_18
+  - first:
+      213: 8020156912229046738
+    second: Devil_Crescent_Blade_Back_19
+  - first:
+      213: 2394929723694865839
+    second: Devil_Crescent_Blade_Back_20
+  - first:
+      213: 2206482287518503727
+    second: Devil_Crescent_Blade_Back_21
+  - first:
+      213: 7217905011598316932
+    second: Devil_Crescent_Blade_Back_22
+  - first:
+      213: 6337030669066196900
+    second: Devil_Crescent_Blade_Back_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 256
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Out_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 083543b56d65db500800000000000000
+      internalID: 413582219441099648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Out_01
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24c5968c02a5b5130800000000000000
+      internalID: 3556535427586939970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Out_02
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a5500b64d590da60800000000000000
+      internalID: 7696816502736967079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Out_03
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79751e698f5faf750800000000000000
+      internalID: 6339649873509439383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Out_04
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d7537c60867e0050800000000000000
+      internalID: 5768678466655573972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Out_05
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33059fa23fa841450800000000000000
+      internalID: 6058620175722827827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Out_06
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aae5a2e0d3e220d50800000000000000
+      internalID: 6701970035246259882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Out_07
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd755c08a5ad68510800000000000000
+      internalID: 1551167203918043100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Out_08
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07057dbd084f5b430800000000000000
+      internalID: 3798210695038193776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Out_09
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c45c965e8109ca60800000000000000
+      internalID: 7694683149189272777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Out_10
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de457d7c99a88a250800000000000000
+      internalID: 5956162900284888301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Out_11
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 85
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a35ec57e0b751950800000000000000
+      internalID: 6419172145922724768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Out_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1b5674478de49500800000000000000
+      internalID: 402207431967791901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Out_13
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad650e04a19f40520800000000000000
+      internalID: 2667530770463086298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Out_14
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39f5fdbb951257e20800000000000000
+      internalID: 3347618567307616147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Out_15
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74a51be615eb46b70800000000000000
+      internalID: 8891440821294946887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Out_16
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7f50c838de28f650800000000000000
+      internalID: 6266810387685990270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Out_17
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da853cfd994833040800000000000000
+      internalID: 4626187038658615469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Out_18
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f85521abb9c93b20800000000000000
+      internalID: 3114742425003055345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Out_19
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8f5d674c6f7cea60800000000000000
+      internalID: 7704673165555621773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Out_20
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ba52a34bc1014620800000000000000
+      internalID: 2756486419452156594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Out_21
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 124565fff2776fe10800000000000000
+      internalID: 2231101713439675425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Out_22
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6605bc9e8de96af00800000000000000
+      internalID: 1127763411175428198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Out_23
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 68
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9957e19bf3df0440800000000000000
+      internalID: 4904371596667869597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Turn_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40b57bc2c251ac660800000000000000
+      internalID: 7406755816637160196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Turn_01
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79d5ba3ef2f9c5b40800000000000000
+      internalID: 5430390278733913495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Turn_02
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e25b993301d68a30800000000000000
+      internalID: 4217287912860635878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Turn_03
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe152571c798be370800000000000000
+      internalID: 8352921099948937711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Turn_04
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91754bd2e9a069960800000000000000
+      internalID: 7608280294976935705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Turn_05
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b625a6ea348154650800000000000000
+      internalID: 6216401539622916715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Turn_06
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db95753411100a510800000000000000
+      internalID: 1558246644726061501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Turn_07
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ee5bfd305ea6ff00800000000000000
+      internalID: 1150298414500241128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Turn_08
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb15a4ba9e008e510800000000000000
+      internalID: 1578512672994513339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Turn_09
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d965c58b603f44d40800000000000000
+      internalID: 5567842249525188253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Turn_10
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26b521fc988e8f210800000000000000
+      internalID: 1367098165489195874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Turn_11
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 51
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bc520d31199beb60800000000000000
+      internalID: 7776477480902352051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Turn_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39355ac6a1ba5f800800000000000000
+      internalID: 645610251577807763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Turn_13
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a75709edc552f950800000000000000
+      internalID: 6481337156605794209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Turn_14
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae9565a99d8e81620800000000000000
+      internalID: 2745199994177214954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Turn_15
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 610521cf26d891130800000000000000
+      internalID: 3538014438551605270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Turn_16
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d705772d4d545dc30800000000000000
+      internalID: 4383486592681463933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Turn_17
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 777572bbc018ca300800000000000000
+      internalID: 264728369787524983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Turn_18
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a925acd7842eeab10800000000000000
+      internalID: 1994780485947642522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Turn_19
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01b540ba532dfed10800000000000000
+      internalID: 2157173874478045968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Turn_20
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b335308beca935f60800000000000000
+      internalID: 8021925573918151483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Turn_21
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbb586c156e2d1040800000000000000
+      internalID: 4619899804555172799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Turn_22
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6c504c5dab82c740800000000000000
+      internalID: 5170848898868075627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Turn_23
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 34
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f265db7b0a8a6b810800000000000000
+      internalID: 1780796110902482479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Back_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df75af6efa7242020800000000000000
+      internalID: 2316019744823203837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Back_01
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88e55bdb0a9108600800000000000000
+      internalID: 468402539414773384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Back_02
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3055e3323a62ebf20800000000000000
+      internalID: 3440229647470449923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Back_03
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91d500c741679d420800000000000000
+      internalID: 2655283285663440153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Back_04
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 446557644d570a150800000000000000
+      internalID: 5881830667921479236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Back_05
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d55819e05b832c30800000000000000
+      internalID: 4333460446084879828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Back_06
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63c5cb1d1ea0e2b70800000000000000
+      internalID: 8876043880596528182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Back_07
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7151f54feb131020800000000000000
+      internalID: 2311221748255773055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Back_08
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dc57ae098e3bcd10800000000000000
+      internalID: 2146878405749464278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Back_09
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cf5e6efc15027670800000000000000
+      internalID: 8534889865906380744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Back_10
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ad5f95f251462150800000000000000
+      internalID: 5847432990751153570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Back_11
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48e57fb8960a85030800000000000000
+      internalID: 3483710686951333508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Back_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4015c93667e7f4640800000000000000
+      internalID: 5066407152757526788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Back_13
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7f54d7e515689250800000000000000
+      internalID: 5951618052328284030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Back_14
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 044502c2af2378360800000000000000
+      internalID: 7171756981674333248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Back_15
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61b5265aaed5b7910800000000000000
+      internalID: 1836164535462026006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Back_16
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce65fb9259eee8e70800000000000000
+      internalID: 9119488619889776364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Back_17
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ae51456e97b62a60800000000000000
+      internalID: 7649002908066864808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Back_18
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8a539a845cf6af60800000000000000
+      internalID: 8045395224376334987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Back_19
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d95e4418325d4f60800000000000000
+      internalID: 8020156912229046738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Back_20
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fad5bd215ef7c3120800000000000000
+      internalID: 2394929723694865839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Back_21
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f235bb633fffe9e10800000000000000
+      internalID: 2206482287518503727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Back_22
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48554dead562b2460800000000000000
+      internalID: 7217905011598316932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Devil_Crescent_Blade_Back_23
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a7527881d7a1f750800000000000000
+      internalID: 6337030669066196900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 140b258bb5a059c6b16746c57ce7e760
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Devil_Crescent_Blade_Out_00: 413582219441099648
+      Devil_Crescent_Blade_Out_01: 3556535427586939970
+      Devil_Crescent_Blade_Out_02: 7696816502736967079
+      Devil_Crescent_Blade_Out_03: 6339649873509439383
+      Devil_Crescent_Blade_Out_04: 5768678466655573972
+      Devil_Crescent_Blade_Out_05: 6058620175722827827
+      Devil_Crescent_Blade_Out_06: 6701970035246259882
+      Devil_Crescent_Blade_Out_07: 1551167203918043100
+      Devil_Crescent_Blade_Out_08: 3798210695038193776
+      Devil_Crescent_Blade_Out_09: 7694683149189272777
+      Devil_Crescent_Blade_Out_10: 5956162900284888301
+      Devil_Crescent_Blade_Out_11: 6419172145922724768
+      Devil_Crescent_Blade_Out_12: 402207431967791901
+      Devil_Crescent_Blade_Out_13: 2667530770463086298
+      Devil_Crescent_Blade_Out_14: 3347618567307616147
+      Devil_Crescent_Blade_Out_15: 8891440821294946887
+      Devil_Crescent_Blade_Out_16: 6266810387685990270
+      Devil_Crescent_Blade_Out_17: 4626187038658615469
+      Devil_Crescent_Blade_Out_18: 3114742425003055345
+      Devil_Crescent_Blade_Out_19: 7704673165555621773
+      Devil_Crescent_Blade_Out_20: 2756486419452156594
+      Devil_Crescent_Blade_Out_21: 2231101713439675425
+      Devil_Crescent_Blade_Out_22: 1127763411175428198
+      Devil_Crescent_Blade_Out_23: 4904371596667869597
+      Devil_Crescent_Blade_Turn_00: 7406755816637160196
+      Devil_Crescent_Blade_Turn_01: 5430390278733913495
+      Devil_Crescent_Blade_Turn_02: 4217287912860635878
+      Devil_Crescent_Blade_Turn_03: 8352921099948937711
+      Devil_Crescent_Blade_Turn_04: 7608280294976935705
+      Devil_Crescent_Blade_Turn_05: 6216401539622916715
+      Devil_Crescent_Blade_Turn_06: 1558246644726061501
+      Devil_Crescent_Blade_Turn_07: 1150298414500241128
+      Devil_Crescent_Blade_Turn_08: 1578512672994513339
+      Devil_Crescent_Blade_Turn_09: 5567842249525188253
+      Devil_Crescent_Blade_Turn_10: 1367098165489195874
+      Devil_Crescent_Blade_Turn_11: 7776477480902352051
+      Devil_Crescent_Blade_Turn_12: 645610251577807763
+      Devil_Crescent_Blade_Turn_13: 6481337156605794209
+      Devil_Crescent_Blade_Turn_14: 2745199994177214954
+      Devil_Crescent_Blade_Turn_15: 3538014438551605270
+      Devil_Crescent_Blade_Turn_16: 4383486592681463933
+      Devil_Crescent_Blade_Turn_17: 264728369787524983
+      Devil_Crescent_Blade_Turn_18: 1994780485947642522
+      Devil_Crescent_Blade_Turn_19: 2157173874478045968
+      Devil_Crescent_Blade_Turn_20: 8021925573918151483
+      Devil_Crescent_Blade_Turn_21: 4619899804555172799
+      Devil_Crescent_Blade_Turn_22: 5170848898868075627
+      Devil_Crescent_Blade_Turn_23: 1780796110902482479
+      Devil_Crescent_Blade_Back_00: 2316019744823203837
+      Devil_Crescent_Blade_Back_01: 468402539414773384
+      Devil_Crescent_Blade_Back_02: 3440229647470449923
+      Devil_Crescent_Blade_Back_03: 2655283285663440153
+      Devil_Crescent_Blade_Back_04: 5881830667921479236
+      Devil_Crescent_Blade_Back_05: 4333460446084879828
+      Devil_Crescent_Blade_Back_06: 8876043880596528182
+      Devil_Crescent_Blade_Back_07: 2311221748255773055
+      Devil_Crescent_Blade_Back_08: 2146878405749464278
+      Devil_Crescent_Blade_Back_09: 8534889865906380744
+      Devil_Crescent_Blade_Back_10: 5847432990751153570
+      Devil_Crescent_Blade_Back_11: 3483710686951333508
+      Devil_Crescent_Blade_Back_12: 5066407152757526788
+      Devil_Crescent_Blade_Back_13: 5951618052328284030
+      Devil_Crescent_Blade_Back_14: 7171756981674333248
+      Devil_Crescent_Blade_Back_15: 1836164535462026006
+      Devil_Crescent_Blade_Back_16: 9119488619889776364
+      Devil_Crescent_Blade_Back_17: 7649002908066864808
+      Devil_Crescent_Blade_Back_18: 8045395224376334987
+      Devil_Crescent_Blade_Back_19: 8020156912229046738
+      Devil_Crescent_Blade_Back_20: 2394929723694865839
+      Devil_Crescent_Blade_Back_21: 2206482287518503727
+      Devil_Crescent_Blade_Back_22: 7217905011598316932
+      Devil_Crescent_Blade_Back_23: 6337030669066196900
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant:

@@ -462,6 +462,200 @@ public static class DynamicFarGroundSetupEditor
     }
 
     // =========================================================================
+    // Unified Scroll Judder & Water Reflection Hotfix
+    // =========================================================================
+
+    [MenuItem("Tools/NightCastle/Optimize Scroll & Water Reflection (Hotfix)", false, 60)]
+    public static void OptimizeScrollAndWaterReflectionHotfix()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode)
+        {
+            Debug.LogError("[NightCastle] Cannot run Scroll & Water Reflection Hotfix in Play Mode.");
+            return;
+        }
+
+        int updatedPrefabs = 0;
+        int updatedSceneInstances = 0;
+
+        // 1. Water Reflection.prefab 최적화 (PPU 64 -> 16, 화면 밖 컬링 활성화)
+        const string waterPrefabPath = "Assets/Water Reflection/Prefabs/Water Reflection.prefab";
+        if (AssetDatabase.LoadAssetAtPath<GameObject>(waterPrefabPath) != null)
+        {
+            GameObject prefabRoot = PrefabUtility.LoadPrefabContents(waterPrefabPath);
+            try
+            {
+                bool dirty = false;
+                foreach (var wr in prefabRoot.GetComponentsInChildren<WaterReflection>(true))
+                {
+                    var so = new SerializedObject(wr);
+                    var ppuProp = so.FindProperty("pixelsPerUnit");
+                    var cullProp = so.FindProperty("enableOffscreenCulling");
+                    var marginProp = so.FindProperty("cullingMarginUnits");
+
+                    if (ppuProp != null && ppuProp.intValue != 16)
+                    {
+                        ppuProp.intValue = 16;
+                        dirty = true;
+                    }
+                    if (cullProp != null && !cullProp.boolValue)
+                    {
+                        cullProp.boolValue = true;
+                        dirty = true;
+                    }
+                    if (marginProp != null && !Mathf.Approximately(marginProp.floatValue, 2.5f))
+                    {
+                        marginProp.floatValue = 2.5f;
+                        dirty = true;
+                    }
+
+                    if (dirty)
+                        so.ApplyModifiedPropertiesWithoutUndo();
+                }
+
+                if (dirty)
+                {
+                    PrefabUtility.SaveAsPrefabAsset(prefabRoot, waterPrefabPath);
+                    updatedPrefabs++;
+                }
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(prefabRoot);
+            }
+        }
+
+        // 2. 원경 프리팹들의 snapRootToPixelGrid = false 확인·저장
+        string[] farGroundPrefabs =
+        {
+            PrefabPath,
+            IntroPrefabPath,
+            Stage4PrefabPath,
+            "Assets/Resources/Prefabs/Farground/stage1_1/FarGround.prefab",
+            "Assets/Resources/Prefabs/Farground/stage1_2/FarGround.prefab",
+            "Assets/Resources/Prefabs/Farground/stage4_1/FarGround.prefab",
+            "Assets/Resources/Prefabs/Farground/stage4_2/FarGround.prefab"
+        };
+
+        foreach (string path in farGroundPrefabs)
+        {
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(path) == null)
+                continue;
+
+            GameObject prefabRoot = PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                bool dirty = false;
+
+                foreach (var ctrl in prefabRoot.GetComponentsInChildren<IntroBridgeFarGroundController>(true))
+                {
+                    var so = new SerializedObject(ctrl);
+                    var snapProp = so.FindProperty("snapRootToPixelGrid");
+                    if (snapProp != null && snapProp.boolValue)
+                    {
+                        snapProp.boolValue = false;
+                        so.ApplyModifiedPropertiesWithoutUndo();
+                        dirty = true;
+                    }
+                }
+
+                foreach (var ctrl in prefabRoot.GetComponentsInChildren<DynamicFarGroundController>(true))
+                {
+                    var so = new SerializedObject(ctrl);
+                    var snapProp = so.FindProperty("snapRootToPixelGrid");
+                    if (snapProp != null && snapProp.boolValue)
+                    {
+                        snapProp.boolValue = false;
+                        so.ApplyModifiedPropertiesWithoutUndo();
+                        dirty = true;
+                    }
+                }
+
+                if (dirty)
+                {
+                    PrefabUtility.SaveAsPrefabAsset(prefabRoot, path);
+                    updatedPrefabs++;
+                }
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(prefabRoot);
+            }
+        }
+
+        // 3. 현재 열린 씬의 WaterReflection 및 원경 인스턴스 오버라이드 정리
+        Scene scene = SceneManager.GetActiveScene();
+        if (scene.IsValid())
+        {
+            foreach (var wr in UnityEngine.Object.FindObjectsByType<WaterReflection>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                var so = new SerializedObject(wr);
+                var ppuProp = so.FindProperty("pixelsPerUnit");
+                var cullProp = so.FindProperty("enableOffscreenCulling");
+                var marginProp = so.FindProperty("cullingMarginUnits");
+
+                bool changed = false;
+                if (ppuProp != null && ppuProp.intValue != 16)
+                {
+                    ppuProp.intValue = 16;
+                    changed = true;
+                }
+                if (cullProp != null && !cullProp.boolValue)
+                {
+                    cullProp.boolValue = true;
+                    changed = true;
+                }
+                if (marginProp != null && !Mathf.Approximately(marginProp.floatValue, 2.5f))
+                {
+                    marginProp.floatValue = 2.5f;
+                    changed = true;
+                }
+
+                if (changed)
+                {
+                    Undo.RecordObject(wr, "Optimize WaterReflection Instance");
+                    so.ApplyModifiedProperties();
+                    EditorUtility.SetDirty(wr);
+                    updatedSceneInstances++;
+                }
+            }
+
+            foreach (var ctrl in UnityEngine.Object.FindObjectsByType<IntroBridgeFarGroundController>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                var so = new SerializedObject(ctrl);
+                var snapProp = so.FindProperty("snapRootToPixelGrid");
+                if (snapProp != null && snapProp.boolValue)
+                {
+                    Undo.RecordObject(ctrl, "Disable Root Pixel Snap");
+                    snapProp.boolValue = false;
+                    so.ApplyModifiedProperties();
+                    EditorUtility.SetDirty(ctrl);
+                    updatedSceneInstances++;
+                }
+            }
+
+            foreach (var ctrl in UnityEngine.Object.FindObjectsByType<DynamicFarGroundController>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                var so = new SerializedObject(ctrl);
+                var snapProp = so.FindProperty("snapRootToPixelGrid");
+                if (snapProp != null && snapProp.boolValue)
+                {
+                    Undo.RecordObject(ctrl, "Disable Root Pixel Snap");
+                    snapProp.boolValue = false;
+                    so.ApplyModifiedProperties();
+                    EditorUtility.SetDirty(ctrl);
+                    updatedSceneInstances++;
+                }
+            }
+
+            if (updatedSceneInstances > 0)
+                EditorSceneManager.MarkSceneDirty(scene);
+        }
+
+        AssetDatabase.SaveAssets();
+        Debug.Log($"[NightCastle] Scroll & Water Reflection Hotfix complete: {updatedPrefabs} prefab(s) updated, {updatedSceneInstances} active scene instance(s) updated.");
+    }
+
+    // =========================================================================
     // Batchmode Entry Points
     // =========================================================================
 

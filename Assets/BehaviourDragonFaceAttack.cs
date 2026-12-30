@@ -24,6 +24,36 @@ public class BehaviourDragonFaceAttack : StateMachineBehaviour
     private EnemyCombat enemyCombat;
     private StatsManager stats;
 
+    // The pool key and the Area attack classification stay the same for every tier.
+    private static readonly int[] BreathStates =
+    {
+        Animator.StringToHash("Base Layer.DF_Frost"),
+        Animator.StringToHash("Base Layer.DF_Ember"),
+        Animator.StringToHash("Base Layer.DF_Venom"),
+        Animator.StringToHash("Base Layer.DF_Tempest")
+    };
+
+    private int breathState;
+    private System.Action<ProjectileController> playBreath;
+
+    private void PlayBreath(ProjectileController shot)
+    {
+        if (!shot || !shot.TryGetComponent(out Animator target) || !target.runtimeAnimatorController)
+            return;
+
+        // Always restart this instance, even when the same tier borrows it twice.
+        // A different projectile with its own controller keeps its default motion.
+        if (!target.isInitialized)
+            target.Rebind();
+        if (!target.HasState(0, breathState))
+            return;
+
+        // GetGo enables the renderer before this animator samples the new clip.
+        if (target.TryGetComponent(out SpriteRenderer view))
+            view.sprite = null;
+        target.Play(breathState, 0, 0f);
+    }
+
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
         if (enemyCombat == null)
@@ -34,6 +64,17 @@ public class BehaviourDragonFaceAttack : StateMachineBehaviour
         {
             stats = animator.GetComponentInParent<StatsManager>();
         }
+        // Wave mode can use a sprite whose tier differs from the numeric stat level.
+        // The last three slots in the original prefab all refer to Sprite_c.
+        var owner = animator.GetComponentInParent<EnemyController>();
+        int slot = owner != null && owner.sprites != null
+            ? System.Array.IndexOf(owner.sprites, animator.gameObject)
+            : -1;
+        if (slot < 0)
+            slot = stats.currentLevel - 1;
+        breathState = BreathStates[Mathf.Clamp(slot, 0, BreathStates.Length - 1)];
+        playBreath ??= PlayBreath;
+
         dir = stats.transform.localScale.x;
         switch (stats.currentLevel)
         {
@@ -64,7 +105,7 @@ public class BehaviourDragonFaceAttack : StateMachineBehaviour
     {
         if (delay <= 0)
         {
-            enemyCombat.SinglePositionAttack(0, projectileName, dir, fireNode.position);
+            enemyCombat.SinglePositionAttack(0, projectileName, dir, fireNode.position, null, null, playBreath);
             delay = 5000f;
         }
         else

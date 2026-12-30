@@ -1,0 +1,637 @@
+fileFormatVersion: 2
+guid: e4d4e4cf4fb55929a9d1c02189e85962
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2887264449762318227
+    second: DF_Ember_Breath_Jet_00
+  - first:
+      213: 6357341465314482029
+    second: DF_Ember_Breath_Jet_01
+  - first:
+      213: 1474023161209967701
+    second: DF_Ember_Breath_Jet_02
+  - first:
+      213: 8271618139485787295
+    second: DF_Ember_Breath_Jet_03
+  - first:
+      213: 5591937644956638327
+    second: DF_Ember_Breath_Jet_04
+  - first:
+      213: 2196705713128496128
+    second: DF_Ember_Breath_Jet_05
+  - first:
+      213: 4080503227571919914
+    second: DF_Ember_Breath_Jet_06
+  - first:
+      213: 7819370644778341147
+    second: DF_Ember_Breath_Jet_07
+  - first:
+      213: 8998209179087559887
+    second: DF_Ember_Breath_Jet_08
+  - first:
+      213: 4744518878852964195
+    second: DF_Ember_Breath_Jet_09
+  - first:
+      213: 6520246071017166215
+    second: DF_Ember_Breath_Jet_10
+  - first:
+      213: 8609094573916508380
+    second: DF_Ember_Breath_Jet_11
+  - first:
+      213: 4446790619164139280
+    second: DF_Ember_Breath_Jet_12
+  - first:
+      213: 8376496498301031931
+    second: DF_Ember_Breath_Charge_00
+  - first:
+      213: 9015499872143299668
+    second: DF_Ember_Breath_Charge_01
+  - first:
+      213: 6014736831859939759
+    second: DF_Ember_Breath_Charge_02
+  - first:
+      213: 6769438038202014752
+    second: DF_Ember_Breath_Charge_03
+  - first:
+      213: 5853402864896597239
+    second: DF_Ember_Breath_Charge_04
+  - first:
+      213: 7427767576282947287
+    second: DF_Ember_Breath_Charge_05
+  - first:
+      213: 2795151615643441620
+    second: DF_Ember_Breath_Charge_06
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: DF_Ember_Breath_Jet_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 124
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39752bc38bf911820800000000000000
+      internalID: 2887264449762318227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Ember_Breath_Jet_01
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 124
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d675eeb4160d93850800000000000000
+      internalID: 6357341465314482029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Ember_Breath_Jet_02
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 124
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5545e926148c47410800000000000000
+      internalID: 1474023161209967701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Ember_Breath_Jet_03
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 124
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f945ab97fd0bac270800000000000000
+      internalID: 8271618139485787295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Ember_Breath_Jet_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 93
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77c56c529ad8a9d40800000000000000
+      internalID: 5591937644956638327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Ember_Breath_Jet_05
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 93
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00c581b15344c7e10800000000000000
+      internalID: 2196705713128496128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Ember_Breath_Jet_06
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 93
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2c5248e01cd0a830800000000000000
+      internalID: 4080503227571919914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Ember_Breath_Jet_07
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 93
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1351213c2cf38c60800000000000000
+      internalID: 7819370644778341147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Ember_Breath_Jet_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 62
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcc5c26e29f00ec70800000000000000
+      internalID: 8998209179087559887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Ember_Breath_Jet_09
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 62
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36f5a2468cae7d140800000000000000
+      internalID: 4744518878852964195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Ember_Breath_Jet_10
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 62
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7855d1f71419c7a50800000000000000
+      internalID: 6520246071017166215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Ember_Breath_Jet_11
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 62
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd0590ce6e5a97770800000000000000
+      internalID: 8609094573916508380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Ember_Breath_Jet_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 31
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01f51dd028c26bd30800000000000000
+      internalID: 4446790619164139280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Ember_Breath_Charge_00
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 31
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf559834f2b4f3470800000000000000
+      internalID: 8376496498301031931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Ember_Breath_Charge_01
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 31
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4545ea71e5d7d1d70800000000000000
+      internalID: 9015499872143299668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Ember_Breath_Charge_02
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 31
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa95878f743a87350800000000000000
+      internalID: 6014736831859939759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Ember_Breath_Charge_03
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02c5c0c9700e1fd50800000000000000
+      internalID: 6769438038202014752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Ember_Breath_Charge_04
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 0
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fc5a6994e67b3150800000000000000
+      internalID: 5853402864896597239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Ember_Breath_Charge_05
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 0
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7de5282b14bb41760800000000000000
+      internalID: 7427767576282947287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Ember_Breath_Charge_06
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 0
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d959c7c59f5ac620800000000000000
+      internalID: 2795151615643441620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d0972d52eccc50b4b34af3c392305d1a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      DF_Ember_Breath_Jet_00: 2887264449762318227
+      DF_Ember_Breath_Jet_01: 6357341465314482029
+      DF_Ember_Breath_Jet_02: 1474023161209967701
+      DF_Ember_Breath_Jet_03: 8271618139485787295
+      DF_Ember_Breath_Jet_04: 5591937644956638327
+      DF_Ember_Breath_Jet_05: 2196705713128496128
+      DF_Ember_Breath_Jet_06: 4080503227571919914
+      DF_Ember_Breath_Jet_07: 7819370644778341147
+      DF_Ember_Breath_Jet_08: 8998209179087559887
+      DF_Ember_Breath_Jet_09: 4744518878852964195
+      DF_Ember_Breath_Jet_10: 6520246071017166215
+      DF_Ember_Breath_Jet_11: 8609094573916508380
+      DF_Ember_Breath_Jet_12: 4446790619164139280
+      DF_Ember_Breath_Charge_00: 8376496498301031931
+      DF_Ember_Breath_Charge_01: 9015499872143299668
+      DF_Ember_Breath_Charge_02: 6014736831859939759
+      DF_Ember_Breath_Charge_03: 6769438038202014752
+      DF_Ember_Breath_Charge_04: 5853402864896597239
+      DF_Ember_Breath_Charge_05: 7427767576282947287
+      DF_Ember_Breath_Charge_06: 2795151615643441620
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -5,6 +5,7 @@ using static WorldTime.WorldTimeConstants;
 namespace WorldTime
 {
     [DisallowMultipleComponent]
+    [DefaultExecutionOrder(200)]
     public sealed class DynamicFarGroundController : MonoBehaviour
     {
         [Serializable]
@@ -63,6 +64,7 @@ namespace WorldTime
         [SerializeField] private float pixelsPerUnit = 16f;
         [SerializeField] private float viewWidthPx = 320f;
         [SerializeField] private float viewHeightPx = 180f;
+        [SerializeField] private bool snapRootToPixelGrid = false;
 
         public float ViewHeightPx => viewHeightPx;
 
@@ -155,11 +157,15 @@ namespace WorldTime
             ResolveReferences();
             if (targetCamera == null) return;
 
-            // 1. 카메라 위치 추적 (1픽셀 스냅)
+            // 1. 카메라 위치 추적
             Vector3 camPos = targetCamera.transform.position;
-            float snappedX = Mathf.Round(camPos.x * pixelsPerUnit) / pixelsPerUnit;
-            float snappedY = Mathf.Round(camPos.y * pixelsPerUnit) / pixelsPerUnit;
-            transform.position = new Vector3(snappedX, snappedY, 0f);
+            float rootX = snapRootToPixelGrid
+                ? Mathf.Round(camPos.x * pixelsPerUnit) / pixelsPerUnit
+                : camPos.x;
+            float rootY = snapRootToPixelGrid
+                ? Mathf.Round(camPos.y * pixelsPerUnit) / pixelsPerUnit
+                : camPos.y;
+            transform.position = new Vector3(rootX, rootY, 0f);
 
             // 2. 실내/지하 방 가시성 페이드
             currentAlpha = Mathf.MoveTowards(currentAlpha, globalAlpha, fadeSpeed * Time.unscaledDeltaTime);
@@ -215,10 +221,11 @@ namespace WorldTime
                     : 1f;
                 cloudAccumulatedDriftPx[i] += dt * cl.autoDriftPxPerSec * speedMult;
 
-                // 맑은 낮 -> 폭풍 밤 적란운 상승 보간 (1px 스냅)
+                // 맑은 낮 -> 폭풍 밤 적란운 상승 보간
                 if (enableStormWeather && cl.clearDayDropPx > 0.01f)
                 {
-                    float dropPx = Mathf.Round((1f - stormFactor) * cl.clearDayDropPx);
+                    float rawDropPx = (1f - stormFactor) * cl.clearDayDropPx;
+                    float dropPx = snapRootToPixelGrid ? Mathf.Round(rawDropPx) : rawDropPx;
                     Vector3 lp = cl.renderer.transform.localPosition;
                     lp.y = cloudBaseLocalY[i] - (dropPx / pixelsPerUnit);
                     cl.renderer.transform.localPosition = lp;

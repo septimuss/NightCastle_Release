@@ -1,0 +1,637 @@
+fileFormatVersion: 2
+guid: 91d171e209ec53a898c3777438a01212
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5033998941142077851
+    second: DF_Tempest_Breath_Jet_00
+  - first:
+      213: 4025763486199864036
+    second: DF_Tempest_Breath_Jet_01
+  - first:
+      213: 1139002160378892583
+    second: DF_Tempest_Breath_Jet_02
+  - first:
+      213: 4027849360053456950
+    second: DF_Tempest_Breath_Jet_03
+  - first:
+      213: 1522883493931473314
+    second: DF_Tempest_Breath_Jet_04
+  - first:
+      213: 6290493475222607041
+    second: DF_Tempest_Breath_Jet_05
+  - first:
+      213: 5485938135187676395
+    second: DF_Tempest_Breath_Jet_06
+  - first:
+      213: 1917839003407766626
+    second: DF_Tempest_Breath_Jet_07
+  - first:
+      213: 850872979838030810
+    second: DF_Tempest_Breath_Jet_08
+  - first:
+      213: 9209842188123594235
+    second: DF_Tempest_Breath_Jet_09
+  - first:
+      213: 5216157575642174786
+    second: DF_Tempest_Breath_Jet_10
+  - first:
+      213: 3994866848743248427
+    second: DF_Tempest_Breath_Jet_11
+  - first:
+      213: 5003725182857599276
+    second: DF_Tempest_Breath_Jet_12
+  - first:
+      213: 7959256411196053177
+    second: DF_Tempest_Breath_Charge_00
+  - first:
+      213: 9005813266015082880
+    second: DF_Tempest_Breath_Charge_01
+  - first:
+      213: 2277300791128445353
+    second: DF_Tempest_Breath_Charge_02
+  - first:
+      213: 3055263268487059910
+    second: DF_Tempest_Breath_Charge_03
+  - first:
+      213: 5301952007972018599
+    second: DF_Tempest_Breath_Charge_04
+  - first:
+      213: 2965117322874869768
+    second: DF_Tempest_Breath_Charge_05
+  - first:
+      213: 933328743750588572
+    second: DF_Tempest_Breath_Charge_06
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: DF_Tempest_Breath_Jet_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 124
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b91577e9d5b5cd540800000000000000
+      internalID: 5033998941142077851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Tempest_Breath_Jet_01
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 124
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ea5ea0bf826ed730800000000000000
+      internalID: 4025763486199864036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Tempest_Breath_Jet_02
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 124
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72159cf1e6c8ecf00800000000000000
+      internalID: 1139002160378892583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Tempest_Breath_Jet_03
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 124
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63055ca07abc5e730800000000000000
+      internalID: 4027849360053456950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Tempest_Breath_Jet_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 93
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a9571a187e522510800000000000000
+      internalID: 1522883493931473314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Tempest_Breath_Jet_05
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 93
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c45e8cbc725c4750800000000000000
+      internalID: 6290493475222607041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Tempest_Breath_Jet_06
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 93
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bec51af0ba7f12c40800000000000000
+      internalID: 5485938135187676395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Tempest_Breath_Jet_07
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 93
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 264528699688d9a10800000000000000
+      internalID: 1917839003407766626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Tempest_Breath_Jet_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 62
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad359309778eecb00800000000000000
+      internalID: 850872979838030810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Tempest_Breath_Jet_09
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 62
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfd538c9caeefcf70800000000000000
+      internalID: 9209842188123594235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Tempest_Breath_Jet_10
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 62
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2455d9cbda3836840800000000000000
+      internalID: 5216157575642174786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Tempest_Breath_Jet_11
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 62
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b225354bb3e907730800000000000000
+      internalID: 3994866848743248427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Tempest_Breath_Jet_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 31
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2957edfa8dc07540800000000000000
+      internalID: 5003725182857599276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Tempest_Breath_Charge_00
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 31
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b657993985f47e60800000000000000
+      internalID: 7959256411196053177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Tempest_Breath_Charge_01
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 31
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 089545a53731bfc70800000000000000
+      internalID: 9005813266015082880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Tempest_Breath_Charge_02
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 31
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a15dedf0099a9f10800000000000000
+      internalID: 2277300791128445353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Tempest_Breath_Charge_03
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c9587551c9766a20800000000000000
+      internalID: 3055263268487059910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Tempest_Breath_Charge_04
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 0
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a95753a241549940800000000000000
+      internalID: 5301952007972018599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Tempest_Breath_Charge_05
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 0
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 808505bce76362920800000000000000
+      internalID: 2965117322874869768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Tempest_Breath_Charge_06
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 0
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c985ae52c89d3fc00800000000000000
+      internalID: 933328743750588572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 40612adedf5b5c12acb134dafb03fa43
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      DF_Tempest_Breath_Jet_00: 5033998941142077851
+      DF_Tempest_Breath_Jet_01: 4025763486199864036
+      DF_Tempest_Breath_Jet_02: 1139002160378892583
+      DF_Tempest_Breath_Jet_03: 4027849360053456950
+      DF_Tempest_Breath_Jet_04: 1522883493931473314
+      DF_Tempest_Breath_Jet_05: 6290493475222607041
+      DF_Tempest_Breath_Jet_06: 5485938135187676395
+      DF_Tempest_Breath_Jet_07: 1917839003407766626
+      DF_Tempest_Breath_Jet_08: 850872979838030810
+      DF_Tempest_Breath_Jet_09: 9209842188123594235
+      DF_Tempest_Breath_Jet_10: 5216157575642174786
+      DF_Tempest_Breath_Jet_11: 3994866848743248427
+      DF_Tempest_Breath_Jet_12: 5003725182857599276
+      DF_Tempest_Breath_Charge_00: 7959256411196053177
+      DF_Tempest_Breath_Charge_01: 9005813266015082880
+      DF_Tempest_Breath_Charge_02: 2277300791128445353
+      DF_Tempest_Breath_Charge_03: 3055263268487059910
+      DF_Tempest_Breath_Charge_04: 5301952007972018599
+      DF_Tempest_Breath_Charge_05: 2965117322874869768
+      DF_Tempest_Breath_Charge_06: 933328743750588572
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

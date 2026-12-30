@@ -12,6 +12,7 @@ Shader "NightCastle/URP2D/FarGroundCloudPaletteParallax"
         _HazeAmount ("Haze Blend", Range(0, 1)) = 0.15
         _OffsetU ("Horizontal UV Offset", Float) = 0
         _TexWidthPx ("Texture Width (px)", Float) = 320
+        _SnapPixels ("Snap UV To Pixel Grid (0=Smooth, 1=Snap)", Float) = 0
         _GlobalAlpha ("Global Alpha", Range(0, 1)) = 1
     }
 
@@ -60,6 +61,7 @@ Shader "NightCastle/URP2D/FarGroundCloudPaletteParallax"
                 float _HazeAmount;
                 float _OffsetU;
                 float _TexWidthPx;
+                float _SnapPixels;
                 float _GlobalAlpha;
             CBUFFER_END
 
@@ -73,9 +75,10 @@ Shader "NightCastle/URP2D/FarGroundCloudPaletteParallax"
 
             half4 frag(Varyings IN) : SV_Target
             {
-                // 1픽셀 단위로 UV 오프셋 스냅
-                float snappedOffset = round(_OffsetU * _TexWidthPx) / _TexWidthPx;
-                float2 uv = float2(frac(IN.uv.x + snappedOffset), IN.uv.y);
+                float uOffset = (_SnapPixels > 0.5)
+                    ? (round(_OffsetU * _TexWidthPx) / _TexWidthPx)
+                    : _OffsetU;
+                float2 uv = float2(frac(IN.uv.x + uOffset), IN.uv.y);
 
                 half4 idxSample = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv);
                 if (idxSample.a < 0.5) discard;

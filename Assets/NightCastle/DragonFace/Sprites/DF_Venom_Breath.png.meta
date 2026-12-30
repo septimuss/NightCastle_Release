@@ -1,0 +1,637 @@
+fileFormatVersion: 2
+guid: f74c38e0d8435309bb6a9edf930fe154
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7195681092204451677
+    second: DF_Venom_Breath_Jet_00
+  - first:
+      213: 6968051970028952567
+    second: DF_Venom_Breath_Jet_01
+  - first:
+      213: 5153526046230139365
+    second: DF_Venom_Breath_Jet_02
+  - first:
+      213: 370990309982296994
+    second: DF_Venom_Breath_Jet_03
+  - first:
+      213: 1642110909386084841
+    second: DF_Venom_Breath_Jet_04
+  - first:
+      213: 8721260312153644882
+    second: DF_Venom_Breath_Jet_05
+  - first:
+      213: 7746395003829375175
+    second: DF_Venom_Breath_Jet_06
+  - first:
+      213: 5688208681888471857
+    second: DF_Venom_Breath_Jet_07
+  - first:
+      213: 2047437689301128987
+    second: DF_Venom_Breath_Jet_08
+  - first:
+      213: 7434833625173545565
+    second: DF_Venom_Breath_Jet_09
+  - first:
+      213: 2933558246193061886
+    second: DF_Venom_Breath_Jet_10
+  - first:
+      213: 8402041487704547136
+    second: DF_Venom_Breath_Jet_11
+  - first:
+      213: 2514996660935285319
+    second: DF_Venom_Breath_Jet_12
+  - first:
+      213: 2799801354146109304
+    second: DF_Venom_Breath_Charge_00
+  - first:
+      213: 7802732320597562022
+    second: DF_Venom_Breath_Charge_01
+  - first:
+      213: 6650667869692842834
+    second: DF_Venom_Breath_Charge_02
+  - first:
+      213: 1722578192090224799
+    second: DF_Venom_Breath_Charge_03
+  - first:
+      213: 5831513337043048955
+    second: DF_Venom_Breath_Charge_04
+  - first:
+      213: 6000157165640045301
+    second: DF_Venom_Breath_Charge_05
+  - first:
+      213: 2649922485417303041
+    second: DF_Venom_Breath_Charge_06
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: DF_Venom_Breath_Jet_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 124
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5757d934d13cd360800000000000000
+      internalID: 7195681092204451677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Venom_Breath_Jet_01
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 124
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fb5902395e73b060800000000000000
+      internalID: 6968051970028952567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Venom_Breath_Jet_02
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 124
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e1554e62a0058740800000000000000
+      internalID: 5153526046230139365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Venom_Breath_Jet_03
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 124
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ab5b99a8b5062500800000000000000
+      internalID: 370990309982296994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Venom_Breath_Jet_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 93
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e150cbfb23f9c610800000000000000
+      internalID: 1642110909386084841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Venom_Breath_Jet_05
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 93
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25f51a3fb04280970800000000000000
+      internalID: 8721260312153644882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Venom_Breath_Jet_06
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 93
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c05c1db639b08b60800000000000000
+      internalID: 7746395003829375175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Venom_Breath_Jet_07
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 93
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13b5144a8a390fe40800000000000000
+      internalID: 5688208681888471857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Venom_Breath_Jet_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 62
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b175a8a0bb5f96c10800000000000000
+      internalID: 2047437689301128987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Venom_Breath_Jet_09
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 62
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5259986ac5dd2760800000000000000
+      internalID: 7434833625173545565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Venom_Breath_Jet_10
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 62
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eff5148aea716b820800000000000000
+      internalID: 2933558246193061886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Venom_Breath_Jet_11
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 62
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04f59b6973c0a9470800000000000000
+      internalID: 8402041487704547136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Venom_Breath_Jet_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 31
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74a575a532017e220800000000000000
+      internalID: 2514996660935285319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Venom_Breath_Charge_00
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 31
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87759836f74ead620800000000000000
+      internalID: 2799801354146109304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Venom_Breath_Charge_01
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 31
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a25da674bfd84c60800000000000000
+      internalID: 7802732320597562022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Venom_Breath_Charge_02
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 31
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2535524d03beb4c50800000000000000
+      internalID: 6650667869692842834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Venom_Breath_Charge_03
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f985f553db3d7e710800000000000000
+      internalID: 1722578192090224799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Venom_Breath_Charge_04
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 0
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf9576dbb72bde050800000000000000
+      internalID: 5831513337043048955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Venom_Breath_Charge_05
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 0
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f25d76e627d44350800000000000000
+      internalID: 6000157165640045301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DF_Venom_Breath_Charge_06
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 0
+        width: 86
+        height: 31
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10c5e99e57a66c420800000000000000
+      internalID: 2649922485417303041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fff6af1548095043b49eee406bb16a09
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      DF_Venom_Breath_Jet_00: 7195681092204451677
+      DF_Venom_Breath_Jet_01: 6968051970028952567
+      DF_Venom_Breath_Jet_02: 5153526046230139365
+      DF_Venom_Breath_Jet_03: 370990309982296994
+      DF_Venom_Breath_Jet_04: 1642110909386084841
+      DF_Venom_Breath_Jet_05: 8721260312153644882
+      DF_Venom_Breath_Jet_06: 7746395003829375175
+      DF_Venom_Breath_Jet_07: 5688208681888471857
+      DF_Venom_Breath_Jet_08: 2047437689301128987
+      DF_Venom_Breath_Jet_09: 7434833625173545565
+      DF_Venom_Breath_Jet_10: 2933558246193061886
+      DF_Venom_Breath_Jet_11: 8402041487704547136
+      DF_Venom_Breath_Jet_12: 2514996660935285319
+      DF_Venom_Breath_Charge_00: 2799801354146109304
+      DF_Venom_Breath_Charge_01: 7802732320597562022
+      DF_Venom_Breath_Charge_02: 6650667869692842834
+      DF_Venom_Breath_Charge_03: 1722578192090224799
+      DF_Venom_Breath_Charge_04: 5831513337043048955
+      DF_Venom_Breath_Charge_05: 6000157165640045301
+      DF_Venom_Breath_Charge_06: 2649922485417303041
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
