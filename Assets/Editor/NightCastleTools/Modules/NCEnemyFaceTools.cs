@@ -71,6 +71,7 @@ namespace NightCastle.EditorTools
                 plan.Apply(install.Value);
                 Debug.Log("[NC Enemy] " + name + (install.Value ? " 설치 기록 완료 · " + Backup(name) : " 원본 복원 기록 완료"));
             }
+            catch (OperationCanceledException ex) { Debug.Log("[NC Enemy] " + ex.Message); }
             catch (Exception e)
             {
                 Debug.LogException(e);
@@ -239,8 +240,13 @@ namespace NightCastle.EditorTools
                             if (!zip.ContainsKey(asset)) folders.Add(asset);
                         }
                     }
-                    if (Active) Require(local != null && Hash(path, local) == Hash(path, incomingBytes),
-                        "설치본 누락 또는 로컬 변경 발견 · " + path);
+                    if (Active && (local == null || Hash(path, local) != Hash(path, incomingBytes)))
+                    {
+                        Require(!Legacy && saved && local != null && path.EndsWith(".png", StringComparison.Ordinal),
+                            "설치본 누락 또는 로컬 변경 발견 · " + path);
+                        NCManualPng.Validate(path, local, incomingBytes);
+                        Debug.Log("[NC Enemy] 수동 편집 유지 · " + path);
+                    }
                 }
                 Require(original.Count == (name == D ? 11 : 6) && (!saved || restore.Count == original.Count),
                     "복원본 파일 수 확인 필요 · " + name);
@@ -268,6 +274,8 @@ namespace NightCastle.EditorTools
                 foreach (string path in oldMenu) writes.Add(path, null);
                 if (!install && File.Exists(restore)) writes.Add(restore, null);
 
+                if (install && !Active) NCManualPng.Offer(name, writes, incoming);
+                if (!install) NCManualPng.Archive(name, before, incoming);
                 foreach (var change in writes)
                 {
                     var previous = before[change.Key];
@@ -345,3 +353,4 @@ namespace NightCastle.EditorTools
         }
     }
 }
+

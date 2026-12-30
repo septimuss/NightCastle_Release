@@ -358,7 +358,20 @@ namespace NightCastle.EditorTools
                 }
                 if(File.Exists(dest))
                 {
-                    if(!SamePayload(dest,File.ReadAllBytes(dest),file.Value))
+                    var existing=File.ReadAllBytes(dest);
+                    if(dest.StartsWith(Art,StringComparison.Ordinal) && dest.EndsWith(".png",StringComparison.Ordinal)
+                       && !existing.SequenceEqual(file.Value))
+                    {
+                        string meta=dest+".meta";
+                        if(!File.Exists(meta) || !files.TryGetValue(meta,out var expectedMeta) ||
+                            !SamePayload(meta,File.ReadAllBytes(meta),expectedMeta))
+                            throw new InvalidOperationException("PNG의 기존 메타데이터 확인 필요 · "+dest);
+                        NCManualPng.Validate(dest,existing,file.Value);
+                        ValidateSheet(Sheets.Single(s=>Art+s.name+".png"==dest));
+                        Debug.Log(Label+"수동 편집 유지 · "+dest);
+                        continue;
+                    }
+                    if(!SamePayload(dest,existing,file.Value))
                         throw new InvalidOperationException("로컬 변경을 보존하기 위해 중단했습니다.\n"+dest);
                 }
                 else plan.Add(new Edit(dest,null,file.Value));
@@ -466,6 +479,17 @@ namespace NightCastle.EditorTools
         };
         static readonly string[] SheetNames=Sheets.Select(s=>s.name).ToArray();
 
+        static void ValidateSheet(Sheet s)
+        {
+            var t=s.Load();
+            string path=Art+s.name+".png";
+            var i=AssetImporter.GetAtPath(path) as TextureImporter;
+            if(!t || !i || t.width!=s.cell*s.columns || t.height!=s.cell*((s.count+s.columns-1)/s.columns)
+                || i.mipmapEnabled || i.filterMode!=FilterMode.Point || i.npotScale!=TextureImporterNPOTScale.None
+                || i.textureCompression!=TextureImporterCompression.Uncompressed || !i.DoesSourceTextureHaveAlpha())
+                throw new InvalidOperationException("시트 크기, 투명도, Point, 압축, NPOT 확인 · "+path);
+        }
+
         public static void ValidateInstalled()
         {
             CheckProject();
@@ -480,16 +504,7 @@ namespace NightCastle.EditorTools
             foreach(string n in new[]{"NCCommonArt","NCCommonBurst","NCGate","NCGateReveal","NCSoulLight","NCSoulAbsorb","NCCommonProbe"})
                 if(typeof(FXController).Assembly.GetType("NightCastle.CommonVFX."+n)==null)
                     throw new InvalidOperationException("런타임 스크립트 컴파일 확인 · "+n);
-            foreach(var s in Sheets)
-            {
-                var t=s.Load();
-                string path=Art+s.name+".png";
-                var i=AssetImporter.GetAtPath(path) as TextureImporter;
-                if(!t || !i || t.width!=s.cell*s.columns || t.height!=s.cell*((s.count+s.columns-1)/s.columns)
-                    || i.mipmapEnabled || i.filterMode!=FilterMode.Point || i.npotScale!=TextureImporterNPOTScale.None
-                    || i.textureCompression!=TextureImporterCompression.Uncompressed || !i.DoesSourceTextureHaveAlpha())
-                    throw new InvalidOperationException("시트 크기, 투명도, Point, 압축, NPOT 확인 · "+path);
-            }
+            foreach(var s in Sheets) ValidateSheet(s);
             var sh=AssetDatabase.LoadAssetAtPath<Shader>(Art+"Pixel.shader");
             if(!sh || ShaderUtil.ShaderHasError(sh) || (!Application.isBatchMode && !sh.isSupported))
                 throw new InvalidOperationException("Pixel.shader의 Console 컴파일 결과 및 URP 설정을 확인하세요.");
@@ -555,3 +570,4 @@ namespace NightCastle.EditorTools
         }
     }
 }
+

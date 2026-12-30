@@ -62,6 +62,7 @@ namespace NightCastle.EditorTools
         readonly Dictionary<string, byte[]> payload = new Dictionary<string, byte[]>();
         readonly Dictionary<string, byte[]> before = new Dictionary<string, byte[]>();
         internal readonly bool Installed, HasAtlas;
+        const string TagArt = "[NC Tools] 수동 편집 유지 · ";
 
         internal static void Require(bool ok, string error)
         {
@@ -119,8 +120,15 @@ namespace NightCastle.EditorTools
             }
             CheckMetas();
             foreach (var path in Paths) before.Add(path, Read(path, path == Atlas || path == Atlas + ".meta"));
-            Installed = Same(before[Sheet], payload["base.png"]);
-            Require(Installed || Same(before[Sheet], payload["original.png"]), "수동 편집 또는 다른 버전 · " + Sheet);
+            // Read installation state from the tile definitions, even if the PNG was re-painted.
+            Installed = Canon(before[PathFor(Flat[0])]) == Canon(payload["manual_" + Flat[0] + ".asset"]);
+            if (!Installed)
+                Require(Same(before[Sheet], payload["original.png"]), "설치 전 원본 변경 · " + Sheet);
+            else if (!Same(before[Sheet], payload["base.png"]))
+            {
+                NCManualPng.Validate(Sheet, before[Sheet], payload["base.png"]);
+                Debug.Log(TagArt + Sheet);
+            }
             Require(Canon(before[Rule]) == Canon(payload[Installed ? "v1.asset" : "original.asset"]),
                 "규칙이 수정되었거나 설치 상태가 다릅니다 · " + Rule);
             foreach (int i in Flat)
@@ -133,7 +141,11 @@ namespace NightCastle.EditorTools
             Require(!Installed || HasAtlas, "설치한 변형 시트를 찾을 수 없습니다 · " + Atlas);
             if (HasAtlas)
             {
-                Require(Same(before[Atlas], payload["atlas.png"]), "변형 시트 충돌 · " + Atlas);
+                if (!Same(before[Atlas], payload["atlas.png"]))
+                {
+                    NCManualPng.Validate(Atlas, before[Atlas], payload["atlas.png"]);
+                    Debug.Log(TagArt + Atlas);
+                }
                 Require(before[Atlas + ".meta"] != null && Canon(before[Atlas + ".meta"]) == Canon(payload["atlas.png.meta"]),
                     "변형 시트 메타데이터 충돌 · " + Atlas + ".meta");
             }
@@ -189,6 +201,9 @@ namespace NightCastle.EditorTools
                 string p = PathFor(i);
                 after[p] = LocalText(payload[(install ? "manual_" : "tile_") + i + ".asset"], before[p]);
             }
+            var art = new Dictionary<string, byte[]> { [Sheet] = payload["base.png"], [Atlas] = payload["atlas.png"] };
+            if (install) NCManualPng.Offer("Stage1Ground", after, art);
+            else NCManualPng.Archive("Stage1Ground", before, art);
             CheckMetas();
             foreach (string path in Paths)
             {
@@ -258,7 +273,7 @@ namespace NightCastle.EditorTools
             "지면 시트, RuleTile, 일반 타일 13종을 백업하고 128종의 변형을 적용합니다. 씬과 경사 판정은 유지합니다.", 310)]
         static void Install() => Change(true);
         [NCCommand("scene.stage1.ground.restore", Module, "Stage 1 지면 해제 · 원본 복원", NCTab.Maintenance, NCAction.Remove,
-            "지면 시트, RuleTile과 일반 타일 13종을 복원합니다. 외부에서 참조하는 변형 시트는 보존합니다.", 311)]
+            "지면 시트, RuleTile과 일반 타일 13종을 복원합니다. 편집한 PNG는 Tools/NCManualArt에 보관합니다. 외부 참조 시트는 유지합니다.", 311)]
         static void Restore() => Change(false);
         [NCCommand("scene.stage1.ground.test", Module, "Stage 1 지면 · 열린 맵 검사", NCTab.Test, NCAction.Check,
             "설치된 변형의 물리 윤곽을 대조하고 열린 씬의 지면만 갱신해 규칙·일반·경사 셀과 변형 수를 표시합니다.",
@@ -469,6 +484,7 @@ namespace NightCastle.EditorTools
             string dir;
             AssetDatabase.DisallowAutoRefresh();
             try { dir = data.Apply(install, keep, Reimport); }
+            catch (OperationCanceledException ex) { Debug.Log(Tag + ex.Message); return; }
             finally { AssetDatabase.AllowAutoRefresh(); }
             Debug.Log(Tag + (install ? "설치 및 연결 검증 완료" : "지면 원본 복원 및 검증 완료") + " · 백업 " + dir);
             // Do not roll back verified files because an optional view refresh failed.
@@ -559,3 +575,4 @@ namespace NightCastle.EditorTools
         }
     }
 }
+

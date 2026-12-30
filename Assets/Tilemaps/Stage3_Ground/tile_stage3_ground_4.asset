@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
+  m_Script: {fileID: 11500000, guid: 52f942ca9511f354a8efbf325740f4ab, type: 3}
   m_Name: tile_stage3_ground_4
   m_EditorClassIdentifier: 
   m_Sprite: {fileID: -1227044989, guid: 2af2479cdfd6a8345a4a84db13131a8b, type: 3}
@@ -34,3 +34,28 @@ MonoBehaviour:
   m_InstancedGameObject: {fileID: 0}
   m_Flags: 1
   m_ColliderType: 1
+  Sprites:
+  - Sprite: {fileID: 1830300033, guid: b46e5d8becf0543a94c77f58bfa83d3f, type: 3}
+    Weight: 1
+  - Sprite: {fileID: 1830300034, guid: b46e5d8becf0543a94c77f58bfa83d3f, type: 3}
+    Weight: 1
+  - Sprite: {fileID: 1830300035, guid: b46e5d8becf0543a94c77f58bfa83d3f, type: 3}
+    Weight: 1
+  - Sprite: {fileID: 1830300036, guid: b46e5d8becf0543a94c77f58bfa83d3f, type: 3}
+    Weight: 1
+  - Sprite: {fileID: 1830300037, guid: b46e5d8becf0543a94c77f58bfa83d3f, type: 3}
+    Weight: 1
+  - Sprite: {fileID: 1830300038, guid: b46e5d8becf0543a94c77f58bfa83d3f, type: 3}
+    Weight: 1
+  - Sprite: {fileID: 1830300039, guid: b46e5d8becf0543a94c77f58bfa83d3f, type: 3}
+    Weight: 1
+  - Sprite: {fileID: 1830300040, guid: b46e5d8becf0543a94c77f58bfa83d3f, type: 3}
+    Weight: 1
+  - Sprite: {fileID: 1830300041, guid: b46e5d8becf0543a94c77f58bfa83d3f, type: 3}
+    Weight: 1
+  - Sprite: {fileID: 1830300042, guid: b46e5d8becf0543a94c77f58bfa83d3f, type: 3}
+    Weight: 1
+  - Sprite: {fileID: 1830300043, guid: b46e5d8becf0543a94c77f58bfa83d3f, type: 3}
+    Weight: 1
+  - Sprite: {fileID: 1830300044, guid: b46e5d8becf0543a94c77f58bfa83d3f, type: 3}
+    Weight: 1
