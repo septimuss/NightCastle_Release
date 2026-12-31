@@ -56,6 +56,8 @@ public class EnemyController : PoolAble
     private readonly DeathVisualSnapshot deathPose = new();
     private int deathGeneration;
     public int SpawnGeneration => deathGeneration;
+    internal bool NCZLethal { get; private set; }
+    internal Sprite NCZLastSprite => deathPose.parts.Count == 0 ? null : deathPose.parts[0].sprite;
 
     private void OnDisable()
     {
@@ -194,6 +196,7 @@ public class EnemyController : PoolAble
         deathGeneration++;
         disableDropOnDeath = false;
         DeathResult = null;
+        NCZLethal = false;
         deathPose.Bind(activeSprite);
         UnityEngine.Rendering.RenderPipelineManager.beginCameraRendering += CachePose;
         lastPosition = transform.position;
@@ -261,6 +264,7 @@ public class EnemyController : PoolAble
             return;
         } // 중복 호출 방어
         isDead = true;
+        NCZLethal = lethal;
         DeathResult = new DeathCompletion();
         if (DeathCompletion.Trace) DeathResult.Log($"{name} gen={deathGeneration} lethal={lethal} hp={statsManager.stats.currentHp} fx={deathFX} drop={drop} disabled={disableDropOnDeath} boss={isBoss}");
         if (!lethal && DeathCompletion.Trace) DeathResult.Log(System.Environment.StackTrace);

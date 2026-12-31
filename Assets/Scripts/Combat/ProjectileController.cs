@@ -117,6 +117,7 @@ public class ProjectileController : PoolAble
     public BibleSource bibleSource;
     public BibleAttack bibleAttack;
     internal bool FromTrap, SeesGrace;
+    [System.NonSerialized] internal NCZombieShot NCZLease;
     internal bool IsBlast;
     private Vector2 lastCenter;
     private SanctuaryZone pendingTouch;
@@ -857,6 +858,9 @@ public class ProjectileController : PoolAble
             (Attack == BibleAttack.Area || Attack == BibleAttack.Laser) && SanctuaryZone.Guard(collision)) return;
         if (collision.TryGetComponent(out StatsManager _statsManager))
         {
+            var lease = NCZLease;
+            if (lease && lease.HasHit(_statsManager)) return;
+            int leaseTicket = lease ? lease.Ticket : 0;
             int damage;
             if (_statsManager.IgnoreHit)
             {
@@ -883,6 +887,7 @@ public class ProjectileController : PoolAble
 
             if (_statsManager.TryEnterDamageGate(damage, moveDir, addForcePowerX, addForcePowerY, magic, 0))
             {
+                if (lease) lease.Record(_statsManager, leaseTicket);
                 // 실제로 1회 통과한 경우만 후속 처리
                 if (!areaDamage && !string.IsNullOrEmpty(chainProjectile)) ChainProjectile();
                 if (onHitCleanUp)

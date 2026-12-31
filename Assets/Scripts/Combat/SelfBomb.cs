@@ -51,6 +51,8 @@ public class SelfBomb : MonoBehaviour
         hasFired = true;
 
         Vector3 pos = bombPos != null ? bombPos.position : transform.position;
+        if (selfbombName == "Projectile_Zombie_Bomb" && transform.parent &&
+            NCZombieShot.TryBurst(enemyController, transform.parent.gameObject, selfbombName, pos)) return;
         enemyController.enemyCombat.SinglePositionAttack(0, selfbombName, enemyController.transform.localScale.x, pos);
 
         // 여기서 언구독할 필요는 없음 (OnDisable/OnDestroy에서 정리)

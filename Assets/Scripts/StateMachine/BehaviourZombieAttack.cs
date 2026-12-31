@@ -1,50 +1,81 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class BehaviourZombieAttack : StateMachineBehaviour
 {
     [SerializeField] private float delayTime;
     private EnemyCombat combat;
-    private float timer;
-    private float dir;
-    override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
+    private EnemyController owner;
+    private NCZombieShot breath;
+    private SpriteRenderer charge;
+    private int form, generation, ticket;
+    private float direction;
+    private bool fired;
+
+    public override void OnStateEnter(Animator animator, AnimatorStateInfo state, int layer)
     {
-        if (combat == null)
-        {
-            animator.TryGetComponent(out combat);
-        }
-        timer = delayTime;
-        dir = animator.transform.parent.localScale.x;
+        HideCharge();
+        owner = animator.GetComponentInParent<EnemyController>();
+        combat = animator.GetComponent<EnemyCombat>();
+        generation = owner ? owner.SpawnGeneration : -1;
+        direction = owner ? owner.transform.localScale.x : 1f;
+        form = NCZombieShot.Variant(owner);
+        fired = false;
+        breath = null;
     }
 
-    override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
+    public override void OnStateUpdate(Animator animator, AnimatorStateInfo state, int layer)
     {
-        if(timer < 0f)
+        if (fired || !combat || !owner || owner.SpawnGeneration != generation ||
+            owner.activeSprite != animator.gameObject) return;
+        float frame = state.normalizedTime * (form == 3 ? 78f : form == 2 ? 81f : 91f);
+        float onset = form == 3 ? 54f : Mathf.Round(delayTime * 60f);
+        if (frame + .001f < onset)
         {
-            combat.RangeAttack(0, 0, dir, 0f, 0f);
-            timer = 3f;
+            int k = Mathf.FloorToInt(frame - onset + 17.001f);
+            if (form >= 0 && k >= 0) ShowCharge(animator, Mathf.Min(16, k));
+            return;
         }
-        else
-        {
-            timer -= Time.deltaTime;
-        }
-
+        fired = true;
+        HideCharge();
+        if (form < 0) combat.RangeAttack(0, 0, direction, 0f, 0f);
+        else combat.RangeAttack(0, 0, direction, 0f, 0f, OnShot);
     }
-    override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
+
+    private void OnShot(ProjectileController projectile)
     {
-
+        var shot = NCZombieShot.Bind(projectile, owner, form, -1);
+        if (form == 3 && shot)
+        {
+            breath = shot;
+            ticket = shot.Ticket;
+        }
     }
 
-    // OnStateMove is called right after Animator.OnAnimatorMove()
-    //override public void OnStateMove(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
-    //{
-    //    // Implement code that processes and affects root motion
-    //}
+    private void ShowCharge(Animator animator, int k)
+    {
+        if (!charge)
+        {
+            var body = animator.GetComponent<SpriteRenderer>();
+            if (!body) return;
+            var child = new GameObject("NCZombieCharge");
+            child.layer = animator.gameObject.layer;
+            child.transform.SetParent(animator.transform, false);
+            child.transform.localPosition = new Vector3(.5f, .75f, 0f);
+            charge = child.AddComponent<SpriteRenderer>();
+            charge.sharedMaterial = body.sharedMaterial;
+            charge.sortingLayerID = body.sortingLayerID;
+            charge.sortingOrder = body.sortingOrder + 1;
+            child.AddComponent<NCZombieCharge>();
+        }
+        charge.sprite = NCZombieShot.Frame(form * 447 + 430 + k, 20, 19);
+    }
 
-    // OnStateIK is called right after Animator.OnAnimatorIK()
-    //override public void OnStateIK(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
-    //{
-    //    // Implement code that sets up animation IK (inverse kinematics)
-    //}
+    private void HideCharge() { if (charge) charge.sprite = null; }
+
+    public override void OnStateExit(Animator animator, AnimatorStateInfo state, int layer)
+    {
+        HideCharge();
+        if (breath && state.normalizedTime < .999f) breath.Cancel(ticket);
+        breath = null;
+    }
 }
