@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
+  m_Script: {fileID: 11500000, guid: 8a8480918ff8552787f253af90872727, type: 3}
   m_Name: tile_stage5_ground_2
   m_EditorClassIdentifier: 
   m_Sprite: {fileID: 1398348467, guid: 12e00117f56e06d439942be0226e44f4, type: 3}
@@ -34,3 +34,11 @@ MonoBehaviour:
   m_InstancedGameObject: {fileID: 0}
   m_Flags: 1
   m_ColliderType: 1
+  slot: 2
+  variants:
+  - {fileID: 1850500031, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500032, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500033, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500034, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500035, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500036, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}

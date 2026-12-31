@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
+  m_Script: {fileID: 11500000, guid: 8a8480918ff8552787f253af90872727, type: 3}
   m_Name: tile_stage5_ground_1
   m_EditorClassIdentifier: 
   m_Sprite: {fileID: 1779308013, guid: 12e00117f56e06d439942be0226e44f4, type: 3}
@@ -34,3 +34,29 @@ MonoBehaviour:
   m_InstancedGameObject: {fileID: 0}
   m_Flags: 1
   m_ColliderType: 1
+  slot: 1
+  variants:
+  - {fileID: 1850500007, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500008, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500009, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500010, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500011, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500012, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500013, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500014, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500015, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500016, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500017, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500018, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500019, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500020, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500021, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500022, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500023, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500024, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500025, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500026, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500027, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500028, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500029, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500030, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}

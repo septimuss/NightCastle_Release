@@ -1,0 +1,520 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff0ee7f11a355402849d722590a550e6, type: 3}
+  m_Name: NC_DashAfterimages
+  m_EditorClassIdentifier:
+  sharedMaterial: {fileID: 2100000, guid: 282e84b8fb32599aaf1c2b7d935d516f, type: 2}
+  styles:
+  - name: Enoch
+    useAfterimages: 1
+    legacyMaterial: {fileID: 2100000, guid: 4a2f5a51282a4594fbe98f3c9c74581f, type: 2}
+    spacingPixels: 6
+    lifetime: 0.16
+    maxCount: 4
+    sortingOffset: -1
+    includeWeapons: 1
+    silhouette: 1
+    startColor: {r: 1.0, g: 1.0, b: 1.0, a: 1}
+    middleColor: {r: 0.772549, g: 0.909804, b: 1.0, a: 1}
+    endColor: {r: 0.270588, g: 0.419608, b: 0.780392, a: 1}
+    opacity:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.72
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.5
+        value: 0.3672
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    emission:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1.4
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.5
+        value: 0.336
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    dissolveStart: 1
+    blockSize: 1
+    directional: 0.45
+    innerOutline: 0
+    outlineColor: {r: 1.0, g: 0.831373, b: 0.466667, a: 1}
+    fill: 1
+  - name: ElfArcher
+    useAfterimages: 1
+    legacyMaterial: {fileID: 2100000, guid: 02678c22ed3182142b5de069c43b66f6, type: 2}
+    spacingPixels: 5
+    lifetime: 0.13
+    maxCount: 3
+    sortingOffset: -1
+    includeWeapons: 1
+    silhouette: 0.21
+    startColor: {r: 1.0, g: 1.0, b: 1.0, a: 1}
+    middleColor: {r: 0.847059, g: 1.0, b: 0.882353, a: 1}
+    endColor: {r: 0.439216, g: 0.776471, b: 0.576471, a: 1}
+    opacity:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.63
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.5
+        value: 0.3213
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    emission:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.18
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.5
+        value: 0.0432
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    dissolveStart: 1
+    blockSize: 1
+    directional: 0.45
+    innerOutline: 0
+    outlineColor: {r: 1.0, g: 0.831373, b: 0.466667, a: 1}
+    fill: 1
+  - name: Wizard
+    useAfterimages: 0
+    legacyMaterial: {fileID: 2100000, guid: 64bdc1079ebdfc2448240a973faa900f, type: 2}
+    spacingPixels: 5
+    lifetime: 0.22
+    maxCount: 5
+    sortingOffset: -1
+    includeWeapons: 1
+    silhouette: 0.9
+    startColor: {r: 1.0, g: 1.0, b: 1.0, a: 1}
+    middleColor: {r: 0.768627, g: 0.541176, b: 1.0, a: 1}
+    endColor: {r: 0.384314, g: 0.207843, b: 0.901961, a: 1}
+    opacity:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.67
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.5
+        value: 0.3417
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    emission:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 2.8
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.5
+        value: 0.672
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    dissolveStart: 0.48
+    blockSize: 1
+    directional: 0.45
+    innerOutline: 0
+    outlineColor: {r: 1.0, g: 0.831373, b: 0.466667, a: 1}
+    fill: 1
+  - name: Saber
+    useAfterimages: 0
+    legacyMaterial: {fileID: 2100000, guid: 9c2e90e2f46dbbf418fb08e86c59c2be, type: 2}
+    spacingPixels: 7
+    lifetime: 0.18
+    maxCount: 5
+    sortingOffset: -1
+    includeWeapons: 1
+    silhouette: 0.94
+    startColor: {r: 1.0, g: 1.0, b: 1.0, a: 1}
+    middleColor: {r: 1.0, g: 0.32549, b: 0.423529, a: 1}
+    endColor: {r: 0.67451, g: 0.105882, b: 0.286275, a: 1}
+    opacity:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.66
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.5
+        value: 0.3366
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    emission:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1.4
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.5
+        value: 0.336
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    dissolveStart: 1
+    blockSize: 1
+    directional: 0.45
+    innerOutline: 0
+    outlineColor: {r: 1.0, g: 0.831373, b: 0.466667, a: 1}
+    fill: 1
+  - name: Eligos
+    useAfterimages: 0
+    legacyMaterial: {fileID: 2100000, guid: cc2a6f763d0bcbc4ea91bf32fe3def62, type: 2}
+    spacingPixels: 8
+    lifetime: 0.22
+    maxCount: 5
+    sortingOffset: -1
+    includeWeapons: 1
+    silhouette: 0.96
+    startColor: {r: 1.0, g: 1.0, b: 1.0, a: 1}
+    middleColor: {r: 1.0, g: 0.831373, b: 0.466667, a: 1}
+    endColor: {r: 0.941176, g: 0.501961, b: 0.168627, a: 1}
+    opacity:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.61
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.5
+        value: 0.3111
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    emission:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 2.8
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.5
+        value: 0.672
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    dissolveStart: 1
+    blockSize: 1
+    directional: 0.45
+    innerOutline: 0
+    outlineColor: {r: 1.0, g: 0.831373, b: 0.466667, a: 1}
+    fill: 1
+  - name: Angel
+    useAfterimages: 0
+    legacyMaterial: {fileID: 2100000, guid: abfd766717b05c543ac5b735710a581c, type: 2}
+    spacingPixels: 7
+    lifetime: 0.25
+    maxCount: 6
+    sortingOffset: -1
+    includeWeapons: 1
+    silhouette: 1
+    startColor: {r: 1.0, g: 1.0, b: 1.0, a: 1}
+    middleColor: {r: 1.0, g: 0.952941, b: 0.737255, a: 1}
+    endColor: {r: 1.0, g: 0.756863, b: 0.384314, a: 1}
+    opacity:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.68
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.5
+        value: 0.3468
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    emission:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 3.5
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.5
+        value: 0.84
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    dissolveStart: 1
+    blockSize: 1
+    directional: 0.45
+    innerOutline: 1
+    outlineColor: {r: 1.0, g: 0.831373, b: 0.466667, a: 1}
+    fill: 0.35

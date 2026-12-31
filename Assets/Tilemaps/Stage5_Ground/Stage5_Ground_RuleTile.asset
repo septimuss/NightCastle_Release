@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d1514134bc4fbd41bb739b1b9a49231, type: 3}
+  m_Script: {fileID: 11500000, guid: 35044f57c95d5ad5a2574cc4c384c4a2, type: 3}
   m_Name: Stage5_Ground_RuleTile
   m_EditorClassIdentifier: 
   m_DefaultSprite: {fileID: -1838133570238101274, guid: 12e00117f56e06d439942be0226e44f4,
@@ -247,3 +247,19 @@ MonoBehaviour:
     - {x: 1, y: 0, z: 0}
     - {x: -1, y: -1, z: 0}
     m_RuleTransform: 0
+  sourceTiles:
+  - {fileID: 11400000, guid: f7f1c6b1a3529ca44af9d20227c6a766, type: 2}
+  - {fileID: 11400000, guid: 91f740f214d1cab4cb3d20b4a648c632, type: 2}
+  - {fileID: 11400000, guid: 0de538acd9da14e44a8a2caba57a814e, type: 2}
+  - {fileID: 11400000, guid: f33f6f1fcd6a37f4894ef9af12744684, type: 2}
+  - {fileID: 11400000, guid: 2a8467a9fa1988f47843726efe9e8124, type: 2}
+  - {fileID: 11400000, guid: 4825207c8748ac54ab44092602783af6, type: 2}
+  - {fileID: 11400000, guid: c643eea1691d49b4282f14a2759e3377, type: 2}
+  - {fileID: 11400000, guid: 4d0ee2081264d6d46879a42ec2de840c, type: 2}
+  - {fileID: 11400000, guid: 619e399174759654ea72424e72f827e1, type: 2}
+  - {fileID: 11400000, guid: 5dcf25cbac81dc5459a345133937cab4, type: 2}
+  - {fileID: 11400000, guid: 268cce2a28dbbf843983b75f81491982, type: 2}
+  - {fileID: 11400000, guid: 8d8db948864b8d542a410809eea4f512, type: 2}
+  - {fileID: 11400000, guid: 4323a6d4422b92346ac1e65c04b9ba0d, type: 2}
+  - {fileID: 11400000, guid: aba5b697eb363704893f3971c57b48e7, type: 2}
+  - {fileID: 11400000, guid: 6ac3f298b9911fa479045f2d50c30557, type: 2}

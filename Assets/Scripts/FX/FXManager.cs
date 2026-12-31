@@ -30,6 +30,7 @@ public class FXManager : MonoBehaviour
     }
     public void Init()
     {
+        if (afterimage) afterimage.ClearNow();
         if (spriteRenderer == null)
         {
             if (TryGetComponent(out SpriteRenderer _sprite))
@@ -247,16 +248,31 @@ public class FXManager : MonoBehaviour
         }
     }
 
+    private NightCastle.Afterimages.NCAfterimageEmitter afterimage;
     public void DashFX(bool _active, float _dir)
     {
-        if(_dir != 0)
+        if (!_active)
         {
-            dashFXParticle.transform.localScale = new Vector2(_dir, dashFXParticle.transform.localScale.y);
+            if (afterimage) afterimage.StopTrail();
         }
-        if(dashFXParticle != null)
+        else if (NightCastle.Afterimages.NCAfterimageEmitter.StartTrail(this, ref afterimage))
         {
-            dashFXParticle.gameObject.SetActive(_active);
+            // This particle is dedicated to the legacy silhouette. Dust and smoke are independent.
+            if (dashFXParticle && dashFXParticle.gameObject != gameObject &&
+                !transform.IsChildOf(dashFXParticle.transform) && dashFXParticle.gameObject.activeSelf)
+                dashFXParticle.gameObject.SetActive(false);
+            return;
         }
+
+        if (!dashFXParticle || dashFXParticle.gameObject == gameObject ||
+            transform.IsChildOf(dashFXParticle.transform)) return;
+        if (_dir != 0f)
+        {
+            var scale = dashFXParticle.transform.localScale;
+            scale.x = _dir;
+            dashFXParticle.transform.localScale = scale;
+        }
+        dashFXParticle.gameObject.SetActive(_active);
     }
     public void CreateDust()
     {
@@ -302,6 +318,7 @@ public class FXManager : MonoBehaviour
     /// </summary>
     public virtual void Clear()
     {
+        if (afterimage) afterimage.ClearNow();
         if (_spawnedFX.Count == 0) return;
 
         var buffer = new List<GameObject>(_spawnedFX);

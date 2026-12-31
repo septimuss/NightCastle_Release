@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
+  m_Script: {fileID: 11500000, guid: 8a8480918ff8552787f253af90872727, type: 3}
   m_Name: tile_stage5_ground_4
   m_EditorClassIdentifier: 
   m_Sprite: {fileID: -1407990210, guid: 12e00117f56e06d439942be0226e44f4, type: 3}
@@ -34,3 +34,17 @@ MonoBehaviour:
   m_InstancedGameObject: {fileID: 0}
   m_Flags: 1
   m_ColliderType: 1
+  slot: 4
+  variants:
+  - {fileID: 1850500041, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500042, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500043, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500044, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500045, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500046, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500047, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500048, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500049, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500050, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500051, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
+  - {fileID: 1850500052, guid: 5456780f99225050b76d12e9092d1cbb, type: 3}
