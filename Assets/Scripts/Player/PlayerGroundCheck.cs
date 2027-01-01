@@ -29,6 +29,66 @@ public class PlayerGroundCheck : MonoBehaviour
     [Header("Platform ref (auto-bound at runtime)")]
     [SerializeField] public PlatformRef2D platformRef = new PlatformRef2D();
 
+    private readonly HashSet<Collider2D> dropThroughIgnoredColliders = new HashSet<Collider2D>();
+    private readonly RaycastHit2D[] boxCastBuffer = new RaycastHit2D[8];
+
+    public void AddDropThroughIgnoredCollider(Collider2D col)
+    {
+        if (col != null) dropThroughIgnoredColliders.Add(col);
+    }
+
+    public void RemoveDropThroughIgnoredCollider(Collider2D col)
+    {
+        if (!ReferenceEquals(col, null)) dropThroughIgnoredColliders.Remove(col);
+    }
+
+    public void ClearDropThroughIgnoredColliders()
+    {
+        dropThroughIgnoredColliders.Clear();
+    }
+
+    private RaycastHit2D BoxCastIgnoringDropThrough(
+        Vector2 origin,
+        Vector2 size,
+        float angle,
+        Vector2 direction,
+        float distance,
+        LayerMask layerMask)
+    {
+        if (dropThroughIgnoredColliders.Count == 0)
+        {
+            return Physics2D.BoxCast(origin, size, angle, direction, distance, layerMask);
+        }
+
+        ContactFilter2D filter = new ContactFilter2D
+        {
+            useLayerMask = true,
+            layerMask = layerMask,
+            useTriggers = Physics2D.queriesHitTriggers
+        };
+
+        int hitCount = Physics2D.BoxCast(origin, size, angle, direction, filter, boxCastBuffer, distance);
+        RaycastHit2D bestHit = default;
+        bool found = false;
+
+        for (int i = 0; i < hitCount; i++)
+        {
+            RaycastHit2D candidate = boxCastBuffer[i];
+            if (candidate.collider == null || dropThroughIgnoredColliders.Contains(candidate.collider))
+            {
+                continue;
+            }
+
+            if (!found || candidate.distance < bestHit.distance)
+            {
+                bestHit = candidate;
+                found = true;
+            }
+        }
+
+        return bestHit;
+    }
+
     private void Awake()
     {
         if (TryGetComponent(out Rigidbody2D _ridBody))
@@ -56,7 +116,7 @@ public class PlayerGroundCheck : MonoBehaviour
         Vector2 baseBox = boxSize;
         float baseCast = castDistance;
 
-        RaycastHit2D probeHit = Physics2D.BoxCast(
+        RaycastHit2D probeHit = BoxCastIgnoringDropThrough(
             transform.position, baseBox, 0f, -transform.up, baseCast, mask);
 
         bool platformUnderNow = (probeHit.collider != null) && probeHit.collider.CompareTag("Platform");
@@ -85,7 +145,7 @@ public class PlayerGroundCheck : MonoBehaviour
         }
 
         // --- C) 2차(최종) 캐스트: 보정된 값으로 실제 판정 ---
-        RaycastHit2D hit = Physics2D.BoxCast(
+        RaycastHit2D hit = BoxCastIgnoringDropThrough(
             transform.position, dynBoxSize, 0f, -transform.up, dynCast, mask);
 
         if (hit.collider != null)

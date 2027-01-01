@@ -429,11 +429,12 @@ public class InputManager : MonoBehaviour
         {
             if (IsTutorialGateActive()) return;
 
-            if (animator.GetBool("sitdown") && pc.platform)
+            if (pc != null && pc.TryDropThroughPlatform())
             {
-                pc.inputplatform = true;
+                animator.SetBool("jumpPress", false);
+                return;
             }
-            else if (pc.CheckJumpable() && animator != null)
+            else if (pc != null && pc.CheckJumpable())
             {
                 pc.JumpStart();
                 animator.SetBool("jumpPress", true);
@@ -497,11 +498,11 @@ public class InputManager : MonoBehaviour
 
             downPressed = true;
 
-            if (pc.castFinished && pc.IsDirectionReady(2))
+            if (pc != null && pc.castFinished && pc.IsDirectionReady(2))
             {
                 animator.SetTrigger(DataBase.Instance.currentMagic[2].magicName);
             }
-            else
+            else if (pc != null && pc.GetGrounded())
             {
                 animator.SetBool("sitdown", true);
             }

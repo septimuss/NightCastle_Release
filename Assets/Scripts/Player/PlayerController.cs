@@ -108,6 +108,25 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float dashDuration = 0.15f; // 대쉬 유지 시간
     [SerializeField] private float dashSkin = 0.01f;     // 충돌면 여유 거리
     [SerializeField] private LayerMask dashBlockMask;    // 대쉬가 막히는 레이어(타일맵/벽 등)
+
+    [Header("Platform Drop-Through (Static One-Way Only)")]
+    [SerializeField] private float dropProbeExtraWidth = 0.04f;
+    [SerializeField] private float dropProbeHeight = 0.14f;
+    [SerializeField] private float dropProbeDepth = 0.10f;
+    [SerializeField] private float dropSurfaceTolerance = 0.18f;
+    [SerializeField] private float dropInitialVy = 1.5f;
+    [SerializeField] private float dropMinIgnoreTime = 0.12f;
+    [SerializeField] private float dropMaxIgnoreTime = 0.45f;
+
+    private struct IgnoredDropPlatform
+    {
+        public Collider2D collider;
+        public float startTime;
+    }
+
+    private readonly List<IgnoredDropPlatform> activeDropIgnoredPlatforms = new List<IgnoredDropPlatform>(4);
+    private readonly List<Collider2D> dropCandidateBuffer = new List<Collider2D>(4);
+    private readonly Collider2D[] overlapBuffer = new Collider2D[8];
                                                          
     private bool dashInterruptRequested; // Dash interrupt flag (외부에서 InterruptDash() 호출 시 true)
 
@@ -222,6 +241,7 @@ public class PlayerController : MonoBehaviour
         {
             HandleBowAiming();
         }
+        UpdateDropThroughIgnoredPlatforms();
         if (!groundCheckSkip)
         {
             groundCheck.GroundChecking();
@@ -260,11 +280,7 @@ public class PlayerController : MonoBehaviour
             animator.SetBool("grounded", false);
             animator.SetFloat("vspeed", body.linearVelocity.y);
         }
-        if (platform && inputplatform && !damaged)
-        {
-            inputplatform = false;
-            StartCoroutine(DisableCollision());
-        }
+        SyncSitdownState();
         float platVy = platformRef.GetVy(); // Provider > RB > 0 순으로 반환
         float relVSpeed = body.linearVelocity.y - platVy;
 
@@ -386,9 +402,15 @@ public class PlayerController : MonoBehaviour
         isSlowMotionActive = false;
     }
 
-    // 게임이 종료되거나 오브젝트가 파괴될 때 타임스케일 복구
+    private void OnDisable()
+    {
+        RestoreAllDropThroughIgnoredPlatforms();
+    }
+
+    // 게임이 종료되거나 오브젝트가 파괴될 때 타임스케일 및 충돌 무시 복구
     private void OnDestroy()
     {
+        RestoreAllDropThroughIgnoredPlatforms();
         DeactivateSlowMotion();
     }
 
@@ -1440,7 +1462,6 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // 나중에 platform들 배열로 집어넣도록 바꿔야한다.
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Platform"))
@@ -1453,19 +1474,307 @@ public class PlayerController : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Platform"))
         {
-            platform = null;
-            platformRef.Clear();
+            if (platform == collision.gameObject)
+            {
+                platform = null;
+                platformRef.Clear();
+            }
         }
     }
 
-    private IEnumerator DisableCollision()
+    public bool TryDropThroughPlatform()
     {
-        BoxCollider2D platformCollider = platform.GetComponent<BoxCollider2D>();
-        Physics2D.IgnoreCollision(platformCollider, playerBoxCollider);
-        Physics2D.IgnoreCollision(platformCollider, playerCapsuleCollider);
-        yield return new WaitForSeconds(ignoreTime);
-        Physics2D.IgnoreCollision(platformCollider, playerBoxCollider, false);
-        Physics2D.IgnoreCollision(platformCollider, playerCapsuleCollider, false);
+        if (dead || damaged || dashing || airDashing || isAiming || isBowDelay || inputattack || castFinished)
+        {
+            return false;
+        }
+        if (animator != null && animator.GetBool("cast"))
+        {
+            return false;
+        }
+        if (groundCheck == null || !groundCheck.grounded)
+        {
+            return false;
+        }
+
+        bool isSitting = (animator != null && animator.GetBool("sitdown"))
+            || (InputManager.HasInstance && InputManager.Instance != null && InputManager.Instance.downPressed && inputmove == 0f);
+        if (!isSitting)
+        {
+            return false;
+        }
+
+        CollectStaticDropThroughPlatforms(dropCandidateBuffer);
+        if (dropCandidateBuffer.Count == 0)
+        {
+            return false;
+        }
+
+        for (int i = 0; i < dropCandidateBuffer.Count; i++)
+        {
+            RegisterDropThroughIgnore(dropCandidateBuffer[i]);
+        }
+
+        inputplatform = false;
+        platform = null;
+        platformRef.Clear();
+        groundCheck.grounded = false;
+        groundCheck.isSlope = false;
+        if (groundCheck.platformRef != null)
+        {
+            groundCheck.platformRef.Clear();
+        }
+        inAir = true;
+
+        GravityScaleZero(false);
+        float nextVy = -Mathf.Max(0.6f, dropInitialVy);
+        if (body != null)
+        {
+            body.constraints = RigidbodyConstraints2D.FreezeRotation;
+            body.WakeUp();
+            nextVy = Mathf.Min(body.linearVelocity.y, nextVy);
+            body.linearVelocity = new Vector2(body.linearVelocity.x, nextVy);
+        }
+
+        if (animator != null)
+        {
+            animator.SetBool("grounded", false);
+            animator.SetBool("onPlatform", false);
+            animator.SetBool("run", false);
+            animator.SetBool("downBlock", false);
+            animator.SetFloat("vspeed", nextVy);
+            animator.SetFloat("relVSpeed", nextVy);
+        }
+
+        return true;
+    }
+
+    private void CollectStaticDropThroughPlatforms(List<Collider2D> results)
+    {
+        results.Clear();
+        if (playerCapsuleCollider == null && playerBoxCollider == null)
+        {
+            return;
+        }
+
+        Bounds footBounds = playerCapsuleCollider != null ? playerCapsuleCollider.bounds : playerBoxCollider.bounds;
+        Vector2 center = new Vector2(footBounds.center.x, footBounds.min.y - dropProbeDepth * 0.5f);
+        Vector2 size = new Vector2(footBounds.size.x + dropProbeExtraWidth, dropProbeHeight + dropProbeDepth);
+
+        ContactFilter2D filter = new ContactFilter2D
+        {
+            useLayerMask = true,
+            layerMask = LayerMask.GetMask("Ground"),
+            useTriggers = false
+        };
+
+        int hitCount = Physics2D.OverlapBox(center, size, 0f, filter, overlapBuffer);
+        for (int i = 0; i < hitCount; i++)
+        {
+            Collider2D col = overlapBuffer[i];
+            if (col == null || !col.enabled || col.isTrigger)
+            {
+                continue;
+            }
+            if (!col.CompareTag("Platform"))
+            {
+                continue;
+            }
+            if (col.GetComponentInParent<MovingPlatform>() != null
+                || col.GetComponentInParent<PlatformVelocityProvider2D>() != null)
+            {
+                continue;
+            }
+            if (!col.usedByEffector)
+            {
+                continue;
+            }
+            PlatformEffector2D effector = col.GetComponentInParent<PlatformEffector2D>();
+            if (effector == null || !effector.useOneWay)
+            {
+                continue;
+            }
+            if (col.bounds.max.y > footBounds.min.y + dropSurfaceTolerance)
+            {
+                continue;
+            }
+            if (!results.Contains(col))
+            {
+                results.Add(col);
+            }
+        }
+    }
+
+    private void RegisterDropThroughIgnore(Collider2D col)
+    {
+        if (col == null) return;
+
+        for (int i = 0; i < activeDropIgnoredPlatforms.Count; i++)
+        {
+            if (activeDropIgnoredPlatforms[i].collider == col)
+            {
+                IgnoredDropPlatform updated = activeDropIgnoredPlatforms[i];
+                updated.startTime = Time.time;
+                activeDropIgnoredPlatforms[i] = updated;
+                return;
+            }
+        }
+
+        if (playerBoxCollider != null)
+        {
+            Physics2D.IgnoreCollision(col, playerBoxCollider, true);
+        }
+        if (playerCapsuleCollider != null)
+        {
+            Physics2D.IgnoreCollision(col, playerCapsuleCollider, true);
+        }
+        if (groundCheck != null)
+        {
+            groundCheck.AddDropThroughIgnoredCollider(col);
+        }
+
+        activeDropIgnoredPlatforms.Add(new IgnoredDropPlatform
+        {
+            collider = col,
+            startTime = Time.time
+        });
+    }
+
+    private void UpdateDropThroughIgnoredPlatforms()
+    {
+        if (activeDropIgnoredPlatforms.Count == 0) return;
+
+        bool hasPlayerBounds = TryGetPlayerCombinedBounds(out Bounds playerCombinedBounds);
+
+        for (int i = activeDropIgnoredPlatforms.Count - 1; i >= 0; i--)
+        {
+            IgnoredDropPlatform entry = activeDropIgnoredPlatforms[i];
+            Collider2D col = entry.collider;
+            if (col == null)
+            {
+                if (groundCheck != null)
+                {
+                    groundCheck.RemoveDropThroughIgnoredCollider(col);
+                }
+                activeDropIgnoredPlatforms.RemoveAt(i);
+                continue;
+            }
+
+            float elapsed = Time.time - entry.startTime;
+            if (elapsed < dropMinIgnoreTime)
+            {
+                continue;
+            }
+
+            bool intersects = hasPlayerBounds && col.bounds.Intersects(playerCombinedBounds);
+            if (!intersects || elapsed >= dropMaxIgnoreTime)
+            {
+                if (playerBoxCollider != null)
+                {
+                    Physics2D.IgnoreCollision(col, playerBoxCollider, false);
+                }
+                if (playerCapsuleCollider != null)
+                {
+                    Physics2D.IgnoreCollision(col, playerCapsuleCollider, false);
+                }
+                if (groundCheck != null)
+                {
+                    groundCheck.RemoveDropThroughIgnoredCollider(col);
+                }
+                activeDropIgnoredPlatforms.RemoveAt(i);
+            }
+        }
+    }
+
+    private void RestoreAllDropThroughIgnoredPlatforms()
+    {
+        for (int i = activeDropIgnoredPlatforms.Count - 1; i >= 0; i--)
+        {
+            Collider2D col = activeDropIgnoredPlatforms[i].collider;
+            if (col != null)
+            {
+                if (playerBoxCollider != null)
+                {
+                    Physics2D.IgnoreCollision(col, playerBoxCollider, false);
+                }
+                if (playerCapsuleCollider != null)
+                {
+                    Physics2D.IgnoreCollision(col, playerCapsuleCollider, false);
+                }
+            }
+        }
+
+        activeDropIgnoredPlatforms.Clear();
+        if (groundCheck != null)
+        {
+            groundCheck.ClearDropThroughIgnoredColliders();
+        }
+    }
+
+    private bool TryGetPlayerCombinedBounds(out Bounds combinedBounds)
+    {
+        if (playerBoxCollider != null && playerCapsuleCollider != null)
+        {
+            combinedBounds = playerBoxCollider.bounds;
+            combinedBounds.Encapsulate(playerCapsuleCollider.bounds);
+            return true;
+        }
+        if (playerBoxCollider != null)
+        {
+            combinedBounds = playerBoxCollider.bounds;
+            return true;
+        }
+        if (playerCapsuleCollider != null)
+        {
+            combinedBounds = playerCapsuleCollider.bounds;
+            return true;
+        }
+
+        combinedBounds = default;
+        return false;
+    }
+
+    private void SyncSitdownState()
+    {
+        if (animator == null || groundCheck == null) return;
+        if (!InputManager.HasInstance || InputManager.Instance == null) return;
+
+        bool downPressed = InputManager.Instance.downPressed;
+        bool wantsSit = downPressed
+            && inputmove == 0f
+            && !inputattack
+            && !damaged
+            && !dead
+            && !dashing
+            && !isAiming
+            && !isBowDelay
+            && !castFinished
+            && !animator.GetBool("cast");
+
+        if (groundCheck.grounded)
+        {
+            if (wantsSit)
+            {
+                animator.SetBool("sitdown", true);
+            }
+            else if (!downPressed)
+            {
+                animator.SetBool("sitdown", false);
+            }
+        }
+        else
+        {
+            AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
+            bool inSitdownState = stateInfo.IsName("sitDown");
+            if (!inSitdownState && !animator.IsInTransition(0))
+            {
+                animator.SetBool("sitdown", false);
+            }
+            else if (!downPressed && !inSitdownState)
+            {
+                animator.SetBool("sitdown", false);
+            }
+        }
     }
     private void GroundFixCheck()
     {
