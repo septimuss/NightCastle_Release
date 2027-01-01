@@ -1,4 +1,4 @@
-// Night Castle / Stage 5 Ground 1.0.0 B+C  ·  Unity 6000.3
+// Night Castle / Stage 5 Ground 1.0.1 B+C  ·  Unity 6000.3
 // Editor only. No scene is opened, saved or repainted with different TileBase assets.
 using System;
 using System.Collections.Generic;
@@ -31,10 +31,10 @@ namespace NightCastle.EditorTools
         internal const string SheetGuid = "12e00117f56e06d439942be0226e44f4";
         internal const string AtlasGuid = "5456780f99225050b76d12e9092d1cbb";
         internal const string Pack = "Assets/Editor/NightCastleTools/Modules/NCStage5GroundPack.bytes";
-        const string PackHash = "ec7025ceed0790b99a86eb682896fb81a2d23c4f258e00f8520761473c772eb2";
+        const string PackHash = "83f65832eb7355b95254c4e23ff8686fe759682a3f6554a4c11c549fed18b3de";
         const string SheetMetaHash = "89b99edc262f2cee4c50fa02e89f4254876a99e184dc85158877f56c4c131fed";
         const string RuntimeHash = "2ba7080a277b55b04debd9fc6d902497889fa31257d26ebb0c487fec0648fe56";
-        const string BackupRoot = "Library/NightCastle/Stage5Ground/1.0.0/";
+        const string BackupRoot = "Library/NightCastle/Stage5Ground/1.0.1/";
         internal const string RuleScript = Folder + "NCStage5GroundRuleTile.cs";
         internal const string RuleScriptGuid = "35044f57c95d5ad5a2574cc4c384c4a2";
         internal const string Rule = Folder + "Stage5_Ground_RuleTile.asset";
@@ -68,7 +68,8 @@ namespace NightCastle.EditorTools
         static readonly UTF8Encoding Text = new UTF8Encoding(false, true);
         readonly Dictionary<string, byte[]> payload = new Dictionary<string, byte[]>();
         readonly Dictionary<string, byte[]> before = new Dictionary<string, byte[]>();
-        internal readonly bool Installed, HasAtlas;
+        internal readonly bool Installed, HasAtlas, LegacyAtlas, CustomAtlas;
+        const string LegacyHash = "adf8686a8bceb223e519008bc49b3316014c66b995689bf7dd541a1ff3d3b51c";
         const string TagArt = "[NC Tools] 수동 편집 유지 · ";
 
         internal static void Require(bool ok, string error)
@@ -141,7 +142,9 @@ namespace NightCastle.EditorTools
             if (HasAtlas)
             {
                 Require(before[Atlas] != null, "시트 없이 메타데이터만 있습니다 · " + Atlas);
-                if (!Same(before[Atlas], payload["atlas.png"]))
+                LegacyAtlas = Hash(before[Atlas]) == LegacyHash;
+                CustomAtlas = !LegacyAtlas && !Same(before[Atlas], payload["atlas.png"]);
+                if (CustomAtlas)
                 {
                     NCManualPng.Validate(Atlas, before[Atlas], payload["atlas.png"]);
                     Debug.Log(TagArt + Atlas);
@@ -187,21 +190,22 @@ namespace NightCastle.EditorTools
         // Safe to repeat after successful install or removal. Reuse a dormant atlas only if both files match.
         internal string Apply(bool install, bool keepAtlas, Action<bool, bool> importAndCheck)
         {
-            if (Installed == install) return null;
+            bool upgrade = install && LegacyAtlas;
+            if (Installed == install && !upgrade) return null;
             bool targetAtlas = install || keepAtlas;
             var after = new Dictionary<string, byte[]>
             {
-                [Atlas] = targetAtlas ? (before[Atlas] ?? payload["atlas.png"]) : null,
+                [Atlas] = upgrade ? payload["atlas.png"] : (targetAtlas ? (before[Atlas] ?? payload["atlas.png"]) : null),
                 [Atlas + ".meta"] = targetAtlas ? (before[Atlas + ".meta"] ?? payload["atlas.png.meta"]) : null
             };
             foreach (int i in Targets)
             {
                 string p = PathFor(i);
-                after[p] = LocalText(payload[(install ? "manual_" : "tile_") + i + ".asset"], before[p]);
+                after[p] = install && Installed ? before[p] : LocalText(payload[(install ? "manual_" : "tile_") + i + ".asset"], before[p]);
             }
             var art = new Dictionary<string, byte[]> { [Atlas] = payload["atlas.png"] };
-            if (install) NCManualPng.Offer("Stage5Ground", after, art);
-            else NCManualPng.Archive("Stage5Ground", before, art);
+            if (install && !HasAtlas) NCManualPng.Offer("Stage5Ground", after, art);
+            if (!install && CustomAtlas) NCManualPng.Archive("Stage5Ground", before, art);
             CheckMetas();
             foreach (string path in Paths)
             {
@@ -223,6 +227,7 @@ namespace NightCastle.EditorTools
                 importAndCheck(install, targetAtlas);
                 var saved = new NCStage5GroundData();
                 Require(saved.Installed == install && saved.HasAtlas == targetAtlas, "파일 상태 검증 실패");
+                if (upgrade) Require(Same(saved.before[Atlas], payload["atlas.png"]), "모서리 시트 검증 실패 · " + Atlas);
                 return dir;
             }
             catch (Exception failure)
@@ -319,11 +324,21 @@ namespace NightCastle.EditorTools
         static void Check()
         {
             var data = Inspect();
-            Debug.Log(Tag + (data.Installed ? "설치됨 · 일반 타일 15종 / RuleTile 1개 / 변형 128칸"
+            if (data.LegacyAtlas)
+            {
+                Debug.Log(Tag + "B+C 1.0.0 확인 · Stage 5 지면 설치를 실행하면 모서리 40칸이 갱신됩니다.");
+                return;
+            }
+            if (data.CustomAtlas)
+            {
+                Debug.LogWarning(Tag + "수동 편집본 보존 · 모서리 자동 교체 제외 · " + Atlas);
+                return;
+            }
+            Debug.Log(Tag + (data.Installed ? "B+C 1.0.1 설치됨 · 일반 타일 15종 / RuleTile 1개 / 변형 128칸"
                 : "원본 확인 · 설치 가능" + (data.HasAtlas ? " · 보존 중인 변형 시트 재사용" : "")));
         }
         [NCCommand("scene.stage5.ground.install", Module, "Stage 5 지면 설치", NCTab.Maintenance, NCAction.Change,
-            "타일 15개와 RuleTile을 백업하고 이계공간 B+C 시안을 적용합니다. 씬과 팔레트를 저장하지 않습니다.", 350)]
+            "B+C 1.0.1을 설치합니다. 1.0.0 사용 중이면 백업 후 모서리 40칸만 갱신합니다.", 350)]
         static void Install() => Change(true);
         [NCCommand("scene.stage5.ground.restore", Module, "Stage 5 지면 해제 · 원본 복원", NCTab.Maintenance, NCAction.Remove,
             "타일 15개와 RuleTile을 복원합니다. 편집한 PNG는 Tools/NCManualArt에 보관합니다. 외부 참조 시트는 유지합니다.", 351)]
@@ -524,7 +539,13 @@ namespace NightCastle.EditorTools
         static void Change(bool install)
         {
             var data = Inspect();
-            if (data.Installed == install)
+            bool upgrade = install && data.Installed && data.LegacyAtlas;
+            if (install && data.CustomAtlas)
+            {
+                Debug.LogWarning(Tag + "편집된 시트를 덮어쓰지 않았습니다 · " + Atlas);
+                return;
+            }
+            if (data.Installed == install && !upgrade)
             {
                 if (install) QueuePreview();
                 Debug.Log(Tag + (install ? "이미 설치됨 · 재검증 완료" : "이미 원본 상태") + " · 변경 없음");
@@ -536,14 +557,19 @@ namespace NightCastle.EditorTools
             AssetDatabase.DisallowAutoRefresh();
             try { dir = data.Apply(install, keep, (on, atlasPresent) =>
             {
-                Reimport(on, atlasPresent);
+                if (upgrade)
+                {
+                    AssetDatabase.ImportAsset(Atlas, ImportAssetOptions.ForceSynchronousImport | ImportAssetOptions.ForceUpdate);
+                    Verify(on, atlasPresent, false);
+                }
+                else Reimport(on, atlasPresent);
                 for (int i = 0; i < previous.Length; i++)
                     Require(previous[i].SequenceEqual(ShapeKeys(AssetDatabase.LoadAssetAtPath<TileAsset>(PathFor(i)).sprite)),
                         "원본 대비 물리 윤곽 변경 · " + PathFor(i));
             }); }
             catch (OperationCanceledException ex) { Debug.Log(Tag + ex.Message); return; }
             finally { AssetDatabase.AllowAutoRefresh(); }
-            Debug.Log(Tag + (install ? "설치 및 연결 검증 완료" : "지면 원본 복원 및 검증 완료") + " · 백업 " + dir);
+            Debug.Log(Tag + (upgrade ? "B+C 1.0.1 모서리 40칸 갱신 완료" : (install ? "설치 및 연결 검증 완료" : "지면 원본 복원 및 검증 완료")) + " · 백업 " + dir);
             // Do not roll back verified files because an optional view refresh failed.
             if (install) QueuePreview();
             try { OpenMaps(install, false); }
