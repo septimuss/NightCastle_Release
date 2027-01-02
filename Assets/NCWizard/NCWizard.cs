@@ -128,7 +128,7 @@ public sealed class NCWizard : MonoBehaviour
         var t = Target();
         if (!owner.groundCheck.grounded || !t) return null;
         owner.TrackingTarget(t.transform);
-        return owner.DistanceCheck(t.transform, 2f) ? "dash" : "cast";
+        return owner.DistanceCheck(t.transform, 3f) ? "dash" : "cast";
     }
 
     internal void StartWarp()

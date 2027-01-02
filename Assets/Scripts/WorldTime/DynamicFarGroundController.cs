@@ -33,12 +33,31 @@ namespace WorldTime
             [Range(0f, 1f)] public float maxAlpha;
         }
 
+        [Serializable]
+        public class ExtraCrossfadeLayer
+        {
+            public MeshRenderer renderer;
+            [Range(0f, 0.55f)] public float parallaxFactor = 0.14f;
+            [Tooltip("체크 시 UV 스크롤 대신 우측 앵커 기준 제한 스웨이로 이동(근경 첨탑 기둥용)")]
+            public bool useClampedLocalSway = false;
+            [Tooltip("useClampedLocalSway 활성 시 좌우 최대 이동량(네이티브 픽셀 단위)")]
+            public float maxSwayPixels = 5f;
+            [Tooltip("스웨이 반응 감도 (카메라 X 이동당 라디안/계수)")]
+            public float swaySensitivity = 0.035f;
+
+            [NonSerialized] public Vector3 baseLocalPosition;
+            [NonSerialized] public bool basePosCaptured;
+        }
+
         [Header("References")]
         [SerializeField] private Camera targetCamera;
         [SerializeField] private WorldTime clock;
         [SerializeField] private Renderer skyRenderer;
         [SerializeField] private Renderer mountainsRenderer;
         [SerializeField] private CloudLayer[] cloudLayers = Array.Empty<CloudLayer>();
+
+        [Header("Extra Crossfade Architecture Layers (Stage 3 Courtyard 등)")]
+        [SerializeField] private ExtraCrossfadeLayer[] extraCrossfadeLayers = Array.Empty<ExtraCrossfadeLayer>();
 
         [Header("Celestial")]
         [SerializeField] private SpriteRenderer starsPhaseA;
@@ -82,6 +101,7 @@ namespace WorldTime
 
         private MaterialPropertyBlock skyBlock;
         private MaterialPropertyBlock mtnBlock;
+        private MaterialPropertyBlock[] extraCrossfadeBlocks;
         private MaterialPropertyBlock[] cloudBlocks;
         private MaterialPropertyBlock[] rainBlocks;
 
@@ -106,6 +126,7 @@ namespace WorldTime
         private static readonly int HazeAmountId = Shader.PropertyToID("_HazeAmount");
         private static readonly int OffsetUId = Shader.PropertyToID("_OffsetU");
         private static readonly int OffsetVId = Shader.PropertyToID("_OffsetV");
+        private static readonly int SnapPixelsId = Shader.PropertyToID("_SnapPixels");
         private static readonly int RainAlphaId = Shader.PropertyToID("_RainAlpha");
         private static readonly int FlashBoostId = Shader.PropertyToID("_FlashBoost");
 
@@ -187,6 +208,54 @@ namespace WorldTime
             // 5. 하늘 및 운해/산맥 크로스페이드 갱신
             UpdateCrossfadeBlock(skyRenderer, skyBlock, wDay, wEve, wNgt, dawnTint, SkyFlashTint, currentFlashIntensity * 0.36f, currentAlpha);
             UpdateCrossfadeBlock(mountainsRenderer, mtnBlock, wDay, wEve, wNgt, dawnTint * 0.75f, SeaFlashTint, currentFlashIntensity * 0.22f, currentAlpha);
+
+            // 5-1. 추가 건축 크로스페이드 레이어 (Stage 3 Courtyard 등)
+            if (extraCrossfadeLayers != null && extraCrossfadeLayers.Length > 0)
+            {
+                float worldWidthUnits = viewWidthPx / Mathf.Max(1f, pixelsPerUnit);
+                for (int i = 0; i < extraCrossfadeLayers.Length; i++)
+                {
+                    var layer = extraCrossfadeLayers[i];
+                    if (layer == null || layer.renderer == null) continue;
+
+                    if (!layer.basePosCaptured)
+                    {
+                        layer.baseLocalPosition = layer.renderer.transform.localPosition;
+                        layer.basePosCaptured = true;
+                    }
+
+                    float offsetU = 0f;
+                    if (layer.useClampedLocalSway)
+                    {
+                        // 우측 앵커 첨탑은 텍스처 우측 끝(x=319)이 불투명하므로 localPosition.x를 [0, +maxSway] 범위로만 이동해야
+                        // 우측 가장자리가 뷰포트 밖으로 미세하게 확장되어 빈 틈새가 생기지 않음
+                        float maxSway = Mathf.Max(0f, layer.maxSwayPixels);
+                        float sway01 = 0.5f - 0.5f * Mathf.Sin(camPos.x * layer.swaySensitivity);
+                        float swayUnits = Mathf.Clamp(sway01 * maxSway, 0f, maxSway) / Mathf.Max(1f, pixelsPerUnit);
+                        var lp = layer.baseLocalPosition;
+                        lp.x = layer.baseLocalPosition.x + swayUnits;
+                        layer.renderer.transform.localPosition = lp;
+                        offsetU = 0f;
+                    }
+                    else
+                    {
+                        offsetU = (camPos.x * layer.parallaxFactor) / worldWidthUnits;
+                    }
+
+                    var block = extraCrossfadeBlocks[i];
+                    layer.renderer.GetPropertyBlock(block);
+                    block.SetFloat(DayWeightId, wDay);
+                    block.SetFloat(EveWeightId, wEve);
+                    block.SetFloat(NightWeightId, wNgt);
+                    block.SetFloat(DawnTintStrengthId, dawnTint * 0.75f);
+                    block.SetColor(FlashColorId, SeaFlashTint);
+                    block.SetFloat(FlashStrengthId, currentFlashIntensity * 0.22f);
+                    block.SetFloat(GlobalAlphaId, currentAlpha);
+                    block.SetFloat(OffsetUId, offsetU);
+                    block.SetFloat(SnapPixelsId, 0f);
+                    layer.renderer.SetPropertyBlock(block);
+                }
+            }
 
             // 6. 구름 3계층 UV 심리스 스크롤 + 적란운 상승 + 4-Tone 팔레트 리매핑
             float dt = Time.deltaTime;
@@ -275,6 +344,14 @@ namespace WorldTime
         {
             if (skyBlock == null) skyBlock = new MaterialPropertyBlock();
             if (mtnBlock == null) mtnBlock = new MaterialPropertyBlock();
+
+            int extraLen = extraCrossfadeLayers != null ? extraCrossfadeLayers.Length : 0;
+            if (extraCrossfadeBlocks == null || extraCrossfadeBlocks.Length != extraLen)
+            {
+                extraCrossfadeBlocks = new MaterialPropertyBlock[extraLen];
+                for (int i = 0; i < extraLen; i++)
+                    extraCrossfadeBlocks[i] = new MaterialPropertyBlock();
+            }
 
             if (cloudBlocks == null || cloudBlocks.Length != cloudLayers.Length)
             {

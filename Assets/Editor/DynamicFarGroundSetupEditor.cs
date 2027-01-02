@@ -22,6 +22,11 @@ public static class DynamicFarGroundSetupEditor
     private const string Stage4MatPath = "Assets/Materials/FarGround_Stage4_Spire";
     private const string Stage4PrefabPath = "Assets/Resources/Prefabs/Farground/DynamicFarGround_Stage4Spire.prefab";
 
+    // Stage 3 Courtyard (Banquet Hall / Courtyard Extension)
+    private const string Stage3RootPath = "Assets/Resources/Images/FarGround_Stage3_Courtyard";
+    private const string Stage3MatPath = "Assets/Materials/FarGround_Stage3_Courtyard";
+    private const string Stage3PrefabPath = "Assets/Resources/Prefabs/Farground/DynamicFarGround_Stage3Courtyard.prefab";
+
     // Start / Intro Bridge FarGround + Pixel River Reflection
     private const string IntroRootPath = "Assets/Resources/Images/FarGround_IntroBridge";
     private const string IntroMatPath = "Assets/Materials/FarGround_IntroBridge";
@@ -462,6 +467,76 @@ public static class DynamicFarGroundSetupEditor
     }
 
     // =========================================================================
+    // Stage 3 Courtyard FarGround (Banquet Hall / Courtyard)
+    // =========================================================================
+
+    [MenuItem("Tools/NightCastle/Setup Stage3 Courtyard FarGround (Textures + Materials + Prefab)", false, 50)]
+    public static void SetupStage3CourtyardAll()
+    {
+        SetupStage3CourtyardTextures();
+        AssetDatabase.Refresh();
+        CreateStage3CourtyardMaterialsAndPrefab();
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
+        Debug.Log("[NightCastle] Stage3 Courtyard FarGround full setup complete (Textures, Materials, Prefab).");
+    }
+
+    [MenuItem("Tools/NightCastle/Setup Stage3 Courtyard FarGround Textures", false, 51)]
+    public static void SetupStage3CourtyardTextures()
+    {
+        string bgDir = Stage3RootPath + "/Backgrounds";
+        string[] clampFiles =
+        {
+            "sky_gradient_day_320x180.png",
+            "sky_gradient_evening_320x180.png",
+            "sky_gradient_night_320x180.png",
+            "near_right_spire_day_320x180.png",
+            "near_right_spire_evening_320x180.png",
+            "near_right_spire_night_320x180.png"
+        };
+        string[] repeatFiles =
+        {
+            "mountains_mist_day_320x180.png",
+            "mountains_mist_evening_320x180.png",
+            "mountains_mist_night_320x180.png",
+            "far_outer_walls_day_320x180.png",
+            "far_outer_walls_evening_320x180.png",
+            "far_outer_walls_night_320x180.png",
+            "mid_castle_facilities_day_320x180.png",
+            "mid_castle_facilities_evening_320x180.png",
+            "mid_castle_facilities_night_320x180.png"
+        };
+
+        foreach (string f in clampFiles)
+            ConfigurePixelTexture(bgDir + "/" + f, TextureWrapMode.Clamp, sRGB: true, isSprite: false);
+        foreach (string f in repeatFiles)
+            ConfigurePixelTexture(bgDir + "/" + f, TextureWrapMode.Repeat, sRGB: true, isSprite: false);
+
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
+        Debug.Log("[NightCastle] Stage3 Courtyard textures configured (Point / Uncompressed / No MipMaps).");
+    }
+
+    [MenuItem("Tools/NightCastle/Swap To Stage3 Courtyard In Active Scene (Safe Rollback)", false, 52)]
+    public static void SwapStage3CourtyardInActiveScene()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode)
+        {
+            Debug.LogError("[NightCastle] Cannot swap Stage3 Courtyard FarGround in Play Mode.");
+            return;
+        }
+
+        GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(Stage3PrefabPath);
+        if (prefab == null)
+        {
+            SetupStage3CourtyardAll();
+            prefab = AssetDatabase.LoadAssetAtPath<GameObject>(Stage3PrefabPath);
+        }
+
+        SwapActiveSceneFarGroundWithPrefab(prefab, "DynamicFarGround_Stage3Courtyard");
+    }
+
+    // =========================================================================
     // Unified Scroll Judder & Water Reflection Hotfix
     // =========================================================================
 
@@ -530,6 +605,7 @@ public static class DynamicFarGroundSetupEditor
             PrefabPath,
             IntroPrefabPath,
             Stage4PrefabPath,
+            Stage3PrefabPath,
             "Assets/Resources/Prefabs/Farground/stage1_1/FarGround.prefab",
             "Assets/Resources/Prefabs/Farground/stage1_2/FarGround.prefab",
             "Assets/Resources/Prefabs/Farground/stage4_1/FarGround.prefab",
@@ -692,6 +768,48 @@ public static class DynamicFarGroundSetupEditor
         try
         {
             SetupIntroBridgeAll();
+            EditorApplication.Exit(0);
+        }
+        catch (Exception ex)
+        {
+            Debug.LogException(ex);
+            EditorApplication.Exit(1);
+        }
+    }
+
+    public static void ExecuteBatchStage3Setup()
+    {
+        try
+        {
+            SetupStage3CourtyardAll();
+            EditorApplication.Exit(0);
+        }
+        catch (Exception ex)
+        {
+            Debug.LogException(ex);
+            EditorApplication.Exit(1);
+        }
+    }
+
+    public static void ExecuteBatchStage3SetupAndSwapScenes()
+    {
+        try
+        {
+            SetupStage3CourtyardAll();
+            string[] targetScenes =
+            {
+                "Assets/Scenes/Stage3_1.unity",
+                "Assets/Scenes/Stage3_2.unity",
+                "Assets/Scenes/Stage3_3.unity"
+            };
+            foreach (string scenePath in targetScenes)
+            {
+                Scene scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
+                SwapStage3CourtyardInActiveScene();
+                EditorSceneManager.SaveScene(scene);
+                Debug.Log($"[NightCastle] Saved scene with Stage3 Courtyard FarGround: {scenePath}");
+            }
+            AssetDatabase.SaveAssets();
             EditorApplication.Exit(0);
         }
         catch (Exception ex)
@@ -945,6 +1063,222 @@ public static class DynamicFarGroundSetupEditor
         {
             UnityEngine.Object.DestroyImmediate(root);
         }
+    }
+
+    private static void CreateStage3CourtyardMaterialsAndPrefab()
+    {
+        EnsureFolder("Assets/Materials", "FarGround");
+        EnsureFolder("Assets/Materials", "FarGround_Stage3_Courtyard");
+        EnsureFolder("Assets/Resources/Prefabs", "Farground");
+
+        Mesh quadMesh = CreateOrUpdateQuadMesh(20f, 11.25f);
+        string bgDir = Stage3RootPath + "/Backgrounds";
+
+        Material matSky = CreateOrUpdateSkyMaterial(
+            Stage3MatPath + "/Mat_S3_Sky.mat",
+            bgDir + "/sky_gradient_day_320x180.png",
+            bgDir + "/sky_gradient_evening_320x180.png",
+            bgDir + "/sky_gradient_night_320x180.png");
+
+        Material matMtn = CreateOrUpdateSkyMaterial(
+            Stage3MatPath + "/Mat_S3_MountainsMist.mat",
+            bgDir + "/mountains_mist_day_320x180.png",
+            bgDir + "/mountains_mist_evening_320x180.png",
+            bgDir + "/mountains_mist_night_320x180.png");
+
+        Material matFarWalls = CreateOrUpdateSkyMaterial(
+            Stage3MatPath + "/Mat_S3_FarOuterWalls.mat",
+            bgDir + "/far_outer_walls_day_320x180.png",
+            bgDir + "/far_outer_walls_evening_320x180.png",
+            bgDir + "/far_outer_walls_night_320x180.png");
+
+        Material matMidCastle = CreateOrUpdateSkyMaterial(
+            Stage3MatPath + "/Mat_S3_MidCastleFacilities.mat",
+            bgDir + "/mid_castle_facilities_day_320x180.png",
+            bgDir + "/mid_castle_facilities_evening_320x180.png",
+            bgDir + "/mid_castle_facilities_night_320x180.png");
+
+        Material matNearSpire = CreateOrUpdateSkyMaterial(
+            Stage3MatPath + "/Mat_S3_NearRightSpire.mat",
+            bgDir + "/near_right_spire_day_320x180.png",
+            bgDir + "/near_right_spire_evening_320x180.png",
+            bgDir + "/near_right_spire_night_320x180.png");
+
+        // 기존 HighSky 구름 명도 인덱스 재사용 (sRGB OFF 유지)
+        Material matC1 = CreateOrUpdateCloudMaterial(
+            Stage3MatPath + "/Mat_S3_Cloud_Upper.mat",
+            RootPath + "/Clouds/LuminanceIndex/clouds_tier1_upper_wispy_index_320x180.png",
+            0.08f);
+
+        Material matC2 = CreateOrUpdateCloudMaterial(
+            Stage3MatPath + "/Mat_S3_Cloud_Mid.mat",
+            RootPath + "/Clouds/LuminanceIndex/clouds_tier2_mid_cumulus_index_320x180.png",
+            0.14f);
+
+        Material spriteUnlit = ResolveSpriteUnlitMaterial(Stage3MatPath + "/Mat_S3_SpriteUnlit.mat");
+
+        GameObject root = new GameObject("DynamicFarGround_Stage3Courtyard");
+        try
+        {
+            root.transform.localPosition = Vector3.zero;
+            root.transform.localRotation = Quaternion.identity;
+            root.transform.localScale = Vector3.one;
+
+            var ctrl = root.AddComponent<DynamicFarGroundController>();
+
+            // L0 ~ L2: 하늘, 별, 태양/달 (HighSky 공용 천체)
+            MeshRenderer rSky = CreateQuadChild(root.transform, "L0_Sky", quadMesh, matSky, -50);
+
+            SpriteRenderer srStarA = CreateSpriteChild(
+                root.transform, "L1_Stars_A",
+                HighSkyCelestialPath + "/stars_phase_a_320x100.png",
+                spriteUnlit, -45, new Vector3(0f, 2.125f, 0f));
+
+            SpriteRenderer srStarB = CreateSpriteChild(
+                root.transform, "L1_Stars_B",
+                HighSkyCelestialPath + "/stars_phase_b_320x100.png",
+                spriteUnlit, -45, new Vector3(0f, 2.125f, 0f));
+
+            Transform sunGroup = CreateGroupChild(root.transform, "L2_SunGroup");
+            SpriteRenderer srSunGlow = CreateSpriteChild(sunGroup, "L2_SunGlow", HighSkyCelestialPath + "/sun_glow_32x32.png", spriteUnlit, -41, Vector3.zero);
+            SpriteRenderer srSunDisc = CreateSpriteChild(sunGroup, "L2_Sun", HighSkyCelestialPath + "/sun_disc_16x16.png", spriteUnlit, -40, Vector3.zero);
+
+            Transform moonGroup = CreateGroupChild(root.transform, "L2_MoonGroup");
+            SpriteRenderer srMoonGlow = CreateSpriteChild(moonGroup, "L2_MoonGlow", HighSkyCelestialPath + "/moon_glow_32x32.png", spriteUnlit, -41, Vector3.zero);
+            SpriteRenderer srMoonDisc = CreateSpriteChild(moonGroup, "L2_Moon", HighSkyCelestialPath + "/moon_full_16x16.png", spriteUnlit, -40, Vector3.zero);
+
+            // L3 ~ L4: 상단/중단 4-Tone 구름
+            MeshRenderer rC1 = CreateQuadChild(root.transform, "L3_Cloud_Upper", quadMesh, matC1, -35);
+            MeshRenderer rC2 = CreateQuadChild(root.transform, "L4_Cloud_Mid", quadMesh, matC2, -30);
+            rC2.transform.localPosition = new Vector3(0f, 0.25f, 0f);
+
+            // L5: 원경 산맥 (외곽 성벽 뒤에서 봉우리가 보이도록 +14px = +0.875f 상승)
+            MeshRenderer rMtn = CreateQuadChild(root.transform, "L5_Mountains_Mist", quadMesh, matMtn, -26);
+            rMtn.transform.localPosition = new Vector3(0f, 0.875f, 0f);
+
+            // L6 ~ L8: 외곽 성벽 -> 중경 성 시설 -> 우측 근경 첨탑 기둥
+            MeshRenderer rFarWalls = CreateQuadChild(root.transform, "L6_Far_OuterWalls", quadMesh, matFarWalls, -22);
+            MeshRenderer rMidCastle = CreateQuadChild(root.transform, "L7_Mid_CastleFacilities", quadMesh, matMidCastle, -18);
+            MeshRenderer rNearSpire = CreateQuadChild(root.transform, "L8_Near_RightSpire", quadMesh, matNearSpire, -14);
+
+            SerializedObject so = new SerializedObject(ctrl);
+            so.FindProperty("skyRenderer").objectReferenceValue = rSky;
+            so.FindProperty("mountainsRenderer").objectReferenceValue = rMtn;
+            so.FindProperty("starsPhaseA").objectReferenceValue = srStarA;
+            so.FindProperty("starsPhaseB").objectReferenceValue = srStarB;
+            so.FindProperty("sunGroup").objectReferenceValue = sunGroup;
+            so.FindProperty("sunDisc").objectReferenceValue = srSunDisc;
+            so.FindProperty("sunGlow").objectReferenceValue = srSunGlow;
+            so.FindProperty("moonGroup").objectReferenceValue = moonGroup;
+            so.FindProperty("moonDisc").objectReferenceValue = srMoonDisc;
+            so.FindProperty("moonGlow").objectReferenceValue = srMoonGlow;
+            so.FindProperty("snapRootToPixelGrid").boolValue = false;
+
+            var stormProp = so.FindProperty("enableStormWeather");
+            if (stormProp != null) stormProp.boolValue = false;
+            var stormCloudProp = so.FindProperty("useStormCloudPalette");
+            if (stormCloudProp != null) stormCloudProp.boolValue = false;
+
+            // 구름 2단 배치 (상단/중단)
+            SerializedProperty cloudsProp = so.FindProperty("cloudLayers");
+            cloudsProp.arraySize = 2;
+            SetCloudElement(cloudsProp.GetArrayElementAtIndex(0), rC1, 0.06f, 0.6f, 0.08f, 0f, 1.0f, 1.0f);
+            SetCloudElement(cloudsProp.GetArrayElementAtIndex(1), rC2, 0.12f, 1.2f, 0.14f, 0f, 1.0f, 1.0f);
+
+            // 추가 건축 크로스페이드 레이어 3종
+            SerializedProperty extraProp = so.FindProperty("extraCrossfadeLayers");
+            extraProp.arraySize = 3;
+
+            var e0 = extraProp.GetArrayElementAtIndex(0);
+            e0.FindPropertyRelative("renderer").objectReferenceValue = rFarWalls;
+            e0.FindPropertyRelative("parallaxFactor").floatValue = 0.14f;
+            e0.FindPropertyRelative("useClampedLocalSway").boolValue = false;
+
+            var e1 = extraProp.GetArrayElementAtIndex(1);
+            e1.FindPropertyRelative("renderer").objectReferenceValue = rMidCastle;
+            e1.FindPropertyRelative("parallaxFactor").floatValue = 0.24f;
+            e1.FindPropertyRelative("useClampedLocalSway").boolValue = false;
+
+            var e2 = extraProp.GetArrayElementAtIndex(2);
+            e2.FindPropertyRelative("renderer").objectReferenceValue = rNearSpire;
+            e2.FindPropertyRelative("parallaxFactor").floatValue = 0f;
+            e2.FindPropertyRelative("useClampedLocalSway").boolValue = true;
+            e2.FindPropertyRelative("maxSwayPixels").floatValue = 5f;
+            e2.FindPropertyRelative("swaySensitivity").floatValue = 0.035f;
+
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            PrefabUtility.SaveAsPrefabAsset(root, Stage3PrefabPath);
+            Debug.Log($"[NightCastle] Stage3 Courtyard FarGround prefab created -> {Stage3PrefabPath}");
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(root);
+        }
+    }
+
+    private static void ConfigurePixelTexture(string path, TextureWrapMode wrapMode, bool sRGB, bool isSprite)
+    {
+        var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+        if (importer == null)
+        {
+            Debug.LogWarning($"[NightCastle] TextureImporter not found at: {path}");
+            return;
+        }
+
+        importer.textureType = isSprite ? TextureImporterType.Sprite : TextureImporterType.Default;
+        importer.spritePixelsPerUnit = 16f;
+        importer.filterMode = FilterMode.Point;
+        importer.textureCompression = TextureImporterCompression.Uncompressed;
+        importer.mipmapEnabled = false;
+        importer.wrapMode = wrapMode;
+        importer.sRGBTexture = sRGB;
+        importer.alphaIsTransparency = !path.Contains("sky_gradient_");
+        importer.SaveAndReimport();
+    }
+
+    private static void SwapActiveSceneFarGroundWithPrefab(GameObject prefab, string instanceName)
+    {
+        if (prefab == null)
+        {
+            Debug.LogError($"[NightCastle] Prefab is null for '{instanceName}'.");
+            return;
+        }
+
+        Scene scene = SceneManager.GetActiveScene();
+        if (!scene.IsValid()) return;
+
+        int disabledCount = 0;
+
+        foreach (var existing in UnityEngine.Object.FindObjectsByType<DynamicFarGroundController>(FindObjectsSortMode.None))
+        {
+            if (existing == null || !existing.gameObject.activeSelf) continue;
+            Undo.RecordObject(existing.gameObject, "Disable Previous DynamicFarGround");
+            if (!existing.gameObject.name.EndsWith("_LegacyBackup", StringComparison.Ordinal))
+                existing.gameObject.name += "_LegacyBackup";
+            existing.gameObject.SetActive(false);
+            disabledCount++;
+        }
+
+        foreach (GameObject root in scene.GetRootGameObjects())
+        {
+            if (root.name.IndexOf("FarGround", StringComparison.OrdinalIgnoreCase) >= 0 && root.activeSelf)
+            {
+                Undo.RecordObject(root, "Disable Legacy FarGround");
+                if (!root.name.EndsWith("_LegacyBackup", StringComparison.Ordinal))
+                    root.name += "_LegacyBackup";
+                root.SetActive(false);
+                disabledCount++;
+            }
+        }
+
+        GameObject instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
+        instance.name = instanceName;
+        instance.transform.position = Vector3.zero;
+        Undo.RegisterCreatedObjectUndo(instance, $"Instantiate {instanceName}");
+        Selection.activeGameObject = instance;
+        EditorSceneManager.MarkSceneDirty(scene);
+        Debug.Log($"[NightCastle] Scene '{scene.name}': swapped to {instanceName} (disabled {disabledCount} legacy object(s) as _LegacyBackup).");
     }
 
     private static Mesh CreateOrUpdateQuadMesh(float width, float height)

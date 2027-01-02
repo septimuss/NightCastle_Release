@@ -1,0 +1,117 @@
+{
+  "project": "NightCastle_Release",
+  "variant": "Stage3_Courtyard",
+  "base_resolution": [
+    320,
+    180
+  ],
+  "world_units": [
+    20.0,
+    11.25
+  ],
+  "unity_import_settings": {
+    "pixels_per_unit": 16,
+    "filter_mode": "Point (no filter)",
+    "compression": "None",
+    "generate_mip_maps": false,
+    "wrap_mode_sky_and_near_spire": "Clamp",
+    "wrap_mode_parallax_layers": "Repeat",
+    "srgb_cloud_luminance_index": false,
+    "local_scale": [
+      1,
+      1,
+      1
+    ]
+  },
+  "reused_highsky_assets": {
+    "celestial_dir": "Assets/Resources/Images/FarGround_HighSky/Celestial",
+    "clouds_index_dir": "Assets/Resources/Images/FarGround_HighSky/Clouds/LuminanceIndex",
+    "cloud_files": [
+      "clouds_tier1_upper_wispy_index_320x180.png",
+      "clouds_tier2_mid_cumulus_index_320x180.png"
+    ]
+  },
+  "recommended_layer_stack": [
+    {
+      "order": -50,
+      "layer": "L0_Sky",
+      "asset": "Backgrounds/sky_gradient_*_320x180.png",
+      "parallax": 0.0,
+      "drift_px_per_sec": 0.0,
+      "wrap": "Clamp",
+      "local_y": 0.0
+    },
+    {
+      "order": -45,
+      "layer": "L1_Stars_A / B",
+      "asset": "FarGround_HighSky/Celestial/stars_phase_*_320x100.png",
+      "parallax": 0.02,
+      "drift_px_per_sec": 0.0,
+      "wrap": "Repeat",
+      "local_y": 2.125
+    },
+    {
+      "order": -40,
+      "layer": "L2_SunGroup / L2_MoonGroup",
+      "asset": "FarGround_HighSky/Celestial/sun_*, moon_*",
+      "parallax": 0.02,
+      "drift_px_per_sec": 0.0,
+      "wrap": "Clamp",
+      "arc_world_time": true
+    },
+    {
+      "order": -35,
+      "layer": "L3_Cloud_Upper",
+      "asset": "FarGround_HighSky/Clouds/LuminanceIndex/clouds_tier1_upper_wispy_index_320x180.png",
+      "parallax": 0.06,
+      "drift_px_per_sec": 0.6,
+      "wrap": "Repeat",
+      "local_y": 0.0
+    },
+    {
+      "order": -30,
+      "layer": "L4_Cloud_Mid",
+      "asset": "FarGround_HighSky/Clouds/LuminanceIndex/clouds_tier2_mid_cumulus_index_320x180.png",
+      "parallax": 0.12,
+      "drift_px_per_sec": 1.2,
+      "wrap": "Repeat",
+      "local_y": 0.25
+    },
+    {
+      "order": -26,
+      "layer": "L5_Mountains_Mist",
+      "asset": "Backgrounds/mountains_mist_*_320x180.png",
+      "parallax": 0.09,
+      "drift_px_per_sec": 0.0,
+      "wrap": "Repeat",
+      "local_y": 0.875
+    },
+    {
+      "order": -22,
+      "layer": "L6_Far_OuterWalls",
+      "asset": "Backgrounds/far_outer_walls_*_320x180.png",
+      "parallax": 0.14,
+      "drift_px_per_sec": 0.0,
+      "wrap": "Repeat",
+      "local_y": 0.0
+    },
+    {
+      "order": -18,
+      "layer": "L7_Mid_CastleFacilities",
+      "asset": "Backgrounds/mid_castle_facilities_*_320x180.png",
+      "parallax": 0.24,
+      "drift_px_per_sec": 0.0,
+      "wrap": "Repeat",
+      "local_y": 0.0
+    },
+    {
+      "order": -14,
+      "layer": "L8_Near_RightSpire",
+      "asset": "Backgrounds/near_right_spire_*_320x180.png",
+      "parallax": 0.0,
+      "clamp_sway_px": 5.0,
+      "wrap": "Clamp",
+      "local_y": 0.0
+    }
+  ]
+}
