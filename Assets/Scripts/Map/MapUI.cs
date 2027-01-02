@@ -92,8 +92,6 @@ public class MapUI : MonoBehaviour
     private readonly Stack<GameObject> mapCellPool = new Stack<GameObject>();
     private Coroutine refreshCoroutine;
     private Coroutine fadeCoroutine;
-    private Transform playerTransform;
-    private CameraBoundaryManager currentBoundary;
     private CanvasGroup mapCanvasGroup; // CanvasGroup 추가
     public bool isMapVisible = false;
 
@@ -121,13 +119,6 @@ public class MapUI : MonoBehaviour
         isMapVisible = false;
     }
 
-    private void Update()
-    {
-        if(DataBase.Instance.playerController != null)
-        {
-            playerTransform = DataBase.Instance.playerController.transform;
-        }
-    }
     private void LabelTextSetting()
     {
         string map = Parser.Instance.FindStringByEnum("MAP_MAP_INFO");
@@ -767,43 +758,14 @@ public class MapUI : MonoBehaviour
             }
         }
 
-        if (playerTransform == null)
-        {
-            playerTransform = GameObject.FindGameObjectWithTag("PlayerBody")?.transform;
-            if (playerTransform == null) return;
-        }
-
-        // RoomManager의 currentRoom 사용
-        if (RoomManager.Instance == null) return;
-
-        int currentRoomId = RoomManager.Instance.currentRoom;
-
-        // 현재 룸에 해당하는 Boundary 찾기
-        CameraBoundaryManager currentRoomBoundary = null;
-        var boundaries = FindObjectsByType<CameraBoundaryManager>(FindObjectsSortMode.None);
-
-        foreach (var boundary in boundaries)
-        {
-            if (boundary.roomId == currentRoomId && boundary.autoGenerateMap)
-            {
-                currentRoomBoundary = boundary;
-                break;
-            }
-        }
-
-        // 현재 룸의 Boundary를 찾았고, 이전과 다른 경우에만 맵 업데이트
-        if (currentRoomBoundary != null && currentRoomBoundary != currentBoundary)
-        {
-            currentBoundary = currentRoomBoundary;
-            MapManager.Instance.UpdateMapData(currentBoundary);
-        }
-
-        // 플레이어 마커 위치 업데이트
-        if (currentBoundary != null)
+        var rooms = RoomManager.Instance;
+        if (!rooms || !rooms.Follow) return;
+        var playerTransform = rooms.Follow;
+        var currentBoundary = rooms.Selected;
+        if (currentBoundary && currentBoundary.autoGenerateMap && currentBoundary.TryGetComponent(out BoxCollider2D boxCollider))
         {
             Vector2Int roomLeftBottomGrid = CalculateRoomLeftBottomGridPosition(currentBoundary);
 
-            var boxCollider = currentBoundary.GetComponent<BoxCollider2D>();
             Vector2 roomCenter = currentBoundary.transform.position + (Vector3)boxCollider.offset;
             Vector2 roomLeftBottom = new Vector2(
                 roomCenter.x - boxCollider.size.x / 2f,

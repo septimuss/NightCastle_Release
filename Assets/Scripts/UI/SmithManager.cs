@@ -672,7 +672,7 @@ public class SmithManager : MonoBehaviour
     private void LeaveToGame()
     {
         shopNpcController.SetTalking(false);
-        LoadingSceneController.Instance.LoadScene("Chapel", OnLeaveComplete);
+        LoadingSceneController.Instance.LoadGameplayScene("Chapel", OnLeaveComplete);
     }
 
     private void OnLeaveComplete()

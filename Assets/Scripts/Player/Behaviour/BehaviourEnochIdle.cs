@@ -15,6 +15,7 @@ public class BehaviourEnochIdle : StateMachineBehaviour
         }
         entry.body.linearVelocity = new Vector2(0f, 0f);
         entry.controller.jumpable = true;
+        entry.controller.HasEnteredArrivalIdle = true;
         castStartDelay = 0f;
     }
     override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)

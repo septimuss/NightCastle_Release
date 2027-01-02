@@ -196,7 +196,7 @@ public class WaveManager : MonoBehaviour
         else
         {
             WorldTime.WorldTime.Instance.StartWorldTime();
-            LoadingSceneController.Instance.LoadScene(chapelName, () =>
+            LoadingSceneController.Instance.LoadGameplayScene(chapelName, () =>
             {
                 DataBase.Instance.CreatePlayerCharacter(Parser.Instance.loadPos);
                 InGameUIManager.Instance.ToggleBox(false, true);

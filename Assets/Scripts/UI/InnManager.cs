@@ -334,7 +334,7 @@ public class InnManager : MonoBehaviour
     private void Leave()
     {
         shopNpcController.SetTalking(false);
-        LoadingSceneController.Instance.LoadScene("Chapel", LeaveToGame);
+        LoadingSceneController.Instance.LoadGameplayScene("Chapel", LeaveToGame);
     }
     private void LeaveToGame()
     {

@@ -34,6 +34,105 @@ namespace NightCastle.Editor.Tests
                 Assert.AreEqual(5f * i / fps, LoadingSceneController.TransitionProgress((float)i / fps, .2f), .00001f);
         }
 
+        [TestCase(true, 99f, 9, false, 1f, 1, true)]
+        [TestCase(false, 1f, 1, true, 99f, 9, false)]
+        [TestCase(true, 2f, 9, true, 3f, 1, true)]
+        [TestCase(true, 3f, 1, true, 2f, 9, false)]
+        [TestCase(true, 2f, 1, true, 2f, 9, true)]
+        [TestCase(true, 2f, 9, true, 2f, 1, false)]
+        public void RoomOrder(bool hit, float distance, int id, bool otherHit, float otherDistance,
+                              int otherId, bool expected)
+        {
+            Assert.AreEqual(expected, RoomManager.Prefer(hit, distance, id, otherHit, otherDistance, otherId));
+            Assert.AreNotEqual(expected, RoomManager.Prefer(otherHit, otherDistance, otherId, hit, distance, id));
+        }
+
+        [Test]
+        public void LoaderContract()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Prefabs/UI/Loading.prefab");
+            Assert.IsNotNull(prefab);
+            var loader = prefab.GetComponent<LoadingSceneController>();
+            Assert.IsNotNull(loader);
+            Assert.AreEqual(LoadingSceneController.LoadPhase.Idle, loader.Phase);
+            var fields = new SerializedObject(loader);
+            Assert.AreEqual(0.75f, fields.FindProperty("arrivalTimeout").floatValue);
+            Assert.IsFalse(fields.FindProperty("traceLoads").boolValue);
+            Assert.IsFalse(prefab.GetComponentInChildren<PixelTransition>(true).HasLiveOverlay);
+        }
+
+        // Explicit because this opens every relevant enabled build scene as a temporary editor scene.
+        [Test, Explicit("Run in Edit Mode before the first playthrough")]
+        public void AuditRoomBindings()
+        {
+            Assert.IsFalse(EditorApplication.isPlayingOrWillChangePlaymode);
+            var errors = new System.Collections.Generic.List<string>();
+            int inspected = 0, boundaries = 0;
+            var original = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            try
+            {
+                foreach (var item in EditorBuildSettings.scenes)
+                {
+                    if (!item.enabled) continue;
+                    string path = item.path;
+                    string name = System.IO.Path.GetFileNameWithoutExtension(path);
+                    if (!(name.StartsWith("Stage") || name.StartsWith("EmptyChapel") ||
+                          name.StartsWith("BossRoom") || name == "Chapel" || name == "Start")) continue;
+                    var scene = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path);
+                    bool own = !scene.IsValid();
+                    if (!own && !scene.isLoaded)
+                    {
+                        errors.Add(path + " is currently unloaded in the editor. Re-run with it closed or loaded.");
+                        continue;
+                    }
+                    if (own) scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene(path,
+                        UnityEditor.SceneManagement.OpenSceneMode.Additive);
+                    try
+                    {
+                        inspected++;
+                        int local = 0, brains = 0;
+                        var centers = new System.Collections.Generic.HashSet<(int, Vector2)>();
+                        foreach (var root in scene.GetRootGameObjects())
+                        {
+                            brains += root.GetComponentsInChildren<Cinemachine.CinemachineBrain>(true).Length;
+                            foreach (var b in root.GetComponentsInChildren<CameraBoundaryManager>(true))
+                            {
+                                local++;
+                                string label = $"{path} / {b.name} / room={b.roomId}";
+                                var go = new SerializedObject(b).FindProperty("vrCameraObj").objectReferenceValue as GameObject;
+                                if (!go || go.scene != scene || !go.GetComponent<Cinemachine.CinemachineVirtualCamera>())
+                                    errors.Add(label + " has no local CinemachineVirtualCamera");
+                                var box = b.GetComponent<BoxCollider2D>();
+                                if (!b.GetComponent<Collider2D>()) errors.Add(label + " has no room collider");
+                                else if (!box)
+                                    TestContext.WriteLine(label + " uses trigger-only detection");
+                                else if (b.isActiveAndEnabled && box.enabled &&
+                                         !centers.Add((b.roomId, b.transform.TransformPoint(box.offset))))
+                                    errors.Add(label + " duplicates an active room ID and center");
+                                if (go && !go.GetComponent<Cinemachine.CinemachineImpulseListener>())
+                                    TestContext.WriteLine(label + " has no optional camera shake listener");
+                            }
+                        }
+                        boundaries += local;
+                        TestContext.WriteLine($"{name}: boundaries={local}, local brains={brains} (check persistent or fixed cameras in Play Mode)");
+                    }
+                    finally
+                    {
+                        if (own) UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene, true);
+                    }
+                }
+            }
+            finally
+            {
+                if (original.IsValid() && original.isLoaded)
+                    UnityEngine.SceneManagement.SceneManager.SetActiveScene(original);
+            }
+            Assert.Greater(inspected, 0);
+            Assert.Greater(boundaries, 0);
+            Assert.IsEmpty(errors, string.Join("\n", errors));
+        }
+
+
         [Test]
         public void LoadingPrefab()
         {

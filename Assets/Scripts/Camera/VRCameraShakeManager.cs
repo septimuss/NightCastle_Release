@@ -33,6 +33,7 @@ public class VRCameraShakeManager : Singleton<VRCameraShakeManager>
         impulseDefinition.m_CustomImpulseShape = profile.impulseCurve;
 
         //change the impulse listener settings
+        if (!impulseListener) return;
         impulseListener.m_ReactionSettings.m_AmplitudeGain = profile.listenerAmplitude;
         impulseListener.m_ReactionSettings.m_FrequencyGain = profile.listenerFrequency;
         impulseListener.m_ReactionSettings.m_Duration = profile.listenerDuration;

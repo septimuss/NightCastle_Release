@@ -313,8 +313,32 @@ public class InputManager : MonoBehaviour
 
         return option;
     }
+    // Scene loading owns a short lock, independent of the dialog/shop return map.
+    private bool sceneLocked;
+    private bool enableAfterLoad;
+
+    internal void BeginSceneLock()
+    {
+        enableAfterLoad = activeActionMap != null && activeActionMap.enabled;
+        sceneLocked = true;
+        playerInput.actions.Disable();
+    }
+
+    internal void EndSceneLock()
+    {
+        if (!sceneLocked) return;
+        sceneLocked = false;
+        if (enableAfterLoad && activeActionMap != null)
+        {
+            if (playerInput.currentActionMap != activeActionMap)
+                playerInput.SwitchCurrentActionMap(activeActionMap.name);
+            if (!activeActionMap.enabled) activeActionMap.Enable();
+        }
+    }
+
     public void ToggleCurrentActionMap(bool _toggle)
     {
+        if (sceneLocked) { enableAfterLoad = _toggle; return; }
         if (_toggle)
         {
             playerInput.actions.Enable();
@@ -339,6 +363,7 @@ public class InputManager : MonoBehaviour
             activeActionMap.Disable();
             activeActionMap = savedActionMap;
             savedActionMap = null;
+            if (sceneLocked) { enableAfterLoad = true; return; }
             activeActionMap.Enable();
         }
     }
@@ -346,8 +371,12 @@ public class InputManager : MonoBehaviour
     {
         activeActionMap.Disable();
         activeActionMap = playerInput.actions.FindActionMap(mapName);
-        activeActionMap.Enable();
-        playerInput.SwitchCurrentActionMap(mapName);
+        if (sceneLocked) enableAfterLoad = true;
+        else
+        {
+            activeActionMap.Enable();
+            playerInput.SwitchCurrentActionMap(mapName);
+        }
         if (mapName == "ChapelSelection")
         {
             chapelSelectionUI = FindFirstObjectByType<ChapelSelectionUI>();

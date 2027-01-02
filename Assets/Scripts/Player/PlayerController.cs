@@ -10,6 +10,8 @@ using UnityEngine.VFX;
 
 public class PlayerController : MonoBehaviour
 {
+    internal bool HasArrivalPhysics { get; private set; }
+    internal bool HasEnteredArrivalIdle { get; set; }
     private Animator animator;
     private Rigidbody2D body;
     private PlayerGroundCheck groundCheck;
@@ -288,6 +290,7 @@ public class PlayerController : MonoBehaviour
 
         animator.SetBool("onPlatform", onPlatform);
         animator.SetFloat("relVSpeed", relVSpeed);
+        HasArrivalPhysics = true;
     }
 
     public void EquipBow(bool bowmode)

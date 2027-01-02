@@ -12,6 +12,7 @@ public class ChapelMoveController : MonoBehaviour
     /// </summary>
     public void MoveToEmptyChapel()
     {
+        if (LoadingSceneController.IsTransitioning) return;
         if (string.IsNullOrEmpty(targetEmptyChapelName))
         {
             Debug.LogError("targetEmptyChapelName이 설정되지 않았습니다.");
@@ -30,7 +31,7 @@ public class ChapelMoveController : MonoBehaviour
         DataBase.Instance.chapelSceneName = targetEmptyChapelName;
 
         // 씬 로딩 시작
-        LoadingSceneController.Instance.LoadScene("Chapel", OnSceneLoadComplete);
+        LoadingSceneController.Instance.LoadGameplayScene("Chapel", OnSceneLoadComplete);
 
         yield return null;
     }
@@ -41,11 +42,8 @@ public class ChapelMoveController : MonoBehaviour
     /// </summary>
     private void OnSceneLoadComplete()
     {
-        // 저장된 데이터 로드
-        DataBase.Instance.LoadFromDataBase();
-
-        // 플레이어 캐릭터를 loadPos 위치에 생성
         DataBase.Instance.CreatePlayerCharacter(Parser.Instance.loadPos);
+        DataBase.Instance.LoadFromDataBase();
 
         // 별도 상점 씬(Rebecca) 진입 시 정지됐던 시간·UI·스태미나·입력·일시정지 복원
         WorldTime.WorldTime.Instance.StartWorldTime();

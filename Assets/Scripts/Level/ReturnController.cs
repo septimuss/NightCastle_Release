@@ -53,7 +53,7 @@ public class ReturnController : MonoBehaviour
         PopupUI.Instance.ResetPopup();
 
         // 로딩씬 컨트롤러를 사용해 "Chapel" 로드
-        LoadingSceneController.Instance.LoadScene(chapelSceneName, () =>
+        LoadingSceneController.Instance.LoadGameplayScene(chapelSceneName, () =>
         {
             // 로드 완료 후 게임 재개/입력 복구
             Vector2 playerPos = Parser.Instance.loadPos;

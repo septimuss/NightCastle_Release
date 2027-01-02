@@ -64,7 +64,6 @@ public class SceneMoveController : MonoBehaviour
             return;
         }
 
-        InputManager.Instance.SaveCurrentActionMap();
         SceneMoveDataGenerate();
     }
 
@@ -142,11 +141,7 @@ public class SceneMoveController : MonoBehaviour
             return;
         }
 
-        loader.LoadScene(destination, () =>
-        {
-            MoveToStartPoint(destination, id, side);
-            InputManager.Instance.LoadCurrentActionMap();
-        });
+        loader.LoadFieldScene(destination, FieldWipeDirection.Auto, () => MoveToStartPoint(destination, id, side));
     }
 
     // Chapel and stage coordinates differ. Door 1 is on the left, door 2 on the right.
@@ -194,6 +189,10 @@ public class SceneMoveController : MonoBehaviour
         {
             startPos = new Vector2(data.positionX, data.positionY);
         }
+        var db = DataBase.Instance;
+        if (sceneName == "EmptyChapel1001" && !db.introClear && db.playerController &&
+            db.playerController.gameObject.scene == UnityEngine.SceneManagement.SceneManager.GetActiveScene())
+            return;
         DataBase.Instance.CreatePlayerCharacter(startPos);
         DataBase.Instance.LoadFromDataBase();
     }

@@ -52,6 +52,7 @@ public class StatsManager : MonoBehaviour
     /// </summary>
     public bool TryEnterDamageGate(int damage, Vector2 knockDir, float forceX, float forceY, bool magic, int sourceToken = 0)
     {
+        if (isPlayer && LoadingSceneController.ProtectArrival) return false;
         if (!useDamageGate)
         {
             TakeDamage(damage, knockDir, forceX, forceY, magic);
@@ -269,7 +270,7 @@ public class StatsManager : MonoBehaviour
 
     public void TakeDamage(int _damage, Vector2 _knockDir, float _forceX, float _forceY, bool _magic)
     {
-        if (ignoreHit)
+        if (ignoreHit || (isPlayer && LoadingSceneController.ProtectArrival))
         {
             return;
         }

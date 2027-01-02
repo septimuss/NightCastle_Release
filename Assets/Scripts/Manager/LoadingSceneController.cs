@@ -57,57 +57,94 @@ public class LoadingSceneController : MonoBehaviour
 
     [SerializeField] private PixelTransition pixelTransition;
     public static bool IsTransitioning => instance && instance.busy;
+    public static bool ProtectArrival => IsTransitioning && instance.current.NeedsPlayer;
+    public enum LoadPhase { Idle, Closing, Loading, Activating, Initializing, PreparingPlayer, Opening }
+    public LoadPhase Phase { get; private set; }
+    public bool LastArrivalVerified { get; private set; }
 
-#nullable enable
-    private readonly Queue<(string scene, Action? callback)> pending = new();
-    private AsyncOperation? operation;
-    private string? target;
-    private Action? onArrival;
-    private InputManager? lockedInput;
-    private bool busy, wiping, activated, ownsPause;
-    private float previousScale;
-    private Coroutine? process;
-    private Coroutine? initialization;
-    private RawImage? overlay;
-    private bool lostOverlay;
+    // Arrival contract and presentation are independent. Scripted scenes own their input/clock.
+    private enum Arrival { Scripted, Player, Door }
+    private readonly struct Request
+    {
+        internal readonly string SceneName;
+        internal readonly Arrival Kind;
+        internal readonly Action Init;
+        internal readonly FieldWipeDirection Direction;
+        internal bool NeedsPlayer => Kind != Arrival.Scripted;
+        internal Request(string scene, Arrival kind, Action init, FieldWipeDirection direction = FieldWipeDirection.Auto)
+        {
+            SceneName = scene;
+            Kind = kind;
+            Init = init;
+            Direction = direction;
+        }
+    }
 
-    public void LoadScene(string sceneName, Action? action = null)
+    [SerializeField, Min(0.1f)] private float arrivalTimeout = 0.75f;
+    [SerializeField] private bool traceLoads;
+    private readonly Queue<Request> pending = new Queue<Request>();
+    private Request current;
+    private AsyncOperation operation;
+    private Scene destination;
+    private Coroutine process;
+    private InputManager lockedInput;
+    private bool busy, wiping, ownsPause, activated, committed, lostOverlay;
+    private float previousScale, resumeScale;
+    private Exception activationError;
+    private int serial;
+    private PlayerController arriving;
+    private RoomManager rooms;
+    private Animator animator;
+    private SpriteRenderer bodySprite;
+    private int renderedFrame;
+    private string waiting;
+    private bool initialIdleRequired;
+    private int firstAirRender;
+    private static readonly int EntryState = Animator.StringToHash("entry");
+
+    public void LoadScene(string sceneName, Action action = null) =>
+        Submit(new Request(sceneName, Arrival.Scripted, action));
+
+    public void LoadGameplayScene(string sceneName, Action action) =>
+        Submit(new Request(sceneName, Arrival.Player, action));
+
+    public void LoadFieldScene(string sceneName, FieldWipeDirection direction, Action spawn) =>
+        Submit(new Request(sceneName, Arrival.Door, spawn, direction));
+
+    private void Submit(Request request)
     {
         if (busy)
         {
-            pending.Enqueue((sceneName, action));
+            // Door requests originate from a scene that is about to be destroyed.
+            if (request.Kind == Arrival.Door) return;
+            if (request.Kind == Arrival.Player && current.Kind == request.Kind &&
+                current.SceneName == request.SceneName) return;
+            pending.Enqueue(request);
             return;
         }
-        Begin(sceneName, action, false);
-    }
-
-    public void LoadFieldScene(string sceneName, FieldWipeDirection direction, Action spawn)
-    {
-        if (busy) return;
-        if (!isActiveAndEnabled || !pixelTransition || !pixelTransition.TryBegin(direction))
-        {
-            LoadScene(sceneName, () =>
-            {
-                try { spawn(); }
-                finally { InputManager.Instance.LoadCurrentActionMap(); }
-            });
-            return;
-        }
-        Begin(sceneName, spawn, true);
-    }
-
-    private void Begin(string sceneName, Action? action, bool useWipe)
-    {
         gameObject.SetActive(true);
-        busy = true;
-        wiping = useWipe;
-        target = sceneName;
-        onArrival = action;
+        current = request;
         previousScale = Time.timeScale;
+        busy = true;
+        LastArrivalVerified = false;
+        serial++;
         process = StartCoroutine(RunLoad());
     }
 
-    // Drive one iterator so failures in any synchronous step also release the load gate.
+    private void Mark(LoadPhase phase)
+    {
+        Phase = phase;
+        TraceStep(phase.ToString());
+    }
+
+    private void TraceStep(string message)
+    {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        if (traceLoads)
+            Debug.Log($"[Load {serial}] {current.SceneName} {current.Kind} {message} frame={Time.frameCount} scale={Time.timeScale}", this);
+#endif
+    }
+
     private IEnumerator RunLoad()
     {
         var steps = LoadSteps();
@@ -125,75 +162,182 @@ public class LoadingSceneController : MonoBehaviour
             yield return steps.Current;
         }
         Finish();
-        if (pending.Count > 0)
-        {
-            var next = pending.Dequeue();
-            LoadScene(next.scene, next.callback);
-        }
+        if (!busy && pending.Count > 0) Submit(pending.Dequeue());
     }
 
     private IEnumerator LoadSteps()
     {
+        Mark(LoadPhase.Closing);
+        if (current.NeedsPlayer)
+        {
+            lockedInput = InputManager.Instance;
+            lockedInput.BeginSceneLock();
+        }
+        wiping = current.Kind == Arrival.Door && pixelTransition && pixelTransition.TryBegin(current.Direction);
         float close = wiping ? pixelTransition.CloseDuration : 1f;
         float hold = wiping ? pixelTransition.MinimumHoldTime : 1f;
         float open = wiping ? pixelTransition.OpenDuration : 1f;
-        if (wiping)
-        {
-            overlay = pixelTransition.GetComponent<RawImage>();
-            lockedInput = InputManager.Instance;
-            lockedInput.ToggleCurrentActionMap(false);
-            mCanvasGroup.alpha = 0f;
-        }
-
+        if (wiping) mCanvasGroup.alpha = 0f;
         Pause();
-        foreach (var frame in Animate(false, close))
-            yield return frame;
-
+        foreach (var frame in Animate(false, close)) yield return frame;
         double covered = Time.realtimeSinceStartupAsDouble;
-        if (wiping) yield return null;
+        yield return null;
 
+        Mark(LoadPhase.Loading);
         SceneManager.sceneLoaded += OnSceneLoaded;
-        operation = SceneManager.LoadSceneAsync(target!);
-        if (operation == null) throw new InvalidOperationException($"Cannot load {target}");
+        operation = SceneManager.LoadSceneAsync(current.SceneName);
+        if (operation == null) throw new InvalidOperationException($"Cannot load {current.SceneName}");
         operation.allowSceneActivation = false;
-        while ((wiping && operation.progress < 0.9f) || Time.realtimeSinceStartupAsDouble - covered < hold)
+        while (operation.progress < 0.9f || Time.realtimeSinceStartupAsDouble - covered < hold)
             yield return null;
 
-        Resume(1f);
+        Mark(LoadPhase.Activating);
+        // Existing UI, wave and game-state loads can intentionally leave a paused scene.
+        if (!ownsPause && Time.timeScale == 0f) Time.timeScale = 1f;
+        else Resume(1f);
         operation.allowSceneActivation = true;
         while (!operation.isDone) yield return null;
-        if (!activated) throw new InvalidOperationException($"Scene did not activate: {target}");
+        if (activationError != null) throw new InvalidOperationException("StateCheck failed", activationError);
+        if (!activated || !destination.isLoaded || SceneManager.GetActiveScene() != destination)
+            throw new InvalidOperationException($"Unexpected scene after loading {current.SceneName}");
 
-        if (wiping)
-        {
-            foreach (var frame in InitializeScene()) yield return frame;
-            if (Time.timeScale > 0f) Pause();
-            // Let Start, LateUpdate and camera follow run behind the opaque mask.
+        // Let scene Start and the tilemap update before running the one arrival callback.
+        Mark(LoadPhase.Initializing);
+        yield return null;
+        Physics2D.SyncTransforms();
+        double tick = Time.fixedTimeAsDouble;
+        double limit = Time.realtimeSinceStartupAsDouble + 0.25;
+        while (Time.timeScale > 0f && Time.fixedTimeAsDouble == tick && Time.realtimeSinceStartupAsDouble < limit)
             yield return null;
+        Physics2D.SyncTransforms();
+        current.Init?.Invoke();
+        TraceStep("callback complete");
+
+        if (current.NeedsPlayer)
+        {
+            Mark(LoadPhase.PreparingPlayer);
+            DaynightManager.RefreshSceneLights(destination);
+            foreach (var frame in PreparePlayer()) yield return frame;
+            // Do not suspend a scene-owned event or a shop's tutorial during a long fade.
+            if (current.Kind == Arrival.Door && Time.timeScale > 0f) Pause();
         }
-        foreach (var frame in Animate(true, open))
-            yield return frame;
+        committed = true;
+        Mark(LoadPhase.Opening);
+        foreach (var frame in Animate(true, open)) yield return frame;
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (scene.name != target) return;
+        if (!busy || scene.name != current.SceneName || mode != LoadSceneMode.Single) return;
         SceneManager.sceneLoaded -= OnSceneLoaded;
-        GameStateManager.Instance.StateCheck(scene.name);
-        activated = true;
-        if (!wiping) initialization = StartCoroutine(InitializeScene().GetEnumerator());
+        destination = scene;
+        try
+        {
+            GameStateManager.Instance.StateCheck(scene.name);
+            activated = true;
+        }
+        catch (Exception e) { activationError = e; }
     }
 
-    private IEnumerable InitializeScene()
+    private IEnumerable PreparePlayer()
     {
-        yield return null;
+        var db = DataBase.Instance;
+        arriving = db.playerController;
+        if (!arriving || arriving.gameObject.scene != destination)
+            throw new InvalidOperationException($"[Load] Missing destination player in {current.SceneName}");
+        animator = db.animator;
+        if (animator && animator.transform.IsChildOf(arriving.transform))
+        {
+            bodySprite = animator.GetComponent<SpriteRenderer>();
+            if (!bodySprite) bodySprite = animator.GetComponentInChildren<SpriteRenderer>();
+            initialIdleRequired = current.Kind == Arrival.Door && animator.GetBehaviour<BehaviourEnochIdle>() != null;
+        }
+        else animator = null;
+
         Physics2D.SyncTransforms();
-        if (Time.timeScale > 0f) yield return new WaitForFixedUpdate();
-        Physics2D.SyncTransforms();
-        var callback = onArrival;
-        onArrival = null;
-        initialization = null;
-        callback?.Invoke();
+        rooms = RoomManager.Instance;
+        if (rooms) rooms.Prepare(arriving);
+        firstAirRender = renderedFrame = -1;
+        waiting = "world camera not rendered";
+        TraceStep($"spawn={arriving.GetInstanceID()} room={(rooms && rooms.Selected ? rooms.Selected.roomId : -1)}");
+        UnityEngine.Rendering.RenderPipelineManager.endCameraRendering += OnRendered;
+        Camera.onPostRender += CheckCamera;
+        double deadline = Time.realtimeSinceStartupAsDouble + Mathf.Max(0.1f, arrivalTimeout);
+        // Only inspect a completed render from this request. No scaled waits, including on timeout.
+        while (renderedFrame < 0 && Time.realtimeSinceStartupAsDouble < deadline)
+            yield return null;
+        StopWatching();
+        LastArrivalVerified = renderedFrame >= 0;
+        if (!LastArrivalVerified)
+            Debug.LogWarning($"[Load {serial}] {current.SceneName}: preparation timed out ({waiting}). Opening in recovery mode.", this);
+        else TraceStep($"world ready at frame={renderedFrame}");
+    }
+
+    private void OnRendered(UnityEngine.Rendering.ScriptableRenderContext context, Camera cam) => CheckCamera(cam);
+
+    private void CheckCamera(Camera cam)
+    {
+        if (renderedFrame >= 0 || !cam || cam.cameraType != CameraType.Game || !arriving ||
+            arriving.gameObject.scene != destination || !cam.isActiveAndEnabled) return;
+        if (rooms && rooms.HasRoomCameras)
+        {
+            var room = rooms.Selected;
+            if (!room || !room.View || room.View.Follow != rooms.Follow)
+            { waiting = "room selection / Follow"; return; }
+            var brain = cam.GetComponent<Cinemachine.CinemachineBrain>();
+            if (!brain || !brain.isActiveAndEnabled)
+            {
+                if (cam == Camera.main) waiting = "missing or inactive Cinemachine Brain";
+                return;
+            }
+            if (brain.IsBlending || !ReferenceEquals(brain.ActiveVirtualCamera, room.View))
+            { waiting = "Cinemachine live camera / blend"; return; }
+        }
+        else if (cam != Camera.main) return;
+
+        if (!arriving.HasArrivalPhysics)
+        { waiting = "first player physics update"; return; }
+        if (!animator || !animator.isActiveAndEnabled || !animator.isInitialized ||
+            !bodySprite || !bodySprite.enabled || !bodySprite.gameObject.activeInHierarchy ||
+            !bodySprite.sprite || bodySprite.color.a <= 0f || bodySprite.forceRenderingOff)
+        { waiting = "player animator / sprite"; return; }
+        if ((cam.cullingMask & (1 << bodySprite.gameObject.layer)) == 0)
+        { waiting = "player layer excluded by world camera"; return; }
+        Vector3 point = cam.WorldToViewportPoint(bodySprite.bounds.center);
+        if (point.z < cam.nearClipPlane || point.z > cam.farClipPlane ||
+            point.x < 0f || point.x > 1f || point.y < 0f || point.y > 1f)
+        { waiting = "player outside world camera"; return; }
+
+        // Enoch's entry clip initializes behaviours but still shows the prefab sprite.
+        if (animator.layerCount == 0 || animator.IsInTransition(0) ||
+            animator.GetCurrentAnimatorStateInfo(0).shortNameHash == EntryState ||
+            animator.GetBool("grounded") != arriving.GetGrounded())
+        { waiting = "ground / base animation"; return; }
+        // A spawn slightly above the floor may report air for its first physics tick.
+        // A real fall must never be held until landing.
+        if (!arriving.GetGrounded())
+        {
+            if (firstAirRender < 0) firstAirRender = Time.frameCount;
+            if (firstAirRender == Time.frameCount) { waiting = "first airborne sample"; return; }
+        }
+        if (initialIdleRequired && arriving.GetGrounded() && !animator.GetBool("run") && !arriving.HasEnteredArrivalIdle)
+        { waiting = "initial idle"; return; }
+        var weapon = DataBase.Instance.equippedWeapon;
+        if (weapon != null && weapon.itemId != 0)
+        {
+            int layer = animator.GetLayerIndex(weapon.itemSubType.ToString());
+            if (layer < 0 || animator.GetInteger("ActiveAttackLayer") != layer ||
+                animator.GetLayerWeight(layer) < 0.99f || animator.IsInTransition(layer))
+            { waiting = "weapon layer"; return; }
+        }
+        renderedFrame = Time.frameCount;
+        TraceStep($"camera={cam.name} sprite={bodySprite.sprite.name} grounded={arriving.GetGrounded()}");
+    }
+
+    private void StopWatching()
+    {
+        UnityEngine.Rendering.RenderPipelineManager.endCameraRendering -= OnRendered;
+        Camera.onPostRender -= CheckCamera;
     }
 
     public static float TransitionProgress(float elapsed, float duration) =>
@@ -202,16 +346,15 @@ public class LoadingSceneController : MonoBehaviour
     private IEnumerable Animate(bool opening, float duration)
     {
         float elapsed = 0f;
-        if (wiping) Draw(opening, 0f);
+        Draw(opening, 0f);
         double start = Time.realtimeSinceStartupAsDouble;
         while (elapsed < duration)
         {
-            if (wiping) yield return null;
+            yield return null;
             elapsed += Time.unscaledDeltaTime;
             // The first delta can include work before the request (e.g. scene activation).
-            if (wiping) elapsed = Mathf.Min(elapsed, (float)(Time.realtimeSinceStartupAsDouble - start));
+            elapsed = Mathf.Min(elapsed, (float)(Time.realtimeSinceStartupAsDouble - start));
             Draw(opening, TransitionProgress(elapsed, duration));
-            if (!wiping) yield return null;
         }
         Draw(opening, 1f);
     }
@@ -220,6 +363,8 @@ public class LoadingSceneController : MonoBehaviour
     {
         if (wiping && !lostOverlay && pixelTransition && pixelTransition.Running)
             pixelTransition.SetProgress(opening, progress);
+        else if (lostOverlay && !opening)
+            mCanvasGroup.alpha = 1f;
         else
             mCanvasGroup.alpha = opening ? 1f - progress : progress;
     }
@@ -227,7 +372,7 @@ public class LoadingSceneController : MonoBehaviour
     private void LateUpdate()
     {
         if (!wiping || lostOverlay) return;
-        if (pixelTransition && pixelTransition.Running && overlay && overlay.isActiveAndEnabled) return;
+        if (pixelTransition && pixelTransition.HasLiveOverlay) return;
         lostOverlay = true;
         if (pixelTransition) pixelTransition.EndTransition();
         mCanvasGroup.alpha = 1f;
@@ -235,6 +380,8 @@ public class LoadingSceneController : MonoBehaviour
 
     private void Pause()
     {
+        if (Time.timeScale == 0f) return;
+        resumeScale = Time.timeScale;
         ownsPause = true;
         Time.timeScale = 0f;
     }
@@ -247,23 +394,32 @@ public class LoadingSceneController : MonoBehaviour
 
     private void Finish()
     {
+        if (!busy) return;
         SceneManager.sceneLoaded -= OnSceneLoaded;
+        StopWatching();
         if (operation != null && !operation.isDone) operation.allowSceneActivation = true;
-        if (initialization != null) StopCoroutine(initialization);
-        initialization = null;
-        overlay = null;
-        lostOverlay = false;
-        operation = null;
-        onArrival = null;
-        target = null;
-        Resume(previousScale);
+        if (ownsPause) Resume(committed ? resumeScale : previousScale);
+        else if (!committed && Time.timeScale == 1f) Time.timeScale = previousScale;
+        if (committed && current.Kind == Arrival.Door && Time.timeScale == 1f)
+            Time.timeScale = previousScale;
         if (wiping && pixelTransition) pixelTransition.EndTransition();
         if (mCanvasGroup) mCanvasGroup.alpha = 0f;
         var input = lockedInput;
         lockedInput = null;
-        busy = wiping = activated = false;
+        operation = null;
+        activationError = null;
+        arriving = null;
+        rooms = null;
+        animator = null;
+        bodySprite = null;
+        initialIdleRequired = false;
+        lostOverlay = wiping = activated = committed = false;
         process = null;
-        if (input != null) input.LoadCurrentActionMap();
+        destination = default;
+        current = default;
+        Phase = LoadPhase.Idle;
+        busy = false;
+        if (input) input.EndSceneLock();
     }
 
     private void OnDisable()
@@ -274,25 +430,27 @@ public class LoadingSceneController : MonoBehaviour
         Finish();
     }
 
-    public void FadeIn(float fadeOutTime, Action? nextEvent = null)
+    public void FadeIn(float fadeOutTime, Action nextEvent = null)
     {
         StartCoroutine(CoFadeIn(fadeOutTime, nextEvent));
     }
 
-    public void FadeOut(float fadeOutTime, Action? nextEvent = null)
+    public void FadeOut(float fadeOutTime, Action nextEvent = null)
     {
         StartCoroutine(CoFadeOut(fadeOutTime, nextEvent));
     }
 
     // 투명 -> 불투명
-    IEnumerator CoFadeIn(float fadeOutTime, Action? nextEvent = null)
+    IEnumerator CoFadeIn(float fadeOutTime, Action nextEvent = null)
     {
+        while (busy) yield return null;
         float process = 0f;
         float duration = 1.0f;
         // Fade In
         while (process < duration)
         {
-            process += Time.unscaledDeltaTime / fadeOutTime;
+            if (busy) { yield return null; continue; }
+            process += fadeOutTime <= 0f ? 1f : Time.unscaledDeltaTime / fadeOutTime;
             float t = process / duration; // 0~1로 정규화
             mCanvasGroup.alpha = Mathf.Lerp(0.0f, 1.0f, t);
             yield return null;
@@ -301,14 +459,16 @@ public class LoadingSceneController : MonoBehaviour
     }
 
     // 불투명 -> 투명
-    IEnumerator CoFadeOut(float fadeOutTime, Action? nextEvent = null)
+    IEnumerator CoFadeOut(float fadeOutTime, Action nextEvent = null)
     {
+        while (busy) yield return null;
         float process = 0f;
         float duration = 1.0f;
         // Fade In
         while (process < duration)
         {
-            process += Time.unscaledDeltaTime / fadeOutTime;
+            if (busy) { yield return null; continue; }
+            process += fadeOutTime <= 0f ? 1f : Time.unscaledDeltaTime / fadeOutTime;
             float t = process / duration; // 0~1로 정규화
             mCanvasGroup.alpha = Mathf.Lerp(1.0f, 0.0f, t);
             yield return null;

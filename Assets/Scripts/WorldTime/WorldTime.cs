@@ -149,6 +149,7 @@ namespace WorldTime
         private IEnumerator AddMinute()
         {
             timeCheck = true;
+            while (LoadingSceneController.ProtectArrival) yield return null;
             int _oldHour = currentTime.timeSpan.Hours;
             ETimeZone _oldTimezone = currentTime.timeZone;
             currentTime.timeSpan += TimeSpan.FromMinutes(1);
@@ -159,6 +160,7 @@ namespace WorldTime
             }
             WorldTimeChanged?.Invoke(this, currentTime.timeSpan);
             yield return new WaitForSeconds(minuteLength);
+            while (LoadingSceneController.ProtectArrival) yield return null;
             currentTime.cumulateMins++;
             if (_oldTimezone != currentTime.timeZone && currentTime.timeZone == ETimeZone.morning)
             {

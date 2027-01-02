@@ -42,7 +42,7 @@ namespace Asset.Scripts.Scene
                 else
                 {
                     // TitleMenu에서 슬롯 게임 데이터 로드가 성공한 경우에만 이 상태 전환에 도달한다.
-                    LoadingSceneController.Instance.LoadScene("Chapel", manager.LoadStageSetting);
+                    LoadingSceneController.Instance.LoadGameplayScene("Chapel", manager.LoadStageSetting);
                 }
             }
         }

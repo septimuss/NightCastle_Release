@@ -28,6 +28,8 @@ namespace NightCastle.Transitions
         private static readonly int Data = Shader.PropertyToID("_EdgeData");
         private Material live;
         public bool Running { get; private set; }
+        public bool HasLiveOverlay => Running && overlay && overlay.isActiveAndEnabled &&
+            live && overlay.material == live;
         public bool UsePixelWipe => usePixelWipe;
         public float CloseDuration => Mathf.Max(0f, closeDuration);
         public float MinimumHoldTime => Mathf.Max(0f, minimumHoldTime);

@@ -27,31 +27,7 @@ public class MapManager : Singleton<MapManager>
     {
         // roomMapData가 현재 플레이의 권위 상태다. 매 씬마다 PlayerPrefs로 덮어쓰지 않는다.
         if (roomMapData.Count == 0) RestoreRuntimeCacheForActiveSlot();
-        StartCoroutine(InitializePlayerPosition());
-    }
-
-    System.Collections.IEnumerator InitializePlayerPosition()
-    {
-        yield return new WaitForSeconds(0.5f);
-        CheckCurrentGrid();
-    }
-
-    void CheckCurrentGrid()
-    {
-        if (RoomManager.Instance == null) return;
-
-        int currentRoomId = RoomManager.Instance.currentRoom;
-        if (currentRoomId == 0) return;
-
-        var boundaries = FindObjectsByType<CameraBoundaryManager>(FindObjectsSortMode.None);
-        foreach (var boundary in boundaries)
-        {
-            if (boundary.roomId == currentRoomId && boundary.autoGenerateMap)
-            {
-                UpdateMapData(boundary);
-                break;
-            }
-        }
+        // RoomManager publishes the actual selected boundary, including on scene arrival.
     }
 
     public void UpdateMapData(CameraBoundaryManager boundary)

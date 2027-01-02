@@ -274,7 +274,7 @@ public class TransmissionManager : MonoBehaviour
     public void LeaveToChapel()
     {
         shopNpcController?.SetTalking(false);
-        LoadingSceneController.Instance.LoadScene("Chapel", OnLeaveComplete);
+        LoadingSceneController.Instance.LoadGameplayScene("Chapel", OnLeaveComplete);
     }
 
     private void OnLeaveComplete()

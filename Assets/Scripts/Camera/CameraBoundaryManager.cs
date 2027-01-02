@@ -1,6 +1,6 @@
 ﻿using Cinemachine;
 using System;
-using System.Linq;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Experimental.GlobalIllumination;
 using UnityEngine.SceneManagement;
@@ -50,12 +50,30 @@ public class CameraBoundaryManager : MonoBehaviour
     private CinemachineVirtualCamera vrCamera;
     private CinemachineImpulseListener listener;
 
+    // Scene objects register themselves. Do not search the hierarchy or all active cameras per load.
+    private static readonly HashSet<CameraBoundaryManager> enabledRooms = new HashSet<CameraBoundaryManager>();
+    internal static IEnumerable<CameraBoundaryManager> EnabledRooms => enabledRooms;
+    private void OnEnable() => enabledRooms.Add(this);
+
+    private Collider2D area;
+    private RoomManager owner;
+    private PlayerController tracked;
+    private readonly HashSet<Collider2D> contacts = new HashSet<Collider2D>();
+
+    internal CinemachineVirtualCamera View => vrCamera;
+    internal Vector2 Center => area && area.enabled ? (Vector2)area.bounds.center : (Vector2)transform.position;
+
     private void Awake()
     {
-        vrCamera = vrCameraObj.GetComponent<CinemachineVirtualCamera>();
-        listener = vrCamera.GetComponent<CinemachineImpulseListener>();
+        // Room.prefab merges its box into a polygon. The source box no longer owns a physics shape.
+        var box = GetComponent<BoxCollider2D>();
+        area = box && box.composite ? box.composite : box;
+        if (vrCameraObj) vrCamera = vrCameraObj.GetComponent<CinemachineVirtualCamera>();
+        if (vrCamera) listener = vrCamera.GetComponent<CinemachineImpulseListener>();
+        else Debug.LogWarning($"[Room] Missing virtual camera: {gameObject.scene.name}/{name}", this);
         SanitizeGridCellTypes();
     }
+
     private void SanitizeGridCellTypes()
     {
         if (grid == null) return;
@@ -63,46 +81,98 @@ public class CameraBoundaryManager : MonoBehaviour
             grid[i].cellType = CellTypeCompat.Sanitize(grid[i].cellType);
     }
 
+    // Use only the new player's own colliders. Do not guess from another scene's tag.
+    internal bool Seed(PlayerController player, Collider2D[] probes, RoomManager manager)
+    {
+        if (!isActiveAndEnabled || !area || !area.enabled || !area.gameObject.activeInHierarchy)
+            return false;
+        bool hit = false;
+        foreach (var probe in probes)
+        {
+            if (!probe || !probe.enabled || !probe.gameObject.activeInHierarchy ||
+                !probe.CompareTag("RoomTrigger") ||
+                Physics2D.GetIgnoreLayerCollision(area.gameObject.layer, probe.gameObject.layer) ||
+                Physics2D.GetIgnoreCollision(area, probe)) continue;
+            var result = area.Distance(probe);
+            if (!result.isValid || !result.isOverlapped) continue;
+            Attach(player, probe, manager);
+            hit = true;
+        }
+        return hit;
+    }
+
+    private void Attach(PlayerController player, Collider2D probe, RoomManager manager)
+    {
+        if (!manager || !player || player.gameObject.scene != gameObject.scene) return;
+        if (tracked != player || owner != manager) Release();
+        tracked = player;
+        owner = manager;
+        contacts.Add(probe);
+        owner.Track(this, player);
+    }
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("RoomTrigger"))
-        {
-            // autoGenerateMap이 true인 경우만 처리
-            if (RoomManager.Instance != null && autoGenerateMap)
-            {
-                RoomManager.Instance.RegisterBoundary(this);
-                MapManager.Instance.UpdateMapData(this);
-            }
-            var player = GameObject.FindGameObjectWithTag("PlayerBody");
-            vrCamera.Follow = player.transform;
-            vrCameraObj.SetActive(true);
-            vrCamera.Priority = 10;
-            VRCameraShakeManager.Instance.impulseListener = listener;
-        }
+        if (!isActiveAndEnabled || !collision.CompareTag("RoomTrigger")) return;
+        var player = collision.GetComponentInParent<PlayerController>();
+        if (player) Attach(player, collision, RoomManager.Instance);
     }
 
     private void OnTriggerExit2D(Collider2D collision)
     {
-        if (collision.CompareTag("RoomTrigger"))
-        {
-            if (RoomManager.Instance != null && autoGenerateMap)
-            {
-                vrCamera.Priority = 0;
-                RoomManager.Instance.UnregisterBoundary(this);
-            }
-            else
-            {
-                vrCamera.Priority = 0;
-            }
-        }
+        if (contacts.Remove(collision) && contacts.Count == 0) Release();
     }
+
+    private void OnDisable()
+    {
+        enabledRooms.Remove(this);
+        Release();
+    }
+
+    private void Release()
+    {
+        contacts.Clear();
+        var previous = owner;
+        tracked = null;
+        owner = null;
+        if (previous) previous.UnregisterBoundary(this);
+    }
+
+    internal bool HasContact(PlayerController pc)
+    {
+        if (!pc || tracked != pc || !isActiveAndEnabled || (area && !area.enabled)) return false;
+        contacts.RemoveWhere(CullContact);
+        return contacts.Count > 0;
+    }
+
+    private static readonly Predicate<Collider2D> CullContact = InvalidContact;
+    private static bool InvalidContact(Collider2D c) => !c || !c.enabled || !c.gameObject.activeInHierarchy;
+
+    internal bool Contains(Vector2 point) => area && area.enabled && area.OverlapPoint(point);
+
+    internal void Bind(Transform target, bool cut)
+    {
+        if (!vrCamera || !target || vrCamera.Priority >= 10000) return;
+        vrCamera.Follow = target;
+        if (cut) vrCamera.PreviousStateIsValid = false;
+        if (!vrCameraObj.activeSelf) vrCameraObj.SetActive(true);
+        vrCamera.Priority = 10;
+        vrCamera.MoveToTopOfPrioritySubqueue();
+        var shake = VRCameraShakeManager.Instance;
+        if (shake) shake.impulseListener = listener;
+    }
+
+    internal void Lower()
+    {
+        // Preserve higher priority scripted cameras (e.g. the opening cutscene).
+        if (vrCamera && vrCamera.Priority == 10) vrCamera.Priority = 0;
+    }
+
     public float DistanceToPlayer()
     {
-        var player = GameObject.FindGameObjectWithTag("PlayerBody");
-        if (player == null) return float.MaxValue;
-
-        return Vector2.Distance(transform.position, player.transform.position);
+        return tracked ? Vector2.Distance(Center, tracked.transform.position) : float.MaxValue;
     }
+
     // 이 Boundary의 그리드 정보를 반환하는 헬퍼 메서드
     public Vector2Int GetGridDimensions()
     {
@@ -159,13 +229,6 @@ public class CameraBoundaryManager : MonoBehaviour
 #if UNITY_EDITOR
             UnityEditor.Handles.Label(cellWorldPos, gridData.gridPosition.ToString());
 #endif
-        }
-    }
-    private void OnDestroy()
-    {
-        if (RoomManager.Instance != null)
-        {
-            RoomManager.Instance.UnregisterBoundary(this);
         }
     }
 }
