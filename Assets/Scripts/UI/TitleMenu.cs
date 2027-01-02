@@ -55,14 +55,24 @@ public class TitleMenu : MonoBehaviour
         optionManager.Initialize(menuCanvas, optionBtn);
         keyboardManager.Initialize(menuCanvas, optionBtn);
         gamepadManager.Initialize(menuCanvas, optionBtn);
-        startText.text = Parser.Instance.FindStringByEnum("BTN_START");
-        continueText.text = Parser.Instance.FindStringByEnum("BTN_CONTINUE");
-        optionText.text = Parser.Instance.FindStringByEnum("BTN_OPTION");
-        quitText.text = Parser.Instance.FindStringByEnum("BTN_QUIT");
-        configText.text = Parser.Instance.FindStringByEnum("BTN_CONFIG");
-        keyboardText.text = Parser.Instance.FindStringByEnum("BTN_KEYBOARD_SET");
-        gamepadText.text = Parser.Instance.FindStringByEnum("BTN_GAMEPAD_SET");
+        RefreshLocalization();
         StartCoroutine(WaitForFadeout(1f));
+    }
+
+    public void RefreshLocalization()
+    {
+        if (Parser.Instance == null)
+        {
+            return;
+        }
+
+        if (startText != null) startText.text = Parser.Instance.FindStringByEnum("BTN_START");
+        if (continueText != null) continueText.text = Parser.Instance.FindStringByEnum("BTN_CONTINUE");
+        if (optionText != null) optionText.text = Parser.Instance.FindStringByEnum("BTN_OPTION");
+        if (quitText != null) quitText.text = Parser.Instance.FindStringByEnum("BTN_QUIT");
+        if (configText != null) configText.text = Parser.Instance.FindStringByEnum("BTN_CONFIG");
+        if (keyboardText != null) keyboardText.text = Parser.Instance.FindStringByEnum("BTN_KEYBOARD_SET");
+        if (gamepadText != null) gamepadText.text = Parser.Instance.FindStringByEnum("BTN_GAMEPAD_SET");
     }
 
     private IEnumerator WaitForFadeout(float _wait)

@@ -320,6 +320,11 @@ public class MenuUIController : MonoBehaviour, IMenuController, IBibleTutorialMe
             return;
         }
 
+        if (LanguageSelectPopup.IsAnyPopupOpen)
+        {
+            return;
+        }
+
         if (PopupUI.HasInstance && PopupUI.Instance.IsAnyPopupActive)
         {
             return;
@@ -366,6 +371,11 @@ public class MenuUIController : MonoBehaviour, IMenuController, IBibleTutorialMe
 
     public void CloseMenu()
     {
+        if (LanguageSelectPopup.IsAnyPopupOpen)
+        {
+            return;
+        }
+
         TutorialInputGate gate = TutorialManager.ActiveInputGate;
         if (gate != null && gate.IsActive && !gate.CanCloseMenu())
         {

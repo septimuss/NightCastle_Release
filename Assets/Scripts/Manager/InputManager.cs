@@ -789,6 +789,11 @@ public class InputManager : MonoBehaviour
         TrackInputDevice(context);
         if (context.performed)
         {
+            if (LanguageSelectPopup.IsAnyPopupOpen)
+            {
+                return;
+            }
+
             TutorialInputGate gate = GetTutorialInputGate();
             if (gate != null && gate.IsActive)
             {

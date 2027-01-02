@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,48 +8,73 @@ using UnityEngine.EventSystems;
 
 public class OptionManager : MonoBehaviour
 {
+    private const string DefaultLanguagePopupResourcePath = "Prefabs/UI/LanguageSelectPopup";
+    private const float MinVolume = 0.01f;
+    private const float VolumeChangeThreshold = 0.0001f;
+
     [Header("Optional")]
     [SerializeField] private TitleMenu titleMenu;
     [SerializeField] private SystemMenu systemMenu;
+
     [Header("UI")]
     [SerializeField] private CanvasGroup optionCavas;
-    [SerializeField] private TMP_Dropdown languageDropdown;
+    [SerializeField] private Button languageButton;
+    [SerializeField] private TMP_Text languageValueText;
+    [SerializeField] private LanguageSelectPopup languagePopupPrefab;
     [SerializeField] private GameObject configBox;
     [SerializeField] private TMP_Text currentLan;
-    [SerializeField] private bool languageChangePopup;
+
     [Header("SOUND")]
     [SerializeField] private Slider mBGMSoundSlider;
     [SerializeField] private Slider mSFXSoundSlider;
+
     [Header("Labels")]
     [SerializeField] private TMP_Text languageLabel;
     [SerializeField] private TMP_Text BGMLabel;
     [SerializeField] private TMP_Text SFXLabel;
     [SerializeField] private TMP_Text CloseLabel;
-    [Header("Focus Indicator")] // 추가
-    [SerializeField] private GameObject bgmFocusIndicator; // 추가
-    [SerializeField] private GameObject sfxFocusIndicator; // 추가
 
-    private const float MinVolume = 0.01f;
-    private const float VolumeChangeThreshold = 0.0001f;
+    [Header("Focus Indicator")]
+    [SerializeField] private GameObject bgmFocusIndicator;
+    [SerializeField] private GameObject sfxFocusIndicator;
 
-    private readonly List<LanguageDefinition> dropdownOptions = new List<LanguageDefinition>();
-    private int selectedLanguageId;
+    private readonly List<LanguageEntry> availableLanguagesBuffer = new List<LanguageEntry>();
+
+    private LanguageSelectPopup activeLanguagePopup;
+    private Selectable lastFocusedBeforePopup;
     private CanvasGroup menuCanvas;
     private Button startBtn;
 
     private float lastAppliedBGMVolume = -1f;
     private float lastAppliedSFXVolume = -1f;
     private bool isLoadingVolumeSettings;
+    private bool languageButtonBound;
+
+    public bool IsLanguagePopupOpen => activeLanguagePopup != null && activeLanguagePopup.IsOpen;
+    public Button LanguageButton => languageButton;
+    public TMP_Text LanguageValueText => languageValueText;
+
+    private void Awake()
+    {
+        EnsureLanguageButtonBinding();
+    }
+
+    private void OnDestroy()
+    {
+        if (languageButton != null)
+        {
+            languageButton.onClick.RemoveListener(OnClickLanguageButton);
+        }
+    }
 
     public void Initialize(CanvasGroup _menuCanvas, Button _startBtn)
     {
         menuCanvas = _menuCanvas;
         startBtn = _startBtn;
-        selectedLanguageId = Parser.Instance != null
-            ? Parser.Instance.currentLanguage
-            : LocalizationManager.DefaultLanguageId;
+        EnsureLanguageButtonBinding();
         LabelTextSetting();
         CurrentLanguageDisplay();
+        RefreshLanguageButtonText();
         LoadVolumeSettings();
         SetFocusIndicators(false, false);
     }
@@ -59,6 +83,18 @@ public class OptionManager : MonoBehaviour
     {
         UpdateFocusIndicator();
         WatchVolumeSliderChanges();
+    }
+
+    private void EnsureLanguageButtonBinding()
+    {
+        if (languageButtonBound || languageButton == null)
+        {
+            return;
+        }
+
+        languageButton.onClick.RemoveListener(OnClickLanguageButton);
+        languageButton.onClick.AddListener(OnClickLanguageButton);
+        languageButtonBound = true;
     }
 
     private void WatchVolumeSliderChanges()
@@ -113,13 +149,19 @@ public class OptionManager : MonoBehaviour
 
     private void ApplyBGMVolume(float volume)
     {
-        SoundManager.Instance.SetVolume(SoundType.BGM, volume);
+        if (SoundManager.Instance != null)
+        {
+            SoundManager.Instance.SetVolume(SoundType.BGM, volume);
+        }
         lastAppliedBGMVolume = volume;
     }
 
     private void ApplySFXVolume(float volume)
     {
-        SoundManager.Instance.SetVolume(SoundType.SFX, volume);
+        if (SoundManager.Instance != null)
+        {
+            SoundManager.Instance.SetVolume(SoundType.SFX, volume);
+        }
         lastAppliedSFXVolume = volume;
     }
 
@@ -142,16 +184,15 @@ public class OptionManager : MonoBehaviour
         }
     }
 
-    private void UpdateFocusIndicator() // 추가
+    private void UpdateFocusIndicator()
     {
-        // 옵션창이 닫혀있으면 표시 끄기
-        if (configBox == null || !configBox.activeInHierarchy)
+        if (configBox == null || !configBox.activeInHierarchy || IsLanguagePopupOpen)
         {
             SetFocusIndicators(false, false);
             return;
         }
 
-        var es = EventSystem.current;
+        EventSystem es = EventSystem.current;
         if (es == null)
         {
             SetFocusIndicators(false, false);
@@ -166,25 +207,20 @@ public class OptionManager : MonoBehaviour
         SetFocusIndicators(bgmFocused, sfxFocused);
     }
 
-    private bool IsSelectedWithinSlider(GameObject selected, Slider slider) // 추가
+    private bool IsSelectedWithinSlider(GameObject selected, Slider slider)
     {
         if (selected == null || slider == null) return false;
 
         Transform t = selected.transform;
 
-        // 슬라이더 자체가 선택되거나,
         if (t == slider.transform) return true;
-
-        // 슬라이더 자식(Handle 포함)이 선택되거나,
         if (t.IsChildOf(slider.transform)) return true;
-
-        // handleRect가 별도로 참조되는 케이스도 방어
         if (slider.handleRect != null && t.IsChildOf(slider.handleRect)) return true;
 
         return false;
     }
 
-    private void SetFocusIndicators(bool bgm, bool sfx) // 추가
+    private void SetFocusIndicators(bool bgm, bool sfx)
     {
         if (bgmFocusIndicator != null && bgmFocusIndicator.gameObject.activeSelf != bgm)
             bgmFocusIndicator.gameObject.SetActive(bgm);
@@ -195,192 +231,321 @@ public class OptionManager : MonoBehaviour
 
     private void LabelTextSetting()
     {
-        string language = Parser.Instance.FindStringByEnum("CONFIG_LANGUAGE");
-        string bgm = Parser.Instance.FindStringByEnum("CONFIG_BGM");
-        string sfx = Parser.Instance.FindStringByEnum("CONFIG_SFX");
-        string close = Parser.Instance.FindStringByEnum("MAP_CLOSE");
-        languageLabel.text = language;
-        BGMLabel.text = bgm;
-        SFXLabel.text = sfx;
-        CloseLabel.text = close;
+        if (Parser.Instance == null)
+        {
+            return;
+        }
+
+        if (languageLabel != null) languageLabel.text = Parser.Instance.FindStringByEnum("CONFIG_LANGUAGE");
+        if (BGMLabel != null) BGMLabel.text = Parser.Instance.FindStringByEnum("CONFIG_BGM");
+        if (SFXLabel != null) SFXLabel.text = Parser.Instance.FindStringByEnum("CONFIG_SFX");
+        if (CloseLabel != null) CloseLabel.text = Parser.Instance.FindStringByEnum("MAP_CLOSE");
     }
 
     private void CurrentLanguageDisplay()
     {
-        if (currentLan == null || Parser.Instance == null)
+        if (currentLan == null)
         {
             return;
         }
 
-        if (LocalizationManager.TryGetById(Parser.Instance.currentLanguage, out LanguageDefinition def) && def != null)
+        currentLan.text = GetCurrentLanguageDisplayName();
+    }
+
+    private void RefreshLanguageButtonText()
+    {
+        if (languageValueText == null)
         {
-            currentLan.text = def.DisplayName;
             return;
         }
 
-        LanguageDefinition fallback = LocalizationManager.GetDefaultLanguage();
-        currentLan.text = fallback != null ? fallback.DisplayName : string.Empty;
+        languageValueText.text = GetCurrentLanguageDisplayName();
+        FontManager.ApplyFontTo(languageValueText, useLanguageNamesFont: true);
+    }
+
+    private string GetCurrentLanguageDisplayName()
+    {
+        LanguageDefinition current = GetCurrentLanguageDefinition();
+        return current != null ? current.DisplayName : string.Empty;
+    }
+
+    private string GetCurrentLanguageCode()
+    {
+        LanguageDefinition current = GetCurrentLanguageDefinition();
+        return current != null ? current.Code : LocalizationManager.DefaultLanguageCode;
+    }
+
+    private LanguageDefinition GetCurrentLanguageDefinition()
+    {
+        int currentId = Parser.Instance != null
+            ? Parser.Instance.currentLanguage
+            : LocalizationManager.DefaultLanguageId;
+
+        if (LocalizationManager.TryGetById(currentId, out LanguageDefinition def) && def != null)
+        {
+            return def;
+        }
+
+        return LocalizationManager.GetDefaultLanguage();
     }
 
     public void OnOption()
     {
-        configBox.SetActive(true);
-        SetFocusIndicators(false, false); // 추가 (초기엔 드롭다운 포커스)
+        EnsureLanguageButtonBinding();
+        if (configBox != null)
+        {
+            configBox.SetActive(true);
+        }
+
+        SetFocusIndicators(false, false);
+        LabelTextSetting();
         CurrentLanguageDisplay();
-        LanguageDropdownSetting();
+        RefreshLanguageButtonText();
         ApplyCurrentVolumeSettings(false);
+        SelectLanguageButton();
     }
 
-    public void OnCloseOption()
+    public void OnClickLanguageButton()
     {
-        ApplyCurrentVolumeSettings(true);
-
-        if (selectedLanguageId != Parser.Instance.currentLanguage)
+        if (IsLanguagePopupOpen)
         {
-            if (languageChangePopup)
+            return;
+        }
+
+        LanguageSelectPopup popup = GetOrCreateLanguagePopup();
+        if (popup == null)
+        {
+            Debug.LogError("[OptionManager] LanguageSelectPopup 인스턴스를 생성할 수 없습니다.", this);
+            return;
+        }
+
+        lastFocusedBeforePopup = languageButton;
+
+        availableLanguagesBuffer.Clear();
+        IReadOnlyList<LanguageDefinition> enabledLanguages = LocalizationManager.GetEnabledLanguages();
+        for (int i = 0; i < enabledLanguages.Count; i++)
+        {
+            LanguageDefinition def = enabledLanguages[i];
+            availableLanguagesBuffer.Add(new LanguageEntry(def.Code, def.DisplayName));
+        }
+
+        SetFocusIndicators(false, false);
+        popup.Open(
+            availableLanguagesBuffer,
+            GetCurrentLanguageCode(),
+            OnLanguageSelected,
+            RestoreFocusToLanguageButton);
+    }
+
+    private void OnLanguageSelected(string newCode)
+    {
+        if (LocalizationManager.TryGetByCode(newCode, out LanguageDefinition targetDef) && targetDef != null)
+        {
+            ApplyLanguageChange(targetDef.ID);
+        }
+
+        RestoreFocusToLanguageButton();
+    }
+
+    private void ApplyLanguageChange(int targetLanguageId)
+    {
+        bool changed = Parser.Instance != null && Parser.Instance.TrySetLanguage(targetLanguageId);
+        int effectiveLanguageId = Parser.Instance != null
+            ? Parser.Instance.currentLanguage
+            : targetLanguageId;
+
+        if (Parser.Instance != null)
+        {
+            if (mBGMSoundSlider != null && mSFXSoundSlider != null)
             {
-                // 언어 변경 확인 팝업 표시
-                string confirmMessage = Parser.Instance.FindStringByEnum("TXT_OPTION_QUESTION");
-                menuCanvas.interactable = false;
-                PopupUI.Instance.SetCanvas(menuCanvas)
-                    .PopupType(PopupType.select)
-                    .SetMessage(confirmMessage)
-                    .OnYes(() => {
-                        ApplyLanguageChangeAndClose(selectedLanguageId);
-                    })
-                    .OnNo(() => {
-                        Parser.Instance.SaveGameConfig(Parser.Instance.currentLanguage, GetSafeVolume(mBGMSoundSlider.value), GetSafeVolume(mSFXSoundSlider.value));
-                        CompleteOptionClose();
-                    })
-                    .Show();
+                Parser.Instance.SaveGameConfig(
+                    effectiveLanguageId,
+                    GetSafeVolume(mBGMSoundSlider.value),
+                    GetSafeVolume(mSFXSoundSlider.value));
             }
             else
             {
-                ApplyLanguageChangeAndClose(selectedLanguageId);
+                Option existing = Serializer.Load<Option>("option");
+                float bgm = existing != null ? GetSafeVolume(existing.bgmVolume) : 1.0f;
+                float sfx = existing != null ? GetSafeVolume(existing.sfxVolume) : 1.0f;
+                Parser.Instance.SaveGameConfig(effectiveLanguageId, bgm, sfx);
             }
-        }
-        else
-        {
-            CompleteOptionClose();
-        }
-    }
-
-    private void ApplyLanguageChangeAndClose(int targetLanguageId)
-    {
-        bool changed = Parser.Instance.TrySetLanguage(targetLanguageId);
-        int effectiveLanguageId = Parser.Instance.currentLanguage;
-        if (mBGMSoundSlider != null && mSFXSoundSlider != null)
-        {
-            Parser.Instance.SaveGameConfig(
-                effectiveLanguageId,
-                GetSafeVolume(mBGMSoundSlider.value),
-                GetSafeVolume(mSFXSoundSlider.value));
-        }
-        else
-        {
-            Option existing = Serializer.Load<Option>("option");
-            float bgm = existing != null ? GetSafeVolume(existing.bgmVolume) : 1.0f;
-            float sfx = existing != null ? GetSafeVolume(existing.sfxVolume) : 1.0f;
-            Parser.Instance.SaveGameConfig(effectiveLanguageId, bgm, sfx);
         }
 
         ApplyCurrentVolumeSettings(false);
+        LabelTextSetting();
+        CurrentLanguageDisplay();
+        RefreshLanguageButtonText();
+
+        if (titleMenu != null)
+        {
+            titleMenu.RefreshLocalization();
+        }
+
+        if (systemMenu != null)
+        {
+            systemMenu.LabelTextSetting();
+        }
+
+        if (MenuService.Current != null)
+        {
+            MenuService.Current.RefreshLocalization();
+        }
+
         if (changed)
         {
             RefreshWorldTimeDisplayLanguage();
         }
+    }
+
+    private void RestoreFocusToLanguageButton()
+    {
+        Selectable target = lastFocusedBeforePopup != null ? lastFocusedBeforePopup : languageButton;
+        lastFocusedBeforePopup = null;
+
+        if (target == null || !target.gameObject.activeInHierarchy || !target.IsInteractable())
+        {
+            return;
+        }
+
+        if (EventSystem.current != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+            EventSystem.current.SetSelectedGameObject(target.gameObject);
+        }
+        else
+        {
+            target.Select();
+        }
+    }
+
+    private void SelectLanguageButton()
+    {
+        if (languageButton == null || !languageButton.gameObject.activeInHierarchy)
+        {
+            return;
+        }
+
+        if (EventSystem.current != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+            EventSystem.current.SetSelectedGameObject(languageButton.gameObject);
+        }
+        else
+        {
+            languageButton.Select();
+        }
+    }
+
+    private LanguageSelectPopup GetOrCreateLanguagePopup()
+    {
+        if (activeLanguagePopup != null)
+        {
+            return activeLanguagePopup;
+        }
+
+        Canvas targetCanvas = ResolveTopCanvas();
+        if (targetCanvas != null)
+        {
+            LanguageSelectPopup existing = targetCanvas.GetComponentInChildren<LanguageSelectPopup>(true);
+            if (existing != null)
+            {
+                activeLanguagePopup = existing;
+                return activeLanguagePopup;
+            }
+        }
+
+        LanguageSelectPopup prefab = languagePopupPrefab;
+        if (prefab == null)
+        {
+            prefab = Resources.Load<LanguageSelectPopup>(DefaultLanguagePopupResourcePath);
+        }
+
+        if (prefab == null)
+        {
+            Debug.LogError($"[OptionManager] LanguageSelectPopup 프리팹을 찾을 수 없습니다: Resources/{DefaultLanguagePopupResourcePath}", this);
+            return null;
+        }
+
+        Transform parent = targetCanvas != null ? targetCanvas.transform : transform;
+        activeLanguagePopup = Instantiate(prefab, parent, false);
+        activeLanguagePopup.name = prefab.name;
+        activeLanguagePopup.transform.SetAsLastSibling();
+        activeLanguagePopup.gameObject.SetActive(false);
+        return activeLanguagePopup;
+    }
+
+    private Canvas ResolveTopCanvas()
+    {
+        Canvas canvas = GetComponentInParent<Canvas>(true);
+        if (canvas != null)
+        {
+            return canvas.rootCanvas != null ? canvas.rootCanvas : canvas;
+        }
+
+        return GetComponentInChildren<Canvas>(true);
+    }
+
+    public void OnCloseOption()
+    {
+        if (IsLanguagePopupOpen)
+        {
+            return;
+        }
+
+        ApplyCurrentVolumeSettings(true);
         CompleteOptionClose();
     }
 
     private void CompleteOptionClose()
     {
-        SetFocusIndicators(false, false); // 추가
+        if (activeLanguagePopup != null && activeLanguagePopup.IsOpen)
+        {
+            activeLanguagePopup.Close();
+        }
+
+        SetFocusIndicators(false, false);
         LabelTextSetting();
         CurrentLanguageDisplay();
-        menuCanvas.interactable = true;
-        menuCanvas.alpha = 1f;
-        PopupUI.Instance.ResetPopup();
+        RefreshLanguageButtonText();
+
+        if (menuCanvas != null)
+        {
+            menuCanvas.interactable = true;
+            menuCanvas.alpha = 1f;
+        }
+
+        if (PopupUI.HasInstance && PopupUI.Instance != null)
+        {
+            PopupUI.Instance.ResetPopup();
+        }
+
         if (titleMenu != null)
         {
             titleMenu.MenuBtnToggle(true);
         }
+
         if (systemMenu != null)
         {
             systemMenu.OptionBtnToggle(true);
             systemMenu.LabelTextSetting();
         }
-        startBtn.Select();
-        configBox.SetActive(false);
+
+        if (startBtn != null)
+        {
+            startBtn.Select();
+        }
+
+        if (configBox != null)
+        {
+            configBox.SetActive(false);
+        }
+
         if (MenuService.Current != null)
         {
             MenuService.Current.RefreshLocalization();
             MenuService.Current.IsInSystemSubMenu = false;
         }
-    }
-
-    public void LanguageDropdownSetting()
-    {
-        if (languageDropdown == null)
-        {
-            return;
-        }
-
-        dropdownOptions.Clear();
-        languageDropdown.ClearOptions();
-
-        IReadOnlyList<LanguageDefinition> enabledLanguages = LocalizationManager.GetEnabledLanguages();
-        for (int i = 0; i < enabledLanguages.Count; i++)
-        {
-            LanguageDefinition def = enabledLanguages[i];
-            dropdownOptions.Add(def);
-            languageDropdown.options.Add(new TMP_Dropdown.OptionData(def.DisplayName));
-        }
-
-        int currentLanguageId = Parser.Instance != null
-            ? Parser.Instance.currentLanguage
-            : LocalizationManager.DefaultLanguageId;
-
-        int selectedIndex = FindDropdownIndexByLanguageId(currentLanguageId);
-        if (selectedIndex < 0)
-        {
-            selectedIndex = FindDropdownIndexByLanguageId(LocalizationManager.DefaultLanguageId);
-        }
-        if (selectedIndex < 0)
-        {
-            selectedIndex = 0;
-        }
-
-        selectedLanguageId = selectedIndex < dropdownOptions.Count
-            ? dropdownOptions[selectedIndex].ID
-            : LocalizationManager.DefaultLanguageId;
-
-        languageDropdown.SetValueWithoutNotify(selectedIndex);
-        languageDropdown.RefreshShownValue();
-        languageDropdown.Select();
-    }
-
-    public void OnDropdownEvent(int _index)
-    {
-        // 주의: Option.prefab / Menu.prefab의 onValueChanged가 정적 int(0) 모드로 바인딩되어 있으므로
-        // 실제 선택 순번은 languageDropdown.value에서 읽어 영구 언어 ID로 매핑한다.
-        int dropdownIndex = languageDropdown != null ? languageDropdown.value : _index;
-        if (dropdownIndex >= 0 && dropdownIndex < dropdownOptions.Count)
-        {
-            selectedLanguageId = dropdownOptions[dropdownIndex].ID;
-        }
-    }
-
-    private int FindDropdownIndexByLanguageId(int languageId)
-    {
-        for (int i = 0; i < dropdownOptions.Count; i++)
-        {
-            if (dropdownOptions[i].ID == languageId)
-            {
-                return i;
-            }
-        }
-
-        return -1;
     }
 
     public void BGMValueChanged()
@@ -395,7 +560,7 @@ public class OptionManager : MonoBehaviour
 
     private void SaveVolumeSettings()
     {
-        if (mBGMSoundSlider == null || mSFXSoundSlider == null)
+        if (mBGMSoundSlider == null || mSFXSoundSlider == null || Parser.Instance == null)
         {
             return;
         }
@@ -409,7 +574,6 @@ public class OptionManager : MonoBehaviour
     {
         isLoadingVolumeSettings = true;
 
-        // 저장된 볼륨 값으로 슬라이더 설정
         Option option = Serializer.Load<Option>("option");
         if (option != null)
         {
@@ -430,10 +594,10 @@ public class OptionManager : MonoBehaviour
         isLoadingVolumeSettings = false;
         ApplyCurrentVolumeSettings(false);
     }
+
     private void RefreshWorldTimeDisplayLanguage()
     {
         WorldTimeDisplay worldTimeDisplay = FindFirstObjectByType<WorldTimeDisplay>();
-
         if (worldTimeDisplay != null)
         {
             worldTimeDisplay.RefreshTimeLabels();
