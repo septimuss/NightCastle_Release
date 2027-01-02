@@ -1,3 +1,5 @@
+using NightCastle.Transitions;
+using UnityEngine.UI;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -53,100 +55,225 @@ public class LoadingSceneController : MonoBehaviour
 
     [SerializeField] private CanvasGroup mCanvasGroup;
 
-    private string mLoadSceneName;
+    [SerializeField] private PixelTransition pixelTransition;
+    public static bool IsTransitioning => instance && instance.busy;
 
 #nullable enable
-    Action? mOnSceneLoadAction;
+    private readonly Queue<(string scene, Action? callback)> pending = new();
+    private AsyncOperation? operation;
+    private string? target;
+    private Action? onArrival;
+    private InputManager? lockedInput;
+    private bool busy, wiping, activated, ownsPause;
+    private float previousScale;
+    private Coroutine? process;
+    private Coroutine? initialization;
+    private RawImage? overlay;
+    private bool lostOverlay;
 
     public void LoadScene(string sceneName, Action? action = null)
     {
-        StopAllCoroutines();
-        Time.timeScale = 0f;
-        gameObject.SetActive(true);
-        SceneManager.sceneLoaded += OnSceneLoaded;
-        mOnSceneLoadAction = action;
-
-        mLoadSceneName = sceneName;
-
-        StartCoroutine(CoLoadSceneProcess());
+        if (busy)
+        {
+            pending.Enqueue((sceneName, action));
+            return;
+        }
+        Begin(sceneName, action, false);
     }
 
-    private IEnumerator CoLoadSceneProcess()
+    public void LoadFieldScene(string sceneName, FieldWipeDirection direction, Action spawn)
     {
-        //mProgressBar.fillAmount = 0.0f;
-
-        //코루틴 안에서 yield return으로 코루틴을 실행하면.. 해당 코루틴이 끝날때까지 대기한다
-        yield return StartCoroutine(FadeSceneLoad(true));
-
-        //로컬 로딩
-        AsyncOperation op = SceneManager.LoadSceneAsync(mLoadSceneName);
-
-        op.allowSceneActivation = false;
-
-        float process = 0.0f;
-
-        //씬 로드가 끝나지 않은 상태라면?
-        while (!op.isDone)
+        if (busy) return;
+        if (!isActiveAndEnabled || !pixelTransition || !pixelTransition.TryBegin(direction))
         {
-            yield return null;
-            process += Time.unscaledDeltaTime;
-            //mProgressBar.fillAmount = Mathf.Lerp(0.9f, 1.0f, process);
-
-            if (process > 1.0f)
+            LoadScene(sceneName, () =>
             {
-                Time.timeScale = 1f;
-                op.allowSceneActivation = true;
-                yield break;
+                try { spawn(); }
+                finally { InputManager.Instance.LoadCurrentActionMap(); }
+            });
+            return;
+        }
+        Begin(sceneName, spawn, true);
+    }
+
+    private void Begin(string sceneName, Action? action, bool useWipe)
+    {
+        gameObject.SetActive(true);
+        busy = true;
+        wiping = useWipe;
+        target = sceneName;
+        onArrival = action;
+        previousScale = Time.timeScale;
+        process = StartCoroutine(RunLoad());
+    }
+
+    // Drive one iterator so failures in any synchronous step also release the load gate.
+    private IEnumerator RunLoad()
+    {
+        var steps = LoadSteps();
+        while (busy)
+        {
+            try
+            {
+                if (!steps.MoveNext()) break;
             }
+            catch (Exception error)
+            {
+                Debug.LogException(error, this);
+                break;
+            }
+            yield return steps.Current;
+        }
+        Finish();
+        if (pending.Count > 0)
+        {
+            var next = pending.Dequeue();
+            LoadScene(next.scene, next.callback);
         }
     }
-    private void OnSceneLoaded(Scene arg0, LoadSceneMode arg1)
+
+    private IEnumerator LoadSteps()
     {
-        if (arg0.name == mLoadSceneName)
+        float close = wiping ? pixelTransition.CloseDuration : 1f;
+        float hold = wiping ? pixelTransition.MinimumHoldTime : 1f;
+        float open = wiping ? pixelTransition.OpenDuration : 1f;
+        if (wiping)
         {
-            GameStateManager.Instance.StateCheck(arg0.name);
-            StartCoroutine(FadeSceneLoad(false));
-            SceneManager.sceneLoaded -= OnSceneLoaded;
+            overlay = pixelTransition.GetComponent<RawImage>();
+            lockedInput = InputManager.Instance;
+            lockedInput.ToggleCurrentActionMap(false);
+            mCanvasGroup.alpha = 0f;
         }
-    }
-    private IEnumerator FadeSceneLoad(bool isFadeIn)
-    {
-        float process = 0f;
-        float duration = 1.0f;
-        if (!isFadeIn)
+
+        Pause();
+        foreach (var frame in Animate(false, close))
+            yield return frame;
+
+        double covered = Time.realtimeSinceStartupAsDouble;
+        if (wiping) yield return null;
+
+        SceneManager.sceneLoaded += OnSceneLoaded;
+        operation = SceneManager.LoadSceneAsync(target!);
+        if (operation == null) throw new InvalidOperationException($"Cannot load {target}");
+        operation.allowSceneActivation = false;
+        while ((wiping && operation.progress < 0.9f) || Time.realtimeSinceStartupAsDouble - covered < hold)
+            yield return null;
+
+        Resume(1f);
+        operation.allowSceneActivation = true;
+        while (!operation.isDone) yield return null;
+        if (!activated) throw new InvalidOperationException($"Scene did not activate: {target}");
+
+        if (wiping)
         {
-            StartCoroutine(CoLateStart());
-        }
-        while (process < duration)
-        {
-            process += Time.unscaledDeltaTime;
-            float t = process / duration; // 0~1로 정규화
-            mCanvasGroup.alpha = isFadeIn ? Mathf.Lerp(0.0f, 1.0f, t) : Mathf.Lerp(1.0f, 0.0f, t);
+            foreach (var frame in InitializeScene()) yield return frame;
+            if (Time.timeScale > 0f) Pause();
+            // Let Start, LateUpdate and camera follow run behind the opaque mask.
             yield return null;
         }
-
-        // 페이드 완료 후 정확한 알파값 설정
-        mCanvasGroup.alpha = isFadeIn ? 1.0f : 0.0f;
+        foreach (var frame in Animate(true, open))
+            yield return frame;
     }
-    private IEnumerator CoLateStart()
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        // 1) 씬 로드 직후 초기화(Awake/OnEnable/Start) 흐름에 한 박자 양보
-        yield return null;
-
-        // 2) 타일맵/컴포지트/트랜스폼 변경이 있다면 물리에 반영
-        Physics2D.SyncTransforms();
-
-        // 3) 핵심: 최소 1번 물리 스텝을 보장
-        yield return new WaitForFixedUpdate();
-
-        // 4) 한번 더 동기화(안전)
-        Physics2D.SyncTransforms();
-
-        // 예약된 함수 실행(플레이어 생성)
-        mOnSceneLoadAction?.Invoke();
-
-        yield return new WaitForEndOfFrame();
+        if (scene.name != target) return;
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+        GameStateManager.Instance.StateCheck(scene.name);
+        activated = true;
+        if (!wiping) initialization = StartCoroutine(InitializeScene().GetEnumerator());
     }
+
+    private IEnumerable InitializeScene()
+    {
+        yield return null;
+        Physics2D.SyncTransforms();
+        if (Time.timeScale > 0f) yield return new WaitForFixedUpdate();
+        Physics2D.SyncTransforms();
+        var callback = onArrival;
+        onArrival = null;
+        initialization = null;
+        callback?.Invoke();
+    }
+
+    public static float TransitionProgress(float elapsed, float duration) =>
+        duration <= 0f ? 1f : Mathf.Clamp01(elapsed / duration);
+
+    private IEnumerable Animate(bool opening, float duration)
+    {
+        float elapsed = 0f;
+        if (wiping) Draw(opening, 0f);
+        double start = Time.realtimeSinceStartupAsDouble;
+        while (elapsed < duration)
+        {
+            if (wiping) yield return null;
+            elapsed += Time.unscaledDeltaTime;
+            // The first delta can include work before the request (e.g. scene activation).
+            if (wiping) elapsed = Mathf.Min(elapsed, (float)(Time.realtimeSinceStartupAsDouble - start));
+            Draw(opening, TransitionProgress(elapsed, duration));
+            if (!wiping) yield return null;
+        }
+        Draw(opening, 1f);
+    }
+
+    private void Draw(bool opening, float progress)
+    {
+        if (wiping && !lostOverlay && pixelTransition && pixelTransition.Running)
+            pixelTransition.SetProgress(opening, progress);
+        else
+            mCanvasGroup.alpha = opening ? 1f - progress : progress;
+    }
+
+    private void LateUpdate()
+    {
+        if (!wiping || lostOverlay) return;
+        if (pixelTransition && pixelTransition.Running && overlay && overlay.isActiveAndEnabled) return;
+        lostOverlay = true;
+        if (pixelTransition) pixelTransition.EndTransition();
+        mCanvasGroup.alpha = 1f;
+    }
+
+    private void Pause()
+    {
+        ownsPause = true;
+        Time.timeScale = 0f;
+    }
+
+    private void Resume(float scale)
+    {
+        if (ownsPause && Time.timeScale == 0f) Time.timeScale = scale;
+        ownsPause = false;
+    }
+
+    private void Finish()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+        if (operation != null && !operation.isDone) operation.allowSceneActivation = true;
+        if (initialization != null) StopCoroutine(initialization);
+        initialization = null;
+        overlay = null;
+        lostOverlay = false;
+        operation = null;
+        onArrival = null;
+        target = null;
+        Resume(previousScale);
+        if (wiping && pixelTransition) pixelTransition.EndTransition();
+        if (mCanvasGroup) mCanvasGroup.alpha = 0f;
+        var input = lockedInput;
+        lockedInput = null;
+        busy = wiping = activated = false;
+        process = null;
+        if (input != null) input.LoadCurrentActionMap();
+    }
+
+    private void OnDisable()
+    {
+        if (!busy) return;
+        if (process != null) StopCoroutine(process);
+        pending.Clear();
+        Finish();
+    }
+
     public void FadeIn(float fadeOutTime, Action? nextEvent = null)
     {
         StartCoroutine(CoFadeIn(fadeOutTime, nextEvent));

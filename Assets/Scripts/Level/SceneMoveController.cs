@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using NightCastle.Transitions;
+using System.Collections;
 using System.Collections.Generic;
 using Asset.Scripts.Manager;
 using TMPro;
@@ -25,6 +26,8 @@ public class SceneMoveController : MonoBehaviour
     [SerializeField] private string sceneName; // 이동할 씬 Name 인스펙터에서 입력
     [SerializeField] private int sceneMoveId;
     [SerializeField] private int startPosid;
+
+    [SerializeField] private FieldWipeDirection wipeDirection = FieldWipeDirection.Auto;
 
     private List<ChapelInfo> emptyChapels;
     private ChapelInfo chapelInfo;
@@ -59,6 +62,8 @@ public class SceneMoveController : MonoBehaviour
 
     private void HandleInteraction()
     {
+        if (LoadingSceneController.IsTransitioning) return;
+
         // Chapel 레베카: 미출력 1회성 대사가 있으면 씬 이동 대신 인게임에서 대사를 재생한다.
         if (rebeccaChapelVisual != null && rebeccaChapelVisual.TryStartPendingDialog())
         {
@@ -73,7 +78,6 @@ public class SceneMoveController : MonoBehaviour
     {
         InGameUIManager.Instance.bossUI.ToggleHpBar(false);
         InGameUIManager.Instance.ToggleTutorialText(false);
-        InputManager.Instance.SaveCurrentActionMap();
         switch (direction)
         {
             case SceneMoveType.ToEmptyChapel:
@@ -123,9 +127,49 @@ public class SceneMoveController : MonoBehaviour
     private void GameSceneMove()
     {
         DataBase.Instance.SaveToDataBase();
-        LoadingSceneController.Instance.LoadScene(sceneName, MoveToStartPoint);
+        string source = gameObject.scene.name;
+        string destination = sceneName;
+        int id = sceneMoveId;
+        int side = startPosid;
+        var loader = LoadingSceneController.Instance;
+        if (direction == SceneMoveType.Normal && IsField(source) && IsField(destination))
+        {
+            var travel = ResolveDirection(id, side, wipeDirection);
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            string reason = wipeDirection != FieldWipeDirection.Auto ? "manual" :
+                travel == FieldWipeDirection.Auto ? "missing or ambiguous pair" : "coordinate pair";
+            Debug.Log($"Field {source} -> {destination}, id={id}, startPosid={side}: {travel} ({reason})");
+#endif
+            loader.LoadFieldScene(destination, travel, () => MoveToStartPoint(destination, id, side));
+            return;
+        }
+
+        loader.LoadScene(destination, () =>
+        {
+            MoveToStartPoint(destination, id, side);
+            InputManager.Instance.LoadCurrentActionMap();
+        });
     }
-    private void MoveToStartPoint()
+
+    // Normal is also serialized on chapel returns, boss doors and test exits.
+    private static bool IsField(string scene) => scene is
+        "Start" or "Stage1_1" or "Stage1_2" or "Stage2_1" or "Stage2_2" or
+        "Stage3_1" or "Stage3_2" or "Stage3_3" or "Stage4_1" or "Stage4_2" or "Stage5_1";
+
+    private static FieldWipeDirection ResolveDirection(int id, int side, FieldWipeDirection manual)
+    {
+        if (manual != FieldWipeDirection.Auto) return manual;
+        var pairs = Parser.Instance.sceneMovesDict;
+        if ((side != 1 && side != 2) || pairs == null ||
+            !pairs.TryGetValue((id, side), out var from) ||
+            !pairs.TryGetValue((id, 3 - side), out var to))
+            return FieldWipeDirection.Auto;
+
+        return PixelTransition.FromPair(new Vector2(from.positionX, from.positionY),
+                                        new Vector2(to.positionX, to.positionY));
+    }
+
+    private static void MoveToStartPoint(string sceneName, int sceneMoveId, int startPosid)
     {
         if (sceneName != "BossRoomLilith" || sceneName != "Stage5_1")
         {
@@ -141,13 +185,13 @@ public class SceneMoveController : MonoBehaviour
         {
             i = 1;
         }
-        if (Parser.Instance.sceneMovesDict.TryGetValue((sceneMoveId, i), out SceneMoveInfo data))
+        if (Parser.Instance.sceneMovesDict != null &&
+            Parser.Instance.sceneMovesDict.TryGetValue((sceneMoveId, i), out SceneMoveInfo data))
         {
             startPos = new Vector2(data.positionX, data.positionY);
         }
         DataBase.Instance.CreatePlayerCharacter(startPos);
         DataBase.Instance.LoadFromDataBase();
-        InputManager.Instance.LoadCurrentActionMap();
     }
 
 }

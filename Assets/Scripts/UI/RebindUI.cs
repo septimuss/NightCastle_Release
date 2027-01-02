@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Utilities;
 using static UnityEngine.InputSystem.InputActionRebindingExtensions;
@@ -78,6 +79,12 @@ public class RebindUI : MonoBehaviour
     private readonly List<InputDevice> _tempDisabledDevices = new List<InputDevice>();
     private string _currentActionPath;
     private DeviceFilter _currentFilter;
+    private int _rebindStartFrame = -1;
+    private int _suppressRebindUntilFrame = -1;
+    private bool _navigationSuspended;
+    private bool _prevSendNavigationEvents = true;
+    private GameObject _selectedBeforeRebind;
+    private Coroutine _restoreNavigationCo;
 
     private void Start()
     {
@@ -94,8 +101,46 @@ public class RebindUI : MonoBehaviour
     private void OnDisable() { SafeAbortRebind("OnDisable"); }
     private void OnDestroy() { SafeAbortRebind("OnDestroy"); }
 
+    private void Update()
+    {
+        if (!_rebindingInProgress || _isShuttingDown || _rebindOp == null)
+            return;
+
+        if (_currentFilter != DeviceFilter.Gamepad)
+            return;
+
+        // 버튼을 Submit(Enter/Space 등)으로 눌러 StartRebind를 시작한 동일 프레임의 입력은 무시한다.
+        if (Time.frameCount <= _rebindStartFrame)
+            return;
+
+        if (HasAnyKeyboardKeyPressedThisFrame())
+        {
+            CancelRebind();
+        }
+    }
+
+    private static bool HasAnyKeyboardKeyPressedThisFrame()
+    {
+        var keyboard = Keyboard.current;
+        if (keyboard == null || !keyboard.enabled)
+            return false;
+
+        var allKeys = keyboard.allKeys;
+        for (int i = 0; i < allKeys.Count; i++)
+        {
+            var key = allKeys[i];
+            if (key != null && key.wasPressedThisFrame)
+                return true;
+        }
+
+        return false;
+    }
+
     public void StartRebind(string actionPath, DeviceFilter deviceFilter, int bindingIndex = -1, IReadOnlyList<string> linkedActionPaths = null)
     {
+        if (_rebindingInProgress || Time.frameCount <= _suppressRebindUntilFrame)
+            return;
+
         _isShuttingDown = false; // 새 시도 시작이므로 리셋
 
         if (actions == null)
@@ -110,6 +155,8 @@ public class RebindUI : MonoBehaviour
             return;
 
         _prevBindingPath = action.bindings[index].effectivePath;
+        _rebindStartFrame = Time.frameCount;
+        SuspendEventSystemNavigation();
         SetRebindingState(true);
         StartWaitingOverlay();
 
@@ -126,8 +173,12 @@ public class RebindUI : MonoBehaviour
         _rebindOp.WithControlsExcluding("<Pointer>/position")
                  .WithControlsExcluding("<Pointer>/delta")
                  .WithControlsExcluding("<Mouse>/position")
-                 .WithControlsExcluding("<Mouse>/delta")
-                 .WithCancelingThrough("<Keyboard>/escape");
+                 .WithControlsExcluding("<Mouse>/delta");
+
+        if (deviceFilter == DeviceFilter.Keyboard)
+        {
+            _rebindOp.WithCancelingThrough("<Keyboard>/escape");
+        }
 
         _rebindOp.OnComplete(op =>
         {
@@ -136,6 +187,8 @@ public class RebindUI : MonoBehaviour
             {
                 try { op.Dispose(); } catch { }
                 _rebindOp = null;
+                RestoreTempDisabledDevices();
+                RestoreEventSystemNavigation(immediate: true);
                 SetRebindingState(false);
                 return;
             }
@@ -177,8 +230,10 @@ public class RebindUI : MonoBehaviour
             _currentFilter = DeviceFilter.Unknown;
             _currentLinkedPaths = null;
 
+            _suppressRebindUntilFrame = Time.frameCount + 1;
             SetRebindingState(false);
             StopWaitingOverlay(hide: true);
+            RestoreEventSystemNavigation(immediate: false);
         })
         .OnCancel(op =>
         {
@@ -187,6 +242,8 @@ public class RebindUI : MonoBehaviour
             {
                 try { op.Dispose(); } catch { }
                 _rebindOp = null;
+                RestoreTempDisabledDevices();
+                RestoreEventSystemNavigation(immediate: true);
                 SetRebindingState(false);
                 return;
             }
@@ -206,8 +263,10 @@ public class RebindUI : MonoBehaviour
             _currentFilter = DeviceFilter.Unknown;
             _currentLinkedPaths = null;
 
+            _suppressRebindUntilFrame = Time.frameCount + 1;
             SetRebindingState(false);
             StopWaitingOverlay(hide: true);
+            RestoreEventSystemNavigation(immediate: false);
         })
         .Start();
     }
@@ -319,6 +378,7 @@ public class RebindUI : MonoBehaviour
         }
 
         RestoreTempDisabledDevices();
+        RestoreEventSystemNavigation(immediate: true);
 
         // 파괴/비활성 상태면 MonoBehaviour API 호출 금지
         if (this != null && isActiveAndEnabled && gameObject.activeInHierarchy)
@@ -357,8 +417,8 @@ public class RebindUI : MonoBehaviour
 
         if (_waitingPulseCo != null)
         {
+            try { StopCoroutine(_waitingPulseCo); } catch { }
             _waitingPulseCo = null;
-            try { StopAllCoroutines(); } catch { }
         }
 
         if (waitingOverlay == null) return;
@@ -378,6 +438,75 @@ public class RebindUI : MonoBehaviour
             if (cg != null) cg.alpha = Mathf.Lerp(min, max, t);
             yield return null;
         }
+    }
+
+    // ====== EventSystem Navigation ======
+    private void SuspendEventSystemNavigation()
+    {
+        if (_restoreNavigationCo != null)
+        {
+            try { StopCoroutine(_restoreNavigationCo); } catch { }
+            _restoreNavigationCo = null;
+        }
+
+        var es = EventSystem.current;
+        if (es == null) return;
+
+        _selectedBeforeRebind = es.currentSelectedGameObject;
+        if (!_navigationSuspended)
+        {
+            _prevSendNavigationEvents = es.sendNavigationEvents;
+            _navigationSuspended = true;
+        }
+        es.sendNavigationEvents = false;
+    }
+
+    private void RestoreEventSystemNavigation(bool immediate)
+    {
+        if (!_navigationSuspended) return;
+
+        if (immediate || this == null || _isShuttingDown || !isActiveAndEnabled || !gameObject.activeInHierarchy)
+        {
+            if (_restoreNavigationCo != null)
+            {
+                try { StopCoroutine(_restoreNavigationCo); } catch { }
+                _restoreNavigationCo = null;
+            }
+            ApplyEventSystemNavigationRestore();
+            return;
+        }
+
+        if (_restoreNavigationCo != null)
+        {
+            try { StopCoroutine(_restoreNavigationCo); } catch { }
+        }
+        _restoreNavigationCo = StartCoroutine(RestoreEventSystemNavigationNextFrame());
+    }
+
+    private IEnumerator RestoreEventSystemNavigationNextFrame()
+    {
+        yield return null;
+        _restoreNavigationCo = null;
+        ApplyEventSystemNavigationRestore();
+    }
+
+    private void ApplyEventSystemNavigationRestore()
+    {
+        if (!_navigationSuspended) return;
+        _navigationSuspended = false;
+
+        var es = EventSystem.current;
+        if (es != null)
+        {
+            es.sendNavigationEvents = _prevSendNavigationEvents;
+            if (es.currentSelectedGameObject == null &&
+                _selectedBeforeRebind != null &&
+                _selectedBeforeRebind.activeInHierarchy)
+            {
+                es.SetSelectedGameObject(_selectedBeforeRebind);
+            }
+        }
+        _selectedBeforeRebind = null;
     }
 
     // ====== Filters / Devices ======
@@ -413,11 +542,7 @@ public class RebindUI : MonoBehaviour
                 break;
 
             case DeviceFilter.Gamepad:
-                if (Keyboard.current != null && Keyboard.current.enabled)
-                {
-                    InputSystem.DisableDevice(Keyboard.current);
-                    _tempDisabledDevices.Add(Keyboard.current);
-                }
+                // 키보드 입력으로 대기를 취소할 수 있도록 Keyboard.current는 비활성화하지 않는다.
                 if (Mouse.current != null && Mouse.current.enabled)
                 {
                     InputSystem.DisableDevice(Mouse.current);
