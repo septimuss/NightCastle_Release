@@ -90,14 +90,20 @@ public class StartEvent : MonoBehaviour
     {
         InputManager.Instance.SwitchActionMap("IntroPlayer");
         SoundManager.Instance.PlaySound2D("startmap", 0f, true, SoundType.BGM);
-        npcController.startBattle = true;
+        if (npcController != null)
+        {
+            npcController.BeginCombat();
+        }
         InGameUIManager.Instance.RefreshTutorialText();
         StartCoroutine(CoFadeIn(2f));
         battle.BattleStart();
     }
     public void BattleEnd()
     {
-        npcController.startBattle = false;
+        if (npcController != null)
+        {
+            npcController.StopCombatAndCancelCasting();
+        }
         InputManager.Instance.SwitchActionMap("UI");
         DialogUI.Instance.DialogDataGenerete(groupidB, false, EndEvent);
         StartCoroutine(CoFadeOut(2f));
@@ -107,11 +113,22 @@ public class StartEvent : MonoBehaviour
     {
         yield return new WaitForSeconds(battleEndDelay);
         DataBase.Instance.PlayerMoveToPosition(enochPos);
-        npcController.NPCMoveToPosition(rebeccaPos);
+        if (npcController != null)
+        {
+            npcController.AbortCombatAndMoveTo(rebeccaPos, -1f);
+        }
         yield return new WaitForSeconds(moveWaiting);
-        npcController.moveDir = -1;
-        npcController.Rotation();
-        if (Mathf.Approximately(enoch.transform.localScale.x, rebecca.transform.localScale.x))
+        if (npcController != null)
+        {
+            float extraWait = 0f;
+            while (npcController.IsMovingToPosition && extraWait < 3f)
+            {
+                extraWait += Time.deltaTime;
+                yield return null;
+            }
+            npcController.SetFacing(-1f);
+        }
+        if (enoch != null)
         {
             enoch.transform.localScale = new Vector3(1f, 1f, 1f);
         }
@@ -161,7 +178,10 @@ public class StartEvent : MonoBehaviour
     }
     private void EndEvent()
     {
-        npcController.NPCMoveToPosition(outPos);
+        if (npcController != null)
+        {
+            npcController.AbortCombatAndMoveTo(outPos);
+        }
         DataBase.Instance.PlayerMoveDuration(1f, enochEndMoveTime);
     }
 }
