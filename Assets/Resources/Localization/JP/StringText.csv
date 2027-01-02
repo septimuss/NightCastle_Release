@@ -249,3 +249,8 @@ Index|Enum|Text
 7352|BIBLE_35_L10|追尾弾を2発放つ。敵が1体なら両方で狙う。
 7361|BIBLE_36_L5|爆発後、地面に{0}間ダメージ領域が残る。
 7362|BIBLE_36_L10|地面のダメージ領域が{0}まで延長される。
+1094|NAME_ENOCH_FULL|エノク レスタード
+4023|LABEL_HOLY_POWER|神聖力
+4024|LABEL_MENU_HP|生命力
+4025|LABEL_MENU_SP|精神力
+4026|LABEL_MENU_ATK|攻撃力

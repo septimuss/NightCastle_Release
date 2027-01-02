@@ -102,6 +102,10 @@ public class MenuUIController : MonoBehaviour, IMenuController, IBibleTutorialMe
     [SerializeField] private TMP_Text hpValueText;
     [SerializeField] private TMP_Text spText;
     [SerializeField] private TMP_Text spValueText;
+    [SerializeField] private Image hpFillImage;
+    [SerializeField] private Image spFillImage;
+    [SerializeField] private TMP_Text holyPowerText;
+    [SerializeField] private TMP_Text holyPowerValueText;
 
     private bool inMenu;
     private bool inSubMenu;
@@ -470,11 +474,12 @@ public class MenuUIController : MonoBehaviour, IMenuController, IBibleTutorialMe
 
     private void RefreshStatsLabels()
     {
-        if (characterName != null) characterName.text = MenuDetailPanel.GetLocalized("NAME_ENOCH", "Enoch");
+        if (characterName != null) characterName.text = MenuDetailPanel.GetLocalized("NAME_ENOCH_FULL", "Enoch Lestard");
         if (levelText != null) levelText.text = MenuDetailPanel.GetLocalized("LABEL_LEVEL", "Level");
-        if (hpText != null) hpText.text = MenuDetailPanel.GetLocalized("LABEL_HP", "HP");
-        if (spText != null) spText.text = MenuDetailPanel.GetLocalized("LABEL_SP", "SP");
-        if (atkText != null) atkText.text = MenuDetailPanel.GetLocalized("LABEL_ATK", "ATK");
+        if (hpText != null) hpText.text = MenuDetailPanel.GetLocalized("LABEL_MENU_HP", "HP");
+        if (spText != null) spText.text = MenuDetailPanel.GetLocalized("LABEL_MENU_SP", "SP");
+        if (atkText != null) atkText.text = MenuDetailPanel.GetLocalized("LABEL_MENU_ATK", "ATK");
+        if (holyPowerText != null) holyPowerText.text = MenuDetailPanel.GetLocalized("LABEL_HOLY_POWER", "Holy Power");
         if (defText != null) defText.text = MenuDetailPanel.GetLocalized("LABEL_DEF", "DEF");
     }
 
@@ -493,17 +498,23 @@ public class MenuUIController : MonoBehaviour, IMenuController, IBibleTutorialMe
             db.ForwardFromStats();
         }
 
-        float currentSoul = db.currentSoul;
-        float maxSoul = db.maxSoul;
-        float soulRatio = maxSoul > 0f ? Mathf.Clamp01(currentSoul / maxSoul) : 0f;
+        float soulRatio = GetResourceRatio(db.currentSoul, db.maxSoul);
 
         if (levelValueText != null) levelValueText.text = db.playerStats.level.ToString();
         if (soulValueText != null) soulValueText.text = $"{db.currentSoul}/{db.maxSoul}";
         if (soulFillImage != null) soulFillImage.fillAmount = soulRatio;
         if (hpValueText != null) hpValueText.text = $"{db.playerStats.currentHp}/{db.playerStats.maxHp}";
         if (spValueText != null) spValueText.text = $"{db.playerStats.currentSp}/{db.playerStats.maxSp}";
+        if (hpFillImage != null) hpFillImage.fillAmount = GetResourceRatio(db.playerStats.currentHp, db.playerStats.maxHp);
+        if (spFillImage != null) spFillImage.fillAmount = GetResourceRatio(db.playerStats.currentSp, db.playerStats.maxSp);
+        if (holyPowerValueText != null) holyPowerValueText.text = db.playerStats.mp.ToString();
         if (atkValueText != null) atkValueText.text = db.playerStats.atk.ToString();
         if (defValueText != null) defValueText.text = db.playerStats.def.ToString();
+    }
+
+    private static float GetResourceRatio(float current, float maximum)
+    {
+        return maximum > 0f ? Mathf.Clamp01(current / maximum) : 0f;
     }
 
     private void SelectTabButton(int tabIndex)

@@ -249,3 +249,8 @@ Index|Enum|Text
 7352|BIBLE_35_L10|유도탄을 두 발 쏜다. 적이 하나면 두 발 모두 같은 적을 노린다.
 7361|BIBLE_36_L5|폭발 후 {0} 동안 바닥에 피해 영역이 남는다.
 7362|BIBLE_36_L10|바닥 피해 영역의 지속시간이 {0}로 늘어난다.
+1094|NAME_ENOCH_FULL|에녹 레스타드
+4023|LABEL_HOLY_POWER|신성력
+4024|LABEL_MENU_HP|생명력
+4025|LABEL_MENU_SP|정신력
+4026|LABEL_MENU_ATK|공격력

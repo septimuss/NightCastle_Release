@@ -249,3 +249,8 @@ Index|Enum|Text
 7352|BIBLE_35_L10|发射两枚追踪弹。只有一名敌人时会集中攻击。
 7361|BIBLE_36_L5|爆炸后地面留下持续 {0} 的伤害区域。
 7362|BIBLE_36_L10|地面伤害持续时间延长至 {0}。
+1094|NAME_ENOCH_FULL|伊诺克·雷斯塔德
+4023|LABEL_HOLY_POWER|神圣力
+4024|LABEL_MENU_HP|生命值
+4025|LABEL_MENU_SP|精神值
+4026|LABEL_MENU_ATK|攻击力

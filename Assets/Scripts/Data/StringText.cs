@@ -262,4 +262,9 @@ public enum EStringType
     BIBLE_35_L10,
     BIBLE_36_L5,
     BIBLE_36_L10,
+    NAME_ENOCH_FULL,
+    LABEL_HOLY_POWER,
+    LABEL_MENU_HP,
+    LABEL_MENU_SP,
+    LABEL_MENU_ATK,
 }

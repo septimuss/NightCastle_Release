@@ -247,3 +247,8 @@ Index|Enum|EN|JP|KR|CHT|CHS
 7352|BIBLE_35_L10|Fires two homing shots. Both seek the same foe if alone.|追尾弾を2発放つ。敵が1体なら両方で狙う。|유도탄을 두 발 쏜다. 적이 하나면 두 발 모두 같은 적을 노린다.|發射兩枚追蹤彈。只有一名敵人時會集中攻擊。|发射两枚追踪弹。只有一名敌人时会集中攻击。
 7361|BIBLE_36_L5|The ground deals damage for {0} after the blast.|爆発後、地面に{0}間ダメージ領域が残る。|폭발 후 {0} 동안 바닥에 피해 영역이 남는다.|爆炸後地面留下持續 {0} 的傷害區域。|爆炸后地面留下持续 {0} 的伤害区域。
 7362|BIBLE_36_L10|Ground damage lasts {0}.|地面のダメージ領域が{0}まで延長される。|바닥 피해 영역의 지속시간이 {0}로 늘어난다.|地面傷害持續時間延長至 {0}。|地面伤害持续时间延长至 {0}。
+1094|NAME_ENOCH_FULL|Enoch Lestard|エノク レスタード|에녹 레스타드|伊諾克・雷斯塔德|伊诺克·雷斯塔德
+4023|LABEL_HOLY_POWER|Holy Power|神聖力|신성력|神聖力|神圣力
+4024|LABEL_MENU_HP|HP|生命力|생명력|生命值|生命值
+4025|LABEL_MENU_SP|SP|精神力|정신력|精神值|精神值
+4026|LABEL_MENU_ATK|Attack|攻撃力|공격력|攻擊力|攻击力

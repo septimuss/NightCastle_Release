@@ -249,3 +249,8 @@ Index|Enum|Text
 7352|BIBLE_35_L10|Fires two homing shots. Both seek the same foe if alone.
 7361|BIBLE_36_L5|The ground deals damage for {0} after the blast.
 7362|BIBLE_36_L10|Ground damage lasts {0}.
+1094|NAME_ENOCH_FULL|Enoch Lestard
+4023|LABEL_HOLY_POWER|Holy Power
+4024|LABEL_MENU_HP|HP
+4025|LABEL_MENU_SP|SP
+4026|LABEL_MENU_ATK|Attack
