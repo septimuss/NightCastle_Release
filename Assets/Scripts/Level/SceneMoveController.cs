@@ -1,8 +1,5 @@
 ﻿using NightCastle.Transitions;
-using System.Collections;
-using System.Collections.Generic;
 using Asset.Scripts.Manager;
-using TMPro;
 using UnityEngine;
 
 enum SceneMoveType
@@ -29,9 +26,6 @@ public class SceneMoveController : MonoBehaviour
 
     [SerializeField] private FieldWipeDirection wipeDirection = FieldWipeDirection.Auto;
 
-    private List<ChapelInfo> emptyChapels;
-    private ChapelInfo chapelInfo;
-    private bool notGameSceneMove;
     private RebeccaChapelVisual rebeccaChapelVisual;
 
     private void Awake()
@@ -78,40 +72,40 @@ public class SceneMoveController : MonoBehaviour
     {
         InGameUIManager.Instance.bossUI.ToggleHpBar(false);
         InGameUIManager.Instance.ToggleTutorialText(false);
+        string source = gameObject.scene.name;
+        string destination = sceneName;
+        int spawnId = sceneMoveId;
+        int chapelDoor = 0;
         switch (direction)
         {
             case SceneMoveType.ToEmptyChapel:
-                // EmptyChapel로 들어갈때 현재 샤펠로 지정된 곳인지 체크한다.
+                var entry = Parser.Instance.chapelInfos.Find(x =>
+                    x.emptyChapelName == sceneName && x.sceneMoveId == sceneMoveId);
+                chapelDoor = entry.newMoveId;
                 if (DataBase.Instance.chapelSceneName == sceneName)
                 {
-                    // sceneName을 샤펠로 바꾸고, chapelInfo.csv에서 sceneMoveId를 newMoveId 컬럼값으로 대체한다.
-                    sceneName = "Chapel";
-                    chapelInfo = Parser.Instance.chapelInfos.Find(x => x.sceneMoveId == sceneMoveId);
-                    sceneMoveId = chapelInfo.newMoveId;
-                    Debug.Log(sceneMoveId);
+                    destination = "Chapel";
+                    spawnId = chapelDoor;
                 }
                 break;
             case SceneMoveType.FromChapel:
-                // 샤펠에서 나갈때 원래 EmptyChapel의 씬네임과 sceneMoveId를 찾아서 해당값으로 교체한다.
-                emptyChapels = Parser.Instance.chapelInfos.FindAll(x => x.emptyChapelName == DataBase.Instance.chapelSceneName);
-                chapelInfo = emptyChapels.Find(x => x.newMoveId == sceneMoveId);
-                sceneMoveId = chapelInfo.sceneMoveId;
-                sceneName = chapelInfo.moveToSceneName;
+                var exit = Parser.Instance.chapelInfos.Find(x =>
+                    x.emptyChapelName == DataBase.Instance.chapelSceneName && x.newMoveId == sceneMoveId);
+                destination = exit.moveToSceneName;
+                spawnId = exit.sceneMoveId;
+                chapelDoor = exit.newMoveId;
                 break;
             case SceneMoveType.Normal:
+                // Empty chapels use Normal for their walking exits.
+                if (source.StartsWith("EmptyChapel", System.StringComparison.Ordinal))
+                    chapelDoor = Parser.Instance.chapelInfos.Find(x =>
+                        x.emptyChapelName == source && x.sceneMoveId == sceneMoveId).newMoveId;
                 break;
             default:
-                notGameSceneMove = true;
-                break;
+                NotGameSceneMove();
+                return;
         }
-        if (notGameSceneMove)
-        {
-            NotGameSceneMove();
-        }
-        else
-        {
-            GameSceneMove();
-        }
+        GameSceneMove(source, destination, spawnId, chapelDoor);
     }
 
     private void NotGameSceneMove()
@@ -124,19 +118,23 @@ public class SceneMoveController : MonoBehaviour
         InputManager.Instance.SwitchActionMap("UI");
         LoadingSceneController.Instance.LoadScene(scene);
     }
-    private void GameSceneMove()
+    private void GameSceneMove(string source, string destination, int id, int chapelDoor)
     {
         DataBase.Instance.SaveToDataBase();
-        string source = gameObject.scene.name;
-        string destination = sceneName;
-        int id = sceneMoveId;
         int side = startPosid;
         var loader = LoadingSceneController.Instance;
-        if (direction == SceneMoveType.Normal && IsField(source) && IsField(destination))
+        bool fieldMove = direction == SceneMoveType.Normal && IsField(source) && IsField(destination);
+        bool entering = direction == SceneMoveType.ToEmptyChapel;
+        string stage = entering ? source : destination;
+        bool chapelWalk = chapelDoor is 1 or 2 && stage != "Start" && IsField(stage);
+        if (fieldMove || chapelWalk)
         {
-            var travel = ResolveDirection(id, side, wipeDirection);
+            var travel = wipeDirection;
+            if (travel == FieldWipeDirection.Auto)
+                travel = chapelWalk ? ChapelDirection(chapelDoor, entering) : ResolveDirection(id, side);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             string reason = wipeDirection != FieldWipeDirection.Auto ? "manual" :
+                chapelWalk ? $"chapel door {chapelDoor}" :
                 travel == FieldWipeDirection.Auto ? "missing or ambiguous pair" : "coordinate pair";
             Debug.Log($"Field {source} -> {destination}, id={id}, startPosid={side}: {travel} ({reason})");
 #endif
@@ -151,14 +149,20 @@ public class SceneMoveController : MonoBehaviour
         });
     }
 
-    // Normal is also serialized on chapel returns, boss doors and test exits.
+    // Chapel and stage coordinates differ. Door 1 is on the left, door 2 on the right.
+    // Walking into the chapel reverses the direction of walking out through that door.
+    private static FieldWipeDirection ChapelDirection(int door, bool entering)
+    {
+        bool right = door == 1 ? entering : !entering;
+        return right ? FieldWipeDirection.Right : FieldWipeDirection.Left;
+    }
+
     private static bool IsField(string scene) => scene is
         "Start" or "Stage1_1" or "Stage1_2" or "Stage2_1" or "Stage2_2" or
         "Stage3_1" or "Stage3_2" or "Stage3_3" or "Stage4_1" or "Stage4_2" or "Stage5_1";
 
-    private static FieldWipeDirection ResolveDirection(int id, int side, FieldWipeDirection manual)
+    private static FieldWipeDirection ResolveDirection(int id, int side)
     {
-        if (manual != FieldWipeDirection.Auto) return manual;
         var pairs = Parser.Instance.sceneMovesDict;
         if ((side != 1 && side != 2) || pairs == null ||
             !pairs.TryGetValue((id, side), out var from) ||
